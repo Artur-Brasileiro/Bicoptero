@@ -29,6 +29,7 @@
     <li class="sub"><a href="#vibracao">Vibração</a></li>
     <li><a href="#drone">O drone</a></li>
     <li class="sub"><a href="#bi-vs-quadri">Bicóptero × quadricóptero</a></li>
+    <li class="sub"><a href="#dois-rotores">Dois rotores bastam? E carga?</a></li>
     <li><a href="#decisoes">Decisões e porquês</a></li>
     <li><a href="#simulacoes">Simulações interativas</a></li>
     <li class="sub"><a href="#sim-gangorra">Gangorra virtual</a></li>
@@ -265,6 +266,22 @@
 </ul></div>
 </div>
 <p>Para a pesquisa, a fraqueza é a vantagem: o bicóptero é o caso em que o servo mais pesa no controle, e por isso é onde um MPC que conhece o servo tem mais a mostrar. Se um dia o objetivo for voar mais tempo, o caminho é hélice maior (7" ou mais) com o mesmo corpo estreito; o 6" foi escolhido pensando também na carga no servo.</p>
+<h3 id="dois-rotores">Dois rotores fazem tudo? E para levar carga?</h3>
+<p><b>Dois rotores bastam, sem motor na cauda.</b> É o mesmo princípio dos tiltrotores de verdade, como o V-22 Osprey: dois rotores lado a lado. <b>Rolagem:</b> um rotor puxa mais que o outro. <b>Arfagem:</b> os dois inclinam juntos. <b>Guinada:</b> inclinam em sentidos opostos, um empurrando para a frente e o outro para trás (no modelo 3D: "juntos" e "opostos"). O V-22 faz a mesma coisa inclinando o disco da hélice com prato cíclico, e no voo rápido usa também superfícies de avião (profundor, leme). O nosso inclina o rotor inteiro com o servo.</p>
+<div class="cards">
+<div class="card"><h4>Hélice dentro de um duto (anel)</h4><p>No pairado, o anel ajuda: parte do empuxo sai dele, e a hélice fica protegida. Em voo rápido e com vento de lado, ele vira arrasto e empina o nariz. Para a pesquisa, pesa contra: o duto gira junto com o rotor, então o servo teria mais inércia para girar.</p></div>
+<div class="card"><h4>Fuselagem comprida com cauda</h4><p>Só ajuda em voo rápido, como as penas de uma flecha (estabilidade de cata-vento). No pairado não faz nada e ainda deixa o centro de gravidade mais difícil de acertar.</p></div>
+<div class="card"><h4>Motor na cauda</h4><p>Funciona (vira um tricóptero), mas tira do servo o trabalho da arfagem, e com isso some a pergunta da pesquisa. Ele também gasta energia sem carregar o drone.</p></div>
+</div>
+<div class="box hip"><span class="label">O ponto fraco para carga: o centro de gravidade</span>
+<p>Com os rotores lado a lado, se a carga desloca o CG para a frente, o drone só se segura inclinando o corpo até o eixo ficar em cima do CG, com os servos parados num ângulo fixo. É como carregar uma bandeja segurando só pelo meio: a carga tem que ficar no centro. Com H = 69 mm:</p>
+<ul>
+<li>usando os 25° inteiros só para compensar, o CG pode sair no máximo <b>32 mm</b> do eixo, sem sobrar nada para controlar;</li>
+<li>deixando metade para controlar, <b>~15 mm</b>;</li>
+<li>uma carga de 110 g (20% da massa) presa 60 mm à frente já deixa os servos parados em <b>~8°</b> o tempo todo.</li>
+</ul>
+<p>Helicópteros de carga pesada costumam ter os dois rotores um na frente do outro (como o Chinook), justamente porque isso aceita uma faixa maior de posições do CG. Para um estudo de carga com bicóptero, as perguntas boas são: como estimar e compensar a carga em voo (continuação natural do MPC do mestrado), carga pendurada por cabo (um pêndulo embaixo do drone), e lado a lado × um na frente do outro.</p></div>
+
 </section>
 
 <!-- ============================== DECISÕES ============================== -->
