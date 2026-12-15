@@ -754,13 +754,23 @@ def main(out, exportar_arquivos=True):
     g, linhas, M, cg, I = calcular(P)
 
     # as três alturas da bateria (com a mesma posição em X)
+    # Braço de alavanca do empuxo para a arfagem: o eixo do motor cruza o eixo de inclinação (z = 0),
+    # então a linha do empuxo sempre passa por ele e o braço é a distância do CG até esse eixo
+    # (não até a hélice). Quando o rotor inclina, a massa que gira (motor, hélice, suporte) vai junto
+    # para a frente e desloca o CG do drone; isso soma ao momento como se o braço fosse maior:
+    # braço efetivo = −z_CG + 2·m_rotor·z_CG_rotor / M (para ângulos pequenos).
+    def bracos(ls_, M_, cg_):
+        Mr_, cgr_, _ = somar(ls_, lambda l: l["lado"] == "esq")
+        return round(-cg_[2], 1), round(-cg_[2] + 2 * Mr_ * cgr_[2] / M_, 1)
     configs = []
     padrao = P["bateria_desce"]
     for d in (0.0, 15.0, 30.0):
         P["bateria_desce"] = d
         g_, ls_, M_, cg_, I_ = calcular(P)
+        he, be = bracos(ls_, M_, cg_)
         configs.append(dict(bateria_desce_mm=d, massa_g=round(M_, 1), cg_mm=[round(v, 1) for v in cg_],
-                            H_mm=round(g_["z_helice"] - cg_[2], 1), Ixx=I_[0][0] * 1e-9, Iyy=I_[1][1] * 1e-9, Izz=I_[2][2] * 1e-9))
+                            H_mm=round(g_["z_helice"] - cg_[2], 1), H_eixo_mm=he, braco_empuxo_mm=be,
+                            Ixx=I_[0][0] * 1e-9, Iyy=I_[1][1] * 1e-9, Izz=I_[2][2] * 1e-9))
     P["bateria_desce"] = padrao
     g, linhas, M, cg, I = calcular(P)
 
@@ -783,14 +793,16 @@ def main(out, exportar_arquivos=True):
     massa_imp["cubo tiltrotor"] = 2 * massa_da_peca("cubo tiltrotor", "impressa", g["cubo_tiltrotor"], vt, P)[0]
     nome_base = {arq: nome.replace(" esq.", "") for arq, (nome, q, rot) in STL.items()}
     r = dict(
-        versao="CAD v2.1 (15/12/2026)",
+        versao="CAD v2.1 (15/12/2026, braço do empuxo corrigido)",
         massa_total_g=round(M, 1),
         massa_estimada_g=round(sum(l["massa_g"] for l in linhas if l["estimativa"]), 1),
         cg_mm=[round(v, 1) for v in cg],
         I_cg_kgm2={"Ixx_rolagem": I[0][0] * k, "Iyy_arfagem": I[1][1] * k, "Izz_guinada": I[2][2] * k,
                    "Ixy": I[0][1] * k, "Ixz": I[0][2] * k, "Iyz": I[1][2] * k},
         z_helice_mm=round(g["z_helice"], 1),
-        H_mm=round(g["z_helice"] - cg[2], 1),
+        H_mm=round(g["z_helice"] - cg[2], 1),                 # do CG até a hélice (só geometria)
+        H_eixo_mm=bracos(linhas, M, cg)[0],                   # do CG até o eixo de inclinação
+        braco_empuxo_mm=bracos(linhas, M, cg)[1],             # o que vale para a arfagem (ver bracos)
         y_motor_mm=g["y_motor"],
         y_lateral_mm=g["y_lateral"],
         z_pes_mm=round(g["z_pes"], 1),

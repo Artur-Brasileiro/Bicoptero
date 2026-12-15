@@ -11,7 +11,7 @@
     const p = c.propulsao_cad;
     $("cad-stats").innerHTML = [
       [f(m.massa_total_g, 0) + " g", "peso total (" + f(m.massa_estimada_g, 0) + " g disso são estimativas)"],
-      [f(m.H_mm, 0) + " mm", "H: do centro de gravidade até as hélices"],
+      [f(m.braco_empuxo_mm, 0) + " mm", "braço do empuxo na arfagem: do CG até o eixo de inclinação (" + f(m.H_eixo_mm, 0) + " mm) + o motor que inclina junto"],
       [f(m.envergadura_mm / 10, 1) + " cm", "envergadura, de ponta a ponta das hélices"],
       [f(m.altura_mm / 10, 1) + " cm", "altura, do pé ao topo do eixo do motor"],
       [f(p.empuxo_peso_fim_bateria, 1), "empuxo / peso no fim da bateria (meta: 2 ou mais)"],
@@ -36,10 +36,10 @@
       ["Altura dos pinos da gangorra", f(m.pino_gangorra_z_mm, 1) + " mm", "abaixo do eixo de inclinação, no CG"],
     ].map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td class="meta">${l[2]}</td></tr>`).join("");
 
-    $("cad-config").innerHTML = "<tr><th>Bateria abaixo do corpo</th><th>Peso</th><th>H</th><th>I<sub>yy</sub> (arfagem)</th><th>Contraesterço (comando de 5°)</th></tr>" +
+    $("cad-config").innerHTML = "<tr><th>Bateria abaixo do corpo</th><th>Peso</th><th>Braço do empuxo</th><th>I<sub>yy</sub> (arfagem)</th><th>Contraesterço (comando de 5°)</th></tr>" +
       m.configuracoes_bateria.map(k => {
         const s = c["CAD, bateria " + k.bateria_desce_mm + " mm abaixo"];
-        return `<tr${k.bateria_desce_mm === m.bateria_desce_mm ? ' class="destaque"' : ""}><td>${f(k.bateria_desce_mm, 0)} mm${k.bateria_desce_mm === m.bateria_desce_mm ? " (padrão)" : ""}</td><td>${f(k.massa_g, 0)} g</td><td>${f(k.H_mm, 0)} mm</td><td>${e(k.Iyy)} kg·m²</td><td>${f(s.recuo_graus, 2)}°</td></tr>`;
+        return `<tr${k.bateria_desce_mm === m.bateria_desce_mm ? ' class="destaque"' : ""}><td>${f(k.bateria_desce_mm, 0)} mm${k.bateria_desce_mm === m.bateria_desce_mm ? " (padrão)" : ""}</td><td>${f(k.massa_g, 0)} g</td><td>${f(k.braco_empuxo_mm, 0)} mm</td><td>${e(k.Iyy)} kg·m²</td><td>${f(s.recuo_graus, 2)}°</td></tr>`;
       }).join("") +
       `<tr><td class="meta">hipótese da gangorra v1</td><td class="meta">500 g</td><td class="meta">50 mm</td><td class="meta">${e(1.24e-3)} kg·m²</td><td class="meta">${f(c["v1 (hipóteses)"].recuo_graus, 2)}°</td></tr>`;
 

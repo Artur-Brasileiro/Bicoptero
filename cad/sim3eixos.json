@@ -1,0 +1,1176 @@
+{
+ "versao_cad": "CAD v2.1 (15/12/2026, braço do empuxo corrigido)",
+ "planta": {
+  "M": 0.5514,
+  "I": [
+   0.003811239735984384,
+   0.0013588271636234518,
+   0.002984517258148817
+  ],
+  "b": 0.0002,
+  "CdA": 0.0135,
+  "kT": 0.000002623,
+  "kQ": 3.198e-8,
+  "J": 0.000016216088616666663,
+  "Tmax": 6.3,
+  "tauM": 0.026750697985049483,
+  "wHover": 1015.4387710871177,
+  "y": 0.141,
+  "he": 0.0354,
+  "mr": 0.0668,
+  "dr": 0.0155,
+  "Im": 0.00003495435434450837
+ },
+ "notas": [],
+ "validacao": {
+  "5 ms": {
+   "gangorra_1_eixo": 6.62,
+   "tres_eixos_so_arfagem": 6.63,
+   "diferenca_pct": 0.21
+  },
+  "10 ms": {
+   "gangorra_1_eixo": 7.69,
+   "tres_eixos_so_arfagem": 7.7,
+   "diferenca_pct": 0.13
+  },
+  "20 ms": {
+   "gangorra_1_eixo": 11.55,
+   "tres_eixos_so_arfagem": 11.57,
+   "diferenca_pct": 0.14
+  },
+  "30 ms": {
+   "gangorra_1_eixo": 15.22,
+   "tres_eixos_so_arfagem": 15.23,
+   "diferenca_pct": 0.09
+  },
+  "40 ms": {
+   "gangorra_1_eixo": 22.79,
+   "tres_eixos_so_arfagem": 22.82,
+   "diferenca_pct": 0.11
+  },
+  "literatura 30 ms + τ 33 ms": {
+   "gangorra_1_eixo": 16.48,
+   "tres_eixos_so_arfagem": 16.5,
+   "diferenca_pct": 0.14
+  }
+ },
+ "ganhos": {
+  "5 ms": {
+   "r": {
+    "Kang": 15,
+    "Kp": 0.028183829312644536,
+    "Ki": 0.028183829312644536,
+    "Kd": 0.002
+   },
+   "p": {
+    "Kang": 18,
+    "Kp": 0.1778,
+    "Ki": 0.1778,
+    "Kd": 0.002
+   },
+   "y": {
+    "Kang": 15,
+    "Kp": 0.1412537544622754,
+    "Ki": 0.1412537544622754,
+    "Kd": 0
+   },
+   "ajuste": {
+    "rolagem": {
+     "Kang": 15,
+     "Kp": 0.028183829312644536,
+     "Ki": 0.028183829312644536,
+     "Kd": 0.002,
+     "J": 5.704321284929627,
+     "iaeStep": 1.6113564873524235,
+     "iaeGust": 4.092964797577204,
+     "desvioRajada": 3.028640065294785
+    },
+    "guinada": {
+     "Kang": 15,
+     "Kp": 0.1412537544622754,
+     "Ki": 0.1412537544622754,
+     "Kd": 0,
+     "J": 3.2164060283476834,
+     "iaeStep": 1.0817830175499912,
+     "iaeGust": 2.134623010797692,
+     "desvioRajada": 1.7734005329406486
+    },
+    "arfagem_modelo_completo": {
+     "Kang": 18,
+     "Kp": 0.17782794100389226,
+     "Ki": 0.17782794100389226,
+     "Kd": 0.002,
+     "J": 6.597896781166116,
+     "iaeStep": 1.4204699942188694,
+     "iaeGust": 5.177426786947247,
+     "desvioRajada": 4.73556725711216
+    }
+   }
+  },
+  "10 ms": {
+   "r": {
+    "Kang": 15,
+    "Kp": 0.028183829312644536,
+    "Ki": 0.028183829312644536,
+    "Kd": 0.002
+   },
+   "p": {
+    "Kang": 18,
+    "Kp": 0.1585,
+    "Ki": 0.1585,
+    "Kd": 0.002
+   },
+   "y": {
+    "Kang": 18,
+    "Kp": 0.12589254117941676,
+    "Ki": 0.12589254117941676,
+    "Kd": 0
+   },
+   "ajuste": {
+    "rolagem": {
+     "Kang": 15,
+     "Kp": 0.028183829312644536,
+     "Ki": 0.028183829312644536,
+     "Kd": 0.002,
+     "J": 5.704321284929627,
+     "iaeStep": 1.6113564873524235,
+     "iaeGust": 4.092964797577204,
+     "desvioRajada": 3.028640065294785
+    },
+    "guinada": {
+     "Kang": 18,
+     "Kp": 0.12589254117941676,
+     "Ki": 0.12589254117941676,
+     "Kd": 0,
+     "J": 3.4503651981814754,
+     "iaeStep": 1.4385748929912945,
+     "iaeGust": 2.011790305190181,
+     "desvioRajada": 1.9535334717158008
+    },
+    "arfagem_modelo_completo": {
+     "Kang": 18,
+     "Kp": 0.15848931924611143,
+     "Ki": 0.15848931924611143,
+     "Kd": 0.002,
+     "J": 7.651608180306674,
+     "iaeStep": 1.8205851798499137,
+     "iaeGust": 5.83102300045676,
+     "desvioRajada": 5.736437428209545
+    }
+   }
+  },
+  "20 ms": {
+   "r": {
+    "Kang": 15,
+    "Kp": 0.028183829312644536,
+    "Ki": 0.028183829312644536,
+    "Kd": 0.002
+   },
+   "p": {
+    "Kang": 15,
+    "Kp": 0.1259,
+    "Ki": 0.1259,
+    "Kd": 0.002
+   },
+   "y": {
+    "Kang": 15,
+    "Kp": 0.1122018454301963,
+    "Ki": 0.1122018454301963,
+    "Kd": 0.001
+   },
+   "ajuste": {
+    "rolagem": {
+     "Kang": 15,
+     "Kp": 0.028183829312644536,
+     "Ki": 0.028183829312644536,
+     "Kd": 0.002,
+     "J": 5.704321284929627,
+     "iaeStep": 1.6113564873524235,
+     "iaeGust": 4.092964797577204,
+     "desvioRajada": 3.028640065294785
+    },
+    "guinada": {
+     "Kang": 15,
+     "Kp": 0.1122018454301963,
+     "Ki": 0.1122018454301963,
+     "Kd": 0.001,
+     "J": 4.253484550868909,
+     "iaeStep": 1.5386130408609378,
+     "iaeGust": 2.714871510007971,
+     "desvioRajada": 2.506459333981257
+    },
+    "arfagem_modelo_completo": {
+     "Kang": 15,
+     "Kp": 0.12589254117941676,
+     "Ki": 0.12589254117941676,
+     "Kd": 0.002,
+     "J": 11.502338969334142,
+     "iaeStep": 2.6565404307309897,
+     "iaeGust": 8.845798538603152,
+     "desvioRajada": 8.940700750713432
+    }
+   }
+  },
+  "30 ms": {
+   "r": {
+    "Kang": 15,
+    "Kp": 0.028183829312644536,
+    "Ki": 0.028183829312644536,
+    "Kd": 0.002
+   },
+   "p": {
+    "Kang": 9,
+    "Kp": 0.1413,
+    "Ki": 0.1413,
+    "Kd": 0.002
+   },
+   "y": {
+    "Kang": 18,
+    "Kp": 0.07943282347242814,
+    "Ki": 0.07943282347242814,
+    "Kd": 0.002
+   },
+   "ajuste": {
+    "rolagem": {
+     "Kang": 15,
+     "Kp": 0.028183829312644536,
+     "Ki": 0.028183829312644536,
+     "Kd": 0.002,
+     "J": 5.704321284929627,
+     "iaeStep": 1.6113564873524235,
+     "iaeGust": 4.092964797577204,
+     "desvioRajada": 3.028640065294785
+    },
+    "guinada": {
+     "Kang": 18,
+     "Kp": 0.07943282347242814,
+     "Ki": 0.07943282347242814,
+     "Kd": 0.002,
+     "J": 5.24610028294215,
+     "iaeStep": 2.004155264600192,
+     "iaeGust": 3.2419450183419576,
+     "desvioRajada": 3.1265936667376755
+    },
+    "arfagem_modelo_completo": {
+     "Kang": 12,
+     "Kp": 0.1122018454301963,
+     "Ki": 0.1122018454301963,
+     "Kd": 0.002,
+     "J": 15.648597058237236,
+     "iaeStep": 3.242349776135261,
+     "iaeGust": 12.406247282101974,
+     "desvioRajada": 12.4066700824956
+    }
+   }
+  },
+  "40 ms": {
+   "r": {
+    "Kang": 15,
+    "Kp": 0.028183829312644536,
+    "Ki": 0.028183829312644536,
+    "Kd": 0.002
+   },
+   "p": {
+    "Kang": 12,
+    "Kp": 0.0708,
+    "Ki": 0.0708,
+    "Kd": 0.005
+   },
+   "y": {
+    "Kang": 12,
+    "Kp": 0.08912509381337455,
+    "Ki": 0.08912509381337455,
+    "Kd": 0.002
+   },
+   "ajuste": {
+    "rolagem": {
+     "Kang": 15,
+     "Kp": 0.028183829312644536,
+     "Ki": 0.028183829312644536,
+     "Kd": 0.002,
+     "J": 5.704321284929627,
+     "iaeStep": 1.6113564873524235,
+     "iaeGust": 4.092964797577204,
+     "desvioRajada": 3.028640065294785
+    },
+    "guinada": {
+     "Kang": 12,
+     "Kp": 0.08912509381337455,
+     "Ki": 0.08912509381337455,
+     "Kd": 0.002,
+     "J": 6.368464655306111,
+     "iaeStep": 2.0672201176410394,
+     "iaeGust": 4.301244537665071,
+     "desvioRajada": 4.024036324480053
+    },
+    "arfagem_modelo_completo": {
+     "Kang": 12,
+     "Kp": 0.0707945784384138,
+     "Ki": 0.0707945784384138,
+     "Kd": 0.005,
+     "J": 22.755507316201196,
+     "iaeStep": 2.6853644210136176,
+     "iaeGust": 20.07014289518758,
+     "desvioRajada": 15.8456318296329
+    }
+   }
+  },
+  "literatura 30 ms + τ 33 ms": {
+   "r": {
+    "Kang": 15,
+    "Kp": 0.028183829312644536,
+    "Ki": 0.028183829312644536,
+    "Kd": 0.002
+   },
+   "p": {
+    "Kang": 12,
+    "Kp": 0.1,
+    "Ki": 0.1,
+    "Kd": 0.005
+   },
+   "y": {
+    "Kang": 12,
+    "Kp": 0.1,
+    "Ki": 0.1,
+    "Kd": 0.002
+   },
+   "ajuste": {
+    "rolagem": {
+     "Kang": 15,
+     "Kp": 0.028183829312644536,
+     "Ki": 0.028183829312644536,
+     "Kd": 0.002,
+     "J": 5.704321284929627,
+     "iaeStep": 1.6113564873524235,
+     "iaeGust": 4.092964797577204,
+     "desvioRajada": 3.028640065294785
+    },
+    "guinada": {
+     "Kang": 12,
+     "Kp": 0.1,
+     "Ki": 0.1,
+     "Kd": 0.002,
+     "J": 5.942950958915768,
+     "iaeStep": 2.110919305594461,
+     "iaeGust": 3.832031653321307,
+     "desvioRajada": 3.7584172545788785
+    },
+    "arfagem_modelo_completo": {
+     "Kang": 18,
+     "Kp": 0.06309573444801933,
+     "Ki": 0.06309573444801933,
+     "Kd": 0.005,
+     "J": 17.695239316989458,
+     "iaeStep": 2.4934664192162073,
+     "iaeGust": 15.201772897773251,
+     "desvioRajada": 12.758428376297395
+    }
+   }
+  }
+ },
+ "testes": {
+  "5 ms": {
+   "arfagem_degrau": {
+    "iae_graus_s": [
+     0,
+     1.42,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     13.61,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "arfagem_rajada": {
+    "iae_graus_s": [
+     0,
+     5.18,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     4.74,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.07,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_degrau": {
+    "iae_graus_s": [
+     1.59,
+     0.04,
+     0.34
+    ],
+    "desvio_max_graus": [
+     12.3,
+     0.18,
+     1.93
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.26,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_rajada": {
+    "iae_graus_s": [
+     4.09,
+     0.01,
+     0.21
+    ],
+    "desvio_max_graus": [
+     3.12,
+     0.03,
+     0.44
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_degrau": {
+    "iae_graus_s": [
+     0.65,
+     0.11,
+     1.08
+    ],
+    "desvio_max_graus": [
+     2.86,
+     0.69,
+     10
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_rajada": {
+    "iae_graus_s": [
+     0.52,
+     0.02,
+     2.13
+    ],
+    "desvio_max_graus": [
+     1.11,
+     0.05,
+     1.77
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_30_graus": {
+    "iae_graus_s": [
+     4.86,
+     0.25,
+     0.85
+    ],
+    "desvio_max_graus": [
+     36.87,
+     1.36,
+     5.86
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.76,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.15,
+     1.96,
+     0.73
+    ],
+    "desvio_max_graus": [
+     3.6,
+     7.3,
+     2.9
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.13
+   },
+   "arfagem_J_3eixos": 6.6,
+   "arfagem_J_gangorra": 6.62
+  },
+  "10 ms": {
+   "arfagem_degrau": {
+    "iae_graus_s": [
+     0,
+     1.82,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     14.79,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "arfagem_rajada": {
+    "iae_graus_s": [
+     0,
+     5.83,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     5.74,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.06,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_degrau": {
+    "iae_graus_s": [
+     1.59,
+     0.05,
+     0.44
+    ],
+    "desvio_max_graus": [
+     12.54,
+     0.25,
+     2.04
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.27,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_rajada": {
+    "iae_graus_s": [
+     4.09,
+     0.01,
+     0.21
+    ],
+    "desvio_max_graus": [
+     3.16,
+     0.04,
+     0.5
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_degrau": {
+    "iae_graus_s": [
+     0.85,
+     0.2,
+     1.44
+    ],
+    "desvio_max_graus": [
+     3.32,
+     1.07,
+     10
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_rajada": {
+    "iae_graus_s": [
+     0.52,
+     0.03,
+     2.01
+    ],
+    "desvio_max_graus": [
+     1.25,
+     0.08,
+     1.95
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_30_graus": {
+    "iae_graus_s": [
+     4.88,
+     0.41,
+     1.15
+    ],
+    "desvio_max_graus": [
+     37.68,
+     2,
+     6.16
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.78,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.18,
+     2.41,
+     0.82
+    ],
+    "desvio_max_graus": [
+     3.7,
+     9,
+     3.1
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.14
+   },
+   "arfagem_J_3eixos": 7.65,
+   "arfagem_J_gangorra": 7.69
+  },
+  "20 ms": {
+   "arfagem_degrau": {
+    "iae_graus_s": [
+     0,
+     2.66,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     15.48,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "arfagem_rajada": {
+    "iae_graus_s": [
+     0,
+     8.85,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     8.94,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.05,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_degrau": {
+    "iae_graus_s": [
+     1.58,
+     0.05,
+     0.49
+    ],
+    "desvio_max_graus": [
+     12.29,
+     0.24,
+     2.16
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.29,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_rajada": {
+    "iae_graus_s": [
+     4.09,
+     0.02,
+     0.29
+    ],
+    "desvio_max_graus": [
+     3.14,
+     0.06,
+     0.6
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_degrau": {
+    "iae_graus_s": [
+     0.8,
+     0.27,
+     1.54
+    ],
+    "desvio_max_graus": [
+     2.87,
+     1.04,
+     10
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.51,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_rajada": {
+    "iae_graus_s": [
+     0.58,
+     0.05,
+     2.71
+    ],
+    "desvio_max_graus": [
+     1.25,
+     0.11,
+     2.51
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_30_graus": {
+    "iae_graus_s": [
+     4.8,
+     0.41,
+     1.24
+    ],
+    "desvio_max_graus": [
+     37.04,
+     1.85,
+     6.48
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.86,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.19,
+     3.87,
+     1.04
+    ],
+    "desvio_max_graus": [
+     3.9,
+     12.2,
+     4
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.15
+   },
+   "arfagem_J_3eixos": 11.51,
+   "arfagem_J_gangorra": 11.55
+  },
+  "30 ms": {
+   "arfagem_degrau": {
+    "iae_graus_s": [
+     0,
+     2.25,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     13.54,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "arfagem_rajada": {
+    "iae_graus_s": [
+     0,
+     12.95,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     11.5,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.05,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_degrau": {
+    "iae_graus_s": [
+     1.56,
+     0.09,
+     0.63
+    ],
+    "desvio_max_graus": [
+     12.07,
+     0.31,
+     2.26
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.3,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_rajada": {
+    "iae_graus_s": [
+     4.09,
+     0.03,
+     0.39
+    ],
+    "desvio_max_graus": [
+     3.11,
+     0.08,
+     0.72
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_degrau": {
+    "iae_graus_s": [
+     0.95,
+     0.31,
+     2
+    ],
+    "desvio_max_graus": [
+     2.92,
+     1.23,
+     10
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.53,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_rajada": {
+    "iae_graus_s": [
+     0.68,
+     0.07,
+     3.24
+    ],
+    "desvio_max_graus": [
+     1.27,
+     0.16,
+     3.13
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_30_graus": {
+    "iae_graus_s": [
+     4.78,
+     0.61,
+     1.41
+    ],
+    "desvio_max_graus": [
+     36.43,
+     2.34,
+     6.75
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.88,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.21,
+     4.67,
+     1.33
+    ],
+    "desvio_max_graus": [
+     3.9,
+     13.4,
+     5.4
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.16
+   },
+   "arfagem_J_3eixos": 15.2,
+   "arfagem_J_gangorra": 15.22
+  },
+  "40 ms": {
+   "arfagem_degrau": {
+    "iae_graus_s": [
+     0,
+     2.69,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     13.4,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "arfagem_rajada": {
+    "iae_graus_s": [
+     0,
+     20.07,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     15.84,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.06,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_degrau": {
+    "iae_graus_s": [
+     1.53,
+     0.1,
+     0.73
+    ],
+    "desvio_max_graus": [
+     11.92,
+     0.37,
+     2.36
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.31,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_rajada": {
+    "iae_graus_s": [
+     4.09,
+     0.05,
+     0.51
+    ],
+    "desvio_max_graus": [
+     3.08,
+     0.09,
+     0.89
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_degrau": {
+    "iae_graus_s": [
+     0.84,
+     0.33,
+     2.07
+    ],
+    "desvio_max_graus": [
+     2.36,
+     0.99,
+     10
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.51,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_rajada": {
+    "iae_graus_s": [
+     0.75,
+     0.09,
+     4.3
+    ],
+    "desvio_max_graus": [
+     1.35,
+     0.15,
+     4.02
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_30_graus": {
+    "iae_graus_s": [
+     4.64,
+     0.81,
+     1.66
+    ],
+    "desvio_max_graus": [
+     36.44,
+     2.96,
+     6.96
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.89,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.25,
+     6.13,
+     1.66
+    ],
+    "desvio_max_graus": [
+     4,
+     17.9,
+     6.8
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.17
+   },
+   "arfagem_J_3eixos": 22.76,
+   "arfagem_J_gangorra": 22.79
+  },
+  "literatura 30 ms + τ 33 ms": {
+   "arfagem_degrau": {
+    "iae_graus_s": [
+     0,
+     2.35,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     13.77,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.5,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "arfagem_rajada": {
+    "iae_graus_s": [
+     0,
+     14.1,
+     0
+    ],
+    "desvio_max_graus": [
+     0,
+     12.05,
+     0
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_degrau": {
+    "iae_graus_s": [
+     1.54,
+     0.12,
+     0.76
+    ],
+    "desvio_max_graus": [
+     12.17,
+     0.44,
+     2.55
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.27,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_rajada": {
+    "iae_graus_s": [
+     4.09,
+     0.04,
+     0.46
+    ],
+    "desvio_max_graus": [
+     3.13,
+     0.08,
+     0.85
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_degrau": {
+    "iae_graus_s": [
+     0.91,
+     0.26,
+     2.11
+    ],
+    "desvio_max_graus": [
+     2.77,
+     1.01,
+     10
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.4,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "guinada_rajada": {
+    "iae_graus_s": [
+     0.73,
+     0.08,
+     3.83
+    ],
+    "desvio_max_graus": [
+     1.4,
+     0.18,
+     3.76
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.04,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0
+   },
+   "rolagem_30_graus": {
+    "iae_graus_s": [
+     4.67,
+     0.98,
+     1.92
+    ],
+    "desvio_max_graus": [
+     37.32,
+     3.48,
+     6.86
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.79,
+    "saturacao_servo_pct": 0,
+    "saturacao_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.26,
+     4.89,
+     1.57
+    ],
+    "desvio_max_graus": [
+     4.2,
+     14.8,
+     6.5
+    ],
+    "estavel": true,
+    "servo_torque_max_kgfcm": 0.17
+   },
+   "arfagem_J_3eixos": 16.45,
+   "arfagem_J_gangorra": 16.48
+  }
+ },
+ "carga": {
+  "braco_sem_carga_mm": 39.2,
+  "cg_max_mm_25graus": 18.3,
+  "cg_max_mm_metade": 8.7,
+  "exemplos": [
+   {
+    "carga_g": 110,
+    "a_mm": 60,
+    "cg_desloca_mm": 10,
+    "angulo_servo_graus": 14.5,
+    "cabe_em_25": true
+   },
+   {
+    "carga_g": 275,
+    "a_mm": 60,
+    "cg_desloca_mm": 20,
+    "angulo_servo_graus": 27.8,
+    "cabe_em_25": false
+   }
+  ],
+  "hipotese": "carga na altura do CG, 60 mm à frente; equilíbrio com o empuxo na vertical"
+ },
+ "tempo_s": 64
+}

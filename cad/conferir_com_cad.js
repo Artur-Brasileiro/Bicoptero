@@ -6,11 +6,14 @@ let src = fs.readFileSync(path.join(raiz, "assets/sim.js"), "utf8");
 src = src.replace("return { DEG, AMP,", "return { atThrust, atVoltage, DEG, AMP,");
 const SIM = new Function(src + "\nreturn SIM;")();
 const cad = JSON.parse(fs.readFileSync(path.join(raiz, "cad/massas.json"), "utf8"));
-const M = cad.massa_total_g / 1000, H = cad.H_mm / 1000, Im = cad.parte_que_gira.Im_eixo_kgm2;
+// Braço do empuxo para a arfagem: distância do CG até o eixo de inclinação, mais o efeito da massa que
+// gira indo para a frente (cad.braco_empuxo_mm). Até 15/12 este script usava cad.H_mm (CG até a hélice),
+// o que dava ao servo ~1,75× a alavanca real: a linha do empuxo passa pelo eixo de inclinação.
+const M = cad.massa_total_g / 1000, H = cad.braco_empuxo_mm / 1000, Im = cad.parte_que_gira.Im_eixo_kgm2;
 const Ib = cad.I_cg_kgm2.Iyy_arfagem - 2 * Im;
 const casos = { "v1 (hipóteses)": { M: 0.5, H: 0.05, Ib: 1.2e-3, ImSingle: 2.0e-5 } };
 for (const c of cad.configuracoes_bateria)   // a mesma estrutura com a bateria 0, 15 e 30 mm mais baixa
-  casos["CAD, bateria " + c.bateria_desce_mm + " mm abaixo"] = { M: c.massa_g / 1000, H: c.H_mm / 1000, Ib: c.Iyy - 2 * Im, ImSingle: Im };
+  casos["CAD, bateria " + c.bateria_desce_mm + " mm abaixo"] = { M: c.massa_g / 1000, H: c.braco_empuxo_mm / 1000, Ib: c.Iyy - 2 * Im, ImSingle: Im };
 const out = { cad: { M, H, Ib, Im } };
 // mesma regra da gangorra v1 (estável no degrau e na rajada, e também com ganhos ×1,6), grade maior
 function tuneAmplo(sv, pl, gust) {
