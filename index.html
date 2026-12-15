@@ -359,22 +359,27 @@
 <tr><td>Saídas 1 e 2 (grupo 1)</td><td>ESC → motores esquerdo e direito (funções 73 e 74)</td><td>DShot bidirecional; o grupo 1 (saídas 1–4) fica só com motores</td></tr>
 <tr><td>Saídas 5 e 6 (grupo 2)</td><td>servos esquerdo e direito (funções 75 e 76)</td><td>outro timer: dá para usar 333 Hz sem afetar os motores</td></tr>
 <tr><td>Trilho de servo (regulador próprio, 6 A)</td><td>alimentação dos 2 servos</td><td>6 V de fábrica; as fontes divergem sobre a outra posição do jumper (7,2 V ou 8 V). As duas servem ao DS215MG (6,0–8,4 V). <b>Medir com multímetro antes de ligar o servo.</b></td></tr>
-<tr><td>Porta serial completa (TX e RX)</td><td>receptor RP2 (CRSF)</td><td>comando do rádio, com telemetria de volta. Não usar a RX6: nessa placa ela vem ligada a um timer</td></tr>
+<tr><td>UART5: pinos R5 e T5 (SERIAL5)</td><td>receptor RP2 (CRSF)</td><td>comando do rádio, com telemetria de volta (SERIAL5_PROTOCOL = 23). Não usar a R6: nessa placa ela vem ligada a um timer</td></tr>
 <tr><td>Entrada de bateria (XT60)</td><td>bateria 4S</td><td>sensor de corrente na placa: mede consumo sem peça extra</td></tr>
 </table></div>
 <h3>Revisão de compatibilidade (14/12)</h3>
 <p>Conferido peça por peça nas documentações oficiais, antes do CAD.</p>
 <div class="table-wrap"><table>
 <tr><th>Ponto</th><th>Resultado</th></tr>
-<tr><td>Motores e servos na controladora</td><td><span class="tag ok">ok</span> Saídas 1–8 aceitam DShot bidirecional. O grupo 1 (saídas 1–4) fica com os motores e o grupo 2 (5–6), com os servos.</td></tr>
+<tr><td>Firmware</td><td><span class="tag ok">ok</span> Existe ArduCopter 4.7.3 estável para esta placa: ocupa 1,37 MB dos ~1,9 MB livres, então sobra ~0,5 MB para o código do MPC. Na versão em desenvolvimento, a lista de recursos mostra o modo bicóptero ativado. O controlador personalizado vem desligado nos firmwares prontos, então vamos compilar o nosso com <code>--enable-COPTER_CUSTOM_CONTROL</code>. Já era o plano.</td></tr>
+<tr><td>Motores e servos na controladora</td><td><span class="tag ok">ok</span> Saídas 1–8 aceitam DShot bidirecional (conferido no arquivo de definição da placa). O grupo 1 (saídas 1–4) fica com os motores e o grupo 2 (5–6), com os servos.</td></tr>
 <tr><td>Energia dos servos</td><td><span class="tag ok">ok</span> Regulador próprio de 6 A, separado do 5 V da eletrônica.</td></tr>
-<tr><td>Corrente nos motores</td><td><span class="tag ok">ok</span> ~2,6 A por motor no pairado (pelo modelo) e algo como 10–15 A no máximo (estimativa). ESC de 50 A e bateria de 130C sobram.</td></tr>
+<tr><td>Corrente nos motores</td><td><span class="tag ok">ok</span> Pelo modelo: no pairado, ~2,6 A por motor saem da bateria (~5,7 A no fio do motor). Com acelerador no máximo e bateria cheia, chega a ~27 A por motor. Todos os limites ficam acima disso: motor 33 A de pico (iFlight), ESC 50 A, bateria 130C ≈ 195 A, sensor da placa 90 A.</td></tr>
+<tr><td>Hélice no motor</td><td><span class="tag ok">ok</span> A T6143 tem furo de 5 mm e o eixo do XING2 2506 tem 5 mm (vem com porca M5).</td></tr>
+<tr><td>Receptor</td><td><span class="tag ok">ok</span> CRSF precisa de uma serial completa: vai na UART5 (R5/T5), que tem DMA.</td></tr>
+<tr><td>Pulso do servo</td><td><span class="tag ok">ok</span> O DS215MG tem centro em 1520 µs a 333 Hz e curso de ±70°. No ArduPilot: SERVO5_TRIM e SERVO6_TRIM = 1520. Para ±25°, algo perto de ±250 µs (estimativa; calibrar com o encoder).</td></tr>
+<tr><td>Massas reais × modelo</td><td><span class="tag ok">ok</span> A bateria pesa 174 g segundo as lojas (o modelo usou 183 g) e cada hélice, 6,5 g (o modelo usou 5,5 g). No saldo, o drone real fica ~7 g mais leve que o simulado, ou seja, o modelo errou para o lado seguro.</td></tr>
 <tr><td>ESC</td><td><span class="tag ok">ok</span> AM32, DShot até 1200, telemetria; vem com capacitor de 1000 µF 35 V e amortecedores. Não tem BEC, e não precisa.</td></tr>
 <tr><td>Chaves do rádio</td><td><span class="tag ok">ok</span> 4 chaves (2 de 2 posições, 2 de 3 posições) + 1 botão: armar, modo de voo, PID ↔ MPC e corte de motor.</td></tr>
 <tr><td>Bicóptero no ArduPilot</td><td><span class="tag ok">ok</span> Existe no Copter (FRAME_CLASS = 10; motores nas funções 73/74, servos nas 75/76).</td></tr>
 <tr><td>Maturidade do modo bicóptero</td><td><span class="tag prop">atenção</span> É pouco usado: há relato de servos esquerdo/direito trocados no código, e ele tem fama de ser sensível ao CG e de oscilar. Testar no simulador (SITL) com a mesma versão do firmware antes de comprar. Também reforça o motivo da pesquisa.</td></tr>
 <tr><td>DShot bidirecional no modo bicóptero</td><td><span class="tag prop">atenção</span> A documentação mostra DShot nas funções 73/74 para o Plane; para o Copter-bicóptero não achei confirmação explícita. Se não funcionar, o filtro de vibração usa a telemetria do ESC por fio ou o acelerador. Não impede o voo.</td></tr>
-<tr><td>Sinal de 3,3 V no servo</td><td><span class="tag prop">atenção</span> Servo digital costuma aceitar, mas a KST não confirma. Conferir na bancada.</td></tr>
+<tr><td>Sinal de 3,3 V no servo</td><td><span class="tag prop">atenção</span> Outros servos da KST pedem no mínimo 3,3 V no sinal, exatamente o que a placa dá; a ficha do DS215MG não diz. Conferir na bancada. Se falhar, um conversor de nível de poucos reais resolve.</td></tr>
 <tr><td>MPC no processador da controladora</td><td><span class="tag prop">atenção</span> Um MPC pequeno tende a caber no H743 (480 MHz), mas só medindo. Se não couber, o plano B é um computador de bordo.</td></tr>
 <tr><td>Mecânica</td><td><span class="tag hip">no CAD</span> Fios dos motores dobrando no eixo de inclinação, folga no acoplamento servo–eixo, distância da hélice ao corpo, posição do CG.</td></tr>
 </table></div>
