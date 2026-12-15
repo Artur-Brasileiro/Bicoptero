@@ -1,0 +1,70 @@
+{
+ "hipoteses": "Modelo de motor CC validado (assets/sim.js); ar 1,067 kg/m³; Li-ion 72 Wh, 80 % usável; aviônicos 6 W; fim 3,2 V/célula; braço 0,285 g/mm (ESTIMATIVA); massa da hélice de 7\" bipá por escala de área (ESTIMATIVA, peça ainda não escolhida); inércia de giro = hélice como barra + 40 % do motor no sino (ESTIMATIVA). Antes da ponta fechada.",
+ "opcoes": {
+  "compacto: 8\" bipá (F8041) como está": {
+   "massa_g": 740.5,
+   "largura_com_helices_mm": 427,
+   "rotores_a_mm": 111.7,
+   "pairado_min": 29.7,
+   "potencia_W": 116.3,
+   "empuxo_peso_fim": 2.63,
+   "corrente_motor_max_A": 34.2,
+   "rpm_pairado": 7930,
+   "giroscopio_vs_8_atual": 1,
+   "giroscopio_vs_v23": 2.31,
+   "alavanca_vs_8_atual": 1
+  },
+  "tempo de voo máximo: 8\" com rotores 30 mm mais longe": {
+   "massa_g": 760.2,
+   "largura_com_helices_mm": 487,
+   "rotores_a_mm": 141.7,
+   "pairado_min": 28.7,
+   "potencia_W": 120.4,
+   "empuxo_peso_fim": 2.56,
+   "corrente_motor_max_A": 34.2,
+   "rpm_pairado": 8035,
+   "giroscopio_vs_8_atual": 1.01,
+   "giroscopio_vs_v23": 2.34,
+   "alavanca_vs_8_atual": 1.27
+  },
+  "pesquisa garantida (a): 7\" bipá, mesma forma de pá": {
+   "massa_g": 726.6,
+   "largura_com_helices_mm": 376,
+   "rotores_a_mm": 98.9,
+   "pairado_min": 27.1,
+   "potencia_W": 127.4,
+   "empuxo_peso_fim": 1.77,
+   "corrente_motor_max_A": 20.8,
+   "rpm_pairado": 10260,
+   "giroscopio_vs_8_atual": 0.81,
+   "giroscopio_vs_v23": 1.87,
+   "alavanca_vs_8_atual": 0.89
+  },
+  "pesquisa garantida (b): 7\" tripá HQ 7x4x3 (tabela T-Motor)": {
+   "massa_g": 723.9,
+   "largura_com_helices_mm": 376,
+   "rotores_a_mm": 98.9,
+   "pairado_min": 28.3,
+   "potencia_W": 122.1,
+   "empuxo_peso_fim": 2.35,
+   "corrente_motor_max_A": 30.4,
+   "rpm_pairado": 8542,
+   "giroscopio_vs_8_atual": 0.59,
+   "giroscopio_vs_v23": 1.35,
+   "alavanca_vs_8_atual": 0.89
+  },
+  "referência: 6\" tripá T6143 (a hélice da v2.3)": {
+   "massa_g": 714.4,
+   "largura_com_helices_mm": 330,
+   "rotores_a_mm": 87.5,
+   "pairado_min": 23.8,
+   "potencia_W": 145.5,
+   "empuxo_peso_fim": 1.38,
+   "corrente_motor_max_A": 16.7,
+   "rpm_pairado": 11826,
+   "giroscopio_vs_8_atual": 0.58,
+   "giroscopio_vs_v23": 1.34,
+   "alavanca_vs_8_atual": 0.78
+  }
+ }
+}
