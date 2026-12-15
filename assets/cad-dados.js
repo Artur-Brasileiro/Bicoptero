@@ -6,7 +6,7 @@
   const f = (v, d = 1) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
   const e = (v, d = 2) => { const s = Number(v).toExponential(d).split("e"); return f(s[0], d) + "×10<sup>" + Number(s[1]) + "</sup>"; };
   const GR = { impressa: "Peças impressas (PETG)", bateria: "Bateria", propulsao: "Motores, hélices e porcas", eletronica: "Controladora, ESC, receptor, capacitor",
-               mecanismo: "Rolamentos, tubos de carbono, braços metálicos", servo: "Servos", miudezas: "Miudezas (fios, XT60, parafusos)" };
+               mecanismo: "Rolamentos, tubos de carbono, discos metálicos", servo: "Servos", miudezas: "Miudezas (fios, XT60, parafusos)" };
   Promise.all([fetch("cad/massas.json").then(r => r.json()), fetch("cad/conferir_com_cad.json").then(r => r.json())]).then(([m, c]) => {
     const p = c.propulsao_cad;
     $("cad-stats").innerHTML = [
@@ -27,10 +27,10 @@
     const I = m.I_cg_kgm2, r = m.parte_que_gira;
     $("cad-inercias").innerHTML = "<tr><th>Grandeza</th><th>Valor</th><th>Para que serve</th></tr>" + [
       ["Centro de gravidade (X, Y, Z)", m.cg_mm.map(v => f(v, 1)).join(" · ") + " mm", "X e Y ≈ 0: o CG está embaixo do eixo, no meio. Z: abaixo do eixo de inclinação."],
-      ["Inércia de rolagem I<sub>xx</sub>", e(I.Ixx_rolagem) + " kg·m²", "quanto o drone resiste a girar de lado (motores longe do centro: a maior)"],
+      ["Inércia de rolagem I<sub>xx</sub>", e(I.Ixx_rolagem) + " kg·m²", "quanto o drone resiste a girar de lado (motores longe do centro: a maior; −19% contra a v1)"],
       ["Inércia de arfagem I<sub>yy</sub>", e(I.Iyy_arfagem) + " kg·m²", "a que importa na gangorra e no contraesterço"],
       ["Inércia de guinada I<sub>zz</sub>", e(I.Izz_guinada) + " kg·m²", "girar em torno do eixo vertical"],
-      ["Parte que gira (um lado)", f(r.massa_g, 1) + " g", "tubo, cubo, colar, suporte, motor, hélice e porca"],
+      ["Parte que gira (um lado)", f(r.massa_g, 1) + " g", "disco, cubo, eixo, suporte, motor, hélice e porca (o braço 20 × 18 não gira)"],
       ["Inércia da parte que gira, no eixo do servo", e(r.Im_eixo_kgm2) + " kg·m²", "o que o servo precisa girar; " + f(100 * r.Im_motor_helice_sozinhos_kgm2 / r.Im_eixo_kgm2, 0) + "% disso é motor + hélice"],
       ["Bateria deslocada para a frente", f(m.bateria_dx_mm, 1) + " mm", "põe o CG exatamente embaixo do eixo (X = 0)"],
       ["Altura dos pinos da gangorra", f(m.pino_gangorra_z_mm, 1) + " mm", "abaixo do eixo de inclinação, no CG"],
@@ -54,22 +54,23 @@
 
     const vf = m.verificacoes;
     $("cad-verif").innerHTML = "<tr><th>Checagem</th><th>Resultado</th></tr>" + [
-      ["Menor distância entre motor/hélice/suporte e qualquer peça fixa, com o rotor de −70° a +70°",
-        f(Math.min(...vf.folga_mm), 1) + " mm (a −70° e +70°); " + f(vf.folga_mm[vf.angulos.indexOf(0)], 1) + " mm parado"],
-      ["Cubo do servo × viga (o cubo gira dentro dela)", f(vf.cubo_viga_mm, 1) + " mm"],
-      ["Braço metálico do servo × viga", f(vf.braco_viga_mm, 1) + " mm"],
+      ["Menor distância entre motor/hélice e qualquer peça fixa, com o rotor de −70° a +70°",
+        f(Math.min(...vf.folga_mm), 1) + " mm em todos os ângulos (é o motor girando perto da ponta do braço; o braço é redondo, então a distância não muda com a inclinação)"],
+      ["Suporte do motor × ponta do braço (folga entre o que gira e o que fica parado)", f(Math.min(...vf.folga_suporte_mm), 1) + " mm, em todos os ângulos"],
+      ["Cubo e disco do servo × viga, de −70° a +70°", f(vf.cubo_viga_mm, 1) + " mm"],
+      ["Eixo × furo do braço", f(vf.eixo_braco_mm, 1) + " mm de cada lado (o eixo só encosta nos rolamentos)"],
+      ["Ponta da hélice × lateral do drone (lado da gangorra)", f(vf.helice_lateral_y_mm, 1) + " mm"],
       ["Todas as peças impressas cabem na mesa da Ender-3 V3 SE (220 × 220 × 220 mm)", m.impressas.every(i => i.cabe_na_mesa) ? "sim" : "não"],
     ].map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("");
 
     const NOTA = {
-      viga_do_eixo: "Fundo na mesa. Os furos dos rolamentos ficam deitados: imprima antes o anel de teste e ajuste a folga (parâmetro <code>folga_furo_rol</code>).",
-      corpo_inferior: "Fundo na mesa, aberto em cima: sem suporte.",
+      viga_do_eixo: "Convés (fundo) na mesa, sem suporte. Os soquetes dos braços têm furo em gota: imprima antes um anel de teste de 20,1 mm e ajuste a folga com o tubo na mão.",
+      corpo: "Fundo na mesa, aberto em cima; o chanfro de 45° imprime sem suporte. Casca de 1,2 mm (3 filetes).",
       placa_da_bateria: "Deitada. Passe as fitas da bateria pelas fendas.",
       espacador_da_bateria: "Em pé. 4 de 30 mm (padrão); para os testes de altura, imprima também 4 de 15 mm.",
-      tampa_da_controladora: "Deitada, colunas para cima.",
-      trem_de_pouso: "Deitado (camadas ao longo das pernas: mais resistente).",
+      tampa_dos_servos: "Plana na mesa, blocos das pontas para cima.",
+      trem_de_pouso: "Deitado, face de fora na mesa (camadas ao longo das pernas: mais resistente).",
       cubo_do_servo: "Flange na mesa.",
-      colar: "Deitado.",
       suporte_do_motor: "Prato do motor na mesa. PETG obrigatório (o motor esquenta).",
     };
     $("cad-imp").innerHTML = "<tr><th>Peça</th><th>Qtd.</th><th>Massa (todas)</th><th>Tamanho (mm)</th><th>Como imprimir</th></tr>" +

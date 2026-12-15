@@ -1,0 +1,26 @@
+{
+ "flexao_Hz": {
+  "E=40 GPa": [
+   396,
+   946
+  ],
+  "E=90 GPa": [
+   648,
+   1431
+  ]
+ },
+ "torcao_eixo_Hz": [
+  193,
+  253
+ ],
+ "ponta_g": 53.870000000000005,
+ "ponta_y_mm": 140.90900315574532,
+ "J_ponta_gmm2": 38814.328444710474,
+ "comprimento_torcao_mm": 94.25,
+ "rotor_Hz": {
+  "pairado": 161.59744445499575,
+  "maximo": 357.6626292316154,
+  "maximo_fim": 246.45413967913757
+ },
+ "nota": "vínculos rígidos no soquete e no rolamento de dentro; módulo do tubo de 40 GPa (trançado) a 90 GPa (unidirecional)"
+}

@@ -1,0 +1,37 @@
+{
+ "area_frontal_mm2": 14829,
+ "area_por_grupo_mm2": {
+  "tubos, cubos, colares": 3886,
+  "viga do eixo": 3469,
+  "corpo, placa e espaçadores": 2866,
+  "bateria": 2527,
+  "motores e suportes": 2297,
+  "servos": 1387,
+  "eletrônica e tampa": 1356,
+  "trem de pouso": 714
+ },
+ "CdA_m2": [
+  0.01387,
+  0.0186
+ ],
+ "arrasto_N": {
+  "5 m/s": [
+   0.21,
+   0.28
+  ],
+  "10 m/s": [
+   0.83,
+   1.12
+  ],
+  "15 m/s": [
+   1.87,
+   2.51
+  ]
+ },
+ "peso_N": 5.41,
+ "vel_max_teorica_25graus_m_s": [
+  17.0,
+  15.0
+ ],
+ "bloqueio_coroa_pct": 3.7
+}

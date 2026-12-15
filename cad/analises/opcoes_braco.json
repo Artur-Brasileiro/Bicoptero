@@ -1,0 +1,188 @@
+[
+ {
+  "conceito": "tubo que gira = braço",
+  "tubo": "10x8",
+  "E": 40,
+  "flexao_Hz": 122,
+  "massa_tubo_lado_g": 5.6,
+  "torcao_Hz": [
+   130,
+   170
+  ]
+ },
+ {
+  "conceito": "tubo que gira = braço",
+  "tubo": "10x8",
+  "E": 90,
+  "flexao_Hz": 182,
+  "massa_tubo_lado_g": 5.6,
+  "torcao_Hz": [
+   130,
+   170
+  ]
+ },
+ {
+  "conceito": "tubo que gira = braço",
+  "tubo": "12x10",
+  "E": 40,
+  "flexao_Hz": 164,
+  "massa_tubo_lado_g": 6.8,
+  "torcao_Hz": [
+   175,
+   230
+  ]
+ },
+ {
+  "conceito": "tubo que gira = braço",
+  "tubo": "12x10",
+  "E": 90,
+  "flexao_Hz": 245,
+  "massa_tubo_lado_g": 6.8,
+  "torcao_Hz": [
+   175,
+   230
+  ]
+ },
+ {
+  "conceito": "tubo que gira = braço",
+  "tubo": "15x13",
+  "E": 40,
+  "flexao_Hz": 234,
+  "massa_tubo_lado_g": 8.7,
+  "torcao_Hz": [
+   251,
+   329
+  ]
+ },
+ {
+  "conceito": "tubo que gira = braço",
+  "tubo": "15x13",
+  "E": 90,
+  "flexao_Hz": 350,
+  "massa_tubo_lado_g": 8.7,
+  "torcao_Hz": [
+   251,
+   329
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "16x14",
+  "E": 40,
+  "flexao_Hz": 295,
+  "massa_tubo_lado_g": 7.0,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "16x14",
+  "E": 90,
+  "flexao_Hz": 442,
+  "massa_tubo_lado_g": 7.0,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "18x16",
+  "E": 40,
+  "flexao_Hz": 355,
+  "massa_tubo_lado_g": 7.9,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "18x16",
+  "E": 90,
+  "flexao_Hz": 532,
+  "massa_tubo_lado_g": 7.9,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "20x18",
+  "E": 40,
+  "flexao_Hz": 418,
+  "massa_tubo_lado_g": 8.9,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "20x18",
+  "E": 90,
+  "flexao_Hz": 627,
+  "massa_tubo_lado_g": 8.9,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "22x20",
+  "E": 40,
+  "flexao_Hz": 486,
+  "massa_tubo_lado_g": 9.8,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ },
+ {
+  "conceito": "braço fixo + eixo por dentro",
+  "tubo": "22x20",
+  "E": 90,
+  "flexao_Hz": 729,
+  "massa_tubo_lado_g": 9.8,
+  "torcao_eixo_8x6_Hz": [
+   87,
+   115
+  ],
+  "torcao_eixo_10x8_Hz": [
+   127,
+   166
+  ]
+ }
+]

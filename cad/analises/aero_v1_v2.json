@@ -1,0 +1,77 @@
+{
+ "v1": {
+  "area_frontal_mm2": 14829,
+  "area_por_grupo_mm2": {
+   "tubos, eixos, cubos": 3886,
+   "viga do eixo": 3469,
+   "corpo, placa e espaçadores": 2866,
+   "bateria": 2527,
+   "motores e suportes": 2297,
+   "servos": 1387,
+   "eletrônica e tampa": 1356,
+   "trem de pouso": 714
+  },
+  "CdA_m2": [
+   0.01387,
+   0.0186
+  ],
+  "arrasto_N": {
+   "5 m/s": [
+    0.21,
+    0.28
+   ],
+   "10 m/s": [
+    0.83,
+    1.12
+   ],
+   "15 m/s": [
+    1.87,
+    2.51
+   ]
+  },
+  "peso_N": 5.41,
+  "vel_max_teorica_25graus_m_s": [
+   17.4,
+   15.0
+  ],
+  "bloqueio_coroa_pct": 3.5
+ },
+ "v2": {
+  "area_frontal_mm2": 12697,
+  "area_por_grupo_mm2": {
+   "tubos, eixos, cubos": 6697,
+   "viga do eixo": 3035,
+   "motores e suportes": 2732,
+   "corpo, placa e espaçadores": 2121,
+   "servos": 1387,
+   "bateria": 1189,
+   "eletrônica e tampa": 1161,
+   "trem de pouso": 849
+  },
+  "CdA_m2": [
+   0.01151,
+   0.01578
+  ],
+  "arrasto_N": {
+   "5 m/s": [
+    0.17,
+    0.24
+   ],
+   "10 m/s": [
+    0.69,
+    0.95
+   ],
+   "15 m/s": [
+    1.55,
+    2.13
+   ]
+  },
+  "peso_N": 5.41,
+  "vel_max_teorica_25graus_m_s": [
+   19.1,
+   16.3
+  ],
+  "bloqueio_coroa_pct": 7.0
+ },
+ "metodo": "projeção das malhas do CAD no plano Y-Z (vento de frente), sem hélices; Cd: bloco 1,0–1,28 (placa plana da NASA = 1,28), cilindro 0,8–1,2 (estimativa); o mesmo para v1 e v2. Bloqueio: peças embaixo da coroa da hélice (0,2R a R), vistas de cima."
+}

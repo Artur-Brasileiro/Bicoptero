@@ -1,7 +1,12 @@
 """
-Bicóptero de rotores inclináveis: CAD paramétrico (CadQuery).
+Bicóptero de rotores inclináveis: CAD paramétrico (CadQuery), versão 2.
 
-Gera: STEP do conjunto, STL das peças impressas, GLB para o visualizador 3D
+v2 (15/12/2026): braço fixo de carbono 20 x 18 mm com eixo 12 x 10 mm girando por dentro
+(rolamentos 6701ZZ nas pontas do braço), bateria deitada no sentido do voo, corpo estreito
+e chanfrado com a controladora dentro, motores mais perto do corpo.
+A v1 está em cad/v1/.
+
+Gera: STEP do conjunto, STL das peças impressas, GLB/glTF para o visualizador 3D
 da página e massas.json (massa, centro de gravidade, inércias e folgas).
 
 Uso:  python bicoptero_cad.py PASTA_DE_SAIDA
@@ -33,33 +38,40 @@ P = dict(
     orelha_furos=28.0,             # ESTIMATIVA: distância entre os furos das orelhas
     orelha_y=19.5,                 # ESTIMATIVA: das costas do servo até a orelha
     orelha_t=2.0,                  # ESTIMATIVA
-    braco_servo_m=2.0,             # ESTIMATIVA: braço (disco) metálico 25T
-    # Rolamento 6800ZZ (10 x 19 x 5 mm, medida padrão)
-    rol_d=10.0, rol_D=19.0, rol_B=5.0, rol_m=5.0,   # massa: NSK 0,005 kg
-    folga_furo_rol=0.05,           # furo impresso = 19,05 mm (ajustar com peça de teste)
-    # Tubo de carbono 10 x 8 mm (eixo de inclinação e braço)
-    tubo_D=10.0, tubo_d=8.0, rho_carbono=21.0 / (500 * math.pi / 4 * (10.0 ** 2 - 8.0 ** 2)),  # g/mm³: anúncio ML, 21 g por 50 cm
+    disco_servo_m=2.0,             # ESTIMATIVA: disco metálico 25T
+    # Rolamento 6701ZZ (12 x 18 x 4 mm; 3 g segundo Kugellager-Express e Enduro)
+    rol_d=12.0, rol_D=18.0, rol_B=4.0, rol_m=3.0,
+    rol_ombro_r=6.8,               # ESTIMATIVA: encosto só no anel interno (diâmetro 13,6 mm)
+    # Braço fixo: tubo de carbono 20 x 18 mm (o rolamento entra justo no furo de 18 mm)
+    braco_D=20.0, braco_d=18.0,
+    # Eixo que gira: tubo de carbono 12 x 10 mm (entra justo no furo de 12 mm do rolamento)
+    eixo_D=12.0, eixo_d=10.0,
+    # massa dos tubos: anúncios da aerokitsbrasil (Mercado Livre): 20 x 18 x 500 = 45 g; 12 x 10 x 500 = 26 g
+    braco_g_por_mm=45.0 / 500, eixo_g_por_mm=26.0 / 500,
     # Motor iFlight XING2 2506 1500KV (iFlight: φ31,7 x 19,6 mm, 38,2 g, eixo 5 mm, 16x16 M3)
     motor_D=31.7, motor_h=19.6, motor_m=38.2, motor_eixo_h=15.0,
     # Hélice T-Motor T6143 (6,1", furo 5 mm, 6,5 g segundo a GetFPV)
     helice_D=6.1 * 25.4, helice_m=6.5,
-    folga_helice_corpo=10.0,       # da ponta da hélice até a peça fixa mais próxima
+    # da ponta da hélice até a lateral do drone: 10 mm para o poste da gangorra + 10 mm de folga
+    folga_helice_lateral=20.0,
     # Eletrônica
-    fc=(30.0, 45.0, 13.5), fc_m=28.0,           # Kakute H743-Wing: 45 x 30 x 13,5 mm, 28 g (Holybro)
+    fc=(45.0, 30.0, 13.5), fc_m=28.0,           # Kakute H743-Wing: 45 x 30 x 13,5 mm, 28 g (Holybro); 45 mm ao longo de X
     esc=(38.0, 46.6, 6.0), esc_m=15.6,          # Tekko32 F4 4in1 Mini 50A (Holybro)
     rx=(11.0, 13.0, 3.0), rx_m=0.55,            # RadioMaster RP2 V2 (antena cerâmica)
-    bat=(36.0, 76.0, 33.0), bat_m=174.0,        # CNHL Black V2 4S 1500 (36x33x76 mm, 174 g)
+    bat=(76.0, 36.0, 33.0), bat_m=174.0,        # CNHL Black V2 4S 1500 (36x33x76 mm, 174 g), deitada ao longo de X
     capacitor_m=5.0,                            # ESTIMATIVA (1000 µF 35 V, vem com o ESC)
     # Miudezas (ESTIMATIVAS)
     fios_potencia_m=12.0,          # XT60, fios da bateria e do ESC
-    fios_motor_m=3.0,              # por lado, dentro do tubo (gira junto)
+    fios_motor_m=3.0,              # por lado, dentro do eixo (gira junto)
     fios_sinal_m=4.0,              # cabos dos servos e do receptor
-    parafusos_m=10.0,
+    parafusos_m=14.0,
     # Impressão (PETG): densidade 1,27 g/cm³; 4 filetes de 0,4 mm; preenchimento 30 %
     rho_petg=1.27e-3, parede=1.6, preenchimento=0.30,
+    # Corpo: casca de 1,2 mm (3 filetes), chanfro de 45° embaixo (imprime sem suporte)
+    corpo_parede=1.2, corpo_chanfro=6.0,
     # Ajustes calculados no 2º passo
     bateria_desce=30.0,            # espaçadores da placa da bateria: 0, 15 ou 30 mm (30 = padrão)
-    bateria_dx=0.0, pino_z=-26.0,
+    bateria_dx=0.0, pino_z=-38.0,
 )
 
 R_PROP = P["helice_D"] / 2
@@ -116,8 +128,20 @@ def espelha_y(s):
     return s.mirror("XZ")
 
 
-def espelha_x(s):
-    return s.mirror("YZ")
+def contorno():
+    """planta do corpo (XY): bico redondo na frente, laterais retas, cauda afinando"""
+    return (cq.Workplane("XY").moveTo(32, 28).threePointArc((60, 0), (32, -28)).lineTo(-34, -28)
+            .lineTo(-62, -10).threePointArc((-67, 0), (-62, 10)).lineTo(-34, 28).close())
+
+
+def corpo_casca(z0, z1, P):
+    t, c = P["corpo_parede"], P["corpo_chanfro"]
+    fora = contorno().extrude(z1 - z0).edges("<Z").chamfer(c).val()
+    # chanfro de dentro paralelo ao de fora (parede de t mm também no chanfro)
+    c_in = c - 2 * t + t * math.sqrt(2)
+    dentro = contorno().offset2D(-t).extrude(z1 - z0).edges("<Z").chamfer(c_in).val().translate(V(0, 0, t))
+    dentro = dentro.translate(V(0, 0, z0))
+    return fora.translate(V(0, 0, z0)).cut(dentro).clean(), dentro
 
 
 # ----------------------------------------------------------------------------
@@ -133,24 +157,27 @@ def geometria(P):
     z_c = (z_topo + z_base) / 2
     y_estria = y_topo + P["servo_estria_h"]
     y_or = y_costas + P["orelha_y"]
+    zd0, zd1 = -23.0, -21.8                       # convés (fundo da viga = tampa do corpo)
+    zc0 = zd0 - 19.2                              # fundo do corpo
 
-    # cotas ao longo do eixo de inclinação (lado esquerdo)
-    Y = dict(
-        braco0=y_estria - 1.0, braco1=y_estria + 1.5,   # disco metálico 25T
-        cubo0=y_estria + 1.5,
-    )
+    # trem de pouso: placa em y 40..43 (a face de fora é a lateral do drone)
+    y_t0, y_t1 = 40.0, 43.0
+    Y = dict(disco0=y_estria - 1.0, disco1=y_estria + 1.5)
+    Y["cubo0"] = Y["disco1"]
     Y["cubo_flange1"] = Y["cubo0"] + 3.0
     Y["cubo_janela1"] = Y["cubo_flange1"] + 4.0
-    Y["tubo0"] = Y["cubo_janela1"]
-    Y["rol_in0"] = 50.0
-    Y["cubo1"] = Y["rol_in0"]
+    Y["eixo0"] = Y["cubo_janela1"]
+    Y["cubo1"] = 46.0
+    Y["tubo0"] = Y["rol_in0"] = Y["soquete0"] = 46.0
     Y["rol_in1"] = Y["rol_in0"] + P["rol_B"]
-    Y["rol_out1"] = 70.0
-    Y["rol_out0"] = Y["rol_out1"] - P["rol_B"]
-    Y["colar1"] = Y["rol_out1"] + 4.0
-    y_m = math.ceil(Y["colar1"] + P["folga_helice_corpo"] + R_PROP)
+    Y["soquete1"] = 62.0
+    y_m = math.ceil(y_t1 + P["folga_helice_lateral"] + R_PROP)
     Y["motor"] = y_m
-    Y["tubo1"] = y_m + 12.0
+    Y["tubo1"] = Y["rol_out1"] = y_m - 16.5      # ponta do braço logo antes do prato do motor (r = 15 mm)
+    Y["rol_out0"] = Y["rol_out1"] - P["rol_B"]
+    Y["suporte0"] = Y["tubo1"]
+    Y["eixo1"] = y_m + 8.0
+    Y["suporte1"] = y_m + 13.0
     g["Y"] = Y
 
     # ----------------------------- partes fixas -----------------------------
@@ -163,147 +190,156 @@ def geometria(P):
     )
     servo = corta(servo, *[CY(1.0, y_or - 0.1, y_or + 2.5, 0, z_c + s * P["orelha_furos"] / 2) for s in (-1, 1)])
 
-    # viga do eixo (impressa): mancais + berço dos servos + paredes (2 mm, com janelas de alívio)
-    zb0, zb1 = -22.0, -20.0
-    zw = 4.0                                       # topo das paredes laterais
-    viga = uniao(
-        RB(-16, 16, -70, 70, zb0, zb1, 3.0),
-        B(14, 16, -70, 70, zb0, zw), B(-16, -14, -70, 70, zb0, zw),
-        CY(12.5, 50, 70), CY(12.5, -70, -50),
-        *[B(x0, x0 + 5, a, b, -4, 4) for x0 in (11, -16) for (a, b) in ((50, 70), (-70, -50))],
-        *[B(x0 - 0.8, x0 + 0.8, a, b, zb0, -7) for x0 in (-8, 0, 8)
-          for (a, b) in ((50, 70), (-70, -50))],                                # nervuras sob o mancal (imprime sem suporte)
-        B(-W / 2 - 2.15, W / 2 + 2.15, -y_or, y_or, zb0, z_topo + 2.35),
-        B(-16, 16, y_or - 3, y_or, z_topo + 2, 12), B(-16, 16, -y_or, -y_or + 3, z_topo + 2, 12),
-        *[B(x0, x0 + 2, a, b, zw, 12) for x0 in (14, -16) for (a, b) in ((y_or - 3, y_or), (-y_or, -y_or + 3))],
-    )
-    rb = P["rol_D"] / 2 + P["folga_furo_rol"] / 2
-    cortes = [
-        B(-W / 2 - 0.15, W / 2 + 0.15, -y_or - 0.1, y_or + 0.1, z_base - 0.15, z_topo + 0.15),   # berço
-        *[RB(x0 - 1, x0 + 4, -15, 15, -17, 0, 4.0, "X") for x0 in (14, -16)],                 # janelas centrais
+    # viga do eixo (impressa, uma peça, imprime deitada sobre o convés, sem suporte):
+    # convés (tampa do corpo) + berço aberto em cima para os dois servos + pontes em U até os
+    # soquetes que apertam os braços de carbono
+    rs = P["braco_D"] / 2 + 0.05                  # furo do soquete
+    pecas = [
+        contorno().extrude(zd1 - zd0).val().translate(V(0, 0, zd0)),         # convés
+        B(-W / 2 - 2.15, W / 2 + 2.15, -y_or, y_or, zd0, z_topo + 0.15),     # berço
+        *[CZ(2.5, zd0, z_topo + 0.15, sx * 10.5, sy * 14) for sx in (1, -1) for sy in (1, -1)],  # torres da tampa
     ]
+    cortes = [B(-W / 2 - 0.15, W / 2 + 0.15, -y_or - 0.1, y_or + 0.1, z_base - 0.15, z_topo + 1.0),  # berço
+              B(9, 12, -3, 3, zd0 - 1, zd1 + 1)]                                   # cabo do receptor
+    cortes += [CZ(1.1, 0, z_topo + 0.5, sx * 10.5, sy * 14) for sx in (1, -1) for sy in (1, -1)]   # M2,5 da tampa
+    cortes += [CZ(1.7, zd0 - 1, -18, x, y) for (x, y) in ((50, 0), (-50, 10), (-50, -10), (4, 25), (4, -25))]  # M3 do corpo
     for s in (1, -1):
-        y = lambda v: s * v
-        cortes += [
-            CY(rb, min(y(50), y(55)), max(y(50), y(55))),
-            CY(rb, min(y(65), y(70)), max(y(65), y(70))),
-            CY(6.5, min(y(54), y(66)), max(y(54), y(66))),
-            B(-5, 5, min(y(36), y(47)), max(y(36), y(47)), zb0 - 1, zb1 + 1),             # janela dos fios do motor
-            RB(-10, 10, min(y(23), y(31)), max(y(23), y(31)), zb0 - 1, zb1 + 1, 3.0),     # alívio
-            B(-3, 3, min(y(3), y(12)), max(y(3), y(12)), zb0 - 1, z_base + 0.5),          # fios do servo
-            CZ(1.6, zb0 - 1, zb1 + 1, 12, y(33)), CZ(1.6, zb0 - 1, zb1 + 1, -12, y(33)),   # parafusos M3 (corpo)
-            CZ(1.1, z_topo + 2, 12.5, 11, y(y_or - 1.5)), CZ(1.1, z_topo + 2, 12.5, -11, y(y_or - 1.5)),  # M2,5 (tampa)
-            CY(0.8, min(y(y_or - 8), y(y_or + 0.5)), max(y(y_or - 8), y(y_or + 0.5)), 0, z_c - P["orelha_furos"] / 2),
-            CY(0.8, min(y(y_or - 8), y(y_or + 0.5)), max(y(y_or - 8), y(y_or + 0.5)), 0, z_c + P["orelha_furos"] / 2),
+        def yy(a, b):
+            return (min(s * a, s * b), max(s * a, s * b))
+        pecas += [
+            B(-14, 14, *yy(y_or, Y["soquete0"] + 2), zd0, -20.6),                 # piso da ponte
+            B(12, 14, *yy(y_or, Y["soquete0"] + 1), zd0, -4.0),                    # paredes da ponte
+            B(-14, -12, *yy(y_or, Y["soquete0"] + 1), zd0, -4.0),
+            prisma_xz([(-12.5, zd0), (12.5, zd0), (12.5, 0), (-12.5, 0)], *yy(Y["soquete0"], Y["soquete1"])),
+            CY(12.5, *yy(Y["soquete0"], Y["soquete1"])),                           # soquete (lápide)
+            B(-20, -11, *yy(Y["soquete0"] + 2, Y["soquete1"] - 2), zd0, 5.0),     # orelhas da braçadeira
         ]
-        for x0 in (14, -16):  # janelas nas paredes (alívio de massa e passagem de cabos)
-            cortes.append(RB(x0 - 1, x0 + 4, min(y(23), y(47)), max(y(23), y(47)), -17, 0, 4.0, "X"))
-    viga = corta(viga, *cortes)
+        cortes += [
+            CY(rs, *yy(Y["soquete0"] - 0.1, Y["soquete1"] + 0.1)),                 # furo do braço
+            prisma_xz([(-7.1, 7.1), (7.1, 7.1), (3.2, 11.0), (-3.2, 11.0)],
+                      *yy(Y["soquete0"] - 0.1, Y["soquete1"] + 0.1)),             # gota: imprime sem suporte
+            prisma_xz([(-8.5, -21.0), (8.5, -21.0), (0, -11.8)], *yy(Y["soquete0"] + 1.5, Y["soquete1"] - 1.5)),  # alívio em V
+            B(-21, -8, *yy(Y["soquete0"] - 0.1, Y["soquete1"] + 0.1), -0.6, 0.6),  # fenda da braçadeira
+            CZ(1.6, -6, 6, -16, s * (Y["soquete0"] + 4.0)), CZ(1.6, -6, 6, -16, s * (Y["soquete1"] - 4.0)),  # M3
+            CZ(3.2, 4.0, 6, -16, s * (Y["soquete0"] + 4.0)), CZ(3.2, 4.0, 6, -16, s * (Y["soquete1"] - 4.0)),  # cabeça
+            B(-6.6, 6.6, *yy(y_or - 0.1, y_or + 2.5), zd1, -18.5),                 # rebaixo das orelhas
+            B(-3, 3, *yy(3, 12), zd0 - 1, z_base + 0.5),                           # cabos do servo
+            B(-11.6, -7, *yy(23, 27), zd0 - 1, -18),                               # fios do motor (do corpo à ponte)
+            CZ(1.7, zd0 - 1, -18, 10, s * 39.5), CZ(1.7, zd0 - 1, -18, -10, s * 39.5),   # M3 do trem de pouso
+            RB(11, 15, *yy(26, 43), -18, -8, 3.0, "X"), RB(-15, -11, *yy(26, 43), -18, -8, 3.0, "X"),  # janelas
+            CY(0.8, *yy(y_or - 8, y_or + 0.5), 0, z_c - P["orelha_furos"] / 2),    # parafuso de baixo da orelha
+        ]
+    viga = corta(uniao(*pecas), *cortes)
 
-    # corpo inferior (impresso): bandeja aberta (imprime sem suporte) com o ESC, as colunas dos parafusos
-    # da viga, os furos da placa da bateria, os pinos da gangorra e os trens de pouso
-    zc0, zc1 = -48.0, -22.0
-    pz = P["pino_z"]
-    corpo = uniao(
-        RB(-22, 22, -42, 42, zc0, zc0 + 2.0, 4.0),
-        B(20, 22, -38, 38, zc0, zc1), B(-22, -20, -38, 38, zc0, zc1),
-        B(-18, 18, 40, 42, zc0, zc1), B(-18, 18, -42, -40, zc0, zc1),
-        *[CZ(4.0, zc0, zc1, sx * 18, sy * 38) for sx in (1, -1) for sy in (1, -1)],
-        *[CZ(4.0, zc0, zc1, sx * 12, sy * 33) for sx in (1, -1) for sy in (1, -1)],
-        RB(-7, 7, 42, 45, pz - 9, min(pz + 9, zc1), 3.0, "Y"),
-        RB(-7, 7, -45, -42, pz - 9, min(pz + 9, zc1), 3.0, "Y"),
-        *[CZ(2.8, zc0 + 2.0, zc0 + 6.0, sx * 10, sy * 10) for sx in (1, -1) for sy in (1, -1)],
-    )
-    c2 = [
-        *[RB(-9, 9, a, b, zc0 - 1, zc0 + 3, 3.0) for (a, b) in ((-28, -14), (14, 28))],
-        RB(-7, 7, -5, 5, zc0 - 1, zc0 + 3, 2.0),
-        *[CZ(1.25, zc1 - 14, zc1 + 1, sx * 12, sy * 33) for sx in (1, -1) for sy in (1, -1)],  # M3 (viga)
-        *[CZ(1.4, zc0 - 1, zc0 + 6.5, sx * 10, sy * 10) for sx in (1, -1) for sy in (1, -1)],   # ESC
-        *[CZ(1.6, zc0 - 1, zc0 + 3, sx * 5, sy * 37) for sx in (1, -1) for sy in (1, -1)],    # placa da bateria
-        B(-23, -18, -5, 5, -38, -27),                                              # saída do XT60
-        *[RB(x0, x0 + 4.0, a, b, -43, -27, 3.0, "X") for x0 in (19, -23) for (a, b) in ((-33, -9), (9, 33))],
-        *[CY(2.6, -46, 46, 0, z) for z in (pz, pz - 6) if z + 2.6 <= zc1 - 0.5],
-        *[CY(1.6, 36, 46, sx * 12, -42) for sx in (1, -1)],
-        *[CY(1.6, -46, -36, sx * 12, -42) for sx in (1, -1)],
-    ]
-    corpo = corta(corpo, *c2)
+    # tampa dos servos (impressa): segura os servos por cima, recebe os parafusos de cima das orelhas
+    # e leva o receptor
+    tampa = uniao(RB(-13, 13, -y_or, y_or, z_topo + 0.2, z_topo + 2.7, 3.0),
+                  B(-W / 2 - 2.15, W / 2 + 2.15, y_or - 3, y_or, z_topo + 0.2, 12.0),
+                  B(-W / 2 - 2.15, W / 2 + 2.15, -y_or, -y_or + 3, z_topo + 0.2, 12.0))
+    tampa = corta(tampa, *[CZ(1.3, z_topo, 13, sx * 10.5, sy * 14) for sx in (1, -1) for sy in (1, -1)],
+                  CY(0.8, y_or - 8, y_or + 0.5, 0, z_c + P["orelha_furos"] / 2),
+                  CY(0.8, -y_or - 0.5, -y_or + 8, 0, z_c + P["orelha_furos"] / 2),
+                  RB(-7, 7, -16, -8, z_topo, 13, 2.0), RB(-7, 7, 8, 16, z_topo, 13, 2.0))
 
-    # tampa superior (impressa): suporte da controladora e do receptor
-    tampa = corta(
-        uniao(RB(-16, 16, -38, 38, 12, 14.5, 3.0),
-              *[CZ(3.0, 14.5, 18.5, sx * 12.5, sy * 12.5) for sx in (1, -1) for sy in (1, -1)]),
-        *[CZ(1.3, 11, 15, sx * 11, sy * (y_or - 1.5)) for sx in (1, -1) for sy in (1, -1)],
-        *[CZ(1.1, 11, 19, sx * 12.5, sy * 12.5) for sx in (1, -1) for sy in (1, -1)],
-        RB(-8, 8, -6, 6, 11, 15, 2.0),
-    )
+    # corpo (impresso): casca estreita com bico redondo e cauda fina; guarda a controladora (frente)
+    # e o ESC (trás); a viga fecha por cima
+    corpo, oco = corpo_casca(zc0, zd0, P)
+    # torres dos parafusos: cortadas pelo lado de dentro da casca (não saem pelo chanfro)
+    torres = [CZ(3.5, zc0, zd0, x, y).intersect(oco) for (x, y) in ((50, 0), (-50, 10), (-50, -10))] + \
+             [CZ(3.0, zc0, zd0, 4, s * 25).intersect(oco) for s in (1, -1)]
+    fc_x0 = 1.0
+    fx, fy, fz = P["fc"]
+    ex, ey, ez = P["esc"]
+    esc_x0 = -38.0
+    apoios = [CZ(2.8, zc0 + 1, zc0 + 5.2, x, y)
+              for x in (fc_x0 + 3.5, fc_x0 + fx - 3.5) for y in (-fy / 2 + 3.5, fy / 2 - 3.5)]   # ESTIMATIVA: furação da placa
+    apoios += [CZ(2.8, zc0 + 1, zc0 + 5.2, esc_x0 + ex / 2 + sx * 10, sy * 10) for sx in (1, -1) for sy in (1, -1)]
+    corpo = uniao(corpo, *torres, *apoios)
+    corpo = corta(corpo,
+                  *[CZ(1.25, zd0 - 10, zd0 + 1, x, y) for (x, y) in ((50, 0), (-50, 10), (-50, -10), (4, 25), (4, -25))],
+                  *[CZ(1.1, zc0 + 1.5, zc0 + 6, x, y) for x in (fc_x0 + 3.5, fc_x0 + fx - 3.5) for y in (-fy / 2 + 3.5, fy / 2 - 3.5)],
+                  *[CZ(1.1, zc0 + 1.5, zc0 + 6, esc_x0 + ex / 2 + sx * 10, sy * 10) for sx in (1, -1) for sy in (1, -1)],
+                  *[CZ(1.6, zc0 - 1, zc0 + 3, sx * 32, sy * 16) for sx in (1, -1) for sy in (1, -1)],   # placa da bateria
+                  B(-75, -60, -4.5, 4.5, zc0 + 4, zc0 + 13.5),                                         # saída do XT60
+                  B(fc_x0 + 14, fc_x0 + 28, 24, 30, zc0 + 6, zc0 + 12))                               # USB (posição a conferir)
 
-    # trem de pouso (impresso, um de cada lado, plano para imprimir deitado)
-    def trem(y0, y1):
-        perna = lambda s: prisma_xz([(s * 10, -40), (s * 17, -40), (s * 61, -124), (s * 55, -124)], y0, y1)
-        travessa = prisma_xz([(-18, -46), (18, -46), (18, -40), (-18, -40)], y0, y1)
-        pe = [B(50, 66, min(y0, y1 + (y1 - y0) * 4), max(y1, y0 + (y1 - y0) * 5), -127, -123),
-              B(-66, -50, min(y0, y1 + (y1 - y0) * 4), max(y1, y0 + (y1 - y0) * 5), -127, -123)]
-        return uniao(perna(1), perna(-1), travessa, *pe)
-    trem_e = corta(trem(42, 45), *[CY(1.6, 40, 48, sx * 12, -42) for sx in (1, -1)])
-
-    # bateria, ESC, controladora, receptor, capacitor, XT60 (comprados)
+    # placa da bateria (impressa) e espaçadores: a bateria pendura por baixo, presa por duas fitas
     bx, by, bz = P["bat"]
     dx = P["bateria_dx"]
     desce = P["bateria_desce"]
     zbp = zc0 - desce                                  # face de cima da placa da bateria
-    placa_bat = corta(RB(-22, 22, -42, 42, zbp - 2.0, zbp, 4.0),
-                      *[CZ(1.6, zbp - 3, zbp + 1, sx * 5, sy * 37) for sx in (1, -1) for sy in (1, -1)],
-                      *[B(a, b, c, d, zbp - 3, zbp + 1) for (a, b) in ((16, 19.5), (-19.5, -16)) for (c, d) in ((12, 30), (-30, -12))],
-                      *[RB(-12, 12, c, d, zbp - 3, zbp + 1, 3.0) for (c, d) in ((-31, -8), (8, 31))])
-    espacadores = [corta(CZ(4.0, zbp, zc0, sx * 5, sy * 37), CZ(1.7, zbp - 1, zc0 + 1, sx * 5, sy * 37))
+    placa_bat = corta(RB(-40, 40, -23, 23, zbp - 2.0, zbp, 4.0),
+                      *[CZ(1.6, zbp - 3, zbp + 1, sx * 32, sy * 16) for sx in (1, -1) for sy in (1, -1)],
+                      *[B(a, b, c, d, zbp - 3, zbp + 1) for (a, b) in ((12, 32), (-32, -12)) for (c, d) in ((18.5, 21.0), (-21.0, -18.5))],
+                      RB(-8, 8, -12, 12, zbp - 3, zbp + 1, 3.0),
+                      *[RB(a, b, -12, 12, zbp - 3, zbp + 1, 3.0) for (a, b) in ((14, 26), (-26, -14))])
+    espacadores = [corta(CZ(4.0, zbp, zc0, sx * 32, sy * 16), CZ(1.7, zbp - 1, zc0 + 1, sx * 32, sy * 16))
                    for sx in (1, -1) for sy in (1, -1)] if desce > 0 else []
-    bateria = RB(-bx / 2 + dx, bx / 2 + dx, -by / 2, by / 2, zbp - 3.0 - bz, zbp - 3.0, 3.0, "Y")
-    ex, ey, ez = P["esc"]
-    esc = RB(-ex / 2, ex / 2, -ey / 2, ey / 2, zc0 + 6.0, zc0 + 6.0 + ez, 2.0)
-    fx, fy, fz = P["fc"]
-    fc = RB(-fx / 2, fx / 2, -fy / 2, fy / 2, 18.5, 18.5 + fz, 2.0)
+    bateria = RB(-bx / 2 + dx, bx / 2 + dx, -by / 2, by / 2, zbp - 3.0 - bz, zbp - 3.0, 3.0, "X")
+
+    # trem de pouso (impresso, um de cada lado, plano para imprimir deitado; preso embaixo da ponte)
+    pz = P["pino_z"]
+    z_pe = zc0 - 30.0 - 3.0 - bz - 15.0             # pés 15 mm abaixo da bateria na posição mais baixa
+    def trem(y0, y1):
+        perna = lambda s: prisma_xz([(s * 8, -26), (s * 14, -26), (s * 56, z_pe + 4), (s * 50, z_pe + 4)], y0, y1)
+        alma = prisma_xz([(-7, -26), (7, -26), (7, pz - 8), (-7, pz - 8)], y0, y1)
+        return uniao(perna(1), perna(-1), alma,
+                     B(-14, 14, 36, y1, -26, zd0),                    # sapata que aparafusa na ponte
+                     CY(6.0, 36, y1, 0, pz),                          # bucha do pino da gangorra
+                     B(46, 60, 37, y1, z_pe, z_pe + 4), B(-60, -46, 37, y1, z_pe, z_pe + 4))   # pés
+    trem_e = corta(trem(y_t0, y_t1), CZ(1.7, -28, -22, 10, 39.5), CZ(1.7, -28, -22, -10, 39.5),
+                   CY(2.6, 35, y_t1 + 1, 0, pz))
+
+    # eletrônica (comprada)
+    zfc = zc0 + 1 + 4.2
+    fc = RB(fc_x0, fc_x0 + fx, -fy / 2, fy / 2, zfc, zfc + fz, 2.0)
+    esc = RB(esc_x0, esc_x0 + ex, -ey / 2, ey / 2, zc0 + 5.2, zc0 + 5.2 + ez, 2.0)
     rx_, ry_, rz_ = P["rx"]
-    rx = B(-rx_ / 2, rx_ / 2, 24, 24 + ry_, 14.5, 14.5 + rz_)
-    capacitor = CX(5.0, -10, 10, -12, -30)
-    xt60 = B(-40, -24, -4, 4, -36, -28)
+    rx = B(-rx_ / 2, rx_ / 2, -ry_ / 2, ry_ / 2, z_topo + 2.7, z_topo + 2.7 + rz_)
+    capacitor = CY(5.0, -9, 9, -45, zc0 + 6.5)
+    xt60 = B(-74, -58, -4, 4, zc0 + 4.5, zc0 + 12.5)
+
+    # rolamentos (anel de fora preso no braço)
+    rol = [corta(CY(P["rol_D"] / 2, a, b), CY(P["rol_d"] / 2, a - 1, b + 1))
+           for (a, b) in ((Y["rol_in0"], Y["rol_in1"]), (Y["rol_out0"], Y["rol_out1"]))]
+    # braço fixo (tubo de carbono 20 x 18), do soquete até a ponta, com um rolamento em cada ponta
+    braco = corta(CY(P["braco_D"] / 2, Y["tubo0"], Y["tubo1"]), CY(P["braco_d"] / 2, Y["tubo0"] - 1, Y["tubo1"] + 1))
 
     # --------------------------- parte que gira -----------------------------
-    braco = uniao(CY(10.0, Y["braco0"], Y["braco1"]), CY(4.0, y_topo, Y["braco0"]))
-    cubo = uniao(CY(11.0, Y["cubo0"], Y["cubo_flange1"]),
+    disco = uniao(CY(10.0, Y["disco0"], Y["disco1"]), CY(4.0, y_topo, Y["disco0"]))
+    re = P["eixo_D"] / 2 + 0.05
+    y_pino = (Y["eixo0"] + Y["cubo1"] - 1.0) / 2
+    cubo = uniao(CY(10.5, Y["cubo0"], Y["cubo_flange1"]),
                  CY(9.0, Y["cubo_flange1"], Y["cubo_janela1"]),
-                 CY(8.0, Y["cubo_janela1"], Y["cubo1"] - 1.0),
-                 CY(6.2, Y["cubo1"] - 1.0, Y["cubo1"]))
+                 CY(8.5, Y["cubo_janela1"], Y["cubo1"] - 1.0),
+                 CY(P["rol_ombro_r"], Y["cubo1"] - 1.0, Y["cubo1"]))
     cubo = corta(cubo,
-                 CY(P["tubo_D"] / 2 + 0.05, Y["tubo0"], Y["cubo1"] + 0.1),
+                 CY(re, Y["eixo0"], Y["cubo1"] + 0.1),
                  CY(6.5, Y["cubo_flange1"], Y["cubo_janela1"]),
-                 B(-12, 12, Y["cubo_flange1"] + 0.6, Y["cubo_janela1"] - 0.6, -3.0, 3.0),
+                 B(-3.0, 3.0, Y["cubo_flange1"] + 0.6, Y["cubo_janela1"] - 0.6, -10, 10),   # janela dos fios
                  CY(2.0, Y["cubo0"] - 0.1, Y["cubo_flange1"]),
                  *[CY(1.1, Y["cubo0"] - 0.1, Y["cubo_flange1"], 7 * math.cos(a), 7 * math.sin(a))
                    for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)],
-                 CX(0.8, -10, 10, (Y["tubo0"] + Y["cubo1"]) / 2, 0))
-    tubo = corta(uniao(CY(P["tubo_D"] / 2, Y["tubo0"], Y["tubo1"])),
-                 CY(P["tubo_d"] / 2, Y["tubo0"] - 1, Y["tubo1"] + 1),
-                 CZ(2.5, 0, 6, 0, y_m - 14))
-    colar = corta(uniao(CY(6.2, Y["rol_out1"], Y["rol_out1"] + 0.6), CY(8.0, Y["rol_out1"] + 0.6, Y["colar1"])),
-                  CY(P["tubo_D"] / 2 + 0.05, Y["rol_out1"] - 1, Y["colar1"] + 1),
-                  CZ(1.0, 0, 9, 0, (Y["rol_out1"] + Y["colar1"]) / 2 + 0.3))
-    rol = []
-    for (a, b) in ((Y["rol_in0"], Y["rol_in1"]), (Y["rol_out0"], Y["rol_out1"])):
-        rol.append(corta(CY(P["rol_D"] / 2, a, b), CY(P["rol_d"] / 2, a - 1, b + 1)))
+                 CZ(1.0, -10, 10, 0, y_pino))                                                # pino vertical
+    eixo = corta(CY(P["eixo_D"] / 2, Y["eixo0"], Y["eixo1"]),
+                 CY(P["eixo_d"] / 2, Y["eixo0"] - 1, Y["eixo1"] + 1),
+                 CZ(1.0, -7, 7, 0, y_pino))
 
-    # suporte do motor (impresso): abraçadeira no tubo + prato do motor
-    zp0 = 6.0
-    suporte = uniao(RB(-7.5, 7.5, y_m - 9, y_m + 9, -12, zp0 + 0.5, 3.0, "Y"), CZ(15.0, zp0, zp0 + 3.0, 0, y_m))
-    furos_motor = [CZ(1.6, -1, zp0 + 4, 11.31 * math.cos(a), y_m + 11.31 * math.sin(a))
-                   for a in (0, math.pi / 2, math.pi, 3 * math.pi / 2)]
+    # suporte do motor (impresso): abraçadeira no eixo + prato do motor; encosta no anel interno do rolamento
+    zp0 = P["eixo_D"] / 2 + 0.8                   # 0,8 mm de plástico entre o eixo e o prato: motor o mais baixo possível
+    s0 = Y["suporte0"]
+    suporte = uniao(CY(P["rol_ombro_r"], s0, s0 + 1.0),
+                    RB(-8.0, 8.0, s0 + 1.0, Y["suporte1"], -12, zp0 + 0.5, 3.0, "Y"),
+                    CZ(15.0, zp0, zp0 + 3.0, 0, y_m))
+    furos_motor = [CZ(1.6, -1, zp0 + 4, sx * 8.0, y_m + sy * 8.0) for sx in (1, -1) for sy in (1, -1)]   # 16 x 16 M3
     suporte = corta(suporte,
-                    CY(P["tubo_D"] / 2 + 0.05, y_m - 10, y_m + 10),
-                    B(-0.75, 0.75, y_m - 10, y_m + 10, -13, -4.5),
-                    CX(1.6, -9, 9, y_m, -9.0),
+                    CY(re, s0 - 0.1, Y["eixo1"]),
+                    CY(4.5, Y["eixo1"] - 0.1, y_m + 13.0),                 # os fios saem pela ponta aberta do eixo...
+                    CZ(2.5, 0, zp0 + 4, 0, y_m + 13.0),                     # ...e sobem pela borda do prato até o motor
+                    B(-0.75, 0.75, s0 + 1.0, Y["eixo1"], -13, -5),
+                    CX(1.6, -9, 9, y_m - 10, -9.0), CX(1.6, -9, 9, y_m + 3, -9.0),
                     CZ(4.5, zp0 - 1, zp0 + 4, 0, y_m),
-                    CZ(3.0, zp0 - 1, zp0 + 4, 0, y_m - 14),
-                    *[CZ(2.6, zp0 - 1, zp0 + 4, 10.5 * math.cos(a), y_m + 10.5 * math.sin(a))
-                      for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)],
+                    *[CZ(2.6, zp0 - 1, zp0 + 4, sx * 10.5, y_m) for sx in (1, -1)],
                     *furos_motor)
     zm = zp0 + 3.0
     motor = uniao(CZ(12.5, zm, zm + 4.0, 0, y_m),
@@ -324,15 +360,15 @@ def geometria(P):
     porca = corta(CZ(4.5, z_hub0 + 7.0, z_hub0 + 11.5, 0, y_m), CZ(2.5, z_hub0 + 6.9, z_hub0 + 11.6, 0, y_m))
     g["z_helice"] = z_hel
     g["y_motor"] = y_m
+    g["y_lateral"] = y_t1
 
     # ------------------------------- montagem -------------------------------
-    # (nome, grupo, sólido, lado, origem da massa)
     fixas = [
         ("viga do eixo", "impressa", viga),
-        ("corpo inferior", "impressa", corpo),
+        ("corpo", "impressa", corpo),
         ("placa da bateria", "impressa", placa_bat),
         *[("espaçador da bateria %d" % (i + 1), "impressa", e) for i, e in enumerate(espacadores)],
-        ("tampa da controladora", "impressa", tampa),
+        ("tampa dos servos", "impressa", tampa),
         ("trem de pouso esq.", "impressa", trem_e),
         ("trem de pouso dir.", "impressa", espelha_y(trem_e)),
         ("servo esq.", "servo", servo),
@@ -343,14 +379,14 @@ def geometria(P):
         ("receptor", "eletronica", rx),
         ("capacitor", "eletronica", capacitor),
         ("XT60 e fios de potência", "miudezas", xt60),
+        ("tubo do braço esq.", "mecanismo", braco), ("tubo do braço dir.", "mecanismo", espelha_y(braco)),
         ("rolamento int. esq.", "mecanismo", rol[0]), ("rolamento ext. esq.", "mecanismo", rol[1]),
         ("rolamento int. dir.", "mecanismo", espelha_y(rol[0])), ("rolamento ext. dir.", "mecanismo", espelha_y(rol[1])),
     ]
     gira_e = [
-        ("braço do servo esq.", "mecanismo", braco),
+        ("disco do servo esq.", "mecanismo", disco),
         ("cubo esq.", "impressa", cubo),
-        ("tubo esq.", "mecanismo", tubo),
-        ("colar esq.", "impressa", colar),
+        ("eixo esq.", "mecanismo", eixo),
         ("suporte do motor esq.", "impressa", suporte),
         ("motor esq.", "propulsao", motor),
         ("hélice esq.", "propulsao", helice),
@@ -359,6 +395,7 @@ def geometria(P):
     gira_d = [(n.replace("esq.", "dir."), gr, espelha_y(s)) for (n, gr, s) in gira_e]
     g["fixas"], g["gira_e"], g["gira_d"] = fixas, gira_e, gira_d
     g["z_servo"] = (z_base, z_topo)
+    g["z_pes"] = z_pe
     return g
 
 
@@ -388,8 +425,8 @@ MASSA_FIXA = {  # g; (valor, fonte, é estimativa?)
     "receptor": (P["rx_m"], "RaceDayQuads", False),
     "capacitor": (P["capacitor_m"], "estimativa", True),
     "XT60 e fios de potência": (P["fios_potencia_m"], "estimativa", True),
-    "rolamento": (P["rol_m"], "NSK (0,005 kg)", False),
-    "braço do servo": (P["braco_servo_m"], "estimativa", True),
+    "rolamento": (P["rol_m"], "Kugellager-Express e Enduro (3 g)", False),
+    "disco do servo": (P["disco_servo_m"], "estimativa", True),
     "motor": (P["motor_m"], "iFlight", False),
     "hélice": (P["helice_m"], "GetFPV", False),
     "porca": (1.0, "estimativa", True),
@@ -402,8 +439,13 @@ def massa_da_peca(nome, grupo, s, vol, P):
         casca = min(vol, A * P["parede"])
         m = P["rho_petg"] * (casca + (vol - casca) * P["preenchimento"])
         return m, "CAD (PETG, 4 filetes, 30 %)", True
-    if nome.startswith("tubo"):
-        return P["rho_carbono"] * vol + P["fios_motor_m"], "anúncio (21 g por 50 cm) + fios do motor (estimativa)", True
+    if nome.startswith("tubo do braço"):
+        L = vol / (math.pi / 4 * (P["braco_D"] ** 2 - P["braco_d"] ** 2))
+        return P["braco_g_por_mm"] * L, "anúncio (45 g por 50 cm) x comprimento", False
+    if nome.startswith("eixo"):
+        Ae = math.pi / 4 * (P["eixo_D"] ** 2 - P["eixo_d"] ** 2)
+        L = (vol + 2.5 ** 2 * math.pi * 1.0 + 1.0 ** 2 * math.pi * 2.0) / Ae      # furos não mudam o comprimento
+        return P["eixo_g_por_mm"] * L + P["fios_motor_m"], "anúncio (26 g por 50 cm) x comprimento + fios do motor (estimativa)", True
     for k, (m, fonte, est) in MASSA_FIXA.items():
         if nome.startswith(k):
             return m, fonte, est
@@ -420,8 +462,8 @@ def montar_massas(g, P):
             I = [[rho * v for v in row] for row in Iu]
             linhas.append(dict(nome=nome, grupo=grupo, lado=lado, massa_g=m, cg=c, I=I, fonte=fonte, estimativa=est))
     # miudezas distribuídas (estimativas): parafusos e cabos de sinal, espalhados pelo corpo
-    for nome, m, c, dims in (("parafusos e porcas", P["parafusos_m"], (0, 0, -18), (32, 120, 40)),
-                             ("cabos de sinal", P["fios_sinal_m"], (0, 0, -10), (20, 40, 30))):
+    for nome, m, c, dims in (("parafusos e porcas", P["parafusos_m"], (0, 0, -20), (60, 120, 40)),
+                             ("cabos de sinal", P["fios_sinal_m"], (0, 0, -20), (40, 40, 30))):
         a, b, h = dims
         I = [[m * (b * b + h * h) / 12, 0, 0], [0, m * (a * a + h * h) / 12, 0], [0, 0, m * (a * a + b * b) / 12]]
         linhas.append(dict(nome=nome, grupo="miudezas", lado="fixa", massa_g=m, cg=c, I=I, fonte="estimativa", estimativa=True))
@@ -457,23 +499,27 @@ def inclinar(s, ang):
 
 
 def verificar(g):
+    peca = lambda lista, n: [s for (nn, gr, s) in lista if nn.startswith(n)][0]
     fixas_sem_servo = cq.Compound.makeCompound([s for (n, gr, s) in g["fixas"]
                                                if not n.startswith("rolamento") and not n.startswith("servo")])
     y_m, zh = g["y_motor"], g["z_helice"]
     disco = CZ(R_PROP, zh - 4, zh + 4, 0, y_m)          # volume varrido pela hélice
     externos = cq.Compound.makeCompound([s for (n, gr, s) in g["gira_e"]
-                                         if n.split()[0] in ("suporte", "motor", "porca")] + [disco])
-    res = {"angulos": [], "folga_mm": []}
+                                         if n.split()[0] in ("motor", "porca")] + [disco])
+    suporte = peca(g["gira_e"], "suporte")
+    internos = cq.Compound.makeCompound([peca(g["gira_e"], "cubo"), peca(g["gira_e"], "disco do servo")])
+    viga = peca(g["fixas"], "viga do eixo")
+    res = {"angulos": [], "folga_mm": [], "folga_suporte_mm": [], "folga_cubo_viga_mm": []}
     for a in (-70, -45, -25, 0, 25, 45, 70):
-        d = distancia(inclinar(externos, a), fixas_sem_servo)
         res["angulos"].append(a)
-        res["folga_mm"].append(round(d, 1))
-    viga = [s for (n, gr, s) in g["fixas"] if n == "viga do eixo"][0]
-    cubo = [s for (n, gr, s) in g["gira_e"] if n.startswith("cubo")][0]
-    braco = [s for (n, gr, s) in g["gira_e"] if n.startswith("braço")][0]
-    res["cubo_viga_mm"] = round(distancia(cubo, viga), 2)
-    res["braco_viga_mm"] = round(distancia(braco, viga), 2)
+        res["folga_mm"].append(round(distancia(inclinar(externos, a), fixas_sem_servo), 1))      # hélice e motor
+        res["folga_suporte_mm"].append(round(distancia(inclinar(suporte, a), fixas_sem_servo), 2))
+        res["folga_cubo_viga_mm"].append(round(distancia(inclinar(internos, a), viga), 2))
+    res["cubo_viga_mm"] = min(res["folga_cubo_viga_mm"])
+    res["suporte_braco_mm"] = round(distancia(peca(g["gira_e"], "suporte"), peca(g["fixas"], "tubo do braço esq")), 2)
+    res["eixo_braco_mm"] = round(distancia(peca(g["gira_e"], "eixo"), peca(g["fixas"], "tubo do braço esq")), 2)
     res["helice_corpo_y_mm"] = round(distancia(disco, fixas_sem_servo), 1)
+    res["helice_lateral_y_mm"] = round(y_m - R_PROP - g["y_lateral"], 1)
     return res
 
 
@@ -490,8 +536,9 @@ CORES = {
     "eletronica": (0.10, 0.42, 0.25), "mecanismo": (0.25, 0.27, 0.30), "propulsao": (0.18, 0.19, 0.21),
     "miudezas": (0.85, 0.75, 0.10),
 }
-COR_ESPECIAL = {"tubo": (0.06, 0.06, 0.07), "hélice": (0.55, 0.70, 0.95), "controladora": (0.10, 0.30, 0.65),
-                "rolamento": (0.70, 0.72, 0.75), "braço": (0.70, 0.72, 0.75), "motor": (0.20, 0.21, 0.24)}
+COR_ESPECIAL = {"tubo": (0.06, 0.06, 0.07), "eixo": (0.10, 0.10, 0.11), "hélice": (0.55, 0.70, 0.95),
+                "controladora": (0.10, 0.30, 0.65), "rolamento": (0.70, 0.72, 0.75), "disco": (0.70, 0.72, 0.75),
+                "motor": (0.20, 0.21, 0.24)}
 
 
 def slug(nome):
@@ -507,6 +554,18 @@ def cor(nome, grupo):
     return CORES[grupo]
 
 
+STL = {  # arquivo: (nome da peça, quantidade, rotação para imprimir (eixo, ângulo) ou None)
+    "viga_do_eixo": ("viga do eixo", 1, None),
+    "corpo": ("corpo", 1, None),
+    "placa_da_bateria": ("placa da bateria", 1, None),
+    "espacador_da_bateria": ("espaçador da bateria", 4, None),
+    "tampa_dos_servos": ("tampa dos servos", 1, None),
+    "trem_de_pouso": ("trem de pouso esq.", 2, ((1, 0, 0), -90)),
+    "cubo_do_servo": ("cubo esq.", 2, ((1, 0, 0), 90)),
+    "suporte_do_motor": ("suporte do motor esq.", 2, ((1, 0, 0), 180)),
+}
+
+
 def exportar(g, out):
     import trimesh
     import numpy as np
@@ -518,27 +577,19 @@ def exportar(g, out):
             asm.add(s, name=f"{lado}__{n}", color=cq.Color(*cor(n, gr)))
     asm.save(os.path.join(out, "bicoptero.step"))
     # STL das peças impressas, na posição de impressão (apoiadas em z = 0)
-    imp = {
-        "viga_do_eixo": ([s for (n, gr, s) in g["fixas"] if n == "viga do eixo"][0], 1),
-        "corpo_inferior": ([s for (n, gr, s) in g["fixas"] if n == "corpo inferior"][0], 1),
-        "placa_da_bateria": ([s for (n, gr, s) in g["fixas"] if n == "placa da bateria"][0], 1),
-        "espacador_da_bateria": ([s for (n, gr, s) in g["fixas"] if n.startswith("espaçador")][0], 4),
-        "tampa_da_controladora": ([s for (n, gr, s) in g["fixas"] if n.startswith("tampa")][0], 1),
-        "trem_de_pouso": ([s for (n, gr, s) in g["fixas"] if n == "trem de pouso esq."][0].rotate(V(0, 0, 0), V(1, 0, 0), 90), 2),
-        "cubo_do_servo": ([s for (n, gr, s) in g["gira_e"] if n.startswith("cubo")][0].rotate(V(0, 0, 0), V(1, 0, 0), -90), 2),
-        "colar": ([s for (n, gr, s) in g["gira_e"] if n.startswith("colar")][0].rotate(V(0, 0, 0), V(1, 0, 0), -90), 2),
-        "suporte_do_motor": ([s for (n, gr, s) in g["gira_e"] if n.startswith("suporte")][0].rotate(V(0, 0, 0), V(1, 0, 0), 180), 2),
-    }
+    todas = g["fixas"] + g["gira_e"]
     impressas = []
-    for nome, (s, q) in imp.items():
+    for arq, (nome, q, rot) in STL.items():
+        s = [s for (n, gr, s) in todas if n.startswith(nome)][0]
+        if rot:
+            s = s.rotate(V(0, 0, 0), V(*rot[0]), rot[1])
         bb = s.BoundingBox()
         s2 = s.translate(V(-bb.center.x, -bb.center.y, -bb.zmin))
-        cq.exporters.export(s2, os.path.join(out, "stl", nome + ".stl"), tolerance=0.02, angularTolerance=0.1)
-        impressas.append(dict(arquivo=f"stl/{nome}.stl", quantidade=q, caixa_mm=caixa(s2),
+        cq.exporters.export(s2, os.path.join(out, "stl", arq + ".stl"), tolerance=0.02, angularTolerance=0.1)
+        impressas.append(dict(arquivo=f"stl/{arq}.stl", quantidade=q, caixa_mm=caixa(s2),
                               cabe_na_mesa=max(caixa(s2)[:2]) <= 220 and caixa(s2)[2] <= 220))
     # GLB para a página (Y para cima, em metros)
     cena = trimesh.Scene()
-    raiz = "fixo"
     to_gl = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], dtype=float)   # (x, y, z) -> (x, z, -y)
     cena.graph.update(frame_to="bicoptero", frame_from=cena.graph.base_frame, matrix=to_gl)
     for grupo_no in ("fixo", "rotor_esq", "rotor_dir"):
@@ -580,11 +631,11 @@ def calcular(P):
     return g, linhas, M, cg, I
 
 
-def main(out):
+def main(out, exportar_arquivos=True):
     os.makedirs(out, exist_ok=True)
     # 1º passo: posição da bateria que põe o CG embaixo do eixo (X = 0) e altura do pino da gangorra
     g, linhas, M, cg, I = calcular(P)
-    P["bateria_dx"] = round(-M * cg[0] / P["bat_m"], 1)
+    P["bateria_dx"] = round(P["bateria_dx"] - M * cg[0] / P["bat_m"], 1)
     g, linhas, M, cg, I = calcular(P)
     P["pino_z"] = round(cg[2], 1)
     g, linhas, M, cg, I = calcular(P)
@@ -594,9 +645,9 @@ def main(out):
     padrao = P["bateria_desce"]
     for d in (0.0, 15.0, 30.0):
         P["bateria_desce"] = d
-        _, ls_, M_, cg_, I_ = calcular(P)
+        g_, ls_, M_, cg_, I_ = calcular(P)
         configs.append(dict(bateria_desce_mm=d, massa_g=round(M_, 1), cg_mm=[round(v, 1) for v in cg_],
-                            H_mm=round(g["z_helice"] - cg_[2], 1), Ixx=I_[0][0] * 1e-9, Iyy=I_[1][1] * 1e-9, Izz=I_[2][2] * 1e-9))
+                            H_mm=round(g_["z_helice"] - cg_[2], 1), Ixx=I_[0][0] * 1e-9, Iyy=I_[1][1] * 1e-9, Izz=I_[2][2] * 1e-9))
     P["bateria_desce"] = padrao
     g, linhas, M, cg, I = calcular(P)
 
@@ -609,14 +660,15 @@ def main(out):
     grupos = {}
     for l in linhas:
         grupos[l["grupo"]] = grupos.get(l["grupo"], 0.0) + l["massa_g"]
-    impressas = exportar(g, out)
+    impressas = exportar(g, out) if exportar_arquivos else []
     massa_imp = {}
     for l in linhas:
         if l["grupo"] == "impressa":
             base = l["nome"].replace(" esq.", "").replace(" dir.", "").rstrip("0123456789 ")
             massa_imp[base] = massa_imp.get(base, 0.0) + l["massa_g"]
+    nome_base = {arq: nome.replace(" esq.", "") for arq, (nome, q, rot) in STL.items()}
     r = dict(
-        versao="CAD v1 (14/12/2026)",
+        versao="CAD v2 (15/12/2026)",
         massa_total_g=round(M, 1),
         massa_estimada_g=round(sum(l["massa_g"] for l in linhas if l["estimativa"]), 1),
         cg_mm=[round(v, 1) for v in cg],
@@ -625,6 +677,8 @@ def main(out):
         z_helice_mm=round(g["z_helice"], 1),
         H_mm=round(g["z_helice"] - cg[2], 1),
         y_motor_mm=g["y_motor"],
+        y_lateral_mm=g["y_lateral"],
+        z_pes_mm=round(g["z_pes"], 1),
         envergadura_mm=round(2 * (g["y_motor"] + R_PROP), 1), comprimento_mm=round(bb.xlen, 1), altura_mm=round(bb.zlen, 1),
         parte_que_gira={"massa_g": round(Mr, 1), "cg_mm": [round(v, 1) for v in cgr],
                         "Im_eixo_kgm2": Ir_eixo[1][1] * k,
@@ -635,12 +689,8 @@ def main(out):
         massa_por_grupo_g={k2: round(v, 1) for k2, v in grupos.items()},
         pecas=[dict(id=slug(l["nome"]), nome=l["nome"], grupo=l["grupo"], massa_g=round(l["massa_g"], 2), fonte=l["fonte"],
                     estimativa=l["estimativa"], cg_mm=[round(v, 1) for v in l["cg"]]) for l in linhas],
-        impressas=[dict(i, massa_g=round(massa_imp.get(
-            {"viga_do_eixo": "viga do eixo", "corpo_inferior": "corpo inferior", "placa_da_bateria": "placa da bateria",
-             "espacador_da_bateria": "espaçador da bateria",
-             "tampa_da_controladora": "tampa da controladora", "trem_de_pouso": "trem de pouso",
-             "cubo_do_servo": "cubo", "colar": "colar", "suporte_do_motor": "suporte do motor"}[
-                os.path.basename(i["arquivo"])[:-4]], 0.0), 1)) for i in impressas],
+        impressas=[dict(i, massa_g=round(massa_imp.get(nome_base[os.path.basename(i["arquivo"])[:-4]], 0.0), 1))
+                   for i in impressas],
         parametros={k2: v for k2, v in P.items() if not isinstance(v, tuple)},
         cotas_y_mm=g["Y"],
     )

@@ -1,4 +1,4 @@
-/* Lista de peças v2 (14/12/2026, ~23h). Preços vistos no Mercado Livre e no AliExpress (em reais, para entrega
+/* Lista de peças v2 (14/12/2026, ~23h; mecânica refeita para o CAD v2 em 15/12). Preços vistos no Mercado Livre e no AliExpress (em reais, para entrega
    em Ituiutaba-MG). No AliExpress, "imposto" é o valor que o próprio site mostra como "impostos estimados".
    A v1 usava preço de loja americana + imposto calculado e ficou abaixo do real (bateria: R$ 124 contra R$ 300). */
 "use strict";
@@ -22,7 +22,7 @@ const PECAS = (() => {
       { item: "Controladora de voo", qtd: 1,
         a: { nome: "Holybro Kakute H743-Wing", preco: 728.78, imposto: 450.57, frete: 43.17, loja: AE + " (SmartChip Store)", url: "https://pt.aliexpress.com/item/1005012608586490.html", obs: "28 g; vem com capacitor 220 µF; confira se a loja é confiável" },
         b: { nome: "Holybro Kakute H743-Wing", preco: 1493, loja: ML, url: "https://www.mercadolivre.com.br/controlador-de-voo-holybro-kakute-h743-para-aviao-rc/up/MLBU6318758658", obs: "venda no Brasil" },
-        porque: "Processador H743 (folga para compilar o ArduPilot com o controlador personalizado). Já tem regulador próprio para os servos (6 A), sensor de corrente e cartão microSD para os logs. Motores nas saídas 1–2 (DShot bidirecional) e servos nas 5–6, outro grupo de timer, a 333 Hz. A Matek H743-WING V3 é equivalente e aparece por R$ 490 a 740 + imposto no AliExpress, mas é exatamente a placa com cópias falsas vendidas lá." },
+        porque: "Processador H743 (folga para compilar o ArduPilot com o controlador personalizado). Já tem regulador próprio para os servos (6 A), sensor de corrente e cartão microSD para os logs. Motores nas saídas 1 e 3 (as marcadas BIDIR no hwdef do ArduPilot, para DShot bidirecional) e servos em outro grupo de timer, a 333 Hz. A Matek H743-WING V3 é equivalente e aparece por R$ 490 a 740 + imposto no AliExpress, mas é exatamente a placa com cópias falsas vendidas lá." },
       { item: "Servo de inclinação", qtd: 2,
         a: { nome: "KST DS215MG V8.0", preco: 201.59, imposto: 41.33, loja: AE + " (anúncio que você mostrou)", obs: "1 unidade por pedido" },
         b: { nome: "KST X12-508", obs: "mesma carcaça e encaixe; preço a conferir" },
@@ -53,12 +53,17 @@ const PECAS = (() => {
         porque: "Carregar e guardar bateria de lítio dentro dela. Não é opcional." }
     ]},
     { id: "mec", nome: "Mecânica, fiação e consumíveis (fecha no CAD)", total: true, itens: [
-      { item: "Rolamentos 6800ZZ (10×19×5 mm, kit com 5)", qtd: 1,
-        a: { nome: "Kit 5 rolamentos 6800ZZ", preco: 22.70, loja: ML, url: "https://www.mercadolivre.com.br/kit-5-rolamentos-6800-zz-medidas-10x19x5mm-cinza/p/MLB56414559" },
-        porque: "Dois por braço, a 15 mm um do outro (CAD v1): o corpo segura a carga e o servo só gira. O furo de 10 mm define o tubo de 10 mm. Sobra 1 de reserva." },
-      { item: "Tubo de fibra de carbono 10×8×500 mm (eixo e braço)", qtd: 1,
-        a: { nome: "Tubo de fibra de carbono 3K 10×8×500 mm", preco: 54, loja: ML, url: "https://www.mercadolivre.com.br/tubo-fibra-de-carbono-10x8x500mm-drones-multicopteros-etc/up/MLBU4146602284", obs: "frete grátis; 21 g por 50 cm (anúncio)" },
-        porque: "É o eixo de inclinação e o braço ao mesmo tempo, e leva os fios do motor por dentro. Precisa ter 10 mm por fora para entrar no rolamento 6800ZZ (a v2 da lista dizia 12×10 mm, que não entra). Os dois braços usam ~29 cm; sobra tubo." },
+      { item: "Rolamentos 6701ZZ (12×18×4 mm, kit com 4)", qtd: 1,
+        a: { nome: "Kit 4 rolamentos 6701ZZ", preco: 52.90, loja: ML + " (SANREYBRASIL)", url: "https://www.mercadolivre.com.br/4-rolamentos-6701zz-12mm-18mm-4mm-micro-kit4unid/up/MLBU601525240", obs: "frete grátis com entrega a partir de 7/jan, ou R$ 13,50 para chegar antes (visto em 15/12); 3 g cada (Kugellager-Express e Enduro)" },
+        b: { nome: "Kit 2 rolamentos 6701ZZ", preco: 36.90, loja: ML, url: "https://www.mercadolivre.com.br/2-rolamentos-6701zz-12mm-18mm-4mm-kit-microrolamento/up/MLBU1104540949", obs: "precisaria de 2 kits" },
+        porque: "CAD v2: um rolamento em cada ponta do braço fixo, dois por lado. O de fora fica a ~18 mm do centro do motor e segura o empuxo; o servo só gira. O furo de 12 mm define o eixo de 12 mm, e o diâmetro de fora (18 mm) é exatamente o furo do tubo 20×18: o rolamento entra no tubo sem peça de adaptação." },
+      { item: "Tubo de fibra de carbono 20×18×500 mm (braço fixo)", qtd: 1,
+        a: { nome: "Tubo de fibra de carbono 3K 20×18×500 mm", preco: 140, loja: ML + " (aerokitsbrasil)", url: "https://www.mercadolivre.com.br/tubo-fibra-de-carbono-20x18x500mm-drones-multicopteros-etc/up/MLBU597000217", obs: "frete grátis, envio do Brasil; 45 g por 50 cm (anúncio); garantia de 3 meses" },
+        b: { nome: "Tubo de fibra de carbono 20×18×500 mm", preco: 55.16, imposto: 11.30, loja: ML + " Internacional (Loja Abbraccia)", url: "https://www.mercadolivre.com.br/tubo-de-fibra-de-carbono-3k-rolo-enrolado-tubo-20x18x500mm/p/MLB2127504572", obs: "envio da China (21/dez a 9/jan); frete grátis só acima de R$ 79; o anúncio não informa o peso" },
+        porque: "É o braço. Fica parado, preso na viga, e o eixo gira por dentro dele. Com 20 mm de diâmetro, a frequência própria dele fica em 396–648 Hz (cálculo do CAD v2), acima da faixa do motor (162–358 Hz). O tubo 10×8 da v1 vibrava em 122–182 Hz, em cima do pairado. Os dois braços usam ~15 cm; sobra tubo para refazer um braço." },
+      { item: "Tubo de fibra de carbono 12×10×500 mm (eixo que gira)", qtd: 1,
+        a: { nome: "Tubo de fibra de carbono 3K 12×10×500 mm", preco: 99, loja: ML + " (aerokitsbrasil)", url: "https://www.mercadolivre.com.br/tubo-fibra-de-carbono-12x10x500mm-drones-multicopteros-etc/up/MLBU597053427", obs: "frete grátis, mesma loja do tubo 20×18; 26 g por 50 cm (anúncio); estava na última unidade em 15/12" },
+        porque: "É o eixo de inclinação: vai do servo até o motor por dentro do braço, apoiado nos dois rolamentos. Leva os fios do motor por dentro, no centro do giro. 12 mm é o furo do rolamento. Os dois eixos usam ~22 cm." },
       { item: "Reserva de orçamento", qtd: 1,
         a: { nome: "Fios, XT60, braços de servo metálicos, parafusos, trava-rosca, microSD", preco: 250, estimativa: true, loja: "estimativa sem fonte, vira lista detalhada depois do CAD" },
         porque: "Itens pequenos que dependem das medidas do CAD. Filamento PETG para a estrutura: provavelmente você já tem." }
