@@ -1,0 +1,213 @@
+// Visualizador 3D do CAD (three.js). Lê cad/bicoptero.glb e cad/massas.json.
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+// Porquê de cada peça (chave = começo do id da peça)
+const PORQUE = {
+  viga_do_eixo: 'Uma peça só segura os dois servos e os quatro rolamentos. Assim o eixo de cada servo e o eixo dos rolamentos nascem alinhados: é como o eixo de um carrinho de rolimã, que trava se as duas pontas não estiverem na mesma linha. Paredes de 2 mm com janelas: rígida onde precisa, leve no resto.',
+  corpo_inferior: 'Caixa embaixo da viga. Guarda o ESC sobre amortecedores, prende a bateria por baixo com duas fitas e tem os furos dos pinos da gangorra exatamente na altura do centro de gravidade.',
+  tampa_da_controladora: 'Prato em cima dos servos, no centro do drone em X e Y, com coxins de borracha nos 4 furos para a vibração dos motores não chegar ao sensor de movimento.',
+  placa_da_bateria: 'A bateria fica presa por baixo desta placa com duas fitas. A placa desce em relação ao corpo com espaçadores de 0, 15 ou 30 mm: bateria mais baixa = mais inércia de arfagem e mais distância H. Na simulação de 1 eixo, descer 30 mm deixou o PID muito mais tolerante ao atraso do servo (ver os números abaixo do modelo).',
+  espacador: 'Espaçadores da placa da bateria (0, 15 ou 30 mm). Trocar o espaçador muda a altura da bateria sem reimprimir o corpo: vira um fator do experimento.',
+  trem_de_pouso: 'Plano, para imprimir deitado (camadas ao longo da perna: mais resistente). Os pés ficam abaixo da bateria e abertos para os lados, para o drone não tombar no pouso.',
+  servo: 'KST DS215MG, costas com costas no centro. Ficam no corpo e não na ponta do braço: o servo não pesa na parte que gira e os fios dele não passam por nenhuma junta móvel.',
+  bateria: 'Embaixo do corpo: abaixa o centro de gravidade, o que aumenta a distância H até as hélices e dá mais força para corrigir a arfagem. Ela pode deslizar para a frente ou para trás para pôr o centro de gravidade exatamente embaixo do eixo.',
+  esc: 'Dentro do corpo, perto do centro e sobre amortecedores. Os fios dos motores chegam até ele por dentro dos tubos.',
+  controladora: 'Kakute H743-Wing: perto do centro de gravidade (o sensor sente menos aceleração falsa quando o drone gira) e sobre coxins.',
+  receptor: 'RP2 com antena cerâmica, longe do tubo de carbono e dos fios grossos, que atrapalham o sinal.',
+  capacitor: 'Capacitor de 1000 µF que vem com o ESC: segura os picos de tensão da bateria.',
+  xt60: 'Conector da bateria saindo por trás, fácil de alcançar.',
+  rolamento: 'Dois por lado, a 15 mm um do outro. Eles seguram o empuxo e a vibração; o servo só faz girar, sem carregar peso. É a diferença entre girar uma porta pela maçaneta (servo) e sustentá-la pelas dobradiças (rolamentos).',
+  braco_do_servo: 'Disco metálico de 25 dentes: liga o servo ao cubo sem folga. Um braço de plástico vai "comendo" o estriado com a vibração e cria folga, que é justamente o que a pesquisa quer evitar.',
+  cubo: 'Liga o disco do servo ao tubo (colado e travado com um pino). Tem janelas por onde os fios do motor saem de dentro do tubo.',
+  tubo: 'Tubo de carbono 10 × 8 mm: é o eixo de inclinação e o braço ao mesmo tempo. Oco, leva os fios do motor por dentro, bem no centro do giro: quando o rotor inclina, os fios só torcem um pouco, em vez de dobrar para lá e para cá.',
+  colar: 'Trava o tubo para não escorregar para os lados. Encosta só no anel interno do rolamento, que gira junto com o tubo.',
+  suporte_do_motor: 'Abraçadeira no tubo + prato do motor. O eixo do motor cruza o eixo do tubo, então o empuxo passa pelo eixo de inclinação e não força o servo. Imprimir em PETG: o motor esquenta e o PLA amolece perto de 60 °C.',
+  motor: 'iFlight XING2 2506 1500KV. Mais da metade da inércia que o servo precisa girar vem dele: por isso o motor fica o mais baixo possível, logo acima do tubo.',
+  helice: 'T6143 (6,1"). Pesa só 6,5 g, um sexto do motor, mas responde por mais de um terço da inércia da parte que gira, porque fica no ponto mais alto e é larga.',
+  porca: 'Porca M5 com trava de náilon que vem com o motor.',
+  parafusos: 'Estimativa, sem posição definida.',
+  cabos: 'Estimativa, sem posição definida.',
+};
+
+const GRUPO = { impressa: 'peça impressa', servo: 'servo', bateria: 'bateria', eletronica: 'eletrônica',
+  miudezas: 'miudeza', mecanismo: 'mecanismo do eixo', propulsao: 'propulsão' };
+
+const el = document.getElementById('cad3d');
+if (el) init().catch(e => { el.querySelector('.cad-status').textContent = 'Não consegui carregar o modelo 3D: ' + e.message; });
+
+function fmt(v, d = 1) { return v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+async function init() {
+  const status = el.querySelector('.cad-status');
+  const dados = await fetch('cad/massas.json').then(r => r.json());
+  const info = Object.fromEntries(dados.pecas.map(p => [p.id, p]));
+  const palco = el.querySelector('.cad-palco');
+  const figura = location.hash === '#figura';
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.95;
+  palco.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const corFundo = () => (figura ? '#ffffff' : getComputedStyle(document.body).getPropertyValue('--cad-fundo').trim() || '#eef1f5');
+  scene.background = new THREE.Color(corFundo());
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.005, 20);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.target.set(0, -0.02, 0);
+
+  const sol = new THREE.DirectionalLight(0xffffff, 1.4);
+  sol.position.set(0.35, 0.9, 0.45);
+  sol.castShadow = true;
+  sol.shadow.mapSize.set(2048, 2048);
+  Object.assign(sol.shadow.camera, { left: -0.35, right: 0.35, top: 0.35, bottom: -0.35, near: 0.1, far: 3 });
+  scene.add(sol, new THREE.HemisphereLight(0xffffff, 0x8a8f99, 0.5));
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(3, 3), new THREE.ShadowMaterial({ opacity: 0.16 }));
+  chao.rotation.x = -Math.PI / 2;
+  chao.position.y = -0.0995;
+  chao.receiveShadow = true;
+  scene.add(chao);
+
+  const gltf = await new GLTFLoader().loadAsync('cad/bicoptero.glb');
+  const modelo = gltf.scene;
+  scene.add(modelo);
+  const malhas = [];
+  modelo.traverse(o => {
+    if (o.isMesh) {
+      o.castShadow = true; o.receiveShadow = true;
+      o.material = o.material.clone();
+      o.userData.id = o.name.split('__')[1] || o.name;
+      o.userData.opac = o.material.opacity;
+      malhas.push(o);
+    }
+  });
+  const base = modelo.getObjectByName('bicoptero');
+  const rotE = modelo.getObjectByName('rotor_esq');
+  const rotD = modelo.getObjectByName('rotor_dir');
+
+  // marcadores (em coordenadas do CAD, mm -> m): CG, eixo de inclinação, plano das hélices
+  const mm = v => v / 1000;
+  const marc = new THREE.Group();
+  base.add(marc);
+  const cg = dados.cg_mm;
+  const bolaCG = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 24, 16),
+    new THREE.MeshStandardMaterial({ color: 0xd6336c, emissive: 0x7a1038, depthTest: false }));
+  bolaCG.position.set(mm(cg[0]), mm(cg[1]), mm(cg[2]));
+  bolaCG.renderOrder = 10;
+  marc.add(bolaCG);
+  const eixo = new THREE.Mesh(new THREE.CylinderGeometry(0.0008, 0.0008, mm(2 * dados.y_motor_mm + 30), 8),
+    new THREE.MeshBasicMaterial({ color: 0x1971c2, depthTest: false, transparent: true, opacity: 0.85 }));
+  eixo.renderOrder = 9;
+  marc.add(eixo);  // cilindro do three.js já nasce ao longo de Y = eixo de inclinação no CAD
+  const linhaH = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, mm(dados.H_mm), 8),
+    new THREE.MeshBasicMaterial({ color: 0xd6336c, depthTest: false }));
+  linhaH.rotation.x = Math.PI / 2;
+  linhaH.position.set(0, mm(cg[1]), mm(cg[2] + dados.H_mm / 2));
+  linhaH.renderOrder = 10;
+  marc.add(linhaH);
+
+  // rótulos em HTML que seguem pontos 3D
+  const rotulos = [
+    { txt: 'CG', p: () => bolaCG.getWorldPosition(new THREE.Vector3()) },
+    { txt: 'H = ' + fmt(dados.H_mm, 0) + ' mm', p: () => linhaH.getWorldPosition(new THREE.Vector3()) },
+    { txt: 'eixo de inclinação', p: () => base.localToWorld(new THREE.Vector3(0, mm(-dados.y_motor_mm + 25), 0)) },
+  ].map(r => { const d = document.createElement('div'); d.className = 'cad-rotulo'; d.textContent = r.txt; palco.appendChild(d); return { ...r, d }; });
+
+  // controles da página
+  const $ = s => el.querySelector(s);
+  const slider = $('.cad-incl'), saidaIncl = $('.cad-incl-v'), modo = $('.cad-modo');
+  function inclinar() {
+    const a = THREE.MathUtils.degToRad(+slider.value);
+    const guinada = modo.value === 'guinada';
+    rotE.rotation.y = a;
+    rotD.rotation.y = guinada ? -a : a;
+    saidaIncl.textContent = (+slider.value > 0 ? '+' : '') + slider.value + '°';
+  }
+  slider.addEventListener('input', inclinar);
+  modo.addEventListener('change', inclinar);
+  $('.cad-helices').addEventListener('change', e => malhas.forEach(m => { if (m.userData.id.startsWith('helice')) m.visible = e.target.checked; }));
+  $('.cad-marcas').addEventListener('change', e => { marc.visible = e.target.checked; rotulos.forEach(r => r.d.hidden = !e.target.checked); });
+  $('.cad-raiox').addEventListener('change', e => malhas.forEach(m => {
+    const impressa = info[m.userData.id] && info[m.userData.id].grupo === 'impressa' && m.parent.name === 'fixo';
+    if (!impressa) return;
+    m.material.transparent = e.target.checked || m.userData.opac < 1;
+    m.material.opacity = e.target.checked ? 0.22 : m.userData.opac;
+    m.material.depthWrite = !e.target.checked;
+  }));
+
+  const vistas = {
+    '3d': [0.42, 0.22, -0.40], frente: [0.62, 0.0, 0.0001], lado: [0.0001, 0.0, -0.62], cima: [0.0001, 0.62, 0.0002],
+  };
+  function vista(n) {
+    const v = vistas[n];
+    camera.position.set(v[0], v[1] - 0.02, v[2]);
+    controls.target.set(0, -0.02, 0);
+    controls.update();
+  }
+  el.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => vista(b.dataset.vista)));
+  vista('3d');
+
+  // clicar numa peça mostra o que ela é e por que está ali
+  const painel = $('.cad-info');
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+  let sel = null, baixo = null;
+  renderer.domElement.addEventListener('pointerdown', e => { baixo = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener('pointerup', e => {
+    if (!baixo || Math.hypot(e.clientX - baixo[0], e.clientY - baixo[1]) > 5) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera);
+    const hit = ray.intersectObjects(malhas.filter(m => m.visible && m.material.opacity > 0.3), false)[0];
+    if (sel) sel.material.emissive.setHex(0x000000);
+    sel = hit ? hit.object : null;
+    if (!sel) { painel.innerHTML = '<p class="meta">Clique numa peça para ver o que ela é e por que está ali.</p>'; return; }
+    sel.material.emissive.setHex(0x553300);
+    const p = info[sel.userData.id] || {};
+    const chave = Object.keys(PORQUE).find(k => sel.userData.id.startsWith(k));
+    painel.innerHTML = `<h4>${p.nome || sel.userData.id}</h4>
+      <p class="meta">${GRUPO[p.grupo] || ''} · <b>${fmt(p.massa_g || 0, 1)} g</b> ${p.estimativa ? '(estimativa)' : ''} · fonte: ${p.fonte || '—'}</p>
+      <p>${chave ? PORQUE[chave] : ''}</p>`;
+  });
+
+  // laço de desenho
+  function tamanho() {
+    const w = palco.clientWidth, h = palco.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(tamanho).observe(palco);
+  tamanho();
+  const v = new THREE.Vector3();
+  let ativo = true;
+  function quadro() {
+    if (!ativo) return;
+    desenhar();
+    requestAnimationFrame(quadro);
+  }
+  function desenhar() {
+    controls.update();
+    renderer.render(scene, camera);
+    const w = palco.clientWidth, h = palco.clientHeight;
+    for (const r of rotulos) {
+      v.copy(r.p()).project(camera);
+      r.d.style.transform = `translate(${(v.x * 0.5 + 0.5) * w + 8}px, ${(-v.y * 0.5 + 0.5) * h - 10}px)`;
+    }
+  }
+  // não gasta processador com a página parada fora da tela
+  new IntersectionObserver(es => { const vis = es[0].isIntersecting; if (vis && !ativo) { ativo = true; quadro(); } else if (!vis) ativo = false; }).observe(palco);
+  inclinar();
+  quadro();
+  status.remove();
+  window.cad3d = { renderer, scene, camera, controls, vista, inclinar, slider, modo, rotulos, desenhar, pausar: () => { ativo = false; } };
+}

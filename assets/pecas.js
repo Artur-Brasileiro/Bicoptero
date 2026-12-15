@@ -55,10 +55,10 @@ const PECAS = (() => {
     { id: "mec", nome: "Mecânica, fiação e consumíveis (fecha no CAD)", total: true, itens: [
       { item: "Rolamentos 6800ZZ (10×19×5 mm, kit com 5)", qtd: 1,
         a: { nome: "Kit 5 rolamentos 6800ZZ", preco: 22.70, loja: ML, url: "https://www.mercadolivre.com.br/kit-5-rolamentos-6800-zz-medidas-10x19x5mm-cinza/p/MLB56414559" },
-        porque: "Dois por braço: o corpo segura a carga e o servo só gira. A medida exata sai do CAD." },
-      { item: "Tubo de fibra de carbono (eixo dos braços)", qtd: 1,
-        a: { nome: "Tubo de carbono, ~500 mm", preco: 99, loja: ML, url: "https://lista.mercadolivre.com.br/tubo-fibra-de-carbono-10mm", obs: "referência: 12×10×500 mm por R$ 99; o diâmetro casa com o rolamento no CAD" },
-        porque: "Leve e rígido: o braço não pode torcer entre o servo e o motor." },
+        porque: "Dois por braço, a 15 mm um do outro (CAD v1): o corpo segura a carga e o servo só gira. O furo de 10 mm define o tubo de 10 mm. Sobra 1 de reserva." },
+      { item: "Tubo de fibra de carbono 10×8×500 mm (eixo e braço)", qtd: 1,
+        a: { nome: "Tubo de fibra de carbono 3K 10×8×500 mm", preco: 54, loja: ML, url: "https://www.mercadolivre.com.br/tubo-fibra-de-carbono-10x8x500mm-drones-multicopteros-etc/up/MLBU4146602284", obs: "frete grátis; 21 g por 50 cm (anúncio)" },
+        porque: "É o eixo de inclinação e o braço ao mesmo tempo, e leva os fios do motor por dentro. Precisa ter 10 mm por fora para entrar no rolamento 6800ZZ (a v2 da lista dizia 12×10 mm, que não entra). Os dois braços usam ~29 cm; sobra tubo." },
       { item: "Reserva de orçamento", qtd: 1,
         a: { nome: "Fios, XT60, braços de servo metálicos, parafusos, trava-rosca, microSD", preco: 250, estimativa: true, loja: "estimativa sem fonte, vira lista detalhada depois do CAD" },
         porque: "Itens pequenos que dependem das medidas do CAD. Filamento PETG para a estrutura: provavelmente você já tem." }

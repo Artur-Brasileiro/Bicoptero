@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Caderno de estudo de um projeto de drone bicóptero com rotores inclináveis por servos. Explica com analogias conceitos de controle (PID, MPC, contraesterço, efeito giroscópio, centro de gravidade) e registra cada decisão com o porquê. Traz simulações interativas no navegador com gráficos: gangorra virtual, carga no servo e dimensionamento de motor, hélice e bateria.">
 <meta name="description" content="Caderno vivo do projeto de um bicóptero com rotores inclináveis: conceitos, decisões com o porquê, simulações interativas e referências.">
 <link rel="stylesheet" href="assets/style.css">
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js","three/addons/":"./assets/vendor/three/addons/"}}</script>
 </head>
 <body>
 <div class="layout">
@@ -34,6 +35,11 @@
     <li class="sub"><a href="#sim-servo">Carga no servo</a></li>
     <li class="sub"><a href="#sim-propulsao">Propulsão</a></li>
     <li><a href="#pecas">Lista de peças</a></li>
+    <li><a href="#cad">CAD do drone</a></li>
+    <li class="sub"><a href="#cad-3d">Modelo 3D</a></li>
+    <li class="sub"><a href="#cad-numeros">Massa, CG e inércias</a></li>
+    <li class="sub"><a href="#cad-forma">Por que essa forma</a></li>
+    <li class="sub"><a href="#cad-impressao">Peças para imprimir</a></li>
     <li><a href="#construcao">Plano de construção</a></li>
     <li><a href="#referencias">Referências</a></li>
     <li><a href="#glossario">Glossário</a></li>
@@ -53,13 +59,13 @@
 <p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
 
 <div class="grid3">
-  <div class="stat"><b>~474 g</b><span>peso total estimado</span></div>
+  <div class="stat"><b>~551 g</b><span>peso total (CAD v1)</span></div>
   <div class="stat"><b>6" · 4S</b><span>hélice e bateria (decidido)</span></div>
-  <div class="stat"><b>~13 min</b><span>de pairado (estimativa)</span></div>
+  <div class="stat"><b>~11 min</b><span>de pairado (estimativa com o peso do CAD)</span></div>
   <div class="stat"><b>KST DS215MG</b><span>servo escolhido (a confirmar)</span></div>
   <div class="stat"><b>ArduPilot</b><span>firmware (PID de referência)</span></div>
   <div class="stat"><b>±25°</b><span>inclinação dos rotores, só para equilibrar</span></div>
-  <div class="stat"><b>~R$ 5,2 mil</b><span>custo das peças, com preços reais de 14/12</span></div>
+  <div class="stat"><b>~R$ 5,1 mil</b><span>custo das peças, com preços reais de 14/12</span></div>
 </div>
 
 <h3>Duas regras do projeto</h3>
@@ -228,7 +234,7 @@
 <li><b>Centro de gravidade</b> — na linha dos motores, centrado, abaixo dos rotores a uma distância H calculada; bateria com altura ajustável.</li>
 <li><b>Sobra de empuxo</b> — motores que juntos levantam ~2,7× o peso; par idêntico e suave; hélices balanceadas; ESC com DShot bidirecional.</li>
 <li><b>Rigidez e pouca vibração</b> — estrutura firme, principalmente no eixo de inclinação; controladora sobre amortecedores.</li>
-<li><b>Peso</b> — consequência, não objetivo: o menor que comporte os itens acima (~474 g estimados).</li>
+<li><b>Peso</b> — consequência, não objetivo: o menor que comporte os itens acima (~474 g estimados no dimensionamento; ~551 g no CAD v1).</li>
 <li><b>Eletrônica</b> — controladora STM32H7 com firmware compilado (controlador personalizado); servos num grupo de saída separado dos motores; BEC próprio + capacitor para os servos.</li>
 <li><b>Projeto para teste</b> — ponto de fixação no CG para a gangorra e o suporte de 3 eixos; peças impressas fáceis de trocar.</li>
 </ol>
@@ -255,6 +261,7 @@
 <div class="card"><h4><span class="tag prop">proposta</span>Eletrônica da lista de peças (14/12)</h4><p><b>Controladora Holybro Kakute H743-Wing:</b> já traz o regulador dos servos, o sensor de corrente e o cartão de logs, então saem da lista o regulador separado e o medidor de corrente. <b>ESC AM32</b> com DShot bidirecional. <b>Rádio ExpressLRS</b> (Pocket + RP2). Detalhes e porquês na <a href="#pecas">lista de peças</a>.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Compra das peças só no mestrado, com a bolsa (14/12)</h4><p>Até lá, o objetivo é deixar o <b>projeto inteiro pronto</b>, para mostrar aos avaliadores que só falta comprar as peças: CAD completo com massa, centro de gravidade e inércia; simulações em 1 e 3 eixos; o próprio firmware do ArduPilot voando o modelo do drone no simulador; lista de peças com preços; esquema de ligação; parâmetros prontos; roteiro de montagem e de testes.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
+<div class="card"><h4><span class="tag prop">proposta</span>Forma do drone: CAD v1 (15/12)</h4><p>Viga única com os 2 servos e os 4 rolamentos; tubo de carbono 10 × 8 mm como eixo e braço, com os fios do motor por dentro; eixo do motor cruzando o eixo do tubo; corpo em bandeja aberta; <b>bateria 30 mm abaixo do corpo</b>, com espaçadores trocáveis (0, 15, 30 mm); PETG; tudo imprime sem suporte. Peso ~551 g. <b>Porquê</b> de cada forma e números na seção <a href="#cad">CAD do drone</a>.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Voo só em ambiente fechado</h4><p>O drone passa de 250 g, e ao ar livre isso traz regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA). Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo, em sala fechada e com proteção.</p></div>
 </section>
 
@@ -356,7 +363,7 @@
 <h3>Como liga (proposta)</h3>
 <div class="table-wrap"><table>
 <tr><th>Saída da controladora</th><th>Vai para</th><th>Por quê</th></tr>
-<tr><td>Saídas 1 e 2 (grupo 1)</td><td>ESC → motores esquerdo e direito (funções 73 e 74)</td><td>DShot bidirecional; o grupo 1 (saídas 1–4) fica só com motores</td></tr>
+<tr><td>Saídas 1 e 3 (grupo 1)</td><td>ESC → motores esquerdo e direito (funções 73 e 74)</td><td>DShot bidirecional; o grupo 1 (saídas 1–4) fica só com motores. Saídas 1 e 3 porque são as marcadas para DShot bidirecional no arquivo da placa (a documentação diz 1–8 num lugar e "4 saídas" em outro: 1 e 3 funcionam nos dois casos)</td></tr>
 <tr><td>Saídas 5 e 6 (grupo 2)</td><td>servos esquerdo e direito (funções 75 e 76)</td><td>outro timer: dá para usar 333 Hz sem afetar os motores</td></tr>
 <tr><td>Trilho de servo (regulador próprio, 6 A)</td><td>alimentação dos 2 servos</td><td>6 V de fábrica; as fontes divergem sobre a outra posição do jumper (7,2 V ou 8 V). As duas servem ao DS215MG (6,0–8,4 V). <b>Medir com multímetro antes de ligar o servo.</b></td></tr>
 <tr><td>UART5: pinos R5 e T5 (SERIAL5)</td><td>receptor RP2 (CRSF)</td><td>comando do rádio, com telemetria de volta (SERIAL5_PROTOCOL = 23). Não usar a R6: nessa placa ela vem ligada a um timer</td></tr>
@@ -367,7 +374,7 @@
 <div class="table-wrap"><table>
 <tr><th>Ponto</th><th>Resultado</th></tr>
 <tr><td>Firmware</td><td><span class="tag ok">ok</span> Existe ArduCopter 4.7.3 estável para esta placa: ocupa 1,37 MB dos ~1,9 MB livres, então sobra ~0,5 MB para o código do MPC. Na versão em desenvolvimento, a lista de recursos mostra o modo bicóptero ativado. O controlador personalizado vem desligado nos firmwares prontos, então vamos compilar o nosso com <code>--enable-COPTER_CUSTOM_CONTROL</code>. Já era o plano.</td></tr>
-<tr><td>Motores e servos na controladora</td><td><span class="tag ok">ok</span> Saídas 1–8 aceitam DShot bidirecional (conferido no arquivo de definição da placa). O grupo 1 (saídas 1–4) fica com os motores e o grupo 2 (5–6), com os servos.</td></tr>
+<tr><td>Motores e servos na controladora</td><td><span class="tag ok">ok</span> Motores nas saídas 1 e 3 (grupo 1), que o arquivo de definição da placa marca para DShot bidirecional; servos nas saídas 5 e 6 (grupo 2), em outro timer. A documentação se contradiz (1–8 num trecho, "4 saídas" em outro); a escolha 1 e 3 funciona nos dois casos.</td></tr>
 <tr><td>Energia dos servos</td><td><span class="tag ok">ok</span> Regulador próprio de 6 A, separado do 5 V da eletrônica.</td></tr>
 <tr><td>Corrente nos motores</td><td><span class="tag ok">ok</span> Pelo modelo: no pairado, ~2,6 A por motor saem da bateria (~5,7 A no fio do motor). Com acelerador no máximo e bateria cheia, chega a ~27 A por motor. Todos os limites ficam acima disso: motor 33 A de pico (iFlight), ESC 50 A, bateria 130C ≈ 195 A, sensor da placa 90 A.</td></tr>
 <tr><td>Hélice no motor</td><td><span class="tag ok">ok</span> A T6143 tem furo de 5 mm e o eixo do XING2 2506 tem 5 mm (vem com porca M5).</td></tr>
@@ -404,6 +411,82 @@
 <li><b>Opcionais que ajudam a pesquisa:</b> um <b>encoder magnético no eixo de inclinação</b> (ex.: MT6701) para medir o ângulo real do servo durante o voo, já que o servo não informa onde está, e um balanceador de hélice (menos vibração).</li>
 </ol>
 <p class="meta">Ferramentas que você já deve ter: ferro de solda com potência para soldar XT60, multímetro, cabo USB-C para a controladora e o ESP32 com o encoder óptico para medir o servo.</p>
+</section>
+
+<!-- ============================== CAD ============================== -->
+<section id="cad">
+<h2>CAD do drone (v1)</h2>
+<p class="lead">O drone inteiro, peça por peça: as compradas com as medidas do fabricante e as impressas desenhadas para elas. Daqui saem o peso, o centro de gravidade (CG) e as inércias que as simulações usam, e os arquivos para imprimir.</p>
+<div class="box analogia"><span class="label">Desenho feito por código</span><p>O CAD é um programa em Python (CadQuery). Cada medida é um número no começo do arquivo. Quando o servo chegar e você medir as orelhas dele com o paquímetro, basta trocar o número e rodar de novo: peças, peso, CG, inércias e este modelo 3D se refazem sozinhos. É como uma receita: mudou a farinha, o bolo inteiro se ajusta.</p></div>
+
+<h3 id="cad-3d">Modelo 3D</h3>
+<div id="cad3d">
+  <div class="cad-palco"><div class="cad-status">Carregando o modelo 3D…</div></div>
+  <div class="cad-barra">
+    <label>Inclinação dos rotores <input class="cad-incl" type="range" min="-25" max="25" step="1" value="0"> <b class="cad-incl-v">0°</b></label>
+    <label><select class="cad-modo"><option value="arfagem">juntos (arfagem)</option><option value="guinada">opostos (guinada)</option></select></label>
+    <span class="cad-vistas"><button type="button" data-vista="3d">3D</button><button type="button" data-vista="frente">frente</button><button type="button" data-vista="lado">lado</button><button type="button" data-vista="cima">cima</button></span>
+    <label><input class="cad-helices" type="checkbox" checked> hélices</label>
+    <label><input class="cad-marcas" type="checkbox" checked> CG e eixo</label>
+    <label><input class="cad-raiox" type="checkbox"> ver por dentro</label>
+  </div>
+  <div class="cad-info"><p class="meta">Clique numa peça para ver o que ela é e por que está ali. Arraste para girar, role para aproximar.</p></div>
+</div>
+<p class="meta">Laranja: peças impressas. Vermelho: servos. Azul: controladora. Verde: ESC. Ponto rosa: centro de gravidade. Linha azul: eixo de inclinação. "Ver por dentro" deixa as peças impressas transparentes.</p>
+<div class="grid3" id="cad-stats"></div>
+
+<h3 id="cad-forma">Por que essa forma</h3>
+<div class="cards">
+<div class="card"><h4>Eixo de inclinação no alto, bateria embaixo</h4><p>As hélices ficam ~68 mm acima do centro de gravidade (a distância <b>H</b>). Quanto maior o H, mais força de arfagem cada grau de inclinação do rotor dá, e menor fica o contraesterço.</p></div>
+<div class="card"><h4>O servo gira, o rolamento segura</h4><p>Cada tubo passa por <b>dois rolamentos</b> a 15 mm um do outro. Eles seguram o empuxo e a vibração, e o servo só faz girar. É como uma porta: as dobradiças seguram o peso e a maçaneta só faz girar.</p></div>
+<div class="card"><h4>O eixo do motor cruza o eixo do tubo</h4><p>O empuxo sempre passa pelo eixo de inclinação, inclinado ou não. Por isso ele não "puxa" o servo para nenhum lado; o servo só vence a inércia, o atrito e o efeito giroscópio.</p></div>
+<div class="card"><h4>Fios do motor por dentro do tubo</h4><p>O tubo é oco (10 × 8 mm) e os três fios passam bem no centro do giro. Quando o rotor inclina, eles só torcem um pouco, em vez de dobrar para lá e para cá até quebrar.</p></div>
+<div class="card"><h4>Uma viga só para servos e rolamentos</h4><p>Os 2 servos e os 4 rolamentos ficam na mesma peça. Assim o eixo de cada servo nasce alinhado com os rolamentos. Peças separadas, parafusadas, sempre ficam um pouco tortas, e o eixo trava ou força o servo.</p></div>
+<div class="card"><h4>Bateria 30 mm abaixo do corpo</h4><p>Ela fica numa placa presa por <b>espaçadores</b>. Descer a bateria aumenta a inércia de arfagem e o H, e na simulação isso deixou o PID muito mais tolerante ao atraso do servo (<a href="#cad-sim-sec">números abaixo</a>). Trocando os espaçadores (0, 15 ou 30 mm), a altura da bateria vira um fator do experimento.</p></div>
+<div class="card"><h4>CG embaixo do eixo, pinos da gangorra no CG</h4><p>A bateria vai 2,2 mm para a frente para o CG ficar exatamente embaixo do eixo de inclinação; fora disso o drone pairaria inclinado. Nas laterais do corpo há furos para os pinos da gangorra na altura do CG.</p></div>
+<div class="card"><h4>Folga das hélices conferida</h4><p>A ponta da hélice fica a 10 mm do colar do tubo e a mais de 18 mm de qualquer peça fixa, com o rotor em qualquer ângulo de −70° a +70° (bem além dos ±25° de uso).</p></div>
+<div class="card"><h4>Feito para a sua impressora</h4><p>Todas as peças cabem na mesa da Ender-3 V3 SE e imprimem sem suporte: o corpo é uma bandeja aberta, os mancais têm nervuras por baixo e o trem de pouso é plano.</p></div>
+</div>
+
+<h3>O que o CAD mudou</h3>
+<div class="box drone"><span class="label">Três descobertas</span>
+<ol>
+<li><b>O drone pesa ~551 g, não ~480 g.</b> A estrutura impressa (~130 g), os rolamentos (20 g), a placa da bateria e as miudezas somaram mais que o chute. Com o mesmo modelo de propulsão: empuxo/peso de ~2,3 no fim da bateria (a meta é 2 ou mais: continua ok), pairado a ~48% do acelerador e ~11 min de voo (eram ~13).</li>
+<li><b>A inércia de arfagem real é menor que a hipótese.</b> Com a bateria colada no corpo, ela daria 0,89×10<sup>−3</sup> kg·m², contra 1,2×10<sup>−3</sup> da gangorra v1. Um corpo mais fácil de girar sente mais a rajada e sofre mais com o atraso do servo: com o servo da literatura, o melhor PID errou ~1,7× mais que na v1 e a rajada o desviou até ~25°. Descendo a bateria 30 mm, a inércia vai a 1,46×10<sup>−3</sup> kg·m², e com atraso de 40 ms ou com o servo da literatura o erro cai pela metade.</li>
+<li><b>O contraesterço é maior que o estimado, mas continua pequeno:</b> ~−0,10° para um comando de 5° (eram −0,07°), porque a parte que gira (motor + hélice no alto) pesa mais, em proporção ao corpo, do que a hipótese.</li>
+</ol>
+<p class="meta">E uma correção na lista de peças: o tubo precisa ter <b>10 mm</b> de diâmetro externo para entrar no furo de 10 mm do rolamento 6800ZZ. A lista dizia 12 × 10 mm; o certo é 10 × 8 mm.</p></div>
+
+<h3 id="cad-sim-sec">Simulação de 1 eixo com os números do CAD</h3>
+<p>Mesma gangorra virtual da seção de simulações (mesmo modelo, mesmo teste: degrau de 10° + rajada de 0,02 N·m, PID ajustado por busca e exigido estável também com ganhos ×1,6), agora com peso, H e inércias do CAD. O número é o erro acumulado do melhor PID (graus·s; menor é melhor); entre parênteses, o maior desvio na rajada.</p>
+<div class="table-wrap"><table id="cad-sim"></table></div>
+<div class="box analogia"><span class="label">O equilibrista e a vara</span><p>O equilibrista na corda bamba carrega uma vara comprida: ela não o deixa mais forte, mas faz o corpo dele girar mais devagar quando algo o empurra, e isso dá tempo de corrigir. A bateria mais baixa é a vara do drone: mesma rajada, giro mais lento, e o servo atrasado consegue chegar a tempo.</p></div>
+<p class="meta">Ressalvas: modelo de 1 eixo, controle parecido com o do ArduPilot (não idêntico), servo modelado e não medido. Com a bateria alta e atraso de 30 ms ou mais, só uma faixa estreita de ganhos ficou estável com margem (a grade da v1, mais grossa, às vezes não acha nenhuma); por isso a conclusão é de tendência, não um número para citar sozinho. Aqui foi usada uma grade maior e mais fina que a da v1 (script <code>cad/conferir_com_cad.js</code>).</p>
+
+<h3 id="cad-numeros">Massa, CG e inércias</h3>
+<div class="grid2">
+<div class="table-wrap"><table id="cad-grupos"></table></div>
+<div class="table-wrap"><table id="cad-config"></table></div>
+</div>
+<div class="table-wrap"><table id="cad-inercias"></table></div>
+<p class="meta">Eixos: X para a frente, Y para a esquerda, Z para cima; origem no eixo de inclinação, entre os servos. Peças compradas: massa do fabricante ou de loja, espalhada pelo volume da peça. Peças impressas: volume do CAD × PETG (1,27 g/cm³) com 4 filetes de parede e 30% de preenchimento (estimativa; o fatiador dá o número certo). Fios, XT60, parafusos e capacitor: estimativas.</p>
+
+<h3>Checagens</h3>
+<div class="table-wrap"><table id="cad-verif"></table></div>
+
+<h3 id="cad-impressao">Peças para imprimir</h3>
+<p><b>Material: PETG.</b> PLA amolece perto de 60 °C, e motor e ESC esquentam. Perfil sugerido: camada de 0,2 mm, 4 filetes de parede, 30% de preenchimento giroide. Clique no nome para baixar o STL.</p>
+<div class="table-wrap"><table id="cad-imp"></table></div>
+<p class="meta">Arquivos do conjunto: <a href="cad/bicoptero.step" download>bicoptero.step</a> (abre no FreeCAD, Fusion, Onshape), <a href="cad/bicoptero.glb" download>bicoptero.glb</a> (modelo 3D desta página), <a href="cad/massas.json">massas.json</a> (todos os números) e o programa <a href="cad/bicoptero_cad.py">bicoptero_cad.py</a>.</p>
+<div class="box hip"><span class="label">Medidas a conferir quando as peças chegarem</span>
+<ul>
+<li><b>Servo:</b> distância das orelhas e dos furos, posição do eixo de saída e altura do estriado (a ficha da KST não publica; estão estimadas).</li>
+<li><b>Braço metálico 25T:</b> furação, para casar com os 4 furos do cubo.</li>
+<li><b>Rolamento no furo impresso:</b> imprimir primeiro um anel de teste e ajustar a folga (hoje 19,05 mm).</li>
+<li><b>Tubo de carbono:</b> diâmetro real (tubos variam alguns décimos).</li>
+<li><b>Bateria:</b> medidas reais (36 × 33 × 76 mm pela loja).</li>
+</ul>
+<p class="meta">Nada disso muda a forma do drone; muda só o encaixe das peças impressas, e o programa refaz tudo em segundos.</p></div>
 </section>
 
 <!-- ============================== CONSTRUÇÃO ============================== -->
@@ -512,6 +595,8 @@
 <div class="ev"><b>14/12</b> — Lista de peças v1: ~R$ 4,5 mil, controladora Kakute H743-Wing proposta.</div>
 <div class="ev"><b>14/12</b> — Lista v2 com preços reais do Mercado Livre e do AliExpress: ~R$ 5,5 mil (a v1 subestimava, principalmente a bateria). Nada comprado ainda.</div>
 <div class="ev"><b>14/12</b> — Baterias: 2 em vez de 3 (−R$ 300). Total ~R$ 5,2 mil.</div>
+<div class="ev"><b>15/12</b> — CAD v1: drone completo em CadQuery, ~551 g (o dimensionamento estimava ~480 g), H ~68 mm. A inércia de arfagem real saiu menor que a hipótese, o que deixa o PID mais sensível ao atraso do servo; com a bateria 30 mm abaixo do corpo, o erro do PID cai pela metade nos casos de 40 ms e do servo da literatura. Corrigido na lista: tubo 10 × 8 mm (o de 12 × 10 mm não entra no rolamento).</div>
+<div class="ev"><b>14/12</b> — Revisão de compatibilidade das peças: nada impede o voo. Motores nas saídas 1 e 3; receptor na UART5.</div>
 <div class="ev"><b>14/12</b> — Decisão: compra só no mestrado, com a bolsa. Até a seleção, deixar o projeto inteiro pronto (CAD, simulações, firmware no simulador, lista, ligação, roteiros).</div>
 </div>
 </section>
@@ -525,5 +610,7 @@
 <script src="assets/sim.js"></script>
 <script src="assets/pecas.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/cad-dados.js"></script>
+<script type="module" src="assets/cad3d.js"></script>
 </body>
 </html>

@@ -1,0 +1,261 @@
+{
+ "cad": {
+  "M": 0.5512999999999999,
+  "H": 0.0675,
+  "Ib": 0.0013886729714907,
+  "Im": 0.000033054315265896626
+ },
+ "v1 (hipóteses)": {
+  "Ib_kgm2": 0.0012,
+  "H_m": 0.05,
+  "M_kg": 0.5,
+  "recuo_graus": -0.06764378740190403,
+  "volta_ms": 30.599999999999998,
+  "zero_rad_s": 78.30229881682912,
+  "Im_sobre_Ib": 0.03333333333333334,
+  "melhor_IAE": {
+   "5 ms": 6.9,
+   "10 ms": 8.75,
+   "20 ms": 11.32,
+   "30 ms": 14.78,
+   "40 ms": 32.28,
+   "literatura 30 ms + τ 33 ms": 21.71
+  },
+  "melhor_IAE_grade_ampliada": {
+   "5 ms": {
+    "J": 5.66,
+    "desvio_rajada_graus": 4.1,
+    "Kang": 18,
+    "Kp": 0.1778,
+    "Kd": 0.002
+   },
+   "10 ms": {
+    "J": 7.25,
+    "desvio_rajada_graus": 5.4,
+    "Kang": 18,
+    "Kp": 0.1413,
+    "Kd": 0.002
+   },
+   "20 ms": {
+    "J": 10.79,
+    "desvio_rajada_graus": 8.5,
+    "Kang": 18,
+    "Kp": 0.1,
+    "Kd": 0.002
+   },
+   "30 ms": {
+    "J": 14.78,
+    "desvio_rajada_graus": 11.8,
+    "Kang": 12,
+    "Kp": 0.1,
+    "Kd": 0.002
+   },
+   "40 ms": {
+    "J": 28.73,
+    "desvio_rajada_graus": 20.2,
+    "Kang": 6,
+    "Kp": 0.0891,
+    "Kd": 0.002
+   },
+   "literatura 30 ms + τ 33 ms": {
+    "J": 19.44,
+    "desvio_rajada_graus": 13.4,
+    "Kang": 12,
+    "Kp": 0.0708,
+    "Kd": 0.005
+   }
+  }
+ },
+ "CAD, bateria 0 mm abaixo": {
+  "Ib_kgm2": 0.000821216422297289,
+  "H_m": 0.0573,
+  "M_kg": 0.5451,
+  "recuo_graus": -0.17299755504546735,
+  "volta_ms": 34.10000000000001,
+  "zero_rad_s": 68.08020038357414,
+  "Im_sobre_Ib": 0.08050086278944533,
+  "melhor_IAE": {
+   "5 ms": 13.18,
+   "10 ms": 13.93,
+   "20 ms": 16.77,
+   "30 ms": 33.55,
+   "40 ms": 33.97,
+   "literatura 30 ms + τ 33 ms": null
+  },
+  "melhor_IAE_grade_ampliada": {
+   "5 ms": {
+    "J": 8.43,
+    "desvio_rajada_graus": 6.5,
+    "Kang": 18,
+    "Kp": 0.0891,
+    "Kd": 0.001
+   },
+   "10 ms": {
+    "J": 9.72,
+    "desvio_rajada_graus": 7.9,
+    "Kang": 18,
+    "Kp": 0.0794,
+    "Kd": 0.001
+   },
+   "20 ms": {
+    "J": 14.47,
+    "desvio_rajada_graus": 12.3,
+    "Kang": 18,
+    "Kp": 0.0562,
+    "Kd": 0.001
+   },
+   "30 ms": {
+    "J": 18.66,
+    "desvio_rajada_graus": 14.7,
+    "Kang": 18,
+    "Kp": 0.0398,
+    "Kd": 0.002
+   },
+   "40 ms": {
+    "J": 30.99,
+    "desvio_rajada_graus": 23.9,
+    "Kang": 15,
+    "Kp": 0.0282,
+    "Kd": 0.002
+   },
+   "literatura 30 ms + τ 33 ms": {
+    "J": 32.76,
+    "desvio_rajada_graus": 25,
+    "Kang": 18,
+    "Kp": 0.0224,
+    "Kd": 0.002
+   }
+  }
+ },
+ "CAD, bateria 15 mm abaixo": {
+  "Ib_kgm2": 0.0010772382724718434,
+  "H_m": 0.0624,
+  "M_kg": 0.5482,
+  "recuo_graus": -0.13006321582305536,
+  "volta_ms": 32.900000000000006,
+  "zero_rad_s": 71.24710689499672,
+  "Im_sobre_Ib": 0.0613686240279039,
+  "melhor_IAE": {
+   "5 ms": 9.86,
+   "10 ms": 9.89,
+   "20 ms": 12.62,
+   "30 ms": 16.14,
+   "40 ms": 26.13,
+   "literatura 30 ms + τ 33 ms": 26.25
+  },
+  "melhor_IAE_grade_ampliada": {
+   "5 ms": {
+    "J": 6.51,
+    "desvio_rajada_graus": 4.9,
+    "Kang": 18,
+    "Kp": 0.1122,
+    "Kd": 0.001
+   },
+   "10 ms": {
+    "J": 7.88,
+    "desvio_rajada_graus": 5.6,
+    "Kang": 18,
+    "Kp": 0.0891,
+    "Kd": 0.002
+   },
+   "20 ms": {
+    "J": 10.19,
+    "desvio_rajada_graus": 7.9,
+    "Kang": 18,
+    "Kp": 0.0708,
+    "Kd": 0.002
+   },
+   "30 ms": {
+    "J": 13.23,
+    "desvio_rajada_graus": 10.7,
+    "Kang": 18,
+    "Kp": 0.0562,
+    "Kd": 0.002
+   },
+   "40 ms": {
+    "J": 17.55,
+    "desvio_rajada_graus": 14.4,
+    "Kang": 15,
+    "Kp": 0.0501,
+    "Kd": 0.002
+   },
+   "literatura 30 ms + τ 33 ms": {
+    "J": 18.78,
+    "desvio_rajada_graus": 14.6,
+    "Kang": 9,
+    "Kp": 0.0708,
+    "Kd": 0.002
+   }
+  }
+ },
+ "CAD, bateria 30 mm abaixo": {
+  "Ib_kgm2": 0.0013886729714907,
+  "H_m": 0.0675,
+  "M_kg": 0.5512999999999999,
+  "recuo_graus": -0.09915587398298972,
+  "volta_ms": 31.900000000000006,
+  "zero_rad_s": 74.31069207361705,
+  "Im_sobre_Ib": 0.047605614776838036,
+  "melhor_IAE": {
+   "5 ms": 7.47,
+   "10 ms": 7.52,
+   "20 ms": 9.67,
+   "30 ms": 12.52,
+   "40 ms": 15.94,
+   "literatura 30 ms + τ 33 ms": 16.1
+  },
+  "melhor_IAE_grade_ampliada": {
+   "5 ms": {
+    "J": 5.39,
+    "desvio_rajada_graus": 3.6,
+    "Kang": 18,
+    "Kp": 0.1259,
+    "Kd": 0.002
+   },
+   "10 ms": {
+    "J": 6.17,
+    "desvio_rajada_graus": 4.3,
+    "Kang": 18,
+    "Kp": 0.1122,
+    "Kd": 0.002
+   },
+   "20 ms": {
+    "J": 9.01,
+    "desvio_rajada_graus": 6.7,
+    "Kang": 18,
+    "Kp": 0.0794,
+    "Kd": 0.002
+   },
+   "30 ms": {
+    "J": 11.9,
+    "desvio_rajada_graus": 9.1,
+    "Kang": 18,
+    "Kp": 0.0631,
+    "Kd": 0.002
+   },
+   "40 ms": {
+    "J": 15.94,
+    "desvio_rajada_graus": 12.1,
+    "Kang": 9,
+    "Kp": 0.0794,
+    "Kd": 0.002
+   },
+   "literatura 30 ms + τ 33 ms": {
+    "J": 16.1,
+    "desvio_rajada_graus": 12.4,
+    "Kang": 9,
+    "Kp": 0.0794,
+    "Kd": 0.002
+   }
+  }
+ },
+ "propulsao_cad": {
+  "massa_g": 551.3,
+  "pairado_pct": 48.35288699253707,
+  "potencia_W": 98.21794805089684,
+  "tempo_min": 10.849340890809522,
+  "empuxo_peso_fim_bateria": 2.325965441728295,
+  "corrente_pairado_bateria_A": 6.636347841276813,
+  "corrente_pairado_motor_A": 6.378775086121688
+ }
+}

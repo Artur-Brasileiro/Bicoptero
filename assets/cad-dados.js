@@ -1,0 +1,81 @@
+/* Tabelas da seção CAD, lidas de cad/massas.json e cad/conferir_com_cad.json (gerados pelos scripts da pasta cad/). */
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  if (!$("cad-stats")) return;
+  const f = (v, d = 1) => Number(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const e = (v, d = 2) => { const s = Number(v).toExponential(d).split("e"); return f(s[0], d) + "×10<sup>" + Number(s[1]) + "</sup>"; };
+  const GR = { impressa: "Peças impressas (PETG)", bateria: "Bateria", propulsao: "Motores, hélices e porcas", eletronica: "Controladora, ESC, receptor, capacitor",
+               mecanismo: "Rolamentos, tubos de carbono, braços metálicos", servo: "Servos", miudezas: "Miudezas (fios, XT60, parafusos)" };
+  Promise.all([fetch("cad/massas.json").then(r => r.json()), fetch("cad/conferir_com_cad.json").then(r => r.json())]).then(([m, c]) => {
+    const p = c.propulsao_cad;
+    $("cad-stats").innerHTML = [
+      [f(m.massa_total_g, 0) + " g", "peso total (" + f(m.massa_estimada_g, 0) + " g disso são estimativas)"],
+      [f(m.H_mm, 0) + " mm", "H: do centro de gravidade até as hélices"],
+      [f(m.envergadura_mm / 10, 1) + " cm", "envergadura, de ponta a ponta das hélices"],
+      [f(m.altura_mm / 10, 1) + " cm", "altura, do pé ao topo do eixo do motor"],
+      [f(p.empuxo_peso_fim_bateria, 1), "empuxo / peso no fim da bateria (meta: 2 ou mais)"],
+      ["~" + f(p.tempo_min, 0) + " min", "de pairado (estimativa; eram ~13 min com 480 g)"],
+    ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+    const tot = m.massa_total_g;
+    $("cad-grupos").innerHTML = "<tr><th>Grupo</th><th>Massa</th><th>%</th></tr>" +
+      Object.entries(m.massa_por_grupo_g).sort((a, b) => b[1] - a[1])
+        .map(([k, v]) => `<tr><td>${GR[k] || k}</td><td>${f(v, 1)} g</td><td>${f(100 * v / tot, 0)}%</td></tr>`).join("") +
+      `<tr><th>Total</th><th>${f(tot, 1)} g</th><th>100%</th></tr>`;
+
+    const I = m.I_cg_kgm2, r = m.parte_que_gira;
+    $("cad-inercias").innerHTML = "<tr><th>Grandeza</th><th>Valor</th><th>Para que serve</th></tr>" + [
+      ["Centro de gravidade (X, Y, Z)", m.cg_mm.map(v => f(v, 1)).join(" · ") + " mm", "X e Y ≈ 0: o CG está embaixo do eixo, no meio. Z: abaixo do eixo de inclinação."],
+      ["Inércia de rolagem I<sub>xx</sub>", e(I.Ixx_rolagem) + " kg·m²", "quanto o drone resiste a girar de lado (motores longe do centro: a maior)"],
+      ["Inércia de arfagem I<sub>yy</sub>", e(I.Iyy_arfagem) + " kg·m²", "a que importa na gangorra e no contraesterço"],
+      ["Inércia de guinada I<sub>zz</sub>", e(I.Izz_guinada) + " kg·m²", "girar em torno do eixo vertical"],
+      ["Parte que gira (um lado)", f(r.massa_g, 1) + " g", "tubo, cubo, colar, suporte, motor, hélice e porca"],
+      ["Inércia da parte que gira, no eixo do servo", e(r.Im_eixo_kgm2) + " kg·m²", "o que o servo precisa girar; " + f(100 * r.Im_motor_helice_sozinhos_kgm2 / r.Im_eixo_kgm2, 0) + "% disso é motor + hélice"],
+      ["Bateria deslocada para a frente", f(m.bateria_dx_mm, 1) + " mm", "põe o CG exatamente embaixo do eixo (X = 0)"],
+      ["Altura dos pinos da gangorra", f(m.pino_gangorra_z_mm, 1) + " mm", "abaixo do eixo de inclinação, no CG"],
+    ].map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td class="meta">${l[2]}</td></tr>`).join("");
+
+    $("cad-config").innerHTML = "<tr><th>Bateria abaixo do corpo</th><th>Peso</th><th>H</th><th>I<sub>yy</sub> (arfagem)</th><th>Contraesterço (comando de 5°)</th></tr>" +
+      m.configuracoes_bateria.map(k => {
+        const s = c["CAD, bateria " + k.bateria_desce_mm + " mm abaixo"];
+        return `<tr${k.bateria_desce_mm === m.bateria_desce_mm ? ' class="destaque"' : ""}><td>${f(k.bateria_desce_mm, 0)} mm${k.bateria_desce_mm === m.bateria_desce_mm ? " (padrão)" : ""}</td><td>${f(k.massa_g, 0)} g</td><td>${f(k.H_mm, 0)} mm</td><td>${e(k.Iyy)} kg·m²</td><td>${f(s.recuo_graus, 2)}°</td></tr>`;
+      }).join("") +
+      `<tr><td class="meta">hipótese da gangorra v1</td><td class="meta">500 g</td><td class="meta">50 mm</td><td class="meta">${e(1.24e-3)} kg·m²</td><td class="meta">${f(c["v1 (hipóteses)"].recuo_graus, 2)}°</td></tr>`;
+
+    const casos = ["v1 (hipóteses)", ...m.configuracoes_bateria.map(k => "CAD, bateria " + k.bateria_desce_mm + " mm abaixo")];
+    const nomes = { "v1 (hipóteses)": "hipótese v1" };
+    const servos = Object.keys(c["v1 (hipóteses)"].melhor_IAE_grade_ampliada);
+    $("cad-sim").innerHTML = "<tr><th>Atraso do servo</th>" + casos.map(k => `<th>${nomes[k] || k.replace("CAD, bateria ", "bateria −").replace(" abaixo", "")}</th>`).join("") + "</tr>" +
+      servos.map(s => "<tr><td>" + s.replace("literatura 30 ms + τ 33 ms", "servo da literatura (30 ms + τ 33 ms)") + "</td>" + casos.map(k => {
+        const v = c[k].melhor_IAE_grade_ampliada[s];
+        return v ? `<td>${f(v.J, 1)} <span class="meta">(${f(v.desvio_rajada_graus, 0)}°)</span></td>` : `<td><b>sem PID estável</b></td>`;
+      }).join("") + "</tr>").join("");
+
+    const vf = m.verificacoes;
+    $("cad-verif").innerHTML = "<tr><th>Checagem</th><th>Resultado</th></tr>" + [
+      ["Menor distância entre motor/hélice/suporte e qualquer peça fixa, com o rotor de −70° a +70°",
+        f(Math.min(...vf.folga_mm), 1) + " mm (a −70° e +70°); " + f(vf.folga_mm[vf.angulos.indexOf(0)], 1) + " mm parado"],
+      ["Cubo do servo × viga (o cubo gira dentro dela)", f(vf.cubo_viga_mm, 1) + " mm"],
+      ["Braço metálico do servo × viga", f(vf.braco_viga_mm, 1) + " mm"],
+      ["Todas as peças impressas cabem na mesa da Ender-3 V3 SE (220 × 220 × 220 mm)", m.impressas.every(i => i.cabe_na_mesa) ? "sim" : "não"],
+    ].map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("");
+
+    const NOTA = {
+      viga_do_eixo: "Fundo na mesa. Os furos dos rolamentos ficam deitados: imprima antes o anel de teste e ajuste a folga (parâmetro <code>folga_furo_rol</code>).",
+      corpo_inferior: "Fundo na mesa, aberto em cima: sem suporte.",
+      placa_da_bateria: "Deitada. Passe as fitas da bateria pelas fendas.",
+      espacador_da_bateria: "Em pé. 4 de 30 mm (padrão); para os testes de altura, imprima também 4 de 15 mm.",
+      tampa_da_controladora: "Deitada, colunas para cima.",
+      trem_de_pouso: "Deitado (camadas ao longo das pernas: mais resistente).",
+      cubo_do_servo: "Flange na mesa.",
+      colar: "Deitado.",
+      suporte_do_motor: "Prato do motor na mesa. PETG obrigatório (o motor esquenta).",
+    };
+    $("cad-imp").innerHTML = "<tr><th>Peça</th><th>Qtd.</th><th>Massa (todas)</th><th>Tamanho (mm)</th><th>Como imprimir</th></tr>" +
+      m.impressas.map(i => {
+        const id = i.arquivo.replace("stl/", "").replace(".stl", "");
+        return `<tr><td><a href="cad/${i.arquivo}" download>${id.replace(/_/g, " ")}</a></td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
+      }).join("");
+  }).catch(err => { $("cad-stats").innerHTML = '<p class="meta">Não consegui ler os números do CAD (' + err.message + "). Abra a página por um servidor (GitHub Pages), não direto do arquivo.</p>"; });
+})();

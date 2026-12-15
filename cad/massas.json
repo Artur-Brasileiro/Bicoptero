@@ -1,0 +1,793 @@
+{
+ "versao": "CAD v1 (14/12/2026)",
+ "massa_total_g": 551.3,
+ "massa_estimada_g": 183.8,
+ "cg_mm": [
+  0.0,
+  -0.1,
+  -35.1
+ ],
+ "I_cg_kgm2": {
+  "Ixx_rolagem": 0.004686051847822634,
+  "Iyy_arfagem": 0.0014547816020224933,
+  "Izz_guinada": 0.003422753967236036,
+  "Ixy": -3.65984006574211e-10,
+  "Ixz": 2.50618410817058e-05,
+  "Iyz": -5.509842664895228e-07
+ },
+ "z_helice_mm": 32.4,
+ "H_mm": 67.5,
+ "y_motor_mm": 162,
+ "envergadura_mm": 478.9,
+ "comprimento_mm": 135.3,
+ "altura_mm": 170.6,
+ "parte_que_gira": {
+  "massa_g": 65.6,
+  "cg_mm": [
+   0.0,
+   144.4,
+   15.3
+  ],
+  "Im_eixo_kgm2": 3.3054315265896626e-05,
+  "Im_motor_helice_sozinhos_kgm2": 3.210343725417804e-05
+ },
+ "bateria_dx_mm": 2.2,
+ "pino_gangorra_z_mm": -35.1,
+ "bateria_desce_mm": 30.0,
+ "configuracoes_bateria": [
+  {
+   "bateria_desce_mm": 0.0,
+   "massa_g": 545.1,
+   "cg_mm": [
+    0.0,
+    -0.1,
+    -24.9
+   ],
+   "H_mm": 57.3,
+   "Ixx": 0.004110159255610852,
+   "Iyy": 0.0008873250528290823,
+   "Izz": 0.0034139447995840937
+  },
+  {
+   "bateria_desce_mm": 15.0,
+   "massa_g": 548.2,
+   "cg_mm": [
+    0.0,
+    -0.1,
+    -30.0
+   ],
+   "H_mm": 62.4,
+   "Ixx": 0.0043703991274049924,
+   "Iyy": 0.0011433469030036367,
+   "Izz": 0.0034183493835230707
+  },
+  {
+   "bateria_desce_mm": 30.0,
+   "massa_g": 551.3,
+   "cg_mm": [
+    0.0,
+    -0.1,
+    -35.1
+   ],
+   "H_mm": 67.5,
+   "Ixx": 0.004686051847822634,
+   "Iyy": 0.0014547816020224933,
+   "Izz": 0.003422753967236036
+  }
+ ],
+ "verificacoes": {
+  "angulos": [
+   -70,
+   -45,
+   -25,
+   0,
+   25,
+   45,
+   70
+  ],
+  "folga_mm": [
+   18.9,
+   20.6,
+   21.5,
+   21.5,
+   21.5,
+   20.6,
+   18.9
+  ],
+  "cubo_viga_mm": 1.82,
+  "braco_viga_mm": 4.0,
+  "helice_corpo_y_mm": 21.5
+ },
+ "massa_por_grupo_g": {
+  "impressa": 129.7,
+  "servo": 40.0,
+  "bateria": 174.0,
+  "eletronica": 49.1,
+  "miudezas": 26.0,
+  "mecanismo": 41.1,
+  "propulsao": 91.4
+ },
+ "pecas": [
+  {
+   "id": "viga_do_eixo",
+   "nome": "viga do eixo",
+   "grupo": "impressa",
+   "massa_g": 47.91,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -0.0,
+    -7.5
+   ]
+  },
+  {
+   "id": "corpo_inferior",
+   "nome": "corpo inferior",
+   "grupo": "impressa",
+   "massa_g": 29.43,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.2,
+    -0.0,
+    -37.4
+   ]
+  },
+  {
+   "id": "placa_da_bateria",
+   "nome": "placa da bateria",
+   "grupo": "impressa",
+   "massa_g": 5.87,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    0.0,
+    -79.0
+   ]
+  },
+  {
+   "id": "espacador_da_bateria_1",
+   "nome": "espaçador da bateria 1",
+   "grupo": "impressa",
+   "massa_g": 1.57,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    5.0,
+    37.0,
+    -63.0
+   ]
+  },
+  {
+   "id": "espacador_da_bateria_2",
+   "nome": "espaçador da bateria 2",
+   "grupo": "impressa",
+   "massa_g": 1.57,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    5.0,
+    -37.0,
+    -63.0
+   ]
+  },
+  {
+   "id": "espacador_da_bateria_3",
+   "nome": "espaçador da bateria 3",
+   "grupo": "impressa",
+   "massa_g": 1.57,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -5.0,
+    37.0,
+    -63.0
+   ]
+  },
+  {
+   "id": "espacador_da_bateria_4",
+   "nome": "espaçador da bateria 4",
+   "grupo": "impressa",
+   "massa_g": 1.57,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -5.0,
+    -37.0,
+    -63.0
+   ]
+  },
+  {
+   "id": "tampa_da_controladora",
+   "nome": "tampa da controladora",
+   "grupo": "impressa",
+   "massa_g": 7.48,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -0.0,
+    13.5
+   ]
+  },
+  {
+   "id": "trem_de_pouso_esq",
+   "nome": "trem de pouso esq.",
+   "grupo": "impressa",
+   "massa_g": 7.03,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    45.6,
+    -93.4
+   ]
+  },
+  {
+   "id": "trem_de_pouso_dir",
+   "nome": "trem de pouso dir.",
+   "grupo": "impressa",
+   "massa_g": 7.03,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -45.6,
+    -93.4
+   ]
+  },
+  {
+   "id": "servo_esq",
+   "nome": "servo esq.",
+   "grupo": "servo",
+   "massa_g": 20.0,
+   "fonte": "ficha KST",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    15.1,
+    -5.4
+   ]
+  },
+  {
+   "id": "servo_dir",
+   "nome": "servo dir.",
+   "grupo": "servo",
+   "massa_g": 20.0,
+   "fonte": "ficha KST",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -15.1,
+    -5.4
+   ]
+  },
+  {
+   "id": "bateria",
+   "nome": "bateria",
+   "grupo": "bateria",
+   "massa_g": 174.0,
+   "fonte": "lojas (KiwiQuads, RaceDayQuads)",
+   "estimativa": false,
+   "cg_mm": [
+    2.2,
+    0.0,
+    -97.5
+   ]
+  },
+  {
+   "id": "esc",
+   "nome": "ESC",
+   "grupo": "eletronica",
+   "massa_g": 15.6,
+   "fonte": "Holybro",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    -0.0,
+    -39.0
+   ]
+  },
+  {
+   "id": "controladora",
+   "nome": "controladora",
+   "grupo": "eletronica",
+   "massa_g": 28.0,
+   "fonte": "Holybro (com placa USB)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    0.0,
+    25.3
+   ]
+  },
+  {
+   "id": "receptor",
+   "nome": "receptor",
+   "grupo": "eletronica",
+   "massa_g": 0.55,
+   "fonte": "RaceDayQuads",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    30.5,
+    16.0
+   ]
+  },
+  {
+   "id": "capacitor",
+   "nome": "capacitor",
+   "grupo": "eletronica",
+   "massa_g": 5.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -12.0,
+    -30.0
+   ]
+  },
+  {
+   "id": "xt60_e_fios_de_potencia",
+   "nome": "XT60 e fios de potência",
+   "grupo": "miudezas",
+   "massa_g": 12.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    -32.0,
+    0.0,
+    -32.0
+   ]
+  },
+  {
+   "id": "rolamento_int_esq",
+   "nome": "rolamento int. esq.",
+   "grupo": "mecanismo",
+   "massa_g": 5.0,
+   "fonte": "NSK (0,005 kg)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    52.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "rolamento_ext_esq",
+   "nome": "rolamento ext. esq.",
+   "grupo": "mecanismo",
+   "massa_g": 5.0,
+   "fonte": "NSK (0,005 kg)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    67.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "rolamento_int_dir",
+   "nome": "rolamento int. dir.",
+   "grupo": "mecanismo",
+   "massa_g": 5.0,
+   "fonte": "NSK (0,005 kg)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -52.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "rolamento_ext_dir",
+   "nome": "rolamento ext. dir.",
+   "grupo": "mecanismo",
+   "massa_g": 5.0,
+   "fonte": "NSK (0,005 kg)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -67.5,
+    -0.0
+   ]
+  },
+  {
+   "id": "braco_do_servo_esq",
+   "nome": "braço do servo esq.",
+   "grupo": "mecanismo",
+   "massa_g": 2.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    32.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "cubo_esq",
+   "nome": "cubo esq.",
+   "grupo": "impressa",
+   "massa_g": 3.12,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    40.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tubo_esq",
+   "nome": "tubo esq.",
+   "grupo": "mecanismo",
+   "massa_g": 8.56,
+   "fonte": "anúncio (21 g por 50 cm) + fios do motor (estimativa)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    107.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "colar_esq",
+   "nome": "colar esq.",
+   "grupo": "impressa",
+   "massa_g": 0.54,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    72.2,
+    -0.1
+   ]
+  },
+  {
+   "id": "suporte_do_motor_esq",
+   "nome": "suporte do motor esq.",
+   "grupo": "impressa",
+   "massa_g": 5.67,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    162.1,
+    -0.1
+   ]
+  },
+  {
+   "id": "motor_esq",
+   "nome": "motor esq.",
+   "grupo": "propulsao",
+   "massa_g": 38.2,
+   "fonte": "iFlight",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    162.0,
+    19.8
+   ]
+  },
+  {
+   "id": "helice_esq",
+   "nome": "hélice esq.",
+   "grupo": "propulsao",
+   "massa_g": 6.5,
+   "fonte": "GetFPV",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    162.0,
+    32.3
+   ]
+  },
+  {
+   "id": "porca_esq",
+   "nome": "porca esq.",
+   "grupo": "propulsao",
+   "massa_g": 1.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    162.0,
+    38.2
+   ]
+  },
+  {
+   "id": "braco_do_servo_dir",
+   "nome": "braço do servo dir.",
+   "grupo": "mecanismo",
+   "massa_g": 2.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -32.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "cubo_dir",
+   "nome": "cubo dir.",
+   "grupo": "impressa",
+   "massa_g": 3.12,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -40.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tubo_dir",
+   "nome": "tubo dir.",
+   "grupo": "mecanismo",
+   "massa_g": 8.56,
+   "fonte": "anúncio (21 g por 50 cm) + fios do motor (estimativa)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -107.3,
+    -0.0
+   ]
+  },
+  {
+   "id": "colar_dir",
+   "nome": "colar dir.",
+   "grupo": "impressa",
+   "massa_g": 0.54,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -72.2,
+    -0.1
+   ]
+  },
+  {
+   "id": "suporte_do_motor_dir",
+   "nome": "suporte do motor dir.",
+   "grupo": "impressa",
+   "massa_g": 5.67,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -162.1,
+    -0.1
+   ]
+  },
+  {
+   "id": "motor_dir",
+   "nome": "motor dir.",
+   "grupo": "propulsao",
+   "massa_g": 38.2,
+   "fonte": "iFlight",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -162.0,
+    19.8
+   ]
+  },
+  {
+   "id": "helice_dir",
+   "nome": "hélice dir.",
+   "grupo": "propulsao",
+   "massa_g": 6.5,
+   "fonte": "GetFPV",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -162.0,
+    32.3
+   ]
+  },
+  {
+   "id": "porca_dir",
+   "nome": "porca dir.",
+   "grupo": "propulsao",
+   "massa_g": 1.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -162.0,
+    38.2
+   ]
+  },
+  {
+   "id": "parafusos_e_porcas",
+   "nome": "parafusos e porcas",
+   "grupo": "miudezas",
+   "massa_g": 10.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    0,
+    -18
+   ]
+  },
+  {
+   "id": "cabos_de_sinal",
+   "nome": "cabos de sinal",
+   "grupo": "miudezas",
+   "massa_g": 4.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    0,
+    -10
+   ]
+  }
+ ],
+ "impressas": [
+  {
+   "arquivo": "stl/viga_do_eixo.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    32.0,
+    140.0,
+    34.5
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 47.9
+  },
+  {
+   "arquivo": "stl/corpo_inferior.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    44.0,
+    90.0,
+    26.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 29.4
+  },
+  {
+   "arquivo": "stl/placa_da_bateria.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    44.0,
+    84.0,
+    2.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 5.9
+  },
+  {
+   "arquivo": "stl/espacador_da_bateria.stl",
+   "quantidade": 4,
+   "caixa_mm": [
+    8.0,
+    8.0,
+    30.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 6.3
+  },
+  {
+   "arquivo": "stl/tampa_da_controladora.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    32.0,
+    76.0,
+    6.5
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 7.5
+  },
+  {
+   "arquivo": "stl/trem_de_pouso.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    132.0,
+    87.0,
+    15.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 14.1
+  },
+  {
+   "arquivo": "stl/cubo_do_servo.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    22.0,
+    22.0,
+    16.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 6.2
+  },
+  {
+   "arquivo": "stl/colar.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    16.0,
+    16.0,
+    4.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 1.1
+  },
+  {
+   "arquivo": "stl/suporte_do_motor.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    30.0,
+    29.7,
+    21.0
+   ],
+   "cabe_na_mesa": true,
+   "massa_g": 11.3
+  }
+ ],
+ "parametros": {
+  "servo_L": 23.0,
+  "servo_W": 12.0,
+  "servo_H": 27.5,
+  "servo_m": 20.0,
+  "servo_costas_y": 1.0,
+  "servo_eixo_do_topo": 6.0,
+  "servo_estria_h": 4.0,
+  "orelha_vao": 32.5,
+  "orelha_furos": 28.0,
+  "orelha_y": 19.5,
+  "orelha_t": 2.0,
+  "braco_servo_m": 2.0,
+  "rol_d": 10.0,
+  "rol_D": 19.0,
+  "rol_B": 5.0,
+  "rol_m": 5.0,
+  "folga_furo_rol": 0.05,
+  "tubo_D": 10.0,
+  "tubo_d": 8.0,
+  "rho_carbono": 0.0014854461355243566,
+  "motor_D": 31.7,
+  "motor_h": 19.6,
+  "motor_m": 38.2,
+  "motor_eixo_h": 15.0,
+  "helice_D": 154.93999999999997,
+  "helice_m": 6.5,
+  "folga_helice_corpo": 10.0,
+  "fc_m": 28.0,
+  "esc_m": 15.6,
+  "rx_m": 0.55,
+  "bat_m": 174.0,
+  "capacitor_m": 5.0,
+  "fios_potencia_m": 12.0,
+  "fios_motor_m": 3.0,
+  "fios_sinal_m": 4.0,
+  "parafusos_m": 10.0,
+  "rho_petg": 0.00127,
+  "parede": 1.6,
+  "preenchimento": 0.3,
+  "bateria_desce": 30.0,
+  "bateria_dx": 2.2,
+  "pino_z": -35.1
+ },
+ "cotas_y_mm": {
+  "braco0": 31.5,
+  "braco1": 34.0,
+  "cubo0": 34.0,
+  "cubo_flange1": 37.0,
+  "cubo_janela1": 41.0,
+  "tubo0": 41.0,
+  "rol_in0": 50.0,
+  "cubo1": 50.0,
+  "rol_in1": 55.0,
+  "rol_out1": 70.0,
+  "rol_out0": 65.0,
+  "colar1": 74.0,
+  "motor": 162,
+  "tubo1": 174.0
+ }
+}

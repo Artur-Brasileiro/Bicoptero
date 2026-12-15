@@ -123,3 +123,25 @@ footer { margin-top: 60px; color: var(--muted); font-size: 0.85rem; border-top: 
 .peca .opt { margin: 6px 0 0; font-size: 0.95rem; }
 .peca .opt .tag { margin-right: 6px; }
 .peca-sub { text-align: right; margin: 4px 0 18px; }
+
+/* CAD 3D */
+:root { --cad-fundo: #eef1f5; }
+#cad3d { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; margin: 14px 0; }
+.cad-palco { position: relative; height: 460px; background: var(--cad-fundo); touch-action: none; }
+.cad-palco canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.cad-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 0.95rem; }
+.cad-rotulo { position: absolute; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 0.78rem; font-weight: 600; color: #a61e4d; background: rgba(255,255,255,0.85); padding: 0 6px; border-radius: 4px; }
+.cad-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.cad-barra label { display: inline-flex; align-items: center; gap: 6px; }
+.cad-barra input[type=range] { width: 150px; }
+.cad-vistas button { font: inherit; font-size: 0.85rem; padding: 3px 10px; border: 1px solid var(--line); background: var(--grey-soft); color: var(--ink); border-radius: 6px; cursor: pointer; margin-right: 4px; }
+.cad-vistas button:hover { background: var(--blue-soft); color: var(--blue); }
+.cad-info { padding: 10px 16px 12px; border-top: 1px solid var(--line); min-height: 70px; }
+.cad-info h4 { margin: 0 0 2px; }
+.cad-info p { margin: 4px 0; }
+@media (max-width: 600px) { .cad-palco { height: 340px; } .cad-barra input[type=range] { width: 120px; } }
+
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+@media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.cards .card { margin: 0; }
+tr.destaque td { background: var(--green-soft); }
