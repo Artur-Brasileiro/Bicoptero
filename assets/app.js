@@ -230,8 +230,16 @@
   /* ======================= lista de peças ======================= */
   if (typeof PECAS !== "undefined") {
     const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-    const ref = o => !o ? "" : o.preco == null ? "" :
-      (o.moeda === "BRL" ? brl(o.preco).replace(/\s/g, " ") + (o.estimativa ? " (estimativa)" : " (preço final)") : "US$ " + fmt(o.preco, 2));
+    const ref = o => {
+      if (!o || o.preco == null) return "";
+      const fr = v => brl(v).replace(/\s/g, " ");
+      if (o.estimativa) return fr(o.preco) + " (estimativa)";
+      let t = fr(o.preco);
+      if (o.imposto) t += " + " + fr(o.imposto) + " de imposto";
+      if (o.frete) t += " + " + fr(o.frete) + " de frete";
+      if (o.imposto || o.frete) t += " = <b>" + fr(PECAS.tot(o)) + "</b>";
+      return t;
+    };
     const opt = (o, tag) => !o ? "" : `<p class="opt"><span class="tag ${tag === "A" ? "ok" : "prop"}">${tag}</span>` +
       (o.url ? `<a href="${o.url}" rel="noopener">${o.nome}</a>` : `<b>${o.nome}</b>`) +
       (o.preco != null ? ` · ${ref(o)}` : "") + (o.loja ? ` · <span class="meta">${o.loja}</span>` : "") +

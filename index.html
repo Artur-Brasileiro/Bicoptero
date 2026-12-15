@@ -46,7 +46,7 @@
 <!-- ============================== INÍCIO ============================== -->
 <section id="inicio">
 <h1>Bicóptero com rotores inclináveis</h1>
-<p class="meta">Caderno vivo do projeto · última atualização: 14/12/2026, 21h40</p>
+<p class="meta">Caderno vivo do projeto · última atualização: 14/12/2026, 23h</p>
 <p class="lead">Um drone de <b>duas hélices lado a lado</b> em que dois servos inclinam os rotores para a frente e para trás. Ele é a plataforma experimental de uma pesquisa de controle: comparar o <b>PID em cascata</b> do ArduPilot (o padrão dos drones) com um <b>controle preditivo (MPC)</b> que conhece os limites do servo.</p>
 
 <div class="box drone"><span class="label">A pergunta da pesquisa</span>
@@ -59,7 +59,7 @@
   <div class="stat"><b>KST DS215MG</b><span>servo escolhido (a confirmar)</span></div>
   <div class="stat"><b>ArduPilot</b><span>firmware (PID de referência)</span></div>
   <div class="stat"><b>±25°</b><span>inclinação dos rotores, só para equilibrar</span></div>
-  <div class="stat"><b>~R$ 4,5 mil</b><span>custo estimado das peças (v1)</span></div>
+  <div class="stat"><b>~R$ 5,5 mil</b><span>custo das peças, com preços reais de 14/12</span></div>
 </div>
 
 <h3>Duas regras do projeto</h3>
@@ -252,7 +252,7 @@
 <div class="card"><h4><span class="tag ok">decidido</span>Hélice de 6" com bateria 4S (14/12)</h4>
 <p><b>Porquê:</b> pelo <a href="#sim-propulsao">dimensionamento</a>, 3S não dá sobra de empuxo para 5" e 6"; entre 5", 6" e 7" em 4S, o 6" equilibra tempo de voo (~13 min), resposta do motor (rolagem) e carga giroscópica no servo, com ~40 cm de largura.</p>
 <p><span class="tag prop">proposta</span> Motor 2506 de ~1500KV (exemplo: iFlight XING2 2506 1500KV, 38,2 g) e bateria 4S 1500 mAh. Modelo exato na lista de peças.</p></div>
-<div class="card"><h4><span class="tag prop">proposta</span>Eletrônica da lista v1 (14/12)</h4><p><b>Controladora Holybro Kakute H743-Wing:</b> já traz o regulador dos servos, o sensor de corrente e o cartão de logs, então saem da lista o regulador separado e o medidor de corrente. <b>ESC AM32</b> com DShot bidirecional. <b>Rádio ExpressLRS</b> (Pocket + RP2). Detalhes e porquês na <a href="#pecas">lista de peças</a>.</p></div>
+<div class="card"><h4><span class="tag prop">proposta</span>Eletrônica da lista de peças (14/12)</h4><p><b>Controladora Holybro Kakute H743-Wing:</b> já traz o regulador dos servos, o sensor de corrente e o cartão de logs, então saem da lista o regulador separado e o medidor de corrente. <b>ESC AM32</b> com DShot bidirecional. <b>Rádio ExpressLRS</b> (Pocket + RP2). Detalhes e porquês na <a href="#pecas">lista de peças</a>.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Voo só em ambiente fechado</h4><p>O drone passa de 250 g, e ao ar livre isso traz regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA). Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo, em sala fechada e com proteção.</p></div>
 </section>
@@ -338,12 +338,18 @@
 
 <!-- ============================== PEÇAS ============================== -->
 <section id="pecas">
-<h2>Lista de peças v1</h2>
+<h2>Lista de peças v2</h2>
 <p class="lead">Cada peça tem o porquê, a opção A (recomendada), uma alternativa e o preço conferido na fonte. <b>Nada é comprado antes das simulações.</b></p>
 <div class="grid3" id="pc-resumo"></div>
-<div class="box hip"><span class="label">Como o preço foi estimado</span>
-<p>Para peças importadas: preço de referência na loja oficial ou numa loja grande + impostos da Remessa Conforme, no câmbio de <b>R$ 5,74</b> (fechamento de 11/12). Pedido de até US$ 50: <b>sem imposto de importação</b>, só ICMS de 17% "por dentro" (+20,5% no preço). Acima de US$ 50: <b>imposto de importação de 60%</b>, com desconto de US$ 30, mais o ICMS. Cada linha foi calculada como um pedido só. <b>Frete não incluído.</b> O AliExpress mostra o valor final no carrinho, que pode ser maior ou menor que esta estimativa.</p></div>
+<div class="box hip"><span class="label">De onde vêm os preços</span>
+<p>De anúncios reais no <b>Mercado Livre</b> e no <b>AliExpress</b>, vistos em 14/12 à noite, com entrega em Ituiutaba. No AliExpress, o preço da lista é somado ao <b>imposto que o próprio site mostra</b> (só ICMS em pedido de até US$ 50; acima disso, também 60% de imposto de importação) e ao frete, quando há. <b>Preço muda todo dia</b>, e a busca mostra a variante mais barata: confira a variante certa no carrinho.</p>
+<p class="meta">A v1 desta lista usava o preço de lojas americanas + imposto calculado e saiu ~R$ 950 mais barata que a realidade. O maior erro foi a bateria: R$ 124 na conta, R$ 300 no anúncio real (bateria de lítio quase não vem por correio internacional, então se compra de quem importa aqui).</p></div>
 <div id="pc-lista"></div>
+<div class="box ok"><span class="label">Onde dá para economizar sem prejudicar a pesquisa</span>
+<ul><li><b>Duas baterias em vez de três</b> (−R$ 300): os testes ficam mais lentos, porque é preciso esperar carregar.</li>
+<li><b>Reservas depois:</b> o motor e o servo de reserva já estão fora do total; dá para comprar só quando a montagem começar.</li>
+<li><b>Comprar no AliExpress em vez do Mercado Livre</b> quando a diferença compensar a espera (rádio: R$ 566 contra R$ 614).</li></ul>
+<p>O que <b>não</b> vale cortar: controladora, servo e ESC. São eles que tornam a comparação PID × MPC confiável.</p></div>
 <h3>Confere com a simulação?</h3>
 <p>Sim. A eletrônica escolhida pesa ~5 g a mais que a estimativa do modelo (controladora com placa de energia 28 g; ESC 15,6 g; receptor 0,55 g). Refazendo a propulsão: <b>~480 g</b>, empuxo/peso <b>2,67</b> no fim da bateria, pairado a <b>45%</b>, <b>~12,9 min</b>. A recomendação não muda.</p>
 <h3>Como liga (proposta)</h3>
@@ -473,7 +479,8 @@
 <div class="ev"><b>14/12</b> — Medição do atraso do servo definida como a primeira tarefa depois da compra.</div>
 <div class="ev"><b>14/12</b> — Dimensionamento de propulsão (modelo validado com dados T-Motor). Decidido: hélice de 6" com bateria 4S. Corrigido um erro de unidade na massa das hélices.</div>
 <div class="ev"><b>14/12</b> — Criação deste caderno.</div>
-<div class="ev"><b>14/12</b> — Lista de peças v1 com preços conferidos: ~R$ 4,5 mil (estimativa), controladora Kakute H743-Wing proposta. Nada comprado ainda.</div>
+<div class="ev"><b>14/12</b> — Lista de peças v1: ~R$ 4,5 mil, controladora Kakute H743-Wing proposta.</div>
+<div class="ev"><b>14/12</b> — Lista v2 com preços reais do Mercado Livre e do AliExpress: ~R$ 5,5 mil (a v1 subestimava, principalmente a bateria). Nada comprado ainda.</div>
 </div>
 </section>
 
