@@ -16,7 +16,7 @@ const pl = SIM3.planta(cad);
 const out = { versao_cad: cad.versao, planta: { ...pl }, notas: [] };
 
 // ---------------- 1) validação: só arfagem, empuxo fixo e motor ideal = gangorra de 1 eixo -------------
-const g1caso = g1["CAD, bateria 30 mm abaixo"].melhor_IAE_grade_ampliada;
+const g1caso = g1["CAD, bateria " + cad.bateria_desce_mm + " mm abaixo"].melhor_IAE_grade_ampliada;   // altura padrão da bateria
 const baseRY = { r: { Kang: 6, Kp: 0.05, Ki: 0.05, Kd: 0.002 }, y: { Kang: 4, Kp: 0.2, Ki: 0.2, Kd: 0 } };
 out.validacao = {};
 for (const [nome, [tau, delay]] of Object.entries(SERVOS)) {

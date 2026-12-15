@@ -73,9 +73,12 @@
       viga_do_eixo: "Convés (fundo) na mesa, sem suporte. Os soquetes dos braços têm furo em gota: imprima antes um anel de teste de 20,1 mm e ajuste a folga com o tubo na mão.",
       corpo: "Fundo na mesa, aberto em cima; o chanfro de 45° imprime sem suporte. Casca de 1,2 mm (3 filetes).",
       placa_da_bateria: "Deitada. Passe as fitas da bateria pelas fendas.",
-      espacador_da_bateria: "Em pé. 4 de 30 mm (padrão); para os testes de altura, imprima também 4 de 15 mm.",
+      espacador_da_bateria: "Em pé. 4 de 45 mm (padrão).",
+      espacador_da_bateria_30mm: "Só para os testes de altura da bateria (nível do experimento). Em pé.",
+      espacador_da_bateria_60mm: "Só para os testes de altura da bateria (nível do experimento). Em pé.",
       tampa_dos_servos: "Plana na mesa, blocos das pontas para cima.",
-      trem_de_pouso: "Deitado, face de fora na mesa (camadas ao longo das pernas: mais resistente).",
+      patim_da_bateria: "Moldura na mesa, colunas para cima (sem suporte). É o apoio no chão: se quiser amortecer os pousos, cole tiras de TPU ou borracha embaixo da moldura.",
+      suporte_da_gangorra: "Só para a gangorra (teste), não voa. Deitado, face de fora na mesa. Aparafusa nos furos onde ficava o trem de pouso.",
       cubo_do_servo: "Flange na mesa.",
       cubo_do_servo_tiltrotor: "Só para o tiltrotor (futuro): não precisa imprimir agora. Igual ao do mestrado, com os furos do disco e a janela dos fios girados 32,5°. Flange na mesa.",
       suporte_do_motor: "Prato do motor na mesa. PETG obrigatório (o motor esquenta).",
@@ -83,7 +86,8 @@
     $("cad-imp").innerHTML = "<tr><th>Peça</th><th>Qtd.</th><th>Massa (todas)</th><th>Tamanho (mm)</th><th>Como imprimir</th></tr>" +
       m.impressas.map(i => {
         const id = i.arquivo.replace("stl/", "").replace(".stl", "");
-        return `<tr${i.so_tiltrotor ? ' class="meta"' : ""}><td><a href="https://github.com/Artur-Brasileiro/Bicoptero/raw/main/cad/${i.arquivo}">${id.replace(/_/g, " ")}</a>${i.so_tiltrotor ? " (futuro)" : ""}</td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
+        const extra = i.so_tiltrotor ? " (futuro)" : i.so_teste ? " (teste)" : "";
+        return `<tr${i.so_tiltrotor || i.so_teste ? ' class="meta"' : ""}><td><a href="https://github.com/Artur-Brasileiro/Bicoptero/raw/main/cad/${i.arquivo}">${id.replace(/_/g, " ")}</a>${extra}</td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
       }).join("");
   }).catch(err => { $("cad-stats").innerHTML = '<p class="meta">Não consegui ler os números do CAD (' + err.message + "). Abra a página por um servidor (GitHub Pages), não direto do arquivo.</p>"; });
 })();

@@ -4,9 +4,11 @@ Bicóptero de rotores inclináveis: CAD paramétrico (CadQuery), versão 2.
 v2 (15/12/2026): braço fixo de carbono 20 x 18 mm com eixo 12 x 10 mm girando por dentro
 (rolamentos 6701ZZ nas pontas do braço), bateria deitada no sentido do voo, corpo estreito
 e chanfrado com a controladora dentro, motores mais perto do corpo.
-v2.1 (15/12/2026): preparado para um tiltrotor no futuro (fora do mestrado): janela dos fios
-girada 18°, folgas e fio do motor conferidos de −77° a +106° (curso do servo nas duas montagens
-do disco).
+v2.1 (15/12/2026): preparado para um tiltrotor no futuro (fora do mestrado): segundo cubo com os
+furos do disco girados 32,5°; folgas e fio do motor conferidos em todo o curso do servo.
+v2.2 (15/12/2026): sem trem de pouso. A bateria fica numa gaiola (placa + colunas + patim) e o patim
+é o apoio no chão; bateria 45 mm abaixo do corpo (espaçadores de 30, 45 ou 60 mm). Os pinos da
+gangorra vão numa peça de teste separada.
 A v1 está em cad/v1/.
 
 Gera: STEP do conjunto, STL das peças impressas, GLB/glTF para o visualizador 3D
@@ -83,7 +85,10 @@ P = dict(
     # Corpo: casca de 1,2 mm (3 filetes), chanfro de 45° embaixo (imprime sem suporte)
     corpo_parede=1.2, corpo_chanfro=6.0,
     # Ajustes calculados no 2º passo
-    bateria_desce=30.0,            # espaçadores da placa da bateria: 0, 15 ou 30 mm (30 = padrão)
+    bateria_desce=45.0,            # espaçadores da placa da bateria: 30, 45 ou 60 mm (45 = padrão desde a v2.2)
+    # Gaiola da bateria (v2.2): 4 colunas por fora da bateria (folga de 1,5 mm de cada lado para ela deslizar)
+    coluna_x=36.0, coluna_y=22.5, coluna_r=3.0,
+    patim_x=60.0, patim_y=43.0, patim_t=3.0, patim_folga=2.5,
     bateria_dx=0.0, pino_z=-38.0,
 )
 
@@ -276,32 +281,46 @@ def geometria(P):
                   B(-75, -60, -4.5, 4.5, zc0 + 4, zc0 + 13.5),                                         # saída do XT60
                   B(fc_x0 + 14, fc_x0 + 28, 24, 30, zc0 + 6, zc0 + 12))                               # USB (posição a conferir)
 
-    # placa da bateria (impressa) e espaçadores: a bateria pendura por baixo, presa por duas fitas
+    # gaiola da bateria (v2.2): placa em cima (pendurada por espaçadores trocáveis), bateria presa por baixo
+    # dela com duas fitas e um patim embaixo, ligado à placa por 4 colunas. O patim é o apoio no chão:
+    # o drone pousa nele, nunca na bateria (LiPo amassada pode pegar fogo).
     bx, by, bz = P["bat"]
     dx = P["bateria_dx"]
     desce = P["bateria_desce"]
     zbp = zc0 - desce                                  # face de cima da placa da bateria
-    placa_bat = corta(RB(-40, 40, -23, 23, zbp - 2.0, zbp, 4.0),
+    xc, yc, rc = P["coluna_x"], P["coluna_y"], P["coluna_r"]
+    placa_bat = corta(RB(-40, 40, -26, 26, zbp - 2.0, zbp, 4.0),
                       *[CZ(1.6, zbp - 3, zbp + 1, sx * 32, sy * 16) for sx in (1, -1) for sy in (1, -1)],
                       *[B(a, b, c, d, zbp - 3, zbp + 1) for (a, b) in ((12, 32), (-32, -12)) for (c, d) in ((18.5, 21.0), (-21.0, -18.5))],
                       RB(-8, 8, -12, 12, zbp - 3, zbp + 1, 3.0),
-                      *[RB(a, b, -12, 12, zbp - 3, zbp + 1, 3.0) for (a, b) in ((14, 26), (-26, -14))])
+                      *[RB(a, b, -12, 12, zbp - 3, zbp + 1, 3.0) for (a, b) in ((14, 26), (-26, -14))],
+                      *[CZ(1.6, zbp - 3, zbp + 1, sx * xc, sy * yc) for sx in (1, -1) for sy in (1, -1)])   # M3 das colunas
     espacadores = [corta(CZ(4.0, zbp, zc0, sx * 32, sy * 16), CZ(1.7, zbp - 1, zc0 + 1, sx * 32, sy * 16))
                    for sx in (1, -1) for sy in (1, -1)] if desce > 0 else []
-    bateria = RB(-bx / 2 + dx, bx / 2 + dx, -by / 2, by / 2, zbp - 3.0 - bz, zbp - 3.0, 3.0, "X")
+    z_bat0 = zbp - 3.0 - bz                            # fundo da bateria
+    bateria = RB(-bx / 2 + dx, bx / 2 + dx, -by / 2, by / 2, z_bat0, zbp - 3.0, 3.0, "X")
+    # patim: moldura 120 x 86 mm (a mesma área de apoio dos pés da v2), com dois trilhos embaixo da bateria e
+    # duas travessas que ligam as colunas. Fica 2,5 mm abaixo da bateria (passa a fita e uma espuma).
+    # Largura de 86 mm: igual à do corpo, fora do vento das hélices (que começa em y = 65 mm).
+    zpt = z_bat0 - P["patim_folga"]                    # face de cima do patim
+    t = P["patim_t"]
+    PX, PY = P["patim_x"], P["patim_y"]
+    patim = uniao(corta(RB(-PX, PX, -PY, PY, zpt - t, zpt, 6.0), RB(-PX + 9, PX - 9, -PY + 9, PY - 9, zpt - t - 1, zpt + 1, 4.0)),
+                  *[B(-PX + 4, PX - 4, s * 12 - 3, s * 12 + 3, zpt - t, zpt) for s in (1, -1)],        # trilhos
+                  *[B(sx * xc - 3.5, sx * xc + 3.5, -PY + 4, PY - 4, zpt - t, zpt) for sx in (1, -1)],  # travessas
+                  *[CZ(rc, zpt - t, zbp - 2.0, sx * xc, sy * yc) for sx in (1, -1) for sy in (1, -1)])   # colunas
+    patim = corta(patim, *[CZ(1.25, zbp - 14, zbp, sx * xc, sy * yc) for sx in (1, -1) for sy in (1, -1)])  # furo do parafuso
+    z_pe = zpt - t                                     # chão
 
-    # trem de pouso (impresso, um de cada lado, plano para imprimir deitado; preso embaixo da ponte)
+    # suporte da gangorra (peça só de teste, não voa): aparafusa nos furos M3 embaixo da ponte, onde ficava o
+    # trem de pouso da v2, e leva a bucha do pino da gangorra na altura do CG
     pz = P["pino_z"]
-    z_pe = zc0 - 30.0 - 3.0 - bz - 15.0             # pés 15 mm abaixo da bateria na posição mais baixa
-    def trem(y0, y1):
-        perna = lambda s: prisma_xz([(s * 8, -26), (s * 14, -26), (s * 56, z_pe + 4), (s * 50, z_pe + 4)], y0, y1)
+    def suporte_g(y0, y1):
         alma = prisma_xz([(-7, -26), (7, -26), (7, pz - 8), (-7, pz - 8)], y0, y1)
-        return uniao(perna(1), perna(-1), alma,
-                     B(-14, 14, 36, y1, -26, zd0),                    # sapata que aparafusa na ponte
-                     CY(6.0, 36, y1, 0, pz),                          # bucha do pino da gangorra
-                     B(46, 60, 37, y1, z_pe, z_pe + 4), B(-60, -46, 37, y1, z_pe, z_pe + 4))   # pés
-    trem_e = corta(trem(y_t0, y_t1), CZ(1.7, -28, -22, 10, 39.5), CZ(1.7, -28, -22, -10, 39.5),
-                   CY(2.6, 35, y_t1 + 1, 0, pz))
+        return uniao(alma, B(-14, 14, 36, y1, -26, zd0),                # sapata que aparafusa na ponte
+                     CY(6.0, 36, y1, 0, pz))                            # bucha do pino da gangorra
+    g["suporte_gangorra"] = corta(suporte_g(y_t0, y_t1), CZ(1.7, -28, -22, 10, 39.5), CZ(1.7, -28, -22, -10, 39.5),
+                                  CY(2.6, 35, y_t1 + 1, 0, pz))
 
     # eletrônica (comprada)
     zfc = zc0 + 1 + 4.2
@@ -390,8 +409,7 @@ def geometria(P):
         ("placa da bateria", "impressa", placa_bat),
         *[("espaçador da bateria %d" % (i + 1), "impressa", e) for i, e in enumerate(espacadores)],
         ("tampa dos servos", "impressa", tampa),
-        ("trem de pouso esq.", "impressa", trem_e),
-        ("trem de pouso dir.", "impressa", espelha_y(trem_e)),
+        ("patim da bateria", "impressa", patim),
         ("servo esq.", "servo", servo),
         ("servo dir.", "servo", espelha_y(servo)),
         ("bateria", "bateria", bateria),
@@ -671,7 +689,8 @@ STL = {  # arquivo: (nome da peça, quantidade, rotação para imprimir (eixo, �
     "placa_da_bateria": ("placa da bateria", 1, None),
     "espacador_da_bateria": ("espaçador da bateria", 4, None),
     "tampa_dos_servos": ("tampa dos servos", 1, None),
-    "trem_de_pouso": ("trem de pouso esq.", 2, ((1, 0, 0), -90)),
+    "patim_da_bateria": ("patim da bateria", 1, None),
+    "suporte_da_gangorra": ("suporte da gangorra", 2, ((1, 0, 0), -90)),   # só para a gangorra (teste)
     "cubo_do_servo": ("cubo esq.", 2, ((1, 0, 0), 90)),
     "cubo_do_servo_tiltrotor": ("cubo tiltrotor", 2, ((1, 0, 0), 90)),     # só para o tiltrotor (futuro)
     "suporte_do_motor": ("suporte do motor esq.", 2, ((1, 0, 0), 180)),
@@ -689,7 +708,13 @@ def exportar(g, out):
             asm.add(s, name=f"{lado}__{n}", color=cq.Color(*cor(n, gr)))
     asm.save(os.path.join(out, "bicoptero.step"))
     # STL das peças impressas, na posição de impressão (apoiadas em z = 0)
-    todas = g["fixas"] + g["gira_e"] + [("cubo tiltrotor", "impressa", g["cubo_tiltrotor"])]
+    todas = g["fixas"] + g["gira_e"] + [("cubo tiltrotor", "impressa", g["cubo_tiltrotor"]),
+                                        ("suporte da gangorra", "impressa", g["suporte_gangorra"])]
+    # espaçadores dos outros níveis do experimento (30 e 60 mm; o padrão sai da montagem)
+    for h in (30.0, 60.0):
+        if abs(h - P["bateria_desce"]) > 0.1:
+            todas.append((f"espaçador {h:.0f} mm", "impressa", corta(CZ(4.0, 0, h), CZ(1.7, -1, h + 1))))
+            STL[f"espacador_da_bateria_{h:.0f}mm"] = (f"espaçador {h:.0f} mm", 4, None)
     impressas = []
     for arq, (nome, q, rot) in STL.items():
         s = [s for (n, gr, s) in todas if n.startswith(nome)][0]
@@ -700,7 +725,8 @@ def exportar(g, out):
         cq.exporters.export(s2, os.path.join(out, "stl", arq + ".stl"), tolerance=0.02, angularTolerance=0.1)
         impressas.append(dict(arquivo=f"stl/{arq}.stl", quantidade=q, caixa_mm=caixa(s2),
                               cabe_na_mesa=max(caixa(s2)[:2]) <= 220 and caixa(s2)[2] <= 220,
-                              so_tiltrotor=nome == "cubo tiltrotor"))
+                              so_tiltrotor=nome == "cubo tiltrotor",
+                              so_teste=nome == "suporte da gangorra" or (nome.startswith("espaçador ") and nome.endswith(" mm"))))
     # GLB para a página (Y para cima, em metros)
     cena = trimesh.Scene()
     to_gl = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], dtype=float)   # (x, y, z) -> (x, z, -y)
@@ -764,7 +790,7 @@ def main(out, exportar_arquivos=True):
         return round(-cg_[2], 1), round(-cg_[2] + 2 * Mr_ * cgr_[2] / M_, 1)
     configs = []
     padrao = P["bateria_desce"]
-    for d in (0.0, 15.0, 30.0):
+    for d in (30.0, 45.0, 60.0):
         P["bateria_desce"] = d
         g_, ls_, M_, cg_, I_ = calcular(P)
         he, be = bracos(ls_, M_, cg_)
@@ -791,9 +817,16 @@ def main(out, exportar_arquivos=True):
             massa_imp[base] = massa_imp.get(base, 0.0) + l["massa_g"]
     vt, _, _ = props_vol(g["cubo_tiltrotor"])
     massa_imp["cubo tiltrotor"] = 2 * massa_da_peca("cubo tiltrotor", "impressa", g["cubo_tiltrotor"], vt, P)[0]
+    vg, _, _ = props_vol(g["suporte_gangorra"])
+    massa_imp["suporte da gangorra"] = 2 * massa_da_peca("suporte da gangorra", "impressa", g["suporte_gangorra"], vg, P)[0]
+    for h in (30.0, 60.0):
+        if abs(h - P["bateria_desce"]) > 0.1:
+            e_ = corta(CZ(4.0, 0, h), CZ(1.7, -1, h + 1)); ve, _, _ = props_vol(e_)
+            massa_imp[f"espaçador {h:.0f} mm"] = 4 * massa_da_peca("espaçador", "impressa", e_, ve, P)[0]
     nome_base = {arq: nome.replace(" esq.", "") for arq, (nome, q, rot) in STL.items()}
+    nome_base["espacador_da_bateria"] = "espaçador da bateria"
     r = dict(
-        versao="CAD v2.1 (15/12/2026, braço do empuxo corrigido)",
+        versao="CAD v2.2 (15/12/2026): gaiola da bateria com patim, bateria a 45 mm",
         massa_total_g=round(M, 1),
         massa_estimada_g=round(sum(l["massa_g"] for l in linhas if l["estimativa"]), 1),
         cg_mm=[round(v, 1) for v in cg],
