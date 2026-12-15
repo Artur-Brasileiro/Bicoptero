@@ -64,7 +64,7 @@
 <p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
 
 <div class="box drone"><span class="label">15/12, tarde: nova direção (v3 em V)</span>
-<p>O drone vai ganhar uma finalidade além da tese: <b>voar muito tempo para filmar, mapear e inspecionar</b>, no estilo do V-Coptr Falcon. Braços em V subindo, rotores acima do corpo, hélices maiores, bateria Li-ion dentro do corpo e braços que dobram. A pesquisa (PID × MPC com o servo) não muda. Os números desta página ainda são da v2.3 até o CAD v3 ficar pronto. Estimativa da v3: ~30–35 min de pairado (a v2.3 faz ~9,5 min no ar de Uberlândia).</p></div>
+<p>O drone vai ganhar uma finalidade além da tese: <b>voar muito tempo para filmar, mapear e inspecionar</b>, no estilo do V-Coptr Falcon. Braços em V subindo, rotores acima do corpo, hélices maiores, bateria Li-ion dentro do corpo e braços que dobram. A pesquisa (PID × MPC com o servo) não muda. Os números desta página ainda são da v2.3 até o CAD v3 ficar pronto. <b>v3.1 (15/12, noite):</b> ponta fechada com o servo dentro, ~783 g e ~27,6 min de pairado (a v2.3 faz ~9,5 min no ar de Uberlândia). Detalhes em Decisões.</p></div>
 
 <div class="grid3">
   <div class="stat"><b>~582 g</b><span>peso total (CAD v2.3)</span></div>
@@ -324,7 +324,23 @@
 <li>O giroscópio da hélice de 8" acopla guinada e rolagem: no modelo de 3 eixos, o PID da guinada só achou ajuste estável até 20 ms de atraso do servo.</li>
 <li>Numa rolagem forte, o servo chega a ~3 dos 3,7 kgf·cm que aguenta.</li>
 </ul>
-<p>A estrutura vai ser refeita. Arquivos em <code>cad/v3/</code>.</p></div>
+<p><span class="tag ok">decidido</span> <b>v3.1: ponta fechada e "pesquisa garantida" (15/12, noite).</b> Você achou a junção do motor com o servo uma gambiarra e mostrou o V-Coptr, com o servo todo dentro do plástico. Agora:</p>
+<ul>
+<li>o servo fica <b>dentro de uma caixa</b> no fim do braço, que fecha com uma tampa;</li>
+<li>o berço do motor gira em <b>dois rolamentos</b>: um 6703 (17 × 23 × 4 mm, 4 g) num ressalto oco em volta do eixo do servo, e um 683 do lado de fora;</li>
+<li>o servo <b>só segura o giro</b>, pelo braço dele encaixado num dente do berço, com folga para os lados; quem segura o peso, o empuxo e o giroscópio são os rolamentos;</li>
+<li>embaixo de tudo, uma <b>viga oca</b> liga a ponta ao tubo de carbono e leva os fios do motor e do servo.</li>
+</ul>
+<figure><img src="cad/v3/ponta_fechada_v31.png" alt="Ponta do braço da v3.1, por fora e cortada ao meio: servo dentro da caixa, rolamentos 6703 e 683, berço, viga oca e tubo de carbono" style="width:100%;height:auto"><figcaption>Ponta do braço esquerdo da v3.1, sem as pás. (a) Por fora. (b) Cortada no plano do eixo do motor. CAD em <code>cad/v3/bicoptero_v3.py</code>.</figcaption></figure>
+<p><b>O que as contas dizem (antes de comprar qualquer peça):</b></p>
+<ul>
+<li><b>Verificador:</b> passa em tudo. A ponta da hélice fica a 10,2 mm de qualquer peça e o miolo a 6,1 mm; o drone dobra sem cruzar peças, a bateria sai e tudo cabe na impressora.</li>
+<li><b>Vibração</b> (elementos finitos): o modo em que o rotor balançava como se o servo inclinasse saiu de 155–182 Hz, dentro da faixa do motor, para ~345 Hz. Os dois primeiros modos subiram de 32–39 e 72–92 Hz para 64–95 e 76–111 Hz, abaixo do pairado (~136 Hz). Sobra um modo em que o rotor gira em torno do eixo do motor, de 183 a 315 Hz conforme o modelo da hélice. O desbalanceamento quase não o excita, porque a força passa pelo eixo; conferir no log do ArduPilot.</li>
+<li><b>Controle:</b> o problema da guinada vinha do jeito de ajustar, não da hélice. Ajustando a rolagem e a guinada <b>juntas</b> (antes era um eixo de cada vez), a hélice de 8" tem PID estável com folga (ganhos ×1,6) de 5 a 40 ms de atraso do servo. Isso foi conferido na simulação completa, com limites do servo e saturação. A 7" também passa, então <b>a 8" fica</b>. Na rolagem de 30°, o servo pede no máximo 1,5 kgf·cm (antes ~3; trava em 3,7).</li>
+<li><b>Gangorra</b> (arfagem, graus·s, servo de 5 / 10 / 20 / 30 / 40 ms): 4,4 / 5,1 / 7,6 / 10,3 / 15,1. Na v3 era 5,1 / 6,0 / 8,9 / 12,1 / 18,2.</li>
+<li><b>Custo:</b> ~783 g, +43 g da carcaça, do rolamento e das tampas. São ~27,6 min de pairado (28,2 sem o GPS), contra ~29,7 antes, com o empuxo no fim da bateria em 2,5× o peso.</li>
+</ul>
+<p>Arquivos: <code>cad/v3/</code> (CAD, verificador, elementos finitos) e <code>simulacoes/linear_rg.py</code>, <code>ajuste_rg.py</code> e <code>conferir_rg.js</code> (ajuste conjunto e conferência).</p></div>
 
 <div class="card"><h4><span class="tag ok">decidido</span>Sem modo avião no mestrado (13/12)</h4><p>Os rotores inclinam só ±25° para equilibrar. Aviões convencionais já fazem bem o voo de cruzeiro; o foco é o controle de atitude. Continua valendo para o mestrado; o modo avião ficou como futuro da plataforma (15/12, abaixo).</p><p><b>15/12: o drone do mestrado também não leva asa, fuselagem nem cauda.</b> Você perguntou se valia construir já o avião e usar só o pairado. Na simulação (peças de avião estimadas), o conjunto completo pesaria ~800 g: o empuxo no fim da bateria cairia para 1,6× o peso, abaixo da meta de 2. A inércia de arfagem ficaria ~6× maior, o que quase apaga o efeito do atraso do servo que a pesquisa estuda, e o ventilador de rajada passaria a medir a asa. O que custa caro (controladora, motores, servos, rádio, baterias) já serve para o avião depois. Contas em <code>cad/analises/aviao_no_mestrado.json</code>.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Servos no corpo girando os braços (13/12)</h4><p><b>Porquê:</b> servos protegidos, fios dos servos não correm pelo braço, menos massa nas pontas (o drone gira mais fácil). <b>Cuidados:</b> rolamento no braço (o servo só gira, quem segura a carga é o corpo), motor centrado no eixo do braço (o empuxo passa pelo eixo e não torce o servo), folga nos fios do motor.</p></div>
@@ -742,6 +758,7 @@
 <div class="ev"><b>15/12</b> — Checagem do CAD a seu pedido (v2.3). Controladora e servo agora com as medidas dos desenhos oficiais (a furação da controladora estava errada, e ela não cabia no corpo). Disco do servo trocado por um braço de alumínio KST. A gaiola da bateria foi refeita, porque não dava para montar e vibraria dentro da faixa dos motores: a bateria agora fica no patim, pendurado em 4 pilares de carbono. Corpo de 27 mm. 582 g; braço do empuxo de 48,5 mm; o PID melhorou ~4%.</div>
 <div class="ev"><b>15/12</b> — Nova direção: o drone ganha uma finalidade além da tese, <b>voar muito tempo para filmar, mapear e inspecionar</b>, num formato em V como o V-Coptr Falcon. Os rotores ficam acima do corpo, com hélices maiores e bateria Li-ion dentro do corpo. Estimativa: ~30–35 min de pairado contra ~9,5 min da v2.3, já com o ar de Uberlândia (~870 m, ar ~13% menos denso). A pesquisa não muda; sai o fator "altura da bateria".</div>
 <div class="ev"><b>15/12</b> — CAD v3 em V: corpo baixo em linha (controladora, bateria Li-ion, ESC), braços que dobram, servo na ponta girando o motor, hélice dobrável de 8" com motor F90 1500KV. ~740 g e ~30 min de pairado. O verificador automático passou. A simulação achou a estrutura impressa mole demais (vibração na faixa dos motores) e um acoplamento forte entre guinada e rolagem pelo giroscópio da hélice grande. Tudo isso antes de comprar qualquer peça.</div>
+<div class="ev"><b>15/12</b> — v3.1, ponta fechada, depois da sua crítica ("parece gambiarra"). O servo fica dentro de uma caixa e o berço gira em dois rolamentos (6703 e 683), então o servo só segura o giro. O balanço do rotor saiu da faixa do motor (155–182 Hz → ~345 Hz). Ajustando a rolagem e a guinada juntas, a hélice de 8" fica estável com folga até 40 ms de atraso do servo: a 8" fica. Custo: +43 g, ~27,6 min de pairado.</div>
 </div>
 </section>
 
