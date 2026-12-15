@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bicóptero com rotores inclináveis — caderno do projeto</title>
+<meta name="description" content="Caderno vivo do projeto de um bicóptero com rotores inclináveis: conceitos, decisões com o porquê, simulações interativas e referências.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="Sumário">
+  <div class="brand">Bicóptero<small>Caderno do projeto · página viva</small></div>
+  <ol>
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#conceitos">Conceitos para estudar</a></li>
+    <li class="sub"><a href="#equilibrio">Por que o drone não para sozinho</a></li>
+    <li class="sub"><a href="#movimentos">Os 4 movimentos</a></li>
+    <li class="sub"><a href="#cascata">Controle em cascata</a></li>
+    <li class="sub"><a href="#pid">PID</a></li>
+    <li class="sub"><a href="#mpc">MPC</a></li>
+    <li class="sub"><a href="#servo-limites">Os limites do servo</a></li>
+    <li class="sub"><a href="#contraesterco">Contraesterço</a></li>
+    <li class="sub"><a href="#giroscopio">Efeito giroscópio</a></li>
+    <li class="sub"><a href="#cg">Centro de gravidade</a></li>
+    <li class="sub"><a href="#propulsao-conceitos">Motor, hélice e bateria</a></li>
+    <li class="sub"><a href="#vibracao">Vibração</a></li>
+    <li><a href="#drone">O drone</a></li>
+    <li><a href="#decisoes">Decisões e porquês</a></li>
+    <li><a href="#simulacoes">Simulações interativas</a></li>
+    <li class="sub"><a href="#sim-gangorra">Gangorra virtual</a></li>
+    <li class="sub"><a href="#sim-contra">Contraesterço</a></li>
+    <li class="sub"><a href="#sim-servo">Carga no servo</a></li>
+    <li class="sub"><a href="#sim-propulsao">Propulsão</a></li>
+    <li><a href="#construcao">Plano de construção</a></li>
+    <li><a href="#referencias">Referências</a></li>
+    <li><a href="#glossario">Glossário</a></li>
+    <li><a href="#diario">Diário de decisões</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ============================== INÍCIO ============================== -->
+<section id="inicio">
+<h1>Bicóptero com rotores inclináveis</h1>
+<p class="meta">Caderno vivo do projeto · última atualização: 14/12/2026</p>
+<p class="lead">Um drone de <b>duas hélices lado a lado</b> em que dois servos inclinam os rotores para a frente e para trás. Ele é a plataforma experimental de uma pesquisa de controle: comparar o <b>PID em cascata</b> do ArduPilot (o padrão dos drones) com um <b>controle preditivo (MPC)</b> que conhece os limites do servo.</p>
+
+<div class="box drone"><span class="label">A pergunta da pesquisa</span>
+<p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
+
+<div class="grid3">
+  <div class="stat"><b>~474 g</b><span>peso total estimado</span></div>
+  <div class="stat"><b>6" · 4S</b><span>hélice e bateria (decidido)</span></div>
+  <div class="stat"><b>~13 min</b><span>de pairado (estimativa)</span></div>
+  <div class="stat"><b>KST DS215MG</b><span>servo escolhido (ainda não comprado)</span></div>
+  <div class="stat"><b>ArduPilot</b><span>firmware (PID de referência)</span></div>
+  <div class="stat"><b>±25°</b><span>inclinação dos rotores, só para equilibrar</span></div>
+</div>
+
+<h3>Duas regras do projeto</h3>
+<div class="box ok"><span class="label">Simular antes de comprar</span><p>Tudo o que dá para simular no computador é simulado e testado antes de qualquer compra. As simulações desta página rodam no seu navegador e são as mesmas dos scripts Python da pasta <code>simulacoes/</code>.</p></div>
+<div class="box ok"><span class="label">Tudo tem um porquê</span><p>Cada peça e cada forma da estrutura entra com uma justificativa: equilíbrio, aerodinâmica, rigidez, segurança ou medição. Quando um número ainda é estimativa, ele aparece marcado como <span class="tag hip">hipótese</span>.</p></div>
+
+<p>Como ler: comece por <a href="#conceitos">Conceitos</a> (tudo com analogias), depois veja <a href="#decisoes">Decisões</a> e brinque nas <a href="#simulacoes">Simulações</a>: mexer nos controles é o jeito mais rápido de entender.</p>
+</section>
+
+<!-- ============================== CONCEITOS ============================== -->
+<section id="conceitos">
+<h2>Conceitos para estudar</h2>
+<p>Cada tópico tem a ideia em uma frase, uma analogia e o que ela muda no nosso drone.</p>
+
+<h3 id="equilibrio">1. Por que nenhum drone fica parado sozinho</h3>
+<p><b>Em uma frase:</b> pairando, todo multirrotor é um pêndulo invertido em três direções: sem um controlador corrigindo centenas de vezes por segundo, ele cai em fração de segundo.</p>
+<div class="box analogia"><span class="label">Analogia</span><p>Equilibrar uma vassoura de pé na palma da mão. Nenhum jeito de construir a vassoura a deixa em pé sozinha; quem segura é a sua mão corrigindo o tempo todo. No pêndulo invertido, quem faz esse papel é o controlador (LQR); no drone, o PID ou o MPC.</p></div>
+<p>Colocar a bateria embaixo não resolve: o empuxo gira junto com o corpo e não cria torque de volta. A construção <b>ajuda</b> (centro de gravidade no lugar certo, estrutura rígida, pouca vibração, servo bom), mas não substitui o controle.</p>
+<div class="box drone"><span class="label">No nosso drone</span><p>A pesquisa não pergunta <i>se</i> o drone equilibra (o PID do ArduPilot já faz isso). Pergunta <i>quão bem</i>: com rajada de vento, perto dos limites do servo, quanto oscila e quanto gasta.</p></div>
+
+<h3 id="movimentos">2. Os quatro movimentos com quatro "botões"</h3>
+<p>Um drone precisa controlar quatro coisas: subir/descer, rolar (inclinar para o lado), arfar (nariz para cima/baixo) e guinar (girar no lugar). Com só dois motores fixos haveria dois botões para quatro movimentos. Os dois servos são os botões que faltam.</p>
+<figure>
+<svg viewBox="0 0 760 300" role="img" aria-label="Vista de cima do bicóptero com os dois braços, motores e o sentido de frente">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b3d91"/></marker>
+  <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b35806"/></marker></defs>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#1d1f23">Vista de cima</text>
+  <circle cx="150" cy="160" r="95" fill="none" stroke="#9aa0a8" stroke-dasharray="6 5"/>
+  <circle cx="610" cy="160" r="95" fill="none" stroke="#9aa0a8" stroke-dasharray="6 5"/>
+  <line x1="150" y1="160" x2="610" y2="160" stroke="#5d6470" stroke-width="6"/>
+  <circle cx="150" cy="160" r="20" fill="#1d1f23"/><circle cx="610" cy="160" r="20" fill="#1d1f23"/>
+  <rect x="330" y="115" width="100" height="90" rx="22" fill="#e8eef9" stroke="#0b3d91" stroke-width="2"/>
+  <rect x="345" y="145" width="30" height="30" fill="#b35806" opacity="0.85"/><rect x="385" y="145" width="30" height="30" fill="#b35806" opacity="0.85"/>
+  <text x="380" y="228" text-anchor="middle" font-size="13" fill="#1d1f23">corpo: bateria, eletrônica e</text>
+  <text x="380" y="244" text-anchor="middle" font-size="13" fill="#b35806">2 servos costas com costas</text>
+  <line x1="380" y1="100" x2="380" y2="52" stroke="#0b3d91" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="392" y="66" font-size="13" fill="#0b3d91">frente</text>
+  <text x="150" y="280" text-anchor="middle" font-size="13" fill="#1d1f23">motor + hélice 6" (esquerda)</text>
+  <text x="610" y="280" text-anchor="middle" font-size="13" fill="#1d1f23">motor + hélice 6" (direita)</text>
+  <text x="240" y="148" text-anchor="middle" font-size="12" fill="#5d6470">eixo de inclinação</text>
+  <text x="500" y="148" text-anchor="middle" font-size="12" fill="#5d6470">eixo de inclinação</text>
+</svg>
+<figcaption>Cada servo gira o seu braço em torno do próprio eixo do braço; o motor fica preso na ponta. Girar o braço inclina o rotor para a frente ou para trás.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<tr><th>Movimento</th><th>Quem faz</th><th>Como</th></tr>
+<tr><td>Subir / descer</td><td>motores</td><td>os dois aceleram ou desaceleram juntos</td></tr>
+<tr><td>Rolar (inclinar para o lado)</td><td>motores</td><td>um motor puxa mais que o outro</td></tr>
+<tr><td><b>Arfar</b> (nariz para cima/baixo)</td><td><b>servos</b></td><td>os dois rotores inclinam juntos para a frente ou para trás</td></tr>
+<tr><td><b>Guinar</b> (girar no lugar)</td><td><b>servos</b></td><td>um rotor inclina para a frente e o outro para trás</td></tr>
+</table></div>
+<div class="box drone"><span class="label">No nosso drone</span><p>A arfagem e a guinada dependem só dos servos. Por isso o servo é o coração da pesquisa: é ali que o atraso e os limites aparecem.</p></div>
+
+<h3 id="cascata">3. Controle em cascata (como o ArduPilot pensa)</h3>
+<p><b>Em uma frase:</b> o controle é feito em camadas, uma dentro da outra: a de fora decide o ângulo desejado, a do meio transforma erro de ângulo em velocidade de giro desejada, a de dentro manda nos atuadores.</p>
+<figure>
+<svg viewBox="0 0 760 250" role="img" aria-label="Diagrama de blocos do controle em cascata">
+  <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1f23"/></marker></defs>
+  <g font-size="13" fill="#1d1f23">
+  <text x="10" y="66">ângulo</text><text x="10" y="82">desejado</text>
+  <line x1="70" y1="70" x2="100" y2="70" stroke="#1d1f23" marker-end="url(#a2)"/>
+  <rect x="102" y="45" width="110" height="50" rx="8" fill="#e8eef9" stroke="#0b3d91"/><text x="157" y="66" text-anchor="middle">P de</text><text x="157" y="82" text-anchor="middle">ângulo</text>
+  <line x1="212" y1="70" x2="252" y2="70" stroke="#1d1f23" marker-end="url(#a2)"/><text x="232" y="20" text-anchor="middle" font-size="11" fill="#5d6470">taxa de giro desejada</text><line x1="232" y1="24" x2="232" y2="66" stroke="#9aa0a8" stroke-dasharray="2 2"/>
+  <rect x="254" y="45" width="110" height="50" rx="8" fill="#e8eef9" stroke="#0b3d91"/><text x="309" y="66" text-anchor="middle">PID de</text><text x="309" y="82" text-anchor="middle">taxa</text>
+  <line x1="364" y1="70" x2="404" y2="70" stroke="#1d1f23" marker-end="url(#a2)"/>
+  <rect x="406" y="40" width="140" height="60" rx="8" fill="#fbeee2" stroke="#b35806"/><text x="476" y="62" text-anchor="middle">servo</text><text x="476" y="78" text-anchor="middle" font-size="11">atraso · limite · folga</text>
+  <line x1="546" y1="70" x2="586" y2="70" stroke="#1d1f23" marker-end="url(#a2)"/>
+  <rect x="588" y="45" width="110" height="50" rx="8" fill="#f1f0ec" stroke="#5d6470"/><text x="643" y="66" text-anchor="middle">corpo do</text><text x="643" y="82" text-anchor="middle">drone</text>
+  <line x1="698" y1="70" x2="740" y2="70" stroke="#1d1f23" marker-end="url(#a2)"/>
+  <path d="M720 70 V160 H330 V100" fill="none" stroke="#1d1f23" marker-end="url(#a2)"/>
+  <path d="M520 160 H160 V100" fill="none" stroke="#1d1f23" marker-end="url(#a2)"/>
+  <text x="430" y="180" text-anchor="middle" fill="#5d6470">giroscópio e estimador de atitude (medem ângulo e taxa)</text>
+  <rect x="96" y="30" width="274" height="80" rx="10" fill="none" stroke="#2d6a3e" stroke-dasharray="6 4"/>
+  <text x="233" y="214" text-anchor="middle" fill="#2d6a3e">a pesquisa troca só este pedaço: PID ↔ MPC</text>
+  <line x1="233" y1="200" x2="233" y2="114" stroke="#2d6a3e" stroke-dasharray="3 3"/>
+  </g>
+</svg>
+<figcaption>O ArduPilot também tem camadas acima (posição, velocidade). Para a comparação ser justa, o estudo troca só a camada de atitude e mantém o resto igual.</figcaption>
+</figure>
+
+<h3 id="pid">4. O que é PID</h3>
+<p><b>Em uma frase:</b> o PID olha o erro (quanto falta para chegar) e responde com três parcelas: <b>P</b> proporcional ao erro de agora, <b>I</b> que soma o erro do passado (tira o desvio que sobra) e <b>D</b> que olha a tendência (freia antes de passar do ponto).</p>
+<div class="box analogia"><span class="label">Analogia: o chuveiro</span><p>Você gira o registro conforme a água está fria (P). Se ficar um pouco fria por muito tempo, vai girando mais (I). Se percebe que esquentou rápido, já volta um pouco antes de queimar (D). O problema: a água demora a chegar ao chuveiro. Quem gira forte demais fica no "quente–frio–quente". Esse é o dilema do PID com atraso.</p></div>
+<div class="box drone"><span class="label">No nosso drone</span><p>O PID do ArduPilot não sabe que o servo demora. Ganho baixo deixa o drone "mole" (desvia muito na rajada); ganho alto faz oscilar. Veja na <a href="#sim-gangorra">gangorra virtual</a>.</p></div>
+
+<h3 id="mpc">5. O que é MPC (controle preditivo)</h3>
+<p><b>Em uma frase:</b> o MPC usa um modelo do sistema para prever os próximos instantes, testa várias sequências de comandos e aplica o primeiro passo da melhor, respeitando limites (ângulo máximo, velocidade máxima do servo). Depois repete tudo no ciclo seguinte.</p>
+<div class="box analogia"><span class="label">Analogia: o motorista que olha a estrada</span><p>O PID dirige olhando só o capô: reage ao que já aconteceu. O MPC olha a estrada à frente e sabe que o carro demora a responder; começa a virar antes da curva e não pisa além do que o carro aguenta.</p></div>
+<div class="box drone"><span class="label">No nosso drone</span><p>A ideia da pesquisa é um MPC que tem o servo dentro do modelo (atraso, limite de velocidade, folga). O ArduPilot permite plugar um controlador próprio na controladora (o "controlador personalizado") e trocar PID ↔ MPC por uma chave do rádio, com o drone pairando: mesma máquina, mesmo voo.</p></div>
+
+<h3 id="servo-limites">6. Os limites do servo</h3>
+<ul>
+<li><b>Atraso puro:</b> tempo entre o comando chegar e o eixo começar a se mexer. A <a href="#sim-gangorra">gangorra virtual</a> mostra que é o que mais pesa.</li>
+<li><b>Constante de tempo:</b> quão rápido ele se aproxima do ângulo pedido depois que começa.</li>
+<li><b>Limite de velocidade:</b> o catálogo diz, por exemplo, 0,05 s para girar 60°.</li>
+<li><b>Folga e zona morta:</b> pequenos movimentos que o servo não faz ou faz "com jogo".</li>
+<li><b>Taxa de comando:</b> um servo analógico recebe ordem a cada 20 ms (50 Hz); o digital escolhido aceita 333 Hz (a cada 3 ms).</li>
+</ul>
+<div class="box hip"><span class="label">O que ainda não sabemos</span><p>Os fabricantes não publicam o atraso. Até a compra, usamos valores documentados para servos parecidos: atraso de 15 a 30 ms e constante de tempo de ~20 a ~86 ms. Depois da compra, a <a href="#medicao">primeira tarefa</a> é medir o nosso.</p></div>
+
+<h3 id="contraesterco">7. Contraesterço (fase não mínima)</h3>
+<p><b>Em uma frase:</b> quando o servo empurra o rotor para a frente, a reação empurra o corpo para trás; o drone começa a ir para o lado errado antes de ir para o certo.</p>
+<div class="box analogia"><span class="label">Analogia: a bicicleta</span><p>Para virar à direita, o ciclista primeiro esterça um pouco para a esquerda, sem perceber. Em controle, sistemas que "começam ao contrário" são chamados de <b>fase não mínima</b>, e eles limitam o quão rápido qualquer controlador pode ser.</p></div>
+<p>A força do efeito depende de três coisas: o peso do drone, a altura <b>H</b> entre o centro de gravidade e o eixo dos rotores, e a inércia da parte que o servo gira. Quanto maior H e mais leve a parte que gira, menor o recuo.</p>
+<div class="box drone"><span class="label">No nosso drone</span><p>Pela simulação, o recuo é real mas pequeno: menos de 0,1° para um comando de 5°, e dura de 20 a 40 ms. Por isso, neste tamanho de drone, o atraso do servo é o efeito principal e o contraesterço é secundário. Ele cresce quando a parte que o servo gira é pesada em relação a "peso do drone × H". Teste no <a href="#sim-contra">simulador</a>.</p></div>
+
+<h3 id="giroscopio">8. Efeito giroscópio</h3>
+<p><b>Em uma frase:</b> uma roda girando resiste a mudar de direção; tentar inclinar a hélice (ou o corpo) cria um torque "de lado".</p>
+<div class="box analogia"><span class="label">Analogia</span><p>Segure uma roda de bicicleta girando pelo eixo e tente inclinar: ela empurra a sua mão para outro lado.</p></div>
+<div class="box drone"><span class="label">No nosso drone</span><p>Quando o corpo <b>rola</b>, cada hélice girando empurra o próprio braço em torno do eixo de inclinação, e o servo da arfagem tem que segurar. No dimensionamento, esta foi a maior parcela da carga no servo. Hélice maior e mais pesada = mais carga. Foi um dos motivos para não ir a 7".</p></div>
+
+<h3 id="cg">9. Centro de gravidade e a altura H</h3>
+<figure>
+<svg viewBox="0 0 760 330" role="img" aria-label="Vista de lado: rotor inclinado acima do centro de gravidade, distância H">
+  <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b35806"/></marker>
+  <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1f23"/></marker></defs>
+  <text x="20" y="28" font-size="15" font-weight="700" fill="#1d1f23">Vista de lado (frente para a direita)</text>
+  <g transform="translate(0,40)">
+  <rect x="300" y="140" width="120" height="120" rx="20" fill="#e8eef9" stroke="#0b3d91" stroke-width="2"/>
+  <rect x="320" y="205" width="80" height="40" rx="4" fill="#b35806" opacity="0.8"/><text x="360" y="230" text-anchor="middle" font-size="12" fill="#fff">bateria</text>
+  <circle cx="360" cy="190" r="7" fill="#1d1f23"/><text x="372" y="194" font-size="13">CG</text>
+  <g transform="rotate(20 360 100)"><rect x="345" y="55" width="30" height="40" rx="4" fill="#1d1f23"/><line x1="290" y1="52" x2="430" y2="52" stroke="#5d6470" stroke-width="5"/>
+  <line x1="360" y1="45" x2="360" y2="-5" stroke="#b35806" stroke-width="3" marker-end="url(#a3)"/></g>
+  <circle cx="360" cy="100" r="9" fill="#fff" stroke="#1d1f23" stroke-width="2"/>
+  <text x="384" y="124" font-size="13">eixo de inclinação</text>
+  <text x="420" y="0" font-size="13" fill="#b35806">empuxo inclinado</text>
+  <line x1="250" y1="100" x2="250" y2="190" stroke="#1d1f23" marker-start="url(#a4)" marker-end="url(#a4)"/>
+  <line x1="245" y1="100" x2="350" y2="100" stroke="#9aa0a8" stroke-dasharray="3 3"/><line x1="245" y1="190" x2="352" y2="190" stroke="#9aa0a8" stroke-dasharray="3 3"/>
+  <text x="225" y="150" font-size="16" font-weight="700">H</text>
+  <text x="470" y="170" font-size="13" fill="#1d1f23">momento de arfagem ≈</text>
+  <text x="470" y="190" font-size="13" fill="#1d1f23">empuxo × sen(α) × H</text>
+  <text x="470" y="225" font-size="12" fill="#5d6470">sem H (CG na altura do eixo), inclinar</text>
+  <text x="470" y="241" font-size="12" fill="#5d6470">o rotor quase não gira o drone</text>
+  </g>
+</svg>
+<figcaption>Esquema fora de escala. O ângulo α do desenho está exagerado.</figcaption>
+</figure>
+<ul>
+<li><b>Frente–trás:</b> o CG fica exatamente embaixo da linha dos motores. Se ficar deslocado, o drone paira torto ou os servos ficam inclinados o tempo todo, gastando curso.</li>
+<li><b>Esquerda–direita:</b> simétrico.</li>
+<li><b>Altura:</b> o CG fica abaixo do eixo dos rotores, a uma distância H calculada (não no chute). H maior dá mais "alavanca" para a arfagem e diminui o contraesterço, mas deixa o drone mais alto. Por isso a bateria terá altura ajustável.</li>
+</ul>
+
+<h3 id="propulsao-conceitos">10. Motor, hélice e bateria em português claro</h3>
+<dl class="glossary">
+<dt>Empuxo/peso</dt><dd>Quantas vezes os motores juntos levantam o peso do drone. Abaixo de 2 não sobra força para corrigir; usamos o valor no fim da bateria, o pior caso.</dd>
+<dt>Acelerador de pairado</dt><dd>Quanto do acelerador o drone usa para ficar parado no ar. Perto de 40–50% é bom: sobra para cima e para baixo.</dd>
+<dt>g/W</dt><dd>Gramas de empuxo por watt gasto. É o "km por litro" do drone.</dd>
+<dt>KV</dt><dd>Rotações por minuto por volt, sem carga. KV alto com hélice pequena; KV baixo com hélice grande.</dd>
+<dt>3S, 4S</dt><dd>Número de células da bateria em série (3,7 V cada, nominal). Mais células = mais tensão = mais rotação para o mesmo KV.</dd>
+<dt>Constante de tempo do motor</dt><dd>Quanto o conjunto motor + hélice demora para mudar de rotação. Pesa na rolagem, que é feita por diferença de empuxo.</dd>
+</dl>
+<div class="box analogia"><span class="label">Analogia: pneus de carro</span><p>Hélice de 5" é o carro esportivo: reage rápido, mas gasta mais. 7" é o caminhão: econômico, mas lento de reação e pesado de "esterçar" (mais carga giroscópica no servo). 6" fica no meio em tudo, e foi a escolha.</p></div>
+
+<h3 id="vibracao">11. Vibração e o filtro que acompanha o motor</h3>
+<p>O sensor da controladora confunde vibração com movimento. O ArduPilot tem um filtro (notch harmônico) que "persegue" a frequência do motor; ele funciona melhor quando o ESC manda a rotação real de volta (DShot bidirecional). Bônus: a rotação fica gravada no log e vira medição para a pesquisa.</p>
+</section>
+
+<!-- ============================== O DRONE ============================== -->
+<section id="drone">
+<h2>O drone</h2>
+<p>Arquitetura escolhida: corpo central com bateria, eletrônica e <b>dois servos no centro, costas com costas</b>; cada servo gira um braço em torno do próprio eixo; o motor fica fixo na ponta. Sem modo avião: os rotores inclinam pouco (±25°), só para equilibrar.</p>
+<h3>Critérios de projeto (ordem de importância)</h3>
+<ol>
+<li><b>Servo e mecanismo de inclinação</b> — é o que a pesquisa mede e o elo mais fraco. Servo digital, rápido, engrenagem metálica, sem folga; eixo em rolamentos; acoplamento sem folga; parte que gira leve e com massa perto do eixo.</li>
+<li><b>Centro de gravidade</b> — na linha dos motores, centrado, abaixo dos rotores a uma distância H calculada; bateria com altura ajustável.</li>
+<li><b>Sobra de empuxo</b> — motores que juntos levantam ~2,7× o peso; par idêntico e suave; hélices balanceadas; ESC com DShot bidirecional.</li>
+<li><b>Rigidez e pouca vibração</b> — estrutura firme, principalmente no eixo de inclinação; controladora sobre amortecedores.</li>
+<li><b>Peso</b> — consequência, não objetivo: o menor que comporte os itens acima (~474 g estimados).</li>
+<li><b>Eletrônica</b> — controladora STM32H7 com firmware compilado (controlador personalizado); servos num grupo de saída separado dos motores; BEC próprio + capacitor para os servos.</li>
+<li><b>Projeto para teste</b> — ponto de fixação no CG para a gangorra e o suporte de 3 eixos; peças impressas fáceis de trocar.</li>
+</ol>
+<div class="box hip"><span class="label">Corpo</span><p>O formato do corpo sai desses critérios no CAD (eixo de inclinação no alto, bateria embaixo, corpo compacto e curto de frente para trás). O desenho oval inicial era só ilustrativo.</p></div>
+</section>
+
+<!-- ============================== DECISÕES ============================== -->
+<section id="decisoes">
+<h2>Decisões e porquês</h2>
+<p><span class="tag ok">decidido</span> já fechado · <span class="tag prop">proposta</span> recomendação ainda a confirmar · <span class="tag no">descartado</span></p>
+
+<div class="card"><h4><span class="tag ok">decidido</span>Sem modo avião (13/12)</h4><p>Os rotores inclinam só ±25° para equilibrar. Aviões convencionais já fazem bem o voo de cruzeiro; o foco é o controle de atitude.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Servos no corpo girando os braços (13/12)</h4><p><b>Porquê:</b> servos protegidos, fios dos servos não correm pelo braço, menos massa nas pontas (o drone gira mais fácil). <b>Cuidados:</b> rolamento no braço (o servo só gira, quem segura a carga é o corpo), motor centrado no eixo do braço (o empuxo passa pelo eixo e não torce o servo), folga nos fios do motor.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Firmware ArduPilot</h4><p>Já suporta bicóptero e já voa com PID, que é a referência justa da comparação. O recurso de <b>controlador personalizado</b> permite rodar um controlador novo dentro da controladora e alternar PID ↔ MPC por uma chave do rádio, decolando e pousando sempre com o controlador padrão.</p></div>
+<div class="card"><h4><span class="tag prop">proposta</span>Controladora STM32H7</h4><p><b>Porquê:</b> mais folga de processamento e memória para compilar o firmware com o controlador personalizado; serve tanto para o MPC na controladora quanto para um computador de bordo, se um dia for preciso.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Servo KST DS215MG V8.0 (14/12)</h4>
+<p>Micro, 20 g, digital, motor coreless, engrenagem metálica, 2 rolamentos, aceita 333 Hz. 3,1 kgf·cm e 0,06 s/60° a 6,0 V; 3,7 kgf·cm e 0,05 s/60° a 7,4 V; 4,0 kgf·cm a 8,4 V. Alta tensão: alimentação própria de 7,4–8,4 V, nunca 5 V.</p>
+<p><b>Porquê:</b> o mais rápido entre os micro de qualidade encontrados; folga de força de 2,7× a 5,2× no dimensionamento; usado há anos em cauda e cíclico de helicópteros 450 (correções pequenas e rápidas, o mesmo tipo de uso).</p>
+<p><b>Alternativa:</b> KST X12-508 (mesma carcaça e encaixe, mais forte, ~40% mais lento). Na gangorra virtual os dois empataram: o que decide é o atraso real, que só a medição dá.</p>
+<p><b>Descartados:</b> EMAX ES9257 (só 4,8–6,0 V, menos folga, mais lento); MG90S (analógico, com folga); servos brushless de 45 g (pesados demais).</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Hélice de 6" com bateria 4S (14/12)</h4>
+<p><b>Porquê:</b> pelo <a href="#sim-propulsao">dimensionamento</a>, 3S não dá sobra de empuxo para 5" e 6"; entre 5", 6" e 7" em 4S, o 6" equilibra tempo de voo (~13 min), resposta do motor (rolagem) e carga giroscópica no servo, com ~40 cm de largura.</p>
+<p><span class="tag prop">proposta</span> Motor 2506 de ~1500KV (exemplo: iFlight XING2 2506 1500KV, 38,2 g) e bateria 4S 1500 mAh. Modelo exato na lista de peças.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
+<div class="card"><h4><span class="tag prop">proposta</span>Testes presos primeiro, voo livre em local fechado</h4><p>Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo e com proteção. O drone passa de 250 g: antes de qualquer voo ao ar livre, conferir as regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA).</p></div>
+</section>
+
+<!-- ============================== SIMULAÇÕES ============================== -->
+<section id="simulacoes">
+<h2>Simulações interativas</h2>
+<p>Estas simulações rodam no seu navegador e reproduzem os scripts Python do repositório (conferidos: mesmos números). Mexa nos controles e observe o que muda.</p>
+
+<h3 id="sim-gangorra">Gangorra virtual — o dilema do PID</h3>
+<p>O drone preso num eixo que só deixa arfar, com o pivô no centro de gravidade. Uma rajada (o "ventilador") empurra o drone entre 0,2 s e 1,7 s. O controle é do tipo ArduPilot (P de ângulo → PID de taxa a 400 Hz), e o servo tem atraso, constante de tempo e limite de velocidade.</p>
+<div class="sim" id="g-sim">
+  <div class="controls">
+    <div class="ctrl"><label>Atraso do servo <output id="g-delay-o"></output></label><input type="range" id="g-delay" min="0" max="50" step="1" value="20"></div>
+    <div class="ctrl"><label>Constante de tempo do servo <output id="g-tau-o"></output></label><input type="range" id="g-tau" min="5" max="90" step="1" value="20"></div>
+    <div class="ctrl"><label>Velocidade máx. do servo <output id="g-wmax-o"></output></label><input type="range" id="g-wmax" min="200" max="1500" step="10" value="900"></div>
+    <div class="ctrl"><label>Ganho do PID (multiplicador) <output id="g-gain-o"></output></label><input type="range" id="g-gain" min="-1.2" max="1.2" step="0.01" value="0"></div>
+    <div class="ctrl"><label>Força da rajada <output id="g-gust-o"></output></label><input type="range" id="g-gust" min="0" max="0.05" step="0.001" value="0.02"></div>
+    <div class="ctrl"><label>Altura H (CG → eixo dos rotores) <output id="g-H-o"></output></label><input type="range" id="g-H" min="2" max="12" step="0.5" value="5"></div>
+  </div>
+  <div class="btns"><button id="g-tune">Achar o melhor PID para este servo</button><button class="ghost" id="g-reset">Voltar ao caso-base</button></div>
+  <div class="chart-box tall"><canvas id="g-chart"></canvas></div>
+  <div class="results" id="g-results"></div>
+</div>
+<div class="box analogia"><span class="label">O que observar</span>
+<ul><li>Abaixe o ganho: o drone desvia muito na rajada ("mole"). Suba: ele começa a tremer (oscila).</li>
+<li>Aumente o atraso e clique em "Achar o melhor PID": o melhor erro possível piora rápido. É aqui que um controlador que conhece o atraso (MPC) tem motivo para ganhar.</li>
+<li>Mexa na velocidade máxima: quase não muda nada nas correções pequenas. Por isso DS215MG e X12-508 empataram.</li></ul></div>
+<div class="box hip"><span class="label">Hipóteses</span><p>Corpo de 0,5 kg; inércia do corpo 1,2×10⁻³ kg·m²; parte que gira 2×10⁻⁵ kg·m² por lado; servo de 2ª ordem; filtros de 20 Hz. Valores a refazer com o CAD e com o atraso medido. A busca de ganhos exige estabilidade também com os ganhos de taxa ×1,6 (margem).</p></div>
+
+<h4>Resultado da busca completa (Python)</h4>
+<div class="table-wrap"><table>
+<tr><th>Atraso do servo</th><th>5 ms</th><th>10 ms</th><th>20 ms</th><th>30 ms</th><th>40 ms</th></tr>
+<tr><td>Melhor erro acumulado (IAE, graus·s) — DS215MG</td><td>6,90</td><td>8,75</td><td>11,32</td><td>14,78</td><td>32,28</td></tr>
+<tr><td>Melhor erro acumulado (IAE, graus·s) — X12-508</td><td>6,93</td><td>8,77</td><td>11,33</td><td>14,79</td><td>32,29</td></tr>
+</table></div>
+<p class="meta">Servo "da literatura" (30 ms de atraso + 33 ms de constante de tempo): 21,71 graus·s. τ = 20 ms nas duas linhas.</p>
+<div class="chart-box"><canvas id="g-delay-chart"></canvas></div>
+
+<h3 id="sim-contra">Contraesterço</h3>
+<p>Sem controle: o servo recebe um comando de 5° e o corpo responde. Os primeiros milissegundos mostram o recuo para o lado errado.</p>
+<div class="sim">
+  <div class="controls">
+    <div class="ctrl"><label>Altura H <output id="c-H-o"></output></label><input type="range" id="c-H" min="1" max="12" step="0.5" value="5"></div>
+    <div class="ctrl"><label>Inércia da parte que gira (por lado) <output id="c-Im-o"></output></label><input type="range" id="c-Im" min="5" max="300" step="5" value="200"></div>
+    <div class="ctrl"><label>Peso do drone <output id="c-M-o"></output></label><input type="range" id="c-M" min="0.25" max="2" step="0.05" value="0.5"></div>
+    <div class="ctrl"><label>Inércia do corpo <output id="c-Ib-o"></output></label><input type="range" id="c-Ib" min="4" max="40" step="1" value="12"></div>
+  </div>
+  <div class="chart-box"><canvas id="c-chart"></canvas></div>
+  <div class="results" id="c-results"></div>
+</div>
+<div class="box analogia"><span class="label">O que observar</span><p>Aumente a inércia da parte que gira (motor e hélice mais pesados) e diminua H: o recuo cresce e demora mais para virar. Aumente o peso do drone: o recuo diminui, porque o empuxo maior "vence" a reação do servo mais cedo. O que manda é a razão entre a parte que gira e peso × H.</p></div>
+
+<h3 id="sim-servo">Carga no servo (dimensionamento v1)</h3>
+<p>Quanto de força o servo precisa fazer para girar braço, motor e hélice, somando: acelerar a parte que gira, o efeito giroscópio quando o corpo rola e "o resto" (desalinhamento, atrito, peso fora do eixo).</p>
+<div class="sim">
+  <div class="controls">
+    <div class="ctrl"><label>Peso do drone <output id="s-M-o"></output></label><input type="range" id="s-M" min="0.3" max="0.8" step="0.05" value="0.5"></div>
+    <div class="ctrl"><label>Hélice <output id="s-prop-o"></output></label><select id="s-prop"><option value="5">5"</option><option value="6" selected>6"</option><option value="7">7"</option></select></div>
+    <div class="ctrl"><label>Rolagem do corpo <output id="s-p-o"></output></label><input type="range" id="s-p" min="0.5" max="3" step="0.1" value="2"></div>
+    <div class="ctrl"><label>Servo <output id="s-servo-o"></output></label><select id="s-servo"><option value="ds74" selected>DS215MG a 7,4 V</option><option value="ds84">DS215MG a 8,4 V</option><option value="x12">X12-508 a 8,4 V</option><option value="es">ES9257 a 4,8 V</option></select></div>
+  </div>
+  <div class="chart-box"><canvas id="s-chart"></canvas></div>
+  <div class="results" id="s-results"></div>
+</div>
+<div class="box hip"><span class="label">Hipóteses</span><p>Motor de 30 g com CG 15 mm acima do eixo; hélice 30 mm acima; Ct = 0,10; empuxo máximo = 2× o peso; 1 mm de desalinhamento; atrito 0,005 N·m; o servo chega à velocidade máxima em 15 ms. "Velocidade que sobra" usa um modelo linear de motor CC.</p></div>
+
+<h3 id="sim-propulsao">Propulsão: motor, hélice e bateria</h3>
+<p>Modelo de motor elétrico (KV, resistência, corrente em vazio) com coeficientes de hélice tirados das tabelas de bancada da T-Motor. <b>Validado:</b> reproduz a potência medida com erro de −4% a +7% na faixa do pairado. O empuxo máximo foi calibrado pelo ponto medido e calculado com a bateria no fim (3,5 V/célula).</p>
+<div class="sim">
+  <div class="controls">
+    <div class="ctrl"><label>Hélice</label><select id="p-prop"></select></div>
+    <div class="ctrl"><label>Motor</label><select id="p-motor"></select></div>
+    <div class="ctrl"><label>Bateria</label><select id="p-batt"></select></div>
+  </div>
+  <div class="results" id="p-results"></div>
+</div>
+<h4>Comparação (bateria 4S 1500 mAh)</h4>
+<div class="chart-box"><canvas id="p-chart"></canvas></div>
+<div class="table-wrap"><table id="p-table"></table></div>
+<div class="box hip"><span class="label">Hipóteses</span><p>Controladora 12 g, ESC 15 g, receptor 2 g, BEC 10 g, fios 20 g; estrutura 90 / 105 / 120 g para 5" / 6" / 7"; hélices 4,5 / 5,5 / 7,5 g; aviônica 5 W; 80% da bateria usável; ESC 95%. Os dados de 5" são os mais fracos (só 2 linhas publicadas). Na 1ª versão do cálculo, a massa das hélices entrou como ~0 g por erro de unidade; os números aqui já estão corrigidos.</p></div>
+</section>
+
+<!-- ============================== CONSTRUÇÃO ============================== -->
+<section id="construcao">
+<h2>Plano de construção</h2>
+<ol>
+<li><b>Dimensionamento e lista de peças</b> (sem comprar): Python + lista com 2 opções por item, preço e link.</li>
+<li><b>CAD paramétrico</b> com as peças reais → massa, centro de gravidade e inércia.</li>
+<li><b>Simulações antes da compra</b>: eixo de arfagem com o servo, depois os 3 eixos; se possível, o simulador do próprio ArduPilot.</li>
+<li><b>Bancada</b> (com as peças): empuxo do motor na balança e resposta do servo; comparar com a simulação.</li>
+<li><b>Montagem e gangorra</b> com o PID padrão do ArduPilot.</li>
+<li><b>Suporte de 3 eixos</b> e, por último, <b>voo livre</b> baixo, em sala fechada, com proteção.</li>
+</ol>
+
+<h3 id="medicao">Medição do servo (primeira tarefa depois da compra)</h3>
+<div class="box analogia"><span class="label">A ideia</span><p>Um juiz de corrida com cronômetro: o ESP32 gera o pulso do servo (sabe o instante exato da ordem) e lê um encoder milhares de vezes por segundo. O atraso é o tempo entre a ordem mudar e o encoder ver o eixo sair do lugar.</p></div>
+<ul>
+<li><b>Montagem:</b> servo preso numa base impressa rígida; encoder acoplado ao eixo de saída, bem centrado; servo alimentado na tensão do voo (7,4 V); terras comuns.</li>
+<li><b>Ensaios:</b> degraus pequenos (2–5°) e grandes (20–40°) nos dois sentidos, ~20 repetições cada; varredura senoidal de 0,5 a 20 Hz com amplitude pequena; folga (inversões minúsculas ou peso pequeno no braço); zona morta.</li>
+<li><b>Cargas:</b> sem carga → braço falso impresso com a mesma inércia do conjunto → conjunto real.</li>
+<li><b>Checagem barata:</b> vídeo em câmera lenta com um LED aceso no instante do comando.</li>
+<li><b>Antes da compra:</b> o programa de análise é validado com medições falsas geradas pelo modelo do servo (atraso conhecido + ruído).</li>
+</ul>
+<p class="meta">Encoder: será usado o encoder óptico que já existe; alternativa de alta resolução é o MT6701 (14 bits, atraso de saída menor que 2 µs). O AS5600 não é bom para isso: o filtro interno dele leva de 0,29 a 2,2 ms para estabilizar.</p>
+
+<h3>Riscos e como reduzir</h3>
+<div class="table-wrap"><table>
+<tr><th>Risco</th><th>O que fazer</th></tr>
+<tr><td>Queda de tensão nos servos (tranco, reinício)</td><td>BEC próprio, capacitor, folga de corrente</td></tr>
+<tr><td>Aquecimento do servo (carga giroscópica contínua)</td><td>medir temperatura na bancada</td></tr>
+<tr><td>Vibração afrouxando parafusos e braço</td><td>trava-rosca, braço de metal, estrutura rígida</td></tr>
+<tr><td>Engrenagens quebradas em queda</td><td>rolamentos no braço, servo reserva, testes presos antes do voo livre</td></tr>
+<tr><td>Servo travado em voo (não há redundância)</td><td>voo livre por último, baixo e com proteção</td></tr>
+<tr><td>Peça falsificada</td><td>conferir a loja antes de comprar</td></tr>
+<tr><td>Hélices e bateria LiPo</td><td>testes em etapas, proteção, carregador adequado</td></tr>
+</table></div>
+</section>
+
+<!-- ============================== REFERÊNCIAS ============================== -->
+<section id="referencias">
+<h2>Referências</h2>
+<p class="meta">Marcadas com * ainda precisam ser lidas por inteiro antes de citar num texto acadêmico.</p>
+<h4>Bicópteros e servos</h4>
+<ul>
+<li>Li, Qin, Xu e Zhang. <i>Modeling, Identification, and Control of Non-minimum Phase Dynamics of Bi-copter UAVs</i>. IEEE/ASME AIM 2020, p. 1249–1255. <a href="https://doi.org/10.1109/AIM43001.2020.9158910">doi:10.1109/AIM43001.2020.9158910</a> · <a href="https://repository.hku.hk/bitstream/10722/287899/1/Content.pdf">PDF aberto</a></li>
+<li>Qin, Xu, Lee e Zhang. <i>Gemini: A Compact yet Efficient Bi-copter UAV for Indoor Applications</i>. IEEE RA-L, 2020. <a href="https://doi.org/10.1109/LRA.2020.2974718">doi:10.1109/LRA.2020.2974718</a></li>
+<li>Qin, Chen, Cai, Xu e Zhang. <i>Gemini II: Design, Modeling, and Control of a Compact Yet Efficient Servoless Bi-copter</i>. IEEE/ASME T-MECH, 2022. <a href="https://doi.org/10.1109/TMECH.2022.3153587">doi:10.1109/TMECH.2022.3153587</a></li>
+<li>* <i>Design and Trajectory Tracking Control of a New Bi-Copter UAV</i>. IEEE RA-L, 2022. <a href="https://doi.org/10.1109/LRA.2022.3190090">doi:10.1109/LRA.2022.3190090</a></li>
+<li>* <i>Analysis of Airframe Parameters of OAT-bicopter to Optimize Pitch Stability</i>. ACM. <a href="https://doi.org/10.1145/3598151.3598434">doi:10.1145/3598151.3598434</a></li>
+<li>* <i>Servo Integrated Nonlinear Model Predictive Control for Overactuated Tiltable-Quadrotors</i>. <a href="https://arxiv.org/abs/2405.09871">arXiv:2405.09871</a></li>
+<li>* <i>Unified incremental nonlinear controller for the transition control of a hybrid dual-axis tilting rotor quad-plane</i>. <a href="https://arxiv.org/abs/2311.09185">arXiv:2311.09185</a></li>
+<li>MiniV-Bat (bicóptero de 234 g, 2026) — só notícia: <a href="https://www.suasnews.com/2026/03/miniv-bat-234g-74-minutes-hover-bicopter/">sUAS News</a></li>
+</ul>
+<h4>ArduPilot</h4>
+<ul>
+<li><a href="https://ardupilot.org/dev/docs/copter-adding-custom-controller.html">Adding Custom Attitude Controller to Copter</a></li>
+<li><a href="https://ardupilot.org/plane/docs/guide-tilt-rotor.html">Tilt Rotor Planes (bicopter)</a> · <a href="https://ardupilot.org/plane/docs/quadplane-tips.html">QuadPlane Setup Tips (servos × motores)</a></li>
+<li><a href="https://ardupilot.org/copter/docs/common-esc-telem-based-notch.html">ESC Telemetry Based Harmonic Notch</a> · <a href="https://ardupilot.org/copter/docs/ac_throttlemid.html">Setting Hover Throttle</a></li>
+<li><a href="https://discuss.ardupilot.org/t/vtol-bicopter-based-center-of-gravity-question/62644">Fórum: centro de gravidade em bicóptero</a></li>
+</ul>
+<h4>Dados de componentes</h4>
+<ul>
+<li><a href="https://store.tmotor.com/goods.php?id=1064">T-Motor F90 — tabelas de bancada</a></li>
+<li><a href="https://shop.iflight.com/XING2-2506-FPV-Long-Range-Motor-Black-Pro1748">iFlight XING2 2506</a></li>
+<li><a href="https://openelab.com/products/kst-ds215mg-v8-0-digital">KST DS215MG V8.0</a> · <a href="https://www.thehelihangar.ca/collections/kst-servo/products/kst-x12-508-micro-digital-metal-gear-servo">KST X12-508</a></li>
+<li><a href="https://myfpvstore.com/tpus">CNHL Black 4S 1500 mAh (massa)</a></li>
+<li><a href="https://www.infineon.com/assets/row/public/documents/24/49/infineon-as5600-datasheet-en.pdf">AS5600 (folha de dados)</a> · <a href="https://voltiq.ru/datasheets/MT6701.pdf">MT6701 (folha de dados)</a></li>
+</ul>
+</section>
+
+<!-- ============================== GLOSSÁRIO ============================== -->
+<section id="glossario">
+<h2>Glossário</h2>
+<dl class="glossary">
+<dt>Atitude</dt><dd>A orientação do drone no espaço: rolagem, arfagem e guinada.</dd>
+<dt>Arfagem (pitch)</dt><dd>Nariz para cima ou para baixo. No bicóptero, feita pelos dois servos juntos.</dd>
+<dt>Rolagem (roll)</dt><dd>Inclinar para o lado. Feita pela diferença de empuxo entre os motores.</dd>
+<dt>Guinada (yaw)</dt><dd>Girar no lugar. Feita pelos servos em sentidos opostos.</dd>
+<dt>CG</dt><dd>Centro de gravidade: o ponto onde o peso "age".</dd>
+<dt>ESC</dt><dd>Controlador eletrônico de velocidade: transforma o comando em corrente para o motor sem escovas.</dd>
+<dt>BEC</dt><dd>Regulador que gera a tensão da eletrônica (aqui, 7,4–8,4 V para os servos).</dd>
+<dt>DShot bidirecional</dt><dd>Protocolo digital entre controladora e ESC que também traz a rotação de volta.</dd>
+<dt>IAE</dt><dd>Erro absoluto integrado: soma do quanto o drone ficou longe do alvo ao longo do tempo (graus·s). Menor é melhor.</dd>
+<dt>Fase não mínima</dt><dd>Sistema que começa a responder ao contrário (o "contraesterço").</dd>
+<dt>Coreless</dt><dd>Motor sem núcleo de ferro no rotor: mais leve, acelera mais rápido.</dd>
+<dt>Folga (backlash)</dt><dd>"Jogo" nas engrenagens: um pequeno movimento livre ao inverter o sentido.</dd>
+<dt>Zona morta</dt><dd>A menor mudança de comando que faz o servo se mexer.</dd>
+<dt>Controlador personalizado</dt><dd>Recurso do ArduPilot para rodar um controlador de atitude novo dentro da controladora.</dd>
+<dt>Gangorra</dt><dd>Bancada em que o drone fica preso num eixo e só pode arfar.</dd>
+</dl>
+</section>
+
+<!-- ============================== DIÁRIO ============================== -->
+<section id="diario">
+<h2>Diário de decisões</h2>
+<div class="timeline">
+<div class="ev"><b>13/12</b> — Sem modo avião; arquitetura com servos no corpo girando os braços; braço o menor possível.</div>
+<div class="ev"><b>14/12</b> — Achado: controlador personalizado do ArduPilot → MPC pode rodar na própria controladora. Proposta de controladora STM32H7.</div>
+<div class="ev"><b>14/12</b> — Prioridades do projeto definidas (servo e mecanismo, CG, sobra de empuxo, rigidez, peso). Achado da literatura: contraesterço em bicópteros.</div>
+<div class="ev"><b>14/12</b> — Regra "simular antes de comprar; tudo com porquê". Servo recomendado: KST DS215MG V8.0.</div>
+<div class="ev"><b>14/12</b> — Gangorra virtual v1: contraesterço pequeno neste tamanho; atraso do servo é o que mais pesa; DS215MG ≈ X12-508.</div>
+<div class="ev"><b>14/12</b> — Medição do atraso do servo definida como a primeira tarefa depois da compra.</div>
+<div class="ev"><b>14/12</b> — Dimensionamento de propulsão (modelo validado com dados T-Motor). Decidido: hélice de 6" com bateria 4S. Corrigido um erro de unidade na massa das hélices.</div>
+<div class="ev"><b>14/12</b> — Criação deste caderno.</div>
+</div>
+</section>
+
+<footer>
+<p>Caderno do projeto. Simulações em JavaScript (pasta <code>assets/</code>) e scripts Python originais (pasta <code>simulacoes/</code>). Gráficos com <a href="https://www.chartjs.org/">Chart.js</a> (licença MIT, cópia local em <code>assets/vendor/</code>).</p>
+</footer>
+</main>
+</div>
+<script src="assets/vendor/chart.umd.js"></script>
+<script src="assets/sim.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
