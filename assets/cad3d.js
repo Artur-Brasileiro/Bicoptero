@@ -33,7 +33,7 @@ const PORQUE = {
 };
 
 const GRUPO = { impressa: 'peça impressa', servo: 'servo', bateria: 'bateria', eletronica: 'eletrônica',
-  miudezas: 'miudeza', mecanismo: 'mecanismo do eixo', propulsao: 'propulsão' };
+  miudezas: 'miudeza', mecanismo: 'mecânica (tubos de carbono, rolamentos, braço do servo)', propulsao: 'propulsão' };
 
 const el = document.getElementById('cad3d');
 if (el) init().catch(e => { el.querySelector('.cad-status').textContent = 'Não consegui carregar o modelo 3D: ' + e.message; });
