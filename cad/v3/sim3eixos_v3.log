@@ -1,0 +1,12 @@
+validação {"5 ms":{"gangorra_1_eixo":5.14,"tres_eixos_so_arfagem":5.14,"diferenca_pct":0.07},"10 ms":{"gangorra_1_eixo":5.96,"tres_eixos_so_arfagem":5.96,"diferenca_pct":-0.04},"20 ms":{"gangorra_1_eixo":8.9,"tres_eixos_so_arfagem":8.9,"diferenca_pct":-0.01},"30 ms":{"gangorra_1_eixo":12.08,"tres_eixos_so_arfagem":12.08,"diferenca_pct":-0.03},"40 ms":{"gangorra_1_eixo":18.18,"tres_eixos_so_arfagem":18.18,"diferenca_pct":0.01},"literatura 30 ms + τ 33 ms":{"gangorra_1_eixo":17.35,"tres_eixos_so_arfagem":17.35,"diferenca_pct":-0.01}} 0 s
+rolagem {"Kang":18,"Kp":0.03548133892335755,"Ki":0.03548133892335755,"Kd":0.001,"J":3.6285391802302285,"iaeStep":1.3782115545053353,"iaeGust":2.250327625724893,"desvioRajada":1.9653898660368467} 5 s
+5 ms guinada {"Kang":18,"Kp":0.056234132519034905,"Ki":0.056234132519034905,"Kd":0.001,"J":6.572707198726882,"iaeStep":2.2795613678393485,"iaeGust":4.293145830887534,"desvioRajada":3.8313829924508873} arfagem completa 5.13 13 s
+10 ms guinada {"Kang":6,"Kp":0.06309573444801933,"Ki":0.06309573444801933,"Kd":0.001,"J":13.681061708005036,"iaeStep":2.9676173621369815,"iaeGust":10.713444345868055,"desvioRajada":8.25577707377653} arfagem completa 6.57 21 s
+20 ms guinada {"Kang":1.5,"Kp":0.06309573444801933,"Ki":0.06309573444801933,"Kd":0.001,"J":36.69783092664164,"iaeStep":5.893373474701126,"iaeGust":30.804457451940518,"desvioRajada":17.937311489730117} arfagem completa 8.86 28 s
+30 ms guinada null arfagem completa 12.03 35 s
+40 ms guinada null arfagem completa 20.33 41 s
+literatura 30 ms + τ 33 ms guinada {"Kang":1.5,"Kp":0.039810717055349734,"Ki":0.039810717055349734,"Kd":0.002,"J":58.75064817739631,"iaeStep":5.983517843350847,"iaeGust":52.76713033404546,"desvioRajada":30.608611585080116} arfagem completa 18.24 48 s
+5 ms testes ok 48 s
+10 ms testes ok 48 s
+20 ms testes ok 49 s
+literatura 30 ms + τ 33 ms testes ok 49 s

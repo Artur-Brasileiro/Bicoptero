@@ -1,0 +1,92 @@
+{
+ "v3 como está": {
+  "tauMotor_ms": 58.4,
+  "20 ms": {
+   "rolagem_J": 3.63,
+   "guinada_J": 36.7,
+   "guinada_desvio_rajada": 17.9
+  },
+  "30 ms": {
+   "rolagem_J": 4.12,
+   "guinada_J": null,
+   "guinada_desvio_rajada": null
+  },
+  "40 ms": {
+   "rolagem_J": 4.48,
+   "guinada_J": null,
+   "guinada_desvio_rajada": null
+  }
+ },
+ "hélice leve (7,8 g, a outra ficha)": {
+  "tauMotor_ms": 41.5,
+  "20 ms": {
+   "rolagem_J": 2.4,
+   "guinada_J": 17.26,
+   "guinada_desvio_rajada": 11.1
+  },
+  "30 ms": {
+   "rolagem_J": 2.49,
+   "guinada_J": null,
+   "guinada_desvio_rajada": null
+  },
+  "40 ms": {
+   "rolagem_J": 2.57,
+   "guinada_J": null,
+   "guinada_desvio_rajada": null
+  }
+ },
+ "inércia de giro da v2.3 (6\")": {
+  "tauMotor_ms": 21,
+  "20 ms": {
+   "rolagem_J": 1.36,
+   "guinada_J": 7.71,
+   "guinada_desvio_rajada": 4.7
+  },
+  "30 ms": {
+   "rolagem_J": 1.29,
+   "guinada_J": 7.5,
+   "guinada_desvio_rajada": 4.5
+  },
+  "40 ms": {
+   "rolagem_J": 1.22,
+   "guinada_J": 7.72,
+   "guinada_desvio_rajada": 4.5
+  }
+ },
+ "sem giroscópio nem torque de reação": {
+  "tauMotor_ms": 58.4,
+  "20 ms": {
+   "rolagem_J": 1.37,
+   "guinada_J": 4.5,
+   "guinada_desvio_rajada": 2.6
+  },
+  "30 ms": {
+   "rolagem_J": 1.37,
+   "guinada_J": 6.13,
+   "guinada_desvio_rajada": 3.7
+  },
+  "40 ms": {
+   "rolagem_J": 1.37,
+   "guinada_J": 8.03,
+   "guinada_desvio_rajada": 5
+  }
+ },
+ "rotores mais longe (y = 141 mm, como a v2.3)": {
+  "tauMotor_ms": 58.4,
+  "20 ms": {
+   "rolagem_J": 3.22,
+   "guinada_J": 13.83,
+   "guinada_desvio_rajada": 8.4
+  },
+  "30 ms": {
+   "rolagem_J": 3.65,
+   "guinada_J": 15.54,
+   "guinada_desvio_rajada": 9.7
+  },
+  "40 ms": {
+   "rolagem_J": 3.77,
+   "guinada_J": 17.57,
+   "guinada_desvio_rajada": 10.8
+  }
+ }
+}

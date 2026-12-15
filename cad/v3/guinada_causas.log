@@ -1,0 +1,15 @@
+v3 como está 20 ms {"rolagem_J":3.63,"guinada_J":36.7,"guinada_desvio_rajada":17.9}
+v3 como está 30 ms {"rolagem_J":4.12,"guinada_J":null,"guinada_desvio_rajada":null}
+v3 como está 40 ms {"rolagem_J":4.48,"guinada_J":null,"guinada_desvio_rajada":null}
+hélice leve (7,8 g, a outra ficha) 20 ms {"rolagem_J":2.4,"guinada_J":17.26,"guinada_desvio_rajada":11.1}
+hélice leve (7,8 g, a outra ficha) 30 ms {"rolagem_J":2.49,"guinada_J":null,"guinada_desvio_rajada":null}
+hélice leve (7,8 g, a outra ficha) 40 ms {"rolagem_J":2.57,"guinada_J":null,"guinada_desvio_rajada":null}
+inércia de giro da v2.3 (6") 20 ms {"rolagem_J":1.36,"guinada_J":7.71,"guinada_desvio_rajada":4.7}
+inércia de giro da v2.3 (6") 30 ms {"rolagem_J":1.29,"guinada_J":7.5,"guinada_desvio_rajada":4.5}
+inércia de giro da v2.3 (6") 40 ms {"rolagem_J":1.22,"guinada_J":7.72,"guinada_desvio_rajada":4.5}
+sem giroscópio nem torque de reação 20 ms {"rolagem_J":1.37,"guinada_J":4.5,"guinada_desvio_rajada":2.6}
+sem giroscópio nem torque de reação 30 ms {"rolagem_J":1.37,"guinada_J":6.13,"guinada_desvio_rajada":3.7}
+sem giroscópio nem torque de reação 40 ms {"rolagem_J":1.37,"guinada_J":8.03,"guinada_desvio_rajada":5}
+rotores mais longe (y = 141 mm, como a v2.3) 20 ms {"rolagem_J":3.22,"guinada_J":13.83,"guinada_desvio_rajada":8.4}
+rotores mais longe (y = 141 mm, como a v2.3) 30 ms {"rolagem_J":3.65,"guinada_J":15.54,"guinada_desvio_rajada":9.7}
+rotores mais longe (y = 141 mm, como a v2.3) 40 ms {"rolagem_J":3.77,"guinada_J":17.57,"guinada_desvio_rajada":10.8}

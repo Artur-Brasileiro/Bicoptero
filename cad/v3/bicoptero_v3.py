@@ -313,6 +313,7 @@ def geometria(P):
         gira_d=[(n + " dir.", grp(n), esp(s)) for (n, s) in gira_e],
         disco_e=disco_e, disco_d=esp(disco_e), R_e=R, R_d=V(0.0, -y_r, z_R),
         cubo_e=cc["cubo_helice"].translate(R), cubo_d=esp(cc["cubo_helice"].translate(R)), L_tubo=(Lb + 2.0),
+        tubo_p0=S0 + d * 1.0, tubo_p1=E + d * 3.0,
         y_r=y_r, z_R=z_R, z_helice=z_R + cc["z_helice"], L_viga=Lb, cotas=cc, fcx=fcx, escx=escx,
         braco_l=fixas_braco_l, gira_l=gira_e, H=H,
     ))
@@ -481,12 +482,16 @@ def exportar(g, out):
     cena = trimesh.Scene()
     to_gl = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], dtype=float)
     cena.graph.update(frame_to="bicoptero", frame_from=cena.graph.base_frame, matrix=to_gl)
+    # cada rotor fica num nó com origem no próprio eixo de inclinação: o visualizador gira o nó e pronto
+    piv = {"fixo": np.zeros(3), "rotor_esq": np.array([g["R_e"].x, g["R_e"].y, g["R_e"].z]) / 1000.0,
+           "rotor_dir": np.array([g["R_d"].x, g["R_d"].y, g["R_d"].z]) / 1000.0}
     for no in ("fixo", "rotor_esq", "rotor_dir"):
-        cena.graph.update(frame_to=no, frame_from="bicoptero")
+        T = np.eye(4); T[:3, 3] = piv[no]
+        cena.graph.update(frame_to=no, frame_from="bicoptero", matrix=T)
     for lado, lista in (("fixo", g["fixas"]), ("rotor_esq", g["gira_e"]), ("rotor_dir", g["gira_d"])):
         for (n, gr, s) in lista:
             vs, ts = s.tessellate(0.08, 0.25)
-            m = trimesh.Trimesh(vertices=np.array([(v.x, v.y, v.z) for v in vs]) / 1000.0, faces=np.array(ts), process=True)
+            m = trimesh.Trimesh(vertices=np.array([(v.x, v.y, v.z) for v in vs]) / 1000.0 - piv[lado], faces=np.array(ts), process=True)
             c = [((v + 0.055) / 1.055) ** 2.4 for v in cor(n, gr)]
             alpha = 150 if n.startswith("hélice") else 255
             m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
@@ -522,6 +527,7 @@ def main(out, exportar_arquivos=True):
         I_cg_kgm2={"Ixx_rolagem": I[0][0] * k, "Iyy_arfagem": I[1][1] * k, "Izz_guinada": I[2][2] * k,
                    "Ixy": I[0][1] * k, "Ixz": I[0][2] * k, "Iyz": I[1][2] * k},
         z_eixo_mm=round(g["z_R"], 1), z_helice_mm=round(g["z_helice"], 1),
+        z_chao_mm=round(-g["H"] - P["patim_h"], 1),
         H_eixo_mm=round(H_eixo, 1), braco_empuxo_mm=round(braco, 1),
         H_helice_mm=round(g["z_helice"] - cg[2], 1),
         y_motor_mm=round(g["y_r"], 1),

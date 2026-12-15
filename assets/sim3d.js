@@ -21,16 +21,17 @@ const SIM3 = (() => {
 
   /* Planta a partir de cad/massas.json (CAD v2.1) e do modelo de propulsão.
      Tmax: empuxo máximo de um motor no fim da bateria (modelo de propulsão). */
-  function planta(cad, { bateria = null, Tmax = 6.30, J = null, b = 2e-4, CdA = 0.0135 } = {}) {
+  function planta(cad, { bateria = null, Tmax = 6.30, J = null, b = 2e-4, CdA = 0.0135, prop = null } = {}) {
     const c = bateria == null ? cad : cad.configuracoes_bateria.find(k => k.bateria_desce_mm === bateria);
     const I = bateria == null ? [cad.I_cg_kgm2.Ixx_rolagem, cad.I_cg_kgm2.Iyy_arfagem, cad.I_cg_kgm2.Izz_guinada]
                               : [c.Ixx, c.Iyy, c.Izz];
     const M = (bateria == null ? cad.massa_total_g : c.massa_g) / 1000;
     const pr = cad.parte_que_gira;
-    // motor XING2 2506 1500KV + hélice T6143 (mesmos números de assets/sim.js)
-    const kT = 2.623e-6, kQ = 3.198e-8, KV = 1500 * 2 * Math.PI / 60, R = 0.07488;
+    // motor XING2 2506 1500KV + hélice T6143 (mesmos números de assets/sim.js); a v3 passa os seus em `prop`
+    let kT = 2.623e-6, kQ = 3.198e-8, KV = 1500 * 2 * Math.PI / 60, R = 0.07488;
     // ESTIMATIVA: inércia de giro do rotor = hélice (6,5 g, barra de 6,1") + sino do motor (40% de 38,2 g a 14,5 mm)
     J = J ?? (0.0065 * (6.1 * 0.0254) ** 2 / 12 + 0.4 * 0.0382 * 0.0145 ** 2);
+    if (prop) ({ kT, kQ, R } = prop), KV = prop.KV * 2 * Math.PI / 60, J = prop.J, Tmax = prop.Tmax;
     const wHover = Math.sqrt(M * G0 / 2 / kT);
     const tauM = J / ((1 / KV) ** 2 / R + 2 * kQ * wHover);        // constante de tempo do motor no pairado
     return {
