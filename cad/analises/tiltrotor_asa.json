@@ -1,0 +1,46 @@
+{
+ "descricao": "Tiltrotor (futuro, fora do mestrado): tamanho de asa, só contas de ordem de grandeza",
+ "hipoteses": {
+  "massa_kg": "0,65 a 0,80 (551 g do CAD + asa, cauda e servos: ESTIMATIVA)",
+  "CL_cruzeiro": 0.5,
+  "rho": 1.2,
+  "corda_m": 0.12,
+  "V_ms": "15 e 20 (ESTIMATIVA)"
+ },
+ "asa_necessaria": [
+  {
+   "massa_kg": 0.65,
+   "V_ms": 15.0,
+   "S_m2": 0.094,
+   "envergadura_m": 0.79
+  },
+  {
+   "massa_kg": 0.65,
+   "V_ms": 20.0,
+   "S_m2": 0.053,
+   "envergadura_m": 0.44
+  },
+  {
+   "massa_kg": 0.8,
+   "V_ms": 15.0,
+   "S_m2": 0.116,
+   "envergadura_m": 0.97
+  },
+  {
+   "massa_kg": 0.8,
+   "V_ms": 20.0,
+   "S_m2": 0.065,
+   "envergadura_m": 0.55
+  }
+ ],
+ "asa_so_entre_os_bracos": {
+  "S_m2": 0.03,
+  "V_para_CL05_ms": {
+   "0.65": 26.7,
+   "0.8": 29.6
+  }
+ },
+ "plano_da_helice_a_90_graus_mm": 33.2,
+ "borda_de_ataque_max_mm": 24.2,
+ "disco_sobre_asa_de_12cm_no_pairado": 0.7
+}

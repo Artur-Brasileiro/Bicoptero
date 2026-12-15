@@ -30,6 +30,7 @@
     <li><a href="#drone">O drone</a></li>
     <li class="sub"><a href="#bi-vs-quadri">Bicóptero × quadricóptero</a></li>
     <li class="sub"><a href="#dois-rotores">Dois rotores bastam? E carga?</a></li>
+    <li class="sub"><a href="#futuro-tiltrotor">E depois? Tiltrotor</a></li>
     <li><a href="#decisoes">Decisões e porquês</a></li>
     <li><a href="#simulacoes">Simulações interativas</a></li>
     <li class="sub"><a href="#sim-gangorra">Gangorra virtual</a></li>
@@ -230,7 +231,7 @@
 <!-- ============================== O DRONE ============================== -->
 <section id="drone">
 <h2>O drone</h2>
-<p>Arquitetura escolhida: corpo central com bateria, eletrônica e <b>dois servos no centro, costas com costas</b>; cada servo gira um braço em torno do próprio eixo; o motor fica fixo na ponta. Sem modo avião: os rotores inclinam pouco (±25°), só para equilibrar.</p>
+<p>Arquitetura escolhida: corpo central com bateria, eletrônica e <b>dois servos no centro, costas com costas</b>; cada servo gira um braço em torno do próprio eixo; o motor fica fixo na ponta. Sem modo avião no mestrado: os rotores inclinam pouco (±25°), só para equilibrar. O projeto já deixa a porta aberta para virar <a href="#futuro-tiltrotor">tiltrotor</a> depois.</p>
 <h3>Critérios de projeto (ordem de importância)</h3>
 <ol>
 <li><b>Servo e mecanismo de inclinação</b> — é o que a pesquisa mede e o elo mais fraco. Servo digital, rápido, engrenagem metálica, sem folga; eixo em rolamentos; acoplamento sem folga; parte que gira leve e com massa perto do eixo.</li>
@@ -282,6 +283,24 @@
 </ul>
 <p>Helicópteros de carga pesada costumam ter os dois rotores um na frente do outro (como o Chinook), justamente porque isso aceita uma faixa maior de posições do CG. Para um estudo de carga com bicóptero, as perguntas boas são: como estimar e compensar a carga em voo (continuação natural do MPC do mestrado), carga pendurada por cabo (um pêndulo embaixo do drone), e lado a lado × um na frente do outro.</p></div>
 
+<h3 id="futuro-tiltrotor">E depois do mestrado? Tiltrotor</h3>
+<p>Só pairando, o bicóptero perde para o quadricóptero. O futuro dele é virar avião: decolar como drone e inclinar os rotores até 90° para voar com asa, que gasta muito menos para levar carga longe. Você escolheu esse caminho em 15/12, para depois do mestrado. <b>O mestrado não muda</b>: ±25°, PID × MPC. O CAD v2.1 só deixa a porta aberta, e de graça.</p>
+<div class="cards">
+<div class="card"><h4>Troca de 2 peças impressas</h4><p>O servo gira ±70°. No mestrado, o centro do servo deixa o rotor em pé. Para o tiltrotor existe um segundo cubo (<code>cubo_do_servo_tiltrotor.stl</code>, ~2,3 g cada), com os furos do disco girados 32,5°: o centro do servo passa a deixar o rotor 32,5° à frente, e o curso vai de −37,5° a +102,5°. Isso cobre de −25° (para trás) a +90° (avião) com 12,5° de sobra de cada lado (~5° no pior encaixe do estriado). É como tirar o ponteiro de um relógio e encaixá-lo de novo apontando para outra hora: o mecanismo é o mesmo, só muda para onde aponta o "meio-dia".</p></div>
+<div class="card"><h4>Por que não montar assim desde já</h4><p>No mestrado, o centro do servo (1520 µs) precisa ser o rotor em pé. Se o servo ligar antes de o comando chegar, ou se cair num modo de segurança, ele volta ao centro: com o cubo do tiltrotor, os rotores iriam 32° para a frente em pleno pairado. Além disso, a medição do servo e o modelo do MPC ficam em volta do centro do curso, onde o servo trabalha igual para os dois lados.</p></div>
+<div class="card"><h4>Conferido no CAD</h4><p>De −77° a +110° (o curso inteiro do servo com os dois cubos, mais o erro do estriado), nada fixo encosta na hélice, no motor, no cubo ou no suporte. O fio do motor também passa: no mestrado entra reto na janela; com o cubo do tiltrotor, de −25° a +90°, entra com até 63° e não encosta em nada. Deixe ~15 mm de fio sobrando embaixo do cubo: é a "barriga" que estica quando o rotor gira.</p></div>
+<div class="card"><h4>O ArduPilot já faz</h4><p>O ArduPilot Plane tem tiltrotor bicóptero (Q_FRAME_CLASS = 10, Q_TILT_TYPE = 3). Em cada servo de inclinação, MIN é o rotor deitado (avião), TRIM é em pé e MAX é todo para trás. Com o cubo do tiltrotor, a estimativa é ~325 µs do centro para ficar em pé e ~575 µs para chegar a 90° ou a 25° para trás, dentro de 800–2200 µs (calibrar com o encoder).</p></div>
+</div>
+<div class="box hip"><span class="label">Correção: o braço sozinho não segura a asa</span>
+<p>Eu disse que o braço de 20 mm serviria de longarina para a asa. Fiz as contas, e isso só vale em parte (estimativas: avião de 0,65 a 0,80 kg, coeficiente de sustentação 0,5, asa de 12 cm de corda):</p>
+<ul>
+<li>Entre os dois braços cabe uma asa de ~0,03 m². Ela só seguraria o drone acima de <b>27 a 30 m/s</b>, rápido demais.</li>
+<li>Para voar a 15–20 m/s, a asa precisa de <b>0,05 a 0,12 m²</b>: <b>44 a 97 cm de ponta a ponta</b>. Ela passa dos motores (a 14 cm do centro) e precisa de longarina própria.</li>
+<li>No pairado, a asa embaixo das hélices atrapalha o vento que desce. Uma asa de 12 cm logo atrás do plano da hélice ficaria embaixo de <b>~70% do disco</b>. É o problema clássico do V-22 (em inglês, <i>download</i>).</li>
+<li>Com o rotor a 90°, a hélice fica 33 mm à frente do braço, então a frente da asa não pode passar de ~24 mm à frente dele.</li>
+</ul>
+<p>Onde pôr a asa, se ela gira junto com o rotor (<i>tilt-wing</i>) ou não, como fazer a transição e como levar carga: isso é pergunta de doutorado, e das boas. O mestrado entrega para ela o mecanismo de inclinação, o modelo do servo medido e um MPC que já conhece o servo. Contas em <code>cad/analises/tiltrotor_asa.json</code>.</p></div>
+
 </section>
 
 <!-- ============================== DECISÕES ============================== -->
@@ -289,7 +308,7 @@
 <h2>Decisões e porquês</h2>
 <p><span class="tag ok">decidido</span> já fechado · <span class="tag prop">proposta</span> recomendação ainda a confirmar · <span class="tag no">descartado</span></p>
 
-<div class="card"><h4><span class="tag ok">decidido</span>Sem modo avião (13/12)</h4><p>Os rotores inclinam só ±25° para equilibrar. Aviões convencionais já fazem bem o voo de cruzeiro; o foco é o controle de atitude.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Sem modo avião no mestrado (13/12)</h4><p>Os rotores inclinam só ±25° para equilibrar. Aviões convencionais já fazem bem o voo de cruzeiro; o foco é o controle de atitude. Continua valendo para o mestrado; o modo avião ficou como futuro da plataforma (15/12, abaixo).</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Servos no corpo girando os braços (13/12)</h4><p><b>Porquê:</b> servos protegidos, fios dos servos não correm pelo braço, menos massa nas pontas (o drone gira mais fácil). <b>Cuidados:</b> rolamento no braço (o servo só gira, quem segura a carga é o corpo), motor centrado no eixo do braço (o empuxo passa pelo eixo e não torce o servo), folga nos fios do motor.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Firmware ArduPilot</h4><p>Já suporta bicóptero e já voa com PID, que é a referência justa da comparação. O recurso de <b>controlador personalizado</b> permite rodar um controlador novo dentro da controladora e alternar PID ↔ MPC por uma chave do rádio, decolando e pousando sempre com o controlador padrão.</p></div>
 <div class="card"><h4><span class="tag prop">proposta</span>Controladora STM32H7</h4><p><b>Porquê:</b> mais folga de processamento e memória para compilar o firmware com o controlador personalizado; serve tanto para o MPC na controladora quanto para um computador de bordo, se um dia for preciso.</p></div>
@@ -306,6 +325,7 @@
 <div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Braço fixo de carbono com o eixo girando por dentro (15/12)</h4><p>Escolhido por você entre três opções, depois dos testes de desempenho da v1: braço <b>20 × 18 mm</b> parado, preso na viga, com o eixo <b>12 × 10 mm</b> girando por dentro em rolamentos 6701ZZ nas pontas do braço. <b>Porquê:</b> o braço da v1 vibrava sozinho em 122–182 Hz, em cima da rotação do motor no pairado (162 Hz); o novo vibra em 396–648 Hz, acima de toda a faixa do motor. <b>Custo:</b> ~R$ 215 a mais e o dobro da área embaixo da hélice (7% contra 3,5%). Descartados: tubo de 15 mm girando (234–350 Hz, ainda dentro da faixa) e manter o 10 × 8 contando com o filtro (arriscado).</p></div>
 <div class="card"><h4><span class="tag prop">proposta</span>Forma do drone: CAD v2 (15/12)</h4><p>Critério: desempenho, com aparência limpa. Viga única com os servos e os soquetes dos braços; corpo estreito e chanfrado com a controladora e o ESC dentro; <b>bateria deitada no sentido do voo, 30 mm abaixo do corpo</b>, com espaçadores trocáveis (0, 15, 30 mm); motores 21 mm mais perto do corpo; PETG; tudo imprime sem suporte. Peso ~551 g, 14% menos área contra o vento. <b>Porquê</b> de cada forma e números na seção <a href="#cad">CAD do drone</a>.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Futuro da plataforma: tiltrotor (15/12)</h4><p>Entre tiltrotor, carga pairando (estilo Chinook) e os dois, você escolheu o <b>tiltrotor</b>: decolar como drone e voar como avião. O mestrado não muda. O CAD v2.1 deixa pronto um segundo cubo que leva o curso do rotor até +102,5°, com folgas e fio conferidos em todo o curso. A asa fica para o doutorado (<a href="#futuro-tiltrotor">contas e porquês</a>). <b>Descartado:</b> virar Chinook, que seria praticamente outra aeronave.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Voo só em ambiente fechado</h4><p>O drone passa de 250 g, e ao ar livre isso traz regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA). Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo, em sala fechada e com proteção.</p></div>
 </section>
 
@@ -502,13 +522,13 @@
 <div class="card"><h4>Um rolamento em cada ponta do braço</h4><p>Rolamentos <b>6701ZZ</b> (12 × 18 × 4 mm): o de dentro (18 mm) entra direto no furo do tubo 20 × 18, sem peça de adaptação, e o eixo de 12 mm entra no furo dele. O de fora fica a 18 mm do centro do motor. Eles seguram o empuxo; o servo só gira, como a maçaneta de uma porta, enquanto as dobradiças seguram o peso.</p></div>
 <div class="card"><h4>O eixo do motor cruza o eixo de inclinação</h4><p>O empuxo sempre passa pelo eixo de inclinação, inclinado ou não. Por isso ele não "puxa" o servo para nenhum lado; o servo só vence a inércia, o atrito e o efeito giroscópio.</p></div>
 <div class="card"><h4>Motor o mais baixo possível</h4><p>Só 0,8 mm de plástico entre o eixo e o prato do motor. Cada milímetro de altura do motor e da hélice aumenta a inércia que o servo precisa girar, e é dela que vem o atraso que a pesquisa estuda.</p></div>
-<div class="card"><h4>Fios do motor por dentro do eixo</h4><p>Os três fios saem do ESC, sobem pelo piso da viga, entram no eixo pela janela do cubo e saem na ponta, embaixo do motor. Ficam no centro do giro: quando o rotor inclina, eles só torcem um pouco, em vez de dobrar para lá e para cá até quebrar.</p></div>
+<div class="card"><h4>Fios do motor por dentro do eixo</h4><p>Os três fios saem do ESC, sobem pelo piso da viga, entram no eixo pela janela do cubo e saem na ponta, embaixo do motor. Ficam no centro do giro: quando o rotor inclina, eles só torcem um pouco, em vez de dobrar para lá e para cá até quebrar. Deixe ~15 mm de fio sobrando no piso, embaixo do cubo: é o que estica quando o rotor gira (conferido no CAD no curso inteiro do servo).</p></div>
 <div class="card"><h4>Uma peça só para servos e braços</h4><p>A viga segura os 2 servos e aperta os 2 braços. Assim o eixo de cada servo nasce alinhado com o braço. Peças separadas, parafusadas, sempre ficam um pouco tortas, e o eixo trava ou força o servo. O piso da viga é também a tampa do corpo.</p></div>
 <div class="card"><h4>Corpo estreito, bateria deitada</h4><p>O vento bate de frente: quanto menor a "parede" que o drone empurra, menos arrasto. A bateria vai deitada no sentido do voo, mostrando só a ponta, embaixo de um corpo estreito com o bico redondo e a cauda afinando.</p></div>
 <div class="card"><h4>Controladora dentro do corpo</h4><p>Fica a ~24 mm do centro de gravidade (na v1, ~60 mm, em cima dos servos): quando o drone gira, o sensor sente menos aceleração falsa. Fica também protegida e fora do vento. Efeito colateral: a inércia de arfagem caiu ~7% (ela era um peso no alto), o que pesa um pouco no PID (ver a simulação abaixo).</p></div>
 <div class="card"><h4>Bateria 30 mm abaixo do corpo</h4><p>Ela fica numa placa presa por <b>espaçadores</b>. Descer a bateria aumenta a inércia de arfagem e o H, e na simulação isso deixa o PID muito mais tolerante ao atraso do servo (<a href="#cad-sim-sec">números abaixo</a>). Trocando os espaçadores (0, 15 ou 30 mm), a altura da bateria vira um fator do experimento.</p></div>
 <div class="card"><h4>CG embaixo do eixo, pinos da gangorra no CG</h4><p>A bateria vai 4,5 mm para a frente para o CG ficar exatamente embaixo do eixo de inclinação; fora disso o drone pairaria inclinado. Os trens de pouso têm uma bucha para os pinos da gangorra na altura do CG. As pernas abrem para a frente e para trás, nunca para os lados, para não ficar embaixo da hélice.</p></div>
-<div class="card"><h4>Folgas conferidas de −70° a +70°</h4><p>Nada fixo encosta na hélice nem no motor em qualquer ângulo do rotor (bem além dos ±25° de uso). O ponto mais justo é o motor girando a 3,9 mm da ponta do braço, a mesma distância em qualquer inclinação, porque o braço é redondo em volta do eixo.</p></div>
+<div class="card"><h4>Folgas conferidas de −77° a +110°</h4><p>Nada fixo encosta na hélice nem no motor em qualquer ângulo do rotor: o curso inteiro do servo, com o cubo do mestrado e com o do <a href="#futuro-tiltrotor">tiltrotor</a>, bem além dos ±25° de uso. O ponto mais justo é o motor girando a 3,9 mm da ponta do braço, a mesma distância em qualquer inclinação, porque o braço é redondo em volta do eixo.</p></div>
 <div class="card"><h4>Feito para a sua impressora</h4><p>Todas as peças cabem na mesa da Ender-3 V3 SE e imprimem sem suporte: o corpo tem chanfro de 45° embaixo, os soquetes dos braços têm furo em gota e alívio em V, e o trem de pouso é plano.</p></div>
 </div>
 
@@ -538,6 +558,7 @@
 <ul>
 <li><b>Servo:</b> distância das orelhas e dos furos, posição do eixo de saída e altura do estriado (a ficha da KST não publica; estão estimadas).</li>
 <li><b>Disco metálico 25T:</b> furação, para casar com os 4 furos do cubo.</li>
+<li><b>Curso do servo:</b> ângulo real em 800 e 2200 µs, com o encoder (a ficha diz ±70°). Define a sobra do tiltrotor.</li>
 <li><b>Rolamento no tubo 20 × 18:</b> o rolamento tem 18 mm por fora e o furo do tubo, 18 mm. Se entrar folgado, fixar com trava-rolamento; se não entrar, lixar o furo de leve.</li>
 <li><b>Tubos de carbono:</b> diâmetro real por fora e por dentro (tubos variam alguns décimos); o soquete da viga tem 20,1 mm.</li>
 <li><b>Controladora:</b> furação e posição da porta USB, para os coxins e o furo na lateral do corpo.</li>
@@ -653,11 +674,12 @@
 <div class="ev"><b>14/12</b> — Lista de peças v1: ~R$ 4,5 mil, controladora Kakute H743-Wing proposta.</div>
 <div class="ev"><b>14/12</b> — Lista v2 com preços reais do Mercado Livre e do AliExpress: ~R$ 5,5 mil (a v1 subestimava, principalmente a bateria). Nada comprado ainda.</div>
 <div class="ev"><b>14/12</b> — Baterias: 2 em vez de 3 (−R$ 300). Total ~R$ 5,2 mil.</div>
+<div class="ev"><b>14/12</b> — Revisão de compatibilidade das peças: nada impede o voo. Motores nas saídas 1 e 3; receptor na UART5.</div>
+<div class="ev"><b>14/12</b> — Decisão: compra só no mestrado, com a bolsa. Até a seleção, deixar o projeto inteiro pronto (CAD, simulações, firmware no simulador, lista, ligação, roteiros).</div>
 <div class="ev"><b>15/12</b> — CAD v1: drone completo em CadQuery, ~551 g (o dimensionamento estimava ~480 g), H ~68 mm. A inércia de arfagem real saiu menor que a hipótese, o que deixa o PID mais sensível ao atraso do servo; com a bateria 30 mm abaixo do corpo, o erro do PID cai pela metade nos casos de 40 ms e do servo da literatura. Corrigido na lista: tubo 10 × 8 mm (o de 12 × 10 mm não entra no rolamento).</div>
 <div class="ev"><b>15/12</b> — CAD v2, com desempenho como critério. Os testes da v1 mostraram o braço vibrando em cima da rotação do motor no pairado. Você escolheu o braço fixo 20 × 18 mm com o eixo 12 × 10 mm por dentro (rolamentos 6701ZZ). Junto vieram a bateria deitada, o corpo estreito com a controladora dentro e os motores mais perto do corpo. Resultado: mesmo peso (~551 g), braço vibrando acima de 396 Hz, −14% de área contra o vento, −19% de inércia de rolagem; custo de R$ 215 a mais e de 7% de área embaixo da hélice.</div>
 <div class="ev"><b>15/12</b> — Comprar pronto ou construir? Não existe bicóptero pronto que rode ArduPilot com controlador próprio; um quadricóptero mudaria a pergunta da pesquisa. Da lista de ~R$ 5,4 mil, só ~10% é a estrutura que se constrói; o resto é eletrônica, rádio e baterias, necessários de qualquer jeito. Decisão sua: construir. Comparação bicóptero × quadricóptero registrada na seção "O drone".</div>
-<div class="ev"><b>14/12</b> — Revisão de compatibilidade das peças: nada impede o voo. Motores nas saídas 1 e 3; receptor na UART5.</div>
-<div class="ev"><b>14/12</b> — Decisão: compra só no mestrado, com a bolsa. Até a seleção, deixar o projeto inteiro pronto (CAD, simulações, firmware no simulador, lista, ligação, roteiros).</div>
+<div class="ev"><b>15/12</b> — Futuro da plataforma: tiltrotor, escolhido por você (Chinook descartado: seria outra aeronave). O mestrado não muda. CAD v2.1: um segundo cubo, com os furos girados 32,5°, leva o curso do rotor até +102,5°; folgas e fio do motor conferidos de −77° a +110°. As contas mostraram que o braço sozinho não segura uma asa útil (ela precisa de 44 a 97 cm de ponta a ponta): a asa fica para o doutorado.</div>
 </div>
 </section>
 

@@ -1,5 +1,5 @@
 {
- "versao": "CAD v2 (15/12/2026)",
+ "versao": "CAD v2.1 (15/12/2026)",
  "massa_total_g": 551.4,
  "massa_estimada_g": 177.7,
  "cg_mm": [
@@ -78,16 +78,55 @@
   }
  ],
  "verificacoes": {
+  "faixas": {
+   "dente_graus": 14.4,
+   "erro_estriado_graus": 7.2,
+   "deslocamento_tilt_graus": 32.5,
+   "mestrado_graus": [
+    -70.0,
+    70.0
+   ],
+   "tiltrotor_graus": [
+    -37.5,
+    102.5
+   ],
+   "mestrado_envelope_graus": [
+    -77.2,
+    77.2
+   ],
+   "tiltrotor_envelope_graus": [
+    -44.7,
+    109.7
+   ],
+   "tiltrotor_pulso_us": {
+    "vertical": 325.0,
+    "frente_90": 575.0,
+    "tras_25": 575.0
+   },
+   "tiltrotor_sobra_graus": {
+    "frente": 12.5,
+    "tras": 12.5,
+    "pior_caso": 5.3
+   }
+  },
   "angulos": [
-   -70,
-   -45,
-   -25,
-   0,
-   25,
-   45,
-   70
+   -77.2,
+   -70.0,
+   -45.0,
+   -25.0,
+   0.0,
+   25.0,
+   45.0,
+   70.0,
+   77.2,
+   90.0,
+   109.7
   ],
   "folga_mm": [
+   3.9,
+   3.9,
+   3.9,
+   3.9,
    3.9,
    3.9,
    3.9,
@@ -103,6 +142,10 @@
    1.0,
    1.0,
    1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
    1.0
   ],
   "folga_cubo_viga_mm": [
@@ -112,8 +155,177 @@
    1.84,
    1.84,
    1.84,
+   1.84,
+   1.84,
+   1.84,
+   1.84,
    1.84
   ],
+  "fio_mestrado": [
+   {
+    "angulo": -77.2,
+    "folga_mm": 0.27,
+    "entrada_graus": 99,
+    "comprimento_mm": 39.3,
+    "ponto": [
+     4.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": -45.0,
+    "folga_mm": 0.6,
+    "entrada_graus": 44,
+    "comprimento_mm": 35.6,
+    "ponto": [
+     8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": -25.0,
+    "folga_mm": 0.7,
+    "entrada_graus": 5,
+    "comprimento_mm": 34.0,
+    "ponto": [
+     8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 0.0,
+    "folga_mm": 0.71,
+    "entrada_graus": 0,
+    "comprimento_mm": 26.9,
+    "ponto": [
+     0.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 25.0,
+    "folga_mm": 0.7,
+    "entrada_graus": 5,
+    "comprimento_mm": 25.8,
+    "ponto": [
+     -8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 45.0,
+    "folga_mm": 0.6,
+    "entrada_graus": 44,
+    "comprimento_mm": 27.4,
+    "ponto": [
+     -8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 77.2,
+    "folga_mm": 0.27,
+    "entrada_graus": 99,
+    "comprimento_mm": 34.9,
+    "ponto": [
+     -4.0,
+     -19.1
+    ]
+   }
+  ],
+  "fio_tiltrotor": [
+   {
+    "angulo": -44.7,
+    "folga_mm": 0.27,
+    "entrada_graus": 99,
+    "comprimento_mm": 39.3,
+    "ponto": [
+     4.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": -25.0,
+    "folga_mm": 0.57,
+    "entrada_graus": 63,
+    "comprimento_mm": 37.5,
+    "ponto": [
+     8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 0.0,
+    "folga_mm": 0.66,
+    "entrada_graus": 20,
+    "comprimento_mm": 34.3,
+    "ponto": [
+     8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 32.5,
+    "folga_mm": 0.71,
+    "entrada_graus": 0,
+    "comprimento_mm": 26.9,
+    "ponto": [
+     0.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 45.0,
+    "folga_mm": 0.71,
+    "entrada_graus": 2,
+    "comprimento_mm": 25.5,
+    "ponto": [
+     -4.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 70.0,
+    "folga_mm": 0.63,
+    "entrada_graus": 30,
+    "comprimento_mm": 26.5,
+    "ponto": [
+     -8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 90.0,
+    "folga_mm": 0.57,
+    "entrada_graus": 63,
+    "comprimento_mm": 29.3,
+    "ponto": [
+     -8.0,
+     -19.1
+    ]
+   },
+   {
+    "angulo": 109.7,
+    "folga_mm": 0.27,
+    "entrada_graus": 99,
+    "comprimento_mm": 34.9,
+    "ponto": [
+     -4.0,
+     -19.1
+    ]
+   }
+  ],
+  "fio_resumo": {
+   "mestrado_uso_folga_min_mm": 0.7,
+   "mestrado_uso_entrada_max_graus": 5,
+   "tiltrotor_uso_folga_min_mm": 0.57,
+   "tiltrotor_uso_entrada_max_graus": 63,
+   "fim_de_curso_folga_min_mm": 0.27,
+   "comprimento_min_mm": 25.5,
+   "comprimento_max_mm": 39.3,
+   "sobra_de_fio_mm": 13.8
+  },
+  "cubo_tiltrotor_viga_mm": 1.84,
   "cubo_viga_mm": 1.84,
   "suporte_braco_mm": 1.0,
   "eixo_braco_mm": 3.0,
@@ -661,6 +873,7 @@
     35.5
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 48.9
   },
   {
@@ -672,6 +885,7 @@
     19.5
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 19.8
   },
   {
@@ -683,6 +897,7 @@
     2.0
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 6.3
   },
   {
@@ -694,6 +909,7 @@
     30.0
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 6.3
   },
   {
@@ -705,6 +921,7 @@
     5.8
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 3.0
   },
   {
@@ -716,6 +933,7 @@
     7.0
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 14.2
   },
   {
@@ -727,6 +945,19 @@
     12.0
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
+   "massa_g": 4.6
+  },
+  {
+   "arquivo": "stl/cubo_do_servo_tiltrotor.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    21.0,
+    21.0,
+    12.0
+   ],
+   "cabe_na_mesa": true,
+   "so_tiltrotor": true,
    "massa_g": 4.6
   },
   {
@@ -738,6 +969,7 @@
     21.8
    ],
    "cabe_na_mesa": true,
+   "so_tiltrotor": false,
    "massa_g": 16.3
   }
  ],
@@ -754,6 +986,10 @@
   "orelha_y": 19.5,
   "orelha_t": 2.0,
   "disco_servo_m": 2.0,
+  "servo_curso": 70.0,
+  "servo_dentes": 25,
+  "tilt_desloc": 32.5,
+  "janela_ang": 0.0,
   "rol_d": 12.0,
   "rol_D": 18.0,
   "rol_B": 4.0,

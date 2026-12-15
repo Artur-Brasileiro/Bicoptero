@@ -52,12 +52,18 @@
         return v ? `<td>${f(v.J, 1)} <span class="meta">(${f(v.desvio_rajada_graus, 0)}°)</span></td>` : `<td><b>sem PID estável</b></td>`;
       }).join("") + "</tr>").join("");
 
-    const vf = m.verificacoes;
+    const vf = m.verificacoes, fx = vf.faixas, fr = vf.fio_resumo;
+    const sg = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + f(Math.abs(v), d) + "°";
+    const faixa = "de " + sg(Math.min(...vf.angulos)) + " a " + sg(Math.max(...vf.angulos));
     $("cad-verif").innerHTML = "<tr><th>Checagem</th><th>Resultado</th></tr>" + [
-      ["Menor distância entre motor/hélice e qualquer peça fixa, com o rotor de −70° a +70°",
+      ["Menor distância entre motor/hélice e qualquer peça fixa, com o rotor " + faixa + " (curso inteiro do servo, com o cubo do mestrado e com o do tiltrotor)",
         f(Math.min(...vf.folga_mm), 1) + " mm em todos os ângulos (é o motor girando perto da ponta do braço; o braço é redondo, então a distância não muda com a inclinação)"],
       ["Suporte do motor × ponta do braço (folga entre o que gira e o que fica parado)", f(Math.min(...vf.folga_suporte_mm), 1) + " mm, em todos os ângulos"],
-      ["Cubo e disco do servo × viga, de −70° a +70°", f(vf.cubo_viga_mm, 1) + " mm"],
+      ["Cubo e disco do servo × viga, " + faixa, f(vf.cubo_viga_mm, 1) + " mm (cubo do tiltrotor: " + f(vf.cubo_tiltrotor_viga_mm, 1) + " mm)"],
+      ["Fio do motor no mestrado (rotor de −25° a +25°)", "passa sem encostar em nada (folga de " + f(fr.mestrado_uso_folga_min_mm, 1) + " mm ou mais) e entra quase reto na janela do cubo (até " + fr.mestrado_uso_entrada_max_graus + "°)"],
+      ["Fio do motor com o cubo do tiltrotor (rotor de −25° a +90°)", "passa sem encostar (folga de " + f(fr.tiltrotor_uso_folga_min_mm, 1) + " mm ou mais) e entra na janela com até " + fr.tiltrotor_uso_entrada_max_graus + "°"],
+      ["Fio do motor no fim do curso do servo (só se algo der errado)", "passa raspando (" + f(fr.fim_de_curso_folga_min_mm, 1) + " mm na conta com fio reto), sem prender. Deixe ~" + f(Math.ceil(fr.sobra_de_fio_mm / 5) * 5, 0) + " mm de fio sobrando embaixo do cubo"],
+      ["Curso do rotor com o cubo do tiltrotor (futuro)", sg(fx.tiltrotor_graus[0], 1) + " a " + sg(fx.tiltrotor_graus[1], 1) + ": cobre −25° a +90° com " + f(fx.tiltrotor_sobra_graus.frente, 1) + "° de sobra de cada lado (~" + f(fx.tiltrotor_sobra_graus.pior_caso, 0) + "° no pior encaixe do estriado)"],
       ["Eixo × furo do braço", f(vf.eixo_braco_mm, 1) + " mm de cada lado (o eixo só encosta nos rolamentos)"],
       ["Ponta da hélice × lateral do drone (lado da gangorra)", f(vf.helice_lateral_y_mm, 1) + " mm"],
       ["Todas as peças impressas cabem na mesa da Ender-3 V3 SE (220 × 220 × 220 mm)", m.impressas.every(i => i.cabe_na_mesa) ? "sim" : "não"],
@@ -71,12 +77,13 @@
       tampa_dos_servos: "Plana na mesa, blocos das pontas para cima.",
       trem_de_pouso: "Deitado, face de fora na mesa (camadas ao longo das pernas: mais resistente).",
       cubo_do_servo: "Flange na mesa.",
+      cubo_do_servo_tiltrotor: "Só para o tiltrotor (futuro): não precisa imprimir agora. Igual ao do mestrado, com os furos do disco e a janela dos fios girados 32,5°. Flange na mesa.",
       suporte_do_motor: "Prato do motor na mesa. PETG obrigatório (o motor esquenta).",
     };
     $("cad-imp").innerHTML = "<tr><th>Peça</th><th>Qtd.</th><th>Massa (todas)</th><th>Tamanho (mm)</th><th>Como imprimir</th></tr>" +
       m.impressas.map(i => {
         const id = i.arquivo.replace("stl/", "").replace(".stl", "");
-        return `<tr><td><a href="https://github.com/Artur-Brasileiro/Bicoptero/raw/main/cad/${i.arquivo}">${id.replace(/_/g, " ")}</a></td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
+        return `<tr${i.so_tiltrotor ? ' class="meta"' : ""}><td><a href="https://github.com/Artur-Brasileiro/Bicoptero/raw/main/cad/${i.arquivo}">${id.replace(/_/g, " ")}</a>${i.so_tiltrotor ? " (futuro)" : ""}</td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
       }).join("");
   }).catch(err => { $("cad-stats").innerHTML = '<p class="meta">Não consegui ler os números do CAD (' + err.message + "). Abra a página por um servidor (GitHub Pages), não direto do arquivo.</p>"; });
 })();

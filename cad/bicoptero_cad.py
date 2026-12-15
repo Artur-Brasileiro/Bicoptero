@@ -4,6 +4,9 @@ Bicóptero de rotores inclináveis: CAD paramétrico (CadQuery), versão 2.
 v2 (15/12/2026): braço fixo de carbono 20 x 18 mm com eixo 12 x 10 mm girando por dentro
 (rolamentos 6701ZZ nas pontas do braço), bateria deitada no sentido do voo, corpo estreito
 e chanfrado com a controladora dentro, motores mais perto do corpo.
+v2.1 (15/12/2026): preparado para um tiltrotor no futuro (fora do mestrado): janela dos fios
+girada 18°, folgas e fio do motor conferidos de −77° a +106° (curso do servo nas duas montagens
+do disco).
 A v1 está em cad/v1/.
 
 Gera: STEP do conjunto, STL das peças impressas, GLB/glTF para o visualizador 3D
@@ -39,6 +42,16 @@ P = dict(
     orelha_y=19.5,                 # ESTIMATIVA: das costas do servo até a orelha
     orelha_t=2.0,                  # ESTIMATIVA
     disco_servo_m=2.0,             # ESTIMATIVA: disco metálico 25T
+    # Curso do servo: ±70°, pulso 800–2200 µs (fichas de loja do DS215MG; conferir com o encoder).
+    # Estriado 25T: um dente = 14,4°. O disco entra no estriado no dente mais perto do ângulo pedido,
+    # então sobra um erro de até ±7,2° que se corrige no TRIM do ArduPilot.
+    servo_curso=70.0, servo_dentes=25,
+    # Tiltrotor (futuro, fora do mestrado): um segundo cubo, com os furos do disco e a janela dos fios
+    # girados 32,5°. Com ele o centro do servo deixa o rotor 32,5° à frente e o curso vai de −37,5° a
+    # +102,5° (cobre −25° a +90° com 12,5° de sobra de cada lado). O resto do drone não muda.
+    tilt_desloc=32.5,
+    # Janela dos fios do motor: no meio do curso de uso (embaixo do cubo, no mestrado)
+    janela_ang=0.0,
     # Rolamento 6701ZZ (12 x 18 x 4 mm; 3 g segundo Kugellager-Express e Enduro)
     rol_d=12.0, rol_D=18.0, rol_B=4.0, rol_m=3.0,
     rol_ombro_r=6.8,               # ESTIMATIVA: encosto só no anel interno (diâmetro 13,6 mm)
@@ -309,18 +322,26 @@ def geometria(P):
     disco = uniao(CY(10.0, Y["disco0"], Y["disco1"]), CY(4.0, y_topo, Y["disco0"]))
     re = P["eixo_D"] / 2 + 0.05
     y_pino = (Y["eixo0"] + Y["cubo1"] - 1.0) / 2
-    cubo = uniao(CY(10.5, Y["cubo0"], Y["cubo_flange1"]),
-                 CY(9.0, Y["cubo_flange1"], Y["cubo_janela1"]),
-                 CY(8.5, Y["cubo_janela1"], Y["cubo1"] - 1.0),
-                 CY(P["rol_ombro_r"], Y["cubo1"] - 1.0, Y["cubo1"]))
-    cubo = corta(cubo,
-                 CY(re, Y["eixo0"], Y["cubo1"] + 0.1),
-                 CY(6.5, Y["cubo_flange1"], Y["cubo_janela1"]),
-                 B(-3.0, 3.0, Y["cubo_flange1"] + 0.6, Y["cubo_janela1"] - 0.6, -10, 10),   # janela dos fios
-                 CY(2.0, Y["cubo0"] - 0.1, Y["cubo_flange1"]),
-                 *[CY(1.1, Y["cubo0"] - 0.1, Y["cubo_flange1"], 7 * math.cos(a), 7 * math.sin(a))
-                   for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)],
-                 CZ(1.0, -10, 10, 0, y_pino))                                                # pino vertical
+    def fazer_cubo(desloc):
+        """desloc = 0: cubo do mestrado (centro do servo = rotor vertical).
+        desloc > 0: cubo do tiltrotor: furos do disco e janela girados −desloc em relação ao pino;
+        o centro do servo fica com o rotor desloc graus à frente e a janela continua no meio do curso."""
+        c = uniao(CY(10.5, Y["cubo0"], Y["cubo_flange1"]),
+                  CY(9.0, Y["cubo_flange1"], Y["cubo_janela1"]),
+                  CY(8.5, Y["cubo_janela1"], Y["cubo1"] - 1.0),
+                  CY(P["rol_ombro_r"], Y["cubo1"] - 1.0, Y["cubo1"]))
+        furos = [CY(1.1, Y["cubo0"] - 0.1, Y["cubo_flange1"], 7 * math.cos(a), 7 * math.sin(a))
+                 for a in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)]
+        return corta(c,
+                     CY(re, Y["eixo0"], Y["cubo1"] + 0.1),
+                     CY(6.5, Y["cubo_flange1"], Y["cubo_janela1"]),
+                     inclinar(B(-3.0, 3.0, Y["cubo_flange1"] + 0.6, Y["cubo_janela1"] - 0.6, -10, 10),
+                              P["janela_ang"] - desloc),                                    # janela dos fios
+                     CY(2.0, Y["cubo0"] - 0.1, Y["cubo_flange1"]),
+                     *[inclinar(f, -desloc) for f in furos],                                  # parafusos do disco
+                     CZ(1.0, -10, 10, 0, y_pino))                                             # pino vertical
+    cubo = fazer_cubo(0.0)
+    g["cubo_tiltrotor"] = fazer_cubo(P["tilt_desloc"])
     eixo = corta(CY(P["eixo_D"] / 2, Y["eixo0"], Y["eixo1"]),
                  CY(P["eixo_d"] / 2, Y["eixo0"] - 1, Y["eixo1"] + 1),
                  CZ(1.0, -7, 7, 0, y_pino))
@@ -396,6 +417,10 @@ def geometria(P):
     g["fixas"], g["gira_e"], g["gira_d"] = fixas, gira_e, gira_d
     g["z_servo"] = (z_base, z_topo)
     g["z_pes"] = z_pe
+    # caminho dos fios do motor: sobem pelo furo do convés (lado de trás, perto do ESC) e correm no piso
+    # da ponte até embaixo da janela do cubo
+    g["fio"] = dict(furo=(-9.3, 25.0), y_janela=(Y["cubo_flange1"] + Y["cubo_janela1"]) / 2,
+                    z_piso=-20.6, x_parede=12.0, z_parede=-4.0, r_cubo=9.0)
     return g
 
 
@@ -498,6 +523,69 @@ def inclinar(s, ang):
     return s.rotate(V(0, 0, 0), V(0, 1, 0), ang)
 
 
+def faixas_do_rotor(P):
+    """curso do rotor (graus) com cada cubo. O disco entra no estriado 25T no dente mais perto do
+    ângulo certo, então sobra um erro de até meio dente (7,2°), corrigido no TRIM: o envelope inclui."""
+    dente = 360.0 / P["servo_dentes"]
+    c, meio, desloc = P["servo_curso"], dente / 2, P["tilt_desloc"]
+    us_por_grau = (2200.0 - 800.0) / (2 * c)                # pulso 800–2200 µs para ±70°
+    q = lambda v: round(v, 1)
+    return dict(
+        dente_graus=q(dente), erro_estriado_graus=q(meio), deslocamento_tilt_graus=desloc,
+        mestrado_graus=[-c, c], tiltrotor_graus=[q(desloc - c), q(desloc + c)],
+        mestrado_envelope_graus=[q(-c - meio), q(c + meio)],
+        tiltrotor_envelope_graus=[q(desloc - c - meio), q(desloc + c + meio)],
+        # ESTIMATIVA (calibrar com o encoder): distância do centro do servo (1520 µs), em µs, de cada
+        # posição do rotor com o cubo do tiltrotor (10 µs por grau). O sinal depende do lado do servo.
+        tiltrotor_pulso_us={"vertical": q(desloc * us_por_grau), "frente_90": q((90 - desloc) * us_por_grau),
+                            "tras_25": q((25 + desloc) * us_por_grau)},
+        tiltrotor_sobra_graus={"frente": q(c - (90 - desloc)), "tras": q(c - (25 + desloc)),
+                               "pior_caso": q(min(c - (90 - desloc), c - (25 + desloc)) - meio)},
+    )
+
+
+def checar_fio(g, angulos, cubo=None, janela=0.0, r_fio=1.5):
+    """O fio do motor sai do piso da ponte e entra na janela do cubo. Para cada ângulo do rotor procura um
+    trecho reto (do piso ou da parede até 2 mm da janela) que não encoste no cubo, no disco do servo,
+    na viga nem no servo. Devolve a folga desse trecho, o ângulo de entrada na janela (0° = reto) e o
+    comprimento de fio do furo do convés até a janela. janela = ângulo da janela no cubo (graus)."""
+    f = g["fio"]
+    yj = f["y_janela"]
+    cubo = cubo if cubo is not None else [s for (n, gr, s) in g["gira_e"] if n.startswith("cubo")][0]
+    gira = cq.Compound.makeCompound([cubo] + [s for (n, gr, s) in g["gira_e"] if n.startswith("disco")])
+    caixa_local = B(-16, 16, yj - 6, yj + 6, -24, 12)
+    fixas = cq.Compound.makeCompound([s.intersect(caixa_local) for (n, gr, s) in g["fixas"]
+                                      if n.startswith(("viga", "servo esq", "tampa"))])
+    zc, xw = f["z_piso"] + r_fio, f["x_parede"] - r_fio
+    cands = [(x, zc) for x in (-xw, -8.0, -4.0, 0.0, 4.0, 8.0, xw)] + \
+            [(sx * xw, z) for sx in (-1, 1) for z in (-14.0, -9.0, f["z_parede"] - r_fio)]
+    hx, hy = f["furo"]
+    saida = []
+    for a in angulos:
+        phi = math.radians(a + janela)
+        r = f["r_cubo"] + 2.0
+        W = V(-r * math.sin(phi), yj, -r * math.cos(phi))
+        n = V(-math.sin(phi), 0, -math.cos(phi))
+        rot = inclinar(gira, a)
+        melhor = None
+        for (xa, za) in cands:
+            A = V(xa, yj, za)
+            d = W - A
+            pedacos = [cq.Solid.makeCylinder(r_fio, d.Length, pnt=A, dir=d.normalized())]
+            if za > zc + 0.01:   # sobe pela parede antes
+                pedacos.append(cq.Solid.makeCylinder(r_fio, za - zc, pnt=V(xa, yj, zc), dir=V(0, 0, 1)))
+            fio = cq.Compound.makeCompound(pedacos)
+            folga = min(distancia(fio, rot), distancia(fio, fixas))
+            entrada = math.degrees(math.acos(max(-1.0, min(1.0, (A - W).normalized().dot(n)))))
+            comp = math.hypot(xa - hx, yj - hy) + (za - zc) + d.Length + 2.0
+            cand = (folga, -entrada, dict(angulo=a, folga_mm=round(folga, 2), entrada_graus=round(entrada),
+                                          comprimento_mm=round(comp, 1), ponto=[xa, round(za, 1)]))
+            if melhor is None or cand[:2] > melhor[:2]:
+                melhor = cand
+        saida.append(melhor[2])
+    return saida
+
+
 def verificar(g):
     peca = lambda lista, n: [s for (nn, gr, s) in lista if nn.startswith(n)][0]
     fixas_sem_servo = cq.Compound.makeCompound([s for (n, gr, s) in g["fixas"]
@@ -509,8 +597,31 @@ def verificar(g):
     suporte = peca(g["gira_e"], "suporte")
     internos = cq.Compound.makeCompound([peca(g["gira_e"], "cubo"), peca(g["gira_e"], "disco do servo")])
     viga = peca(g["fixas"], "viga do eixo")
-    res = {"angulos": [], "folga_mm": [], "folga_suporte_mm": [], "folga_cubo_viga_mm": []}
-    for a in (-70, -45, -25, 0, 25, 45, 70):
+    fx = faixas_do_rotor(P)
+    m0, m1 = fx["mestrado_envelope_graus"]
+    t0, t1 = fx["tiltrotor_envelope_graus"]
+    angulos = sorted({m0, -70.0, -45.0, -25.0, 0.0, 25.0, 45.0, 70.0, m1, 90.0, t1})
+    res = {"faixas": fx, "angulos": [], "folga_mm": [], "folga_suporte_mm": [], "folga_cubo_viga_mm": []}
+    # fio do motor: com o cubo do mestrado no curso todo do servo; com o do tiltrotor, idem
+    ang_m = [m0, -45.0, -25.0, 0.0, 25.0, 45.0, m1]
+    ang_t = [t0, -25.0, 0.0, 32.5, 45.0, 70.0, 90.0, t1]
+    res["fio_mestrado"] = checar_fio(g, ang_m, janela=P["janela_ang"])
+    res["fio_tiltrotor"] = checar_fio(g, ang_t, cubo=g["cubo_tiltrotor"], janela=P["janela_ang"] - P["tilt_desloc"])
+    uso_m = [c for c in res["fio_mestrado"] if -25 <= c["angulo"] <= 25]
+    uso_t = [c for c in res["fio_tiltrotor"] if -25 <= c["angulo"] <= 90]
+    comp = [c["comprimento_mm"] for c in res["fio_mestrado"] + res["fio_tiltrotor"]]
+    res["fio_resumo"] = dict(
+        mestrado_uso_folga_min_mm=min(c["folga_mm"] for c in uso_m),
+        mestrado_uso_entrada_max_graus=max(c["entrada_graus"] for c in uso_m),
+        tiltrotor_uso_folga_min_mm=min(c["folga_mm"] for c in uso_t),
+        tiltrotor_uso_entrada_max_graus=max(c["entrada_graus"] for c in uso_t),
+        fim_de_curso_folga_min_mm=min(c["folga_mm"] for c in res["fio_mestrado"] + res["fio_tiltrotor"]),
+        comprimento_min_mm=min(comp), comprimento_max_mm=max(comp),
+        sobra_de_fio_mm=round(max(comp) - min(comp), 1))
+    viga_ = peca(g["fixas"], "viga do eixo")
+    ct = cq.Compound.makeCompound([g["cubo_tiltrotor"], peca(g["gira_e"], "disco do servo")])
+    res["cubo_tiltrotor_viga_mm"] = round(min(distancia(inclinar(ct, a), viga_) for a in (t0, 0.0, 90.0, t1)), 2)
+    for a in angulos:
         res["angulos"].append(a)
         res["folga_mm"].append(round(distancia(inclinar(externos, a), fixas_sem_servo), 1))      # hélice e motor
         res["folga_suporte_mm"].append(round(distancia(inclinar(suporte, a), fixas_sem_servo), 2))
@@ -562,6 +673,7 @@ STL = {  # arquivo: (nome da peça, quantidade, rotação para imprimir (eixo, �
     "tampa_dos_servos": ("tampa dos servos", 1, None),
     "trem_de_pouso": ("trem de pouso esq.", 2, ((1, 0, 0), -90)),
     "cubo_do_servo": ("cubo esq.", 2, ((1, 0, 0), 90)),
+    "cubo_do_servo_tiltrotor": ("cubo tiltrotor", 2, ((1, 0, 0), 90)),     # só para o tiltrotor (futuro)
     "suporte_do_motor": ("suporte do motor esq.", 2, ((1, 0, 0), 180)),
 }
 
@@ -577,7 +689,7 @@ def exportar(g, out):
             asm.add(s, name=f"{lado}__{n}", color=cq.Color(*cor(n, gr)))
     asm.save(os.path.join(out, "bicoptero.step"))
     # STL das peças impressas, na posição de impressão (apoiadas em z = 0)
-    todas = g["fixas"] + g["gira_e"]
+    todas = g["fixas"] + g["gira_e"] + [("cubo tiltrotor", "impressa", g["cubo_tiltrotor"])]
     impressas = []
     for arq, (nome, q, rot) in STL.items():
         s = [s for (n, gr, s) in todas if n.startswith(nome)][0]
@@ -587,7 +699,8 @@ def exportar(g, out):
         s2 = s.translate(V(-bb.center.x, -bb.center.y, -bb.zmin))
         cq.exporters.export(s2, os.path.join(out, "stl", arq + ".stl"), tolerance=0.02, angularTolerance=0.1)
         impressas.append(dict(arquivo=f"stl/{arq}.stl", quantidade=q, caixa_mm=caixa(s2),
-                              cabe_na_mesa=max(caixa(s2)[:2]) <= 220 and caixa(s2)[2] <= 220))
+                              cabe_na_mesa=max(caixa(s2)[:2]) <= 220 and caixa(s2)[2] <= 220,
+                              so_tiltrotor=nome == "cubo tiltrotor"))
     # GLB para a página (Y para cima, em metros)
     cena = trimesh.Scene()
     to_gl = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], dtype=float)   # (x, y, z) -> (x, z, -y)
@@ -666,9 +779,11 @@ def main(out, exportar_arquivos=True):
         if l["grupo"] == "impressa":
             base = l["nome"].replace(" esq.", "").replace(" dir.", "").rstrip("0123456789 ")
             massa_imp[base] = massa_imp.get(base, 0.0) + l["massa_g"]
+    vt, _, _ = props_vol(g["cubo_tiltrotor"])
+    massa_imp["cubo tiltrotor"] = 2 * massa_da_peca("cubo tiltrotor", "impressa", g["cubo_tiltrotor"], vt, P)[0]
     nome_base = {arq: nome.replace(" esq.", "") for arq, (nome, q, rot) in STL.items()}
     r = dict(
-        versao="CAD v2 (15/12/2026)",
+        versao="CAD v2.1 (15/12/2026)",
         massa_total_g=round(M, 1),
         massa_estimada_g=round(sum(l["massa_g"] for l in linhas if l["estimativa"]), 1),
         cg_mm=[round(v, 1) for v in cg],
