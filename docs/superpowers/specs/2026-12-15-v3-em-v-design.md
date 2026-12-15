@@ -103,3 +103,24 @@ Tamanho da hélice:
   - resistência das peças impressas;
   - lista de peças com preços.
 - Página de estudo, GitHub, `claude/construcao-bicoptero.md` e mural atualizados a cada etapa.
+
+## 9. Revisão de 15/12 (~18h15): ponta fechada e "pesquisa garantida"
+
+**Por quê.** Depois do CAD v3, o Artur achou a junção motor–servo uma "gambiarra" e mostrou o V-Coptr, com o servo todo dentro do plástico. As contas confirmaram o problema: a cápsula aberta em "C" deixava o rotor balançar a 155–182 Hz, dentro da faixa de rotação. O giroscópio da hélice de 8" também acoplava guinada e rolagem.
+
+**Decisões do Artur.**
+- Ponta fechada: o servo fica dentro da caixa, o berço gira em rolamentos e o servo só dá o torque. Aprovado ("Beleza, pode seguir").
+- Prioridade "pesquisa garantida": fica a hélice que der folga de controle na guinada com o PID padrão, mesmo custando ~1,5–2,5 min de voo. A análise de controle vem antes do redesenho.
+
+**Abordagens da ponta (o chat escolheu; o Artur pode discordar).**
+- (a) Os dois rolamentos num ressalto fixo, com o berço em balanço (o esboço mostrado ao Artur). A distância entre os rolamentos fica pequena (~7 mm) para o momento do motor, e o eixo de acoplamento impresso dentro do ressalto vibraria perto da faixa do motor (~110 Hz, estimado).
+- (b) **Escolhida:** um rolamento de cada lado do berço. Do lado do servo, um 6803ZZ (17 × 26 × 5) num ressalto oco fixo em volta do eixo do servo; o braço do servo, cortado no raio de 6,2 mm, fica dentro do ressalto e gira um dente do berço. Do lado de fora, um 683ZZ com parafuso M3 e espaçador. Assim os rolamentos seguram a carga, o servo só segura o giro, e o berço fica apoiado nas duas pontas.
+- (c) Manter o servo como apoio e só fechar a carcaça: descartada, porque o eixo do servo levaria a carga radial, contra o que foi prometido.
+
+**Carcaça (fixa, impressa com o braço).** Caixa do servo fechada (o servo entra pela ponta de dentro, e uma tampa fecha), calha em meia-cana embaixo do berço, parede de fora, e uma viga-caixão oca embaixo de tudo. Os fios do motor e do servo passam por dentro da viga até o tubo de carbono, que entra na viga. Almas ligam a viga ao tubo embaixo da caixa do servo.
+
+**Critério de aceite.**
+- O verificador passa: folgas, hélice, dobrado, bateria e mesa.
+- Nenhum modo do braço na faixa de rotação (131–273 Hz).
+- PID de rolagem e guinada estável com folga (ganhos ×1,6) até o atraso de servo escolhido, no modelo linear conferido contra o não linear.
+- Simulações refeitas e tempo de voo recalculado.

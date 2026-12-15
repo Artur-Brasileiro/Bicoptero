@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js","three/addons/":"/assets/vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const W = 1200, H = 1000;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(r.domElement);
+const cena = new THREE.Scene(); cena.background = new THREE.Color(0xffffff);
+const pm = new THREE.PMREMGenerator(r); cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+cena.environmentIntensity = 0.45;
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); cena.add(sol);
+const info = await (await fetch(q.get('rot'))).json();
+const R = new THREE.Vector3(...info.R);
+const g = await new GLTFLoader().loadAsync(q.get('glb'));
+cena.add(g.scene);
+const caixa = new THREE.Box3().setFromObject(g.scene), c = caixa.getCenter(new THREE.Vector3()), tam = caixa.getSize(new THREE.Vector3());
+const raio = 0.5 * tam.length();
+const cam = new THREE.PerspectiveCamera(22, W / H, 1, 5000);
+cam.up.set(0, 0, 1);
+const dir = q.get('vista') === 'corte' ? new THREE.Vector3(1, 0.0, 0.12) : new THREE.Vector3(0.95, -0.55, 0.55);
+dir.normalize();
+cam.position.copy(c).addScaledVector(dir, raio / Math.tan(THREE.MathUtils.degToRad(11)) * 1.02);
+cam.lookAt(c);
+sol.position.copy(cam.position).add(new THREE.Vector3(0, 0, raio));
+r.render(cena, cam);
+const proj = {};
+for (const [k, p] of Object.entries(info.rotulos)) {
+  const v = new THREE.Vector3(...p).project(cam);
+  proj[k] = [(v.x + 1) / 2, (1 - v.y) / 2];
+}
+window.proj = proj; window.pronto = true;
+</script></body></html>

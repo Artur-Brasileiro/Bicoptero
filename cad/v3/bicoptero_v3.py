@@ -44,6 +44,17 @@ P = dict(
     braco_servo_m=0.4,                     # RJX "KST 25T-5" cortado no raio de 10 mm (como na v2.3)
     # --- Pivô do lado de fora: rolamento 683ZZ (3 x 7 x 3 mm) e parafuso M3 ---
     rol_d=3.0, rol_D=7.0, rol_B=3.0, rol_m=0.5,   # massa: ESTIMATIVA
+    # --- Ponta fechada (15/12): rolamento do lado do servo 6703ZZ (61703), 17 x 23 x 4 mm, 4 g (Kugellager-Express,
+    # Enduro/bike24: 4 g), num ressalto oco fixo em volta do eixo do servo. Alternativa: 6803ZZ (17 x 26 x 5, 7–8 g,
+    # NSK/NTN), mais fácil de achar, 8 g a mais no drone ---
+    rolg_d=17.0, rolg_D=23.0, rolg_B=4.0, rolg_m=4.0,
+    ressalto_furo_r=6.9,                   # furo do ressalto: parede de 1,6 mm até o anel de dentro do 6803
+    braco_servo_r=6.2,                     # braço do servo RJX cortado no raio de 6,2 mm (cabe no ressalto)
+    folga_montagem=6.1,                    # o berço entra por cima e desliza 5,5 mm até encaixar no ressalto
+    casca_t=1.6, calha_r=21.5,             # calha em meia-cana embaixo do berço (o canto da base gira até r = 20,3)
+    viga_topo_z=-24.6, viga_h=6.0,         # viga-caixão embaixo da caixa do servo e da calha (relativo ao eixo)
+    tubo_fim=(0.0, -20.0, -37.0),          # fim do tubo de carbono, no referencial do rotor (entra na viga)
+    viga_x=6.3,                            # meia-largura da viga-caixão
     # --- Bateria Li-ion 4S1P, 4 células Molicel P50B (Ø21,55 x 70,15 mm, ~70 g cada) em 2 x 2 ---
     # envelope com fita de níquel, fios e capa: ESTIMATIVA (pacote pronto ou montado a confirmar)
     bat=(78.0, 45.0, 45.0), bat_m=300.0,
@@ -66,7 +77,7 @@ P = dict(
     dobra_z=(-22.0, 0.0),                  # placas do corpo: embaixo [-22,-17], em cima [-5, 0]
     trava_dx=11.0,                         # furo da trava, à frente do pino (dobrando para trás ele vai para fora)
     braco_ang=30.0,                        # inclinação do braço (V)
-    luva_r=12.0,                           # luva impressa em volta do tubo de carbono 20 x 18 (alma do braço)
+    luva_r=11.6,                           # luva impressa (1,6 mm) em volta do tubo de carbono 20 x 18 (alma do braço)
     tubo_D=20.0, tubo_d=18.0, tubo_g_por_mm=45.0 / 500,   # aerokitsbrasil (Mercado Livre): 45 g por 50 cm
     # --- Ajustes do 2º passo ---
     bateria_dx=0.0, pino_z=-30.0,
@@ -145,34 +156,62 @@ def servo_solido(P, y_topo):
     return U(caixa, orelhas, estria), dict(z0=z0, z1=z1, zc=zc, yo0=yo0, yo1=yo1)
 
 
+def prisma_yz(pts, x0, x1):
+    """polígono no plano YZ (pontos (y, z)) extrudado de x0 a x1"""
+    w = cq.Workplane("YZ", origin=(x0, 0, 0)).polyline(pts).close().extrude(x1 - x0)
+    return w.val()
+
+
 def capsula_local(P):
-    """peças da ponta do braço no referencial do rotor: origem no eixo de inclinação, no centro do motor.
-    Devolve (fixas, que giram, cotas)."""
+    """Ponta do braço FECHADA (15/12, depois da crítica do Artur: "o servo fica 100% dentro do plástico").
+    Referencial do rotor: origem no eixo de inclinação, no centro do motor; y para fora (lado esquerdo).
+    Caminho da carga: berço -> 2 rolamentos -> carcaça fechada. O servo só dá o torque:
+      - lado de dentro: rolamento 6703ZZ (17 x 23 x 4) num ressalto oco fixo, em volta do eixo do servo;
+        o braço do servo (cortado no raio de 6,2 mm) fica dentro do ressalto e gira o berço por um "dente"
+        (copo do berço com um rasgo), com folga radial: o eixo do servo não segura carga;
+      - lado de fora: rolamento 683ZZ na parede de fora, com parafuso M3 e espaçador presos ao berço.
+    Carcaça (fixa, impressa junto com o braço): caixa do servo fechada (entra pela ponta de dentro e fecha com
+    uma tampa), calha em meia-cana embaixo do berço, parede de fora e uma viga-caixo oca embaixo de tudo
+    (fios do motor e do servo passam por dentro dela até o tubo de carbono).
+    Devolve (fixas, que giram, disco da hélice, cotas)."""
     rm = P["motor_D"] / 2
     hz = P["motor_corpo_h"] / 2
     hm = P["helice_acima_eixo"] - (hz + 1.0 + P["helice_cubo_h"] / 2)     # centro do motor acima do eixo
-    ch_in = rm + 1.8                       # face interna das bochechas do berço
-    b_in = (-(ch_in + 5.0), -ch_in)        # bochecha de dentro (5 mm: bolsão do braço do servo)
-    b_out = (ch_in, ch_in + 3.0)
-    y_topo = b_in[0] - 1.0                 # face de cima do servo (de onde sai o eixo): 1 mm de folga
-    servo, sv = servo_solido(P, y_topo)
-    # berço (gira): base embaixo do motor + duas bochechas com ressalto redondo no eixo
+    ch_in = rm + 1.8                       # face das bochechas do berço, dos dois lados do motor
+    t = P["casca_t"]
+    folga = 0.6                            # entre peça que gira e peça fixa (o verificador pede > 0,5 mm)
+    gB, gD, gd = P["rolg_B"], P["rolg_D"], P["rolg_d"]
+    # pilha no eixo, de dentro para fora: face do servo (y_f) | parede (2) com furo | ressalto com o 6803 |
+    # alma do berço (2,5) | motor
+    y_f = -(ch_in + 2.5 + folga + gB + 2.0)
+    servo, sv = servo_solido(P, y_f)
+    r_furo = P["ressalto_furo_r"]          # furo do ressalto (braço do servo e dente do berço dentro)
+    # ---------------- berço (gira) ----------------
     base_z = (hm - hz - 3.0, hm - hz)
-    base = B(-19.0, 19.0, b_in[0], b_out[1], *base_z)
+    yb_out = (ch_in, ch_in + 3.0)
+    yw = (-(ch_in + 2.5), -ch_in)          # alma do lado de dentro
+    base = B(-19.0, 19.0, yw[0], yb_out[1], *base_z)
     for ang in (45, 135, 225, 315):        # rasgos para os furos do motor (Ø19 e 19 x 19)
         a = math.radians(ang)
         r0, r1 = P["motor_furo_r"]
         for r in [r0 + i * (r1 - r0) / 8 for i in range(9)]:
             base = base.cut(CZ(1.7, base_z[0] - 1, base_z[1] + 1, r * math.cos(a), r * math.sin(a)))
     base = base.cut(CZ(6.0, base_z[0] - 1, base_z[1] + 1))                  # centro: eixo, clipe e fios
-    def bochecha(y0, y1):
-        return U(B(-8.0, 8.0, y0, y1, base_z[0], 0.0), CY(8.0, y0, y1))
-    bi = bochecha(*b_in)
-    # bolsão do braço do servo (cubo Ø8,4 x 4,1 + braço 6,8 de largura até r = 10,5, 2,2 de fundo) e estria
-    bi = C(bi, CY(4.2, b_in[0] - 0.1, b_in[0] + 4.1), B(-3.4, 3.4, b_in[0] - 0.1, b_in[0] + 2.2, -10.5, 0.0),
-           CY(0.7, b_in[0] - 0.1, b_in[1] + 0.1, 0.0, -6.3), CY(0.7, b_in[0] - 0.1, b_in[1] + 0.1, 0.0, -9.0))
-    bo = C(bochecha(*b_out), CY(2.0, b_out[0] - 0.1, b_out[1] + 0.1))         # inserto M3 (furo de 4 mm)
-    berco = U(base, bi, bo)
+    r_copo = gD / 2 + 2.5
+    alma = CY(r_copo, *yw)
+    # copo: assento do anel de fora do 6803; entre o rolamento e a alma, só o encosto do anel de fora (r 11,5–13),
+    # para não tocar o anel de dentro nem a ponta do ressalto (fixos)
+    copo = C(CY(r_copo, y_f + 2.0 + folga, yw[0]), CY(gD / 2, y_f + 1.0, yw[0] - folga),
+             CY(gD / 2 - 1.5, yw[0] - folga - 0.1, yw[0]))
+    r_dente = r_furo - folga
+    y_dente0 = y_f + 2.2
+    dente = CY(r_dente, y_dente0, yw[0])
+    # bolsão do braço do servo no dente: cubo Ø8,8 e braço de 7 mm de largura, até 0,2 mm acima do braço
+    y_braco1 = y_f + 4.4
+    dente = C(dente, CY(4.4, y_dente0 - 0.1, y_braco1 + 0.2), B(-3.5, 3.5, y_dente0 - 0.1, y_braco1 + 0.2, -r_dente - 1, 0.0))
+    bo = C(U(B(-8.0, 8.0, yb_out[0], yb_out[1], base_z[0], 0.0), CY(8.0, *yb_out)),
+           CY(2.0, yb_out[0] - 0.1, yb_out[1] + 0.1))                          # inserto M3 (furo de 4 mm)
+    berco = U(base, alma, copo, dente, bo)
     motor = U(CZ(rm, hm - hz, hm + hz), CZ(2.0, hm + hz, hm - hz + P["motor_total_h"]))
     zh0 = hm + hz + 1.0
     zh1 = zh0 + P["helice_cubo_h"]
@@ -180,30 +219,72 @@ def capsula_local(P):
                B(-R_PROP, R_PROP, -9.0, 9.0, (zh0 + zh1) / 2 - 1.5, (zh0 + zh1) / 2 + 1.5))   # pás ao longo de X
     disco = CZ(R_PROP, (zh0 + zh1) / 2 - 2.0, (zh0 + zh1) / 2 + 2.0)     # envelope das pás girando
     cubo_helice = CZ(P["helice_cubo_D"] / 2, zh0, zh1)
-    braco_servo = U(CY(4.0, y_topo + 0.2, y_topo + 4.4), B(-3.15, 3.15, y_topo + 2.2, y_topo + 4.4, -10.0, 0.0))
-    # moldura da cápsula (fixa): parede de dentro (orelhas do servo), viga de baixo, poste de fora (rolamento)
-    # ponto mais baixo que o berço e o motor alcançam de -30° a +30° (cantos da base e do motor)
-    mais_baixo = min(z * math.cos(math.radians(d)) - x * math.sin(math.radians(d))
-                     for d in range(-30, 31, 2) for x in (-19.0, 19.0, -rm, rm) for z in (base_z[0], hm - hz))
-    zb1 = mais_baixo - 6.0; zb0 = zb1 - 10.0                              # viga de baixo com 10 mm de altura
-    yw1 = sv["yo0"]; yw0 = yw1 - 3.0
-    topo_orelha = sv["zc"] + P["orelha_vao"] / 2
-    parede = B(-7.0, 7.0, yw0, yw1, zb0, topo_orelha + 0.3)
-    parede = C(parede, B(-P["servo_W"] / 2 - 0.2, P["servo_W"] / 2 + 0.2, yw0 - 1, yw1 + 1, sv["z0"] - 0.2, sv["z1"] + 0.2))
-    for zf in (sv["zc"] - P["orelha_furos"] / 2, sv["zc"] + P["orelha_furos"] / 2):
-        for xf in (-P["orelha_furos_x"] / 2, P["orelha_furos_x"] / 2):
-            parede = parede.cut(CY(0.8, yw0 - 1, yw1 + 1, xf, zf))           # M2 auto-atarraxante
-    yp0 = b_out[1] + 3.0; yp1 = yp0 + P["rol_B"] + 2.0
-    poste = U(B(-8.0, 8.0, yp0, yp1, zb0, 0.0), CY(8.0, yp0, yp1))
-    poste = C(poste, CY(P["rol_D"] / 2, yp0 - 0.1, yp0 + P["rol_B"]), CY(1.7, yp0 - 1, yp1 + 1))
-    viga = B(-8.0, 8.0, yw0, yp1, zb0, zb1)
-    moldura = U(parede, poste, viga)
-    rolamento = C(CY(P["rol_D"] / 2, yp0, yp0 + P["rol_B"]), CY(P["rol_d"] / 2, yp0 - 1, yp0 + P["rol_B"] + 1))
-    cotas = dict(y_topo=y_topo, yw0=yw0, yw1=yw1, yp1=yp1, zb0=zb0, zb1=zb1, mais_baixo=mais_baixo, hm=hm,
-                 z_helice=(zh0 + zh1) / 2, hz=hz, b_in=b_in, b_out=b_out, servo=sv, cubo_helice=cubo_helice,
-                 E=(0.0, yw0 - 2.0, -33.0))   # fim do tubo do braço (embaixo do servo, encostado na parede)
-    fixas = [("moldura", moldura), ("servo", servo), ("rolamento", rolamento)]
-    gira = [("berço", berco), ("motor", motor), ("hélice", helice), ("braço do servo", braco_servo)]
+    rb = P["braco_servo_r"]
+    braco_servo = U(CY(4.0, y_f + 0.2, y_braco1),
+                    B(-3.15, 3.15, y_f + 2.2, y_braco1, -rb, 0.0).intersect(CY(rb, y_f + 2.0, y_braco1 + 0.1)))
+    # parede de fora: rolamento 683ZZ encaixado por fora, com encosto; espaçador gira com o berço
+    y_po = yb_out[1] + P["folga_montagem"]                                 # face de dentro da parede de fora
+    y_po1 = y_po + 1.0 + P["rol_B"]
+    espacador = C(CY(2.25, yb_out[1], y_po + 1.0), CY(1.6, yb_out[1] - 0.1, y_po + 1.1))
+    rolamento = C(CY(P["rol_D"] / 2, y_po + 1.0, y_po1), CY(P["rol_d"] / 2, y_po, y_po1 + 1))
+    rolg = C(CY(gD / 2, y_f + 2.0, y_f + 2.0 + gB), CY(gd / 2, y_f + 1.9, y_f + 2.1 + gB))
+    # ---------------- carcaça (fixa) ----------------
+    Rc_in = P["calha_r"]; Rc = Rc_in + t
+    xb = P["servo_W"] / 2 + 0.3            # cavidade do servo (x)
+    zc_ = sv["zc"]
+    zcav = (zc_ - P["orelha_vao"] / 2 - 0.3, zc_ + P["orelha_vao"] / 2 + 0.3)
+    ycav0 = y_f - P["servo_H"] - 0.3
+    y_box0 = ycav0 - 2.0
+    z_fundo = P["viga_topo_z"]             # fundo da caixa = topo da viga-caixão
+    xo = xb + t                            # face de fora da caixa
+    yo0 = y_f - P["orelha_desce"] - P["orelha_t"]          # face de dentro das orelhas
+    y_alto = yo0 - 2.0 - 0.3                               # o teto alto cobre orelhas e apoios
+    z_teto_baixo = sv["z1"] + 0.3                          # atrás das orelhas o servo só vai até o topo da carcaça
+    caixa_s = U(B(-xo, xo, y_box0, y_f, z_fundo, z_teto_baixo + t), B(-xo, xo, y_alto - t, y_f, z_fundo, zcav[1] + t))
+    caixa_s = C(caixa_s, B(-xb, xb, y_box0 - 1.0, y_f, zcav[0], z_teto_baixo), B(-xb, xb, y_alto, y_f, zcav[0], zcav[1]))
+    # apoios das orelhas, do lado de DENTRO delas: 2 M2 por orelha, apertados pelo lado da calha através de furos
+    # na parede (antes de montar o berço); a cabeça do parafuso fica no vão entre a orelha e a parede
+    ya = (yo0 - 2.0, yo0)
+    for zz in ((zcav[0], sv["z0"] - 0.3), (sv["z1"] + 0.3, zcav[1])):
+        caixa_s = caixa_s.fuse(B(-xb, xb, ya[0], ya[1], *zz))
+    furos_orelha = [(xf, zf) for zf in (zc_ - P["orelha_furos"] / 2, zc_ + P["orelha_furos"] / 2)
+                    for xf in (-P["orelha_furos_x"] / 2, P["orelha_furos_x"] / 2)]
+    for xf, zf in furos_orelha:
+        caixa_s = caixa_s.cut(CY(0.8, ya[0] - 0.5, ya[1] + 0.1, xf, zf))
+    # parede entre a caixa e o berço (meia-lua embaixo + retângulo da caixa), furo do braço do servo
+    meia = lambda r, y0, y1: CY(r, y0, y1).intersect(B(-r - 1, r + 1, y0 - 1, y1 + 1, -r - 1, 0.0))
+    parede_in = U(meia(Rc, y_f, y_f + 2.0), B(-xo, xo, y_f, y_f + 2.0, z_fundo, zcav[1] + t))
+    ressalto = CY(gd / 2, y_f + 2.0, y_f + 2.0 + gB)
+    parede_in = C(U(parede_in, ressalto), CY(r_furo, y_f - 1, y_f + 3.0 + gB),
+                  *[CY(2.0, y_f - 0.1, y_f + 2.1, xf, zf) for xf, zf in furos_orelha])   # chave dos parafusos das orelhas
+    calha = C(meia(Rc, y_f + 2.0, y_po), CY(Rc_in, y_f + 1.9, y_po + 0.1))
+    # parede de fora: 2 mm, com um cubo de 4 mm em volta do 683
+    parede_out = U(meia(Rc, y_po, y_po + 2.0), CY(8.0, y_po, y_po + 2.0), CY(5.5, y_po, y_po1),
+                   B(-1.0, 1.0, y_po, y_po1, -Rc + 0.5, 0.0))     # nervura até a viga
+    parede_out = C(parede_out, CY(2.8, y_po - 0.1, y_po + 1.0), CY(P["rol_D"] / 2, y_po + 1.0, y_po1 + 0.1))
+    # viga-caixão embaixo de tudo (alma da carcaça; fios por dentro)
+    zv0 = z_fundo - P["viga_h"]
+    xv = P["viga_x"]
+    viga = C(B(-xv, xv, y_box0, y_po1, zv0, z_fundo + 2.6), B(-xv + t, xv - t, y_box0 + t, y_po1 - t, zv0 + t, z_fundo))
+    carcaca = U(caixa_s, parede_in, calha, parede_out, viga)
+    # furos: fios do motor (fundo da calha -> viga) e do servo (fundo da caixa -> viga)
+    carcaca = C(carcaca, CZ(3.5, z_fundo - 1.0, -Rc_in + 1, 0.0, -8.0), CZ(2.5, z_fundo - 1, zcav[0] + 0.5, 0.0, ycav0 + 6.0))
+    # orelhas da tampa (2 x M2 ao longo de y, nas laterais da caixa)
+    for s_ in (+1, -1):
+        orelha_t = C(B(s_ * xo if s_ > 0 else -(xo + 3.5), (xo + 3.5) if s_ > 0 else -xo, y_box0, y_box0 + 6.0, -8.0, -2.0),
+                     CY(0.8, y_box0 - 1, y_box0 + 6.5, s_ * (xo + 1.75), -5.0))
+        carcaca = carcaca.fuse(orelha_t)
+    tampa = U(B(-xo - 3.5, xo + 3.5, y_box0 - 1.6, y_box0, -8.0, -2.0),
+              B(-xo, xo, y_box0 - 1.6, y_box0, z_fundo + 2.6, z_teto_baixo + t),
+              B(-xb + 0.2, xb - 0.2, y_box0, y_box0 + 1.5, zcav[0] + 0.2, z_teto_baixo - 0.2))   # aba que centra
+    tampa = C(tampa, *[CY(1.1, y_box0 - 3, y_box0 + 1, s_ * (xo + 1.75), -5.0) for s_ in (+1, -1)])
+    cotas = dict(y_f=y_f, y_topo=y_f, hm=hm, hz=hz, z_helice=(zh0 + zh1) / 2, cubo_helice=cubo_helice, servo=sv,
+                 y_box0=y_box0, y_po=y_po, y_po1=y_po1, yw=yw, yb_out=yb_out, z_fundo=z_fundo, zv0=zv0,
+                 r_furo=r_furo, Rc=Rc, E=P["tubo_fim"])
+    fixas = [("carcaça", carcaca), ("servo", servo), ("rolamento", rolamento), ("rolamento grande", rolg),
+             ("tampa do servo", tampa)]
+    gira = [("berço", berco), ("motor", motor), ("hélice", helice), ("braço do servo", braco_servo),
+            ("espaçador", espacador)]
     return fixas, gira, disco, cotas
 
 
@@ -250,8 +331,11 @@ def geometria(P):
             tub = tub.fuse(pl)
     # ressaltos da gangorra (inserto M3) na altura do CG, nas laterais, atrás das dobradiças
     for s in (+1, -1):
-        bos = CY(4.0, s * (W / 2 - t - 3) if s > 0 else -(W / 2), (W / 2) if s > 0 else -(W / 2 - t - 3), -16.0, P["pino_z"])
-        tub = tub.fuse(C(bos, CY(2.0, -W, W, -16.0, P["pino_z"])))
+        # por dentro da parede (por fora, o braço dobrado bate nele). Na v3.1 o CG fica perto do topo do corpo:
+        # o pino fica no máximo 4,5 mm abaixo do topo, e a aba da tampa tem um recorte em cima dele
+        zp = min(P["pino_z"], -4.5)
+        bos = CY(4.0, s * (W / 2 - t - 3) if s > 0 else -(W / 2), (W / 2) if s > 0 else -(W / 2 - t - 3), -16.0, zp)
+        tub = tub.fuse(C(bos, CY(2.0, -W, W, -16.0, zp)))
     corpo = tub.clean()
     tampa = (cq.Workplane("XY").box(L, W, P["tampa_t"], centered=(True, True, False))
              .edges("|Z").fillet(P["corpo_raio"]).val())
@@ -261,6 +345,9 @@ def geometria(P):
     aba_int = (cq.Workplane("XY").box(L - 2 * t - 2.8, W - 2 * t - 2.8, 3.2, centered=(True, True, False))
                .translate((0, 0, -3.1)).edges("|Z").fillet(P["corpo_raio"] - t - 1.4).val())
     tampa = U(tampa, aba_ext.cut(aba_int))
+    zp = min(P["pino_z"], -4.5)
+    tampa = C(tampa, *[B(-16.0 - 5.0, -16.0 + 5.0, -W, W, zp - 4.5, 0.0).intersect(
+        B(-W, W, -W / 2 if s_ < 0 else W / 2 - t - 4.0, -(W / 2 - t - 4.0) if s_ < 0 else W / 2, -10, 0)) for s_ in (+1, -1)])
     tampa = C(tampa, CZ(6.5, -1, 5, 0.0, 0.0))                              # passagem dos fios do GPS/receptor
     escotilha = B(-el - 8, el + 8, -ew - 1.5, ew + 1.5, -H - P["escotilha_t"], -H)
     for s in (+1, -1):
@@ -294,12 +381,19 @@ def geometria(P):
     artic = U(CZ(5.8, zd0 + 5.5, zd1 - 5.5, 0.0, yh), CZ(5.8, zd0 + 5.5, zd1 - 5.5, P["trava_dx"], yh),
               B(-5.8, P["trava_dx"], yh, yh + 5.8, zd0 + 5.5, zd1 - 5.5),
               B(-8.0, 8.0, yh, S0.y + 6.0, zd0 + 5.5, zd1 - 5.5))
-    moldura_l = [s for (n, s) in fix_l if n == "moldura"][0].translate(R)
-    braco = U(artic, luva, moldura_l)
+    carcaca_l = [s for (n, s) in fix_l if n == "carcaça"][0].translate(R)
+    # almas embaixo da caixa do servo: ligam a viga-caixão ao tubo (célula fechada: viga, almas e luva)
+    yb0w, zv0w = R.y + cc["y_box0"], R.z + cc["zv0"]
+    ta = math.tan(a)
+    pts = [(yb0w, zv0w + 0.5), (E.y, zv0w + 0.5), (E.y, E.z), (yb0w, E.z - (E.y - yb0w) * ta)]
+    xv = P["viga_x"]
+    almas = U(prisma_yz(pts, -xv, -xv + P["casca_t"]), prisma_yz(pts, xv - P["casca_t"], xv))
+    braco = U(artic, luva, carcaca_l, almas)
     furo_tubo = cil(P["tubo_D"] / 2 + 0.1, S0 + d * 1.0, E + d * 3.0)
-    braco = C(braco, CZ(1.7, zd0, zd1, 0.0, yh), CZ(1.7, zd0, zd1, P["trava_dx"], yh), furo_tubo)
+    saida_fios = cil(P["tubo_d"] / 2, E + d * 2.5, E + d * 9.0)          # fios saem do tubo para dentro da viga
+    braco = C(braco, CZ(1.7, zd0, zd1, 0.0, yh), CZ(1.7, zd0, zd1, P["trava_dx"], yh), furo_tubo, saida_fios)
     tubo = C(cil(P["tubo_D"] / 2, S0 + d * 1.0, E + d * 3.0), cil(P["tubo_d"] / 2, S0, E + d * 4.0))
-    fixas_braco_l = [("braço", braco), ("tubo do braço", tubo)] + [(n, s.translate(R)) for (n, s) in fix_l if n != "moldura"]
+    fixas_braco_l = [("braço", braco), ("tubo do braço", tubo)] + [(n, s.translate(R)) for (n, s) in fix_l if n != "carcaça"]
     gira_e = [(n, s.translate(R)) for (n, s) in gira_l]
     disco_e = disco_l.translate(R)
     esp = lambda s: s.mirror("XZ")
@@ -322,7 +416,8 @@ def geometria(P):
 
 def grp(n):
     return {"braço": "impressa", "tubo do braço": "mecanismo", "servo": "servo", "rolamento": "mecanismo", "berço": "impressa", "motor": "propulsao",
-            "hélice": "propulsao", "braço do servo": "mecanismo"}[n]
+            "hélice": "propulsao", "braço do servo": "mecanismo", "rolamento grande": "mecanismo",
+            "tampa do servo": "impressa", "espaçador": "impressa"}[n]
 
 
 # ----------------------------------------------------------------------------
@@ -336,6 +431,7 @@ MASSA_FIXA = {  # nome: (massa g, fonte, é estimativa?)
     "receptor": (P["rx_m"], "RaceDayQuads", False),
     "GPS (reserva)": (P["gps_m"], "estimativa (GPS M10 pequeno, reserva)", True),
     "servo": (P["servo_m"], "ficha KST", False),
+    "rolamento grande": (P["rolg_m"], "6703ZZ: 4 g (Kugellager-Express; Enduro 6703 na bike24)", False),
     "rolamento": (P["rol_m"], "estimativa (683ZZ)", True),
     "braço do servo": (P["braco_servo_m"], "RJX (0,5 g inteiro; cortado)", True),
     "motor": (P["motor_m"], "T-Motor (F90 1500KV)", False),
@@ -453,8 +549,10 @@ STL = {  # arquivo: (peça, quantidade, rotação para imprimir)
     "corpo": ("corpo", 1, None),
     "tampa": ("tampa", 1, None),
     "escotilha_da_bateria": ("escotilha", 1, None),
-    "braco_com_capsula": ("braço esq.", 2, None),        # o direito é o espelho (imprimir espelhado no fatiador)
+    "braco_com_carcaca": ("braço esq.", 2, None),        # o direito é o espelho (imprimir espelhado no fatiador)
     "berco_do_motor": ("berço esq.", 2, ((1, 0, 0), 180)),
+    "tampa_do_servo": ("tampa do servo esq.", 2, ((1, 0, 0), 90)),
+    "espacador": ("espaçador esq.", 2, ((1, 0, 0), 90)),
 }
 
 
@@ -520,7 +618,7 @@ def main(out, exportar_arquivos=True):
     bb = cq.Compound.makeCompound([s for (_, _, s) in g["fixas"] + g["gira_e"] + g["gira_d"]]).BoundingBox()
     impressas = exportar(g, out) if exportar_arquivos else []
     r = dict(
-        versao="CAD v3 (15/12/2026): V, servo na ponta, hélice 8\", Li-ion 4S1P",
+        versao="CAD v3.1 (15/12/2026): V, ponta fechada (servo dentro, 2 rolamentos), hélice 8\", Li-ion 4S1P",
         massa_total_g=round(M, 1),
         massa_estimada_g=round(sum(l["massa_g"] for l in linhas if l["estimativa"]), 1),
         cg_mm=[round(v, 1) for v in cg],

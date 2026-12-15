@@ -1,0 +1,128 @@
+{
+ "malha": {
+  "elementos": 40712,
+  "nos": 12162,
+  "pecas_soltas": 0,
+  "tamanho_mm": 3.2
+ },
+ "massas_g": {
+  "braco": 36.5,
+  "tampa": 1.67,
+  "tubo": 3.88,
+  "servo": 20.0,
+  "rolamento": 0.5,
+  "rolamento_grande": 4.0,
+  "rotor": 68.03,
+  "pas": 0.0
+ },
+ "faixas_Hz": {
+  "rotacao": [
+   131,
+   273
+  ],
+  "passagem_das_pas": [
+   262,
+   545
+  ]
+ },
+ "casos": {
+  "teto (dobradiça apertada, PETG 2,1 GPa, carbono 90 GPa)": [
+   {
+    "f_Hz": 95.0,
+    "rotor_principal": "sobe-desce (z)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 111.5,
+    "rotor_principal": "frente-trás (x)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 315.1,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 703.2,
+    "rotor_principal": "tomba para o lado",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 717.4,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 1006.5,
+    "rotor_principal": "tomba para o lado",
+    "onde": "fora das faixas"
+   }
+  ],
+  "meio (dobradiça apertada, PETG 1,5 GPa, carbono 40 GPa)": [
+   {
+    "f_Hz": 79.3,
+    "rotor_principal": "sobe-desce (z)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 93.2,
+    "rotor_principal": "frente-trás (x)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 259.2,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de rotação (1 por volta)"
+   },
+   {
+    "f_Hz": 608.9,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 615.8,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 847.2,
+    "rotor_principal": "tomba para o lado",
+    "onde": "fora das faixas"
+   }
+  ],
+  "piso (só os pinos, PETG 1,5 GPa, carbono 40 GPa)": [
+   {
+    "f_Hz": 66.1,
+    "rotor_principal": "sobe-desce (z)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 78.4,
+    "rotor_principal": "frente-trás (x)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 239.8,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de rotação (1 por volta)"
+   },
+   {
+    "f_Hz": 579.5,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 606.9,
+    "rotor_principal": "tomba para o lado",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 729.1,
+    "rotor_principal": "tomba para o lado",
+    "onde": "fora das faixas"
+   }
+  ]
+ },
+ "graus_de_liberdade": 226962,
+ "helice": "massa das pás no rotor, sem a inércia de giro em torno do eixo do motor"
+}

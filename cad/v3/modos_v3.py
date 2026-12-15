@@ -4,10 +4,11 @@ Modos de vibração do braço da v3 (Tarefa 4 do plano), por elementos finitos 3
 
 Modelo (lado esquerdo; o direito é o espelho):
 - braço impresso (PETG), com a alma de tubo de carbono 20 x 18 colada na luva;
-- servo como bloco preso pelas orelhas na parede da cápsula (na realidade, 4 parafusos M2);
-- parte que gira (berço + motor + cubo + braço do servo) como corpo quase rígido, ligada ao servo pela estria
-  e ao poste pelo parafuso que passa no rolamento; as pás vão como duas barras em cruz (mesma inércia média
-  da hélice girando);
+- v3.1, ponta fechada: servo como bloco preso pelas orelhas nos apoios da caixa (na realidade, 4 parafusos M2);
+  parte que gira (berço + motor + cubo + braço do servo + espaçador) como corpo quase rígido, apoiada no
+  rolamento 6803 (ressalto fixo) e no 683 (parede de fora, pelo parafuso M3), e presa no giro pelo braço do
+  servo encaixado no dente do berço; as pás vão como duas barras em cruz (mesma inércia média da hélice
+  girando);
 - articulação da dobradiça, dois casos (a rigidez real não se calcula bem):
   "teto": faces de cima e de baixo da articulação presas (placas apertadas pelo pino e pela trava);
   "piso": só as paredes dos furos do pino e da trava presas (placas sem aperto).
@@ -26,37 +27,46 @@ sys.path.insert(0, AQUI)
 
 
 def solidos_fe(g, P, linhas):
-    """corpos do lado esquerdo para a malha: {nome: (sólido, massa_g)}; superfícies que se tocam ficam coladas"""
+    """corpos do lado esquerdo para a malha: {nome: (sólido)}, massas; superfícies que se tocam ficam coladas.
+    v3.1 (ponta fechada): o berço gira em dois rolamentos (6803 no ressalto fixo, 683 na parede de fora); o
+    servo só segura o giro, pelo braço dele encaixado no dente do berço (contato tratado como colado: a folga
+    do encaixe não entra)."""
     import cadquery as cq
     import bicoptero_v3 as b3
-    V = cq.Vector
     fix = {n: s for (n, _, s) in g["fixas"]}
     gir = {n: s for (n, _, s) in g["gira_e"]}
     m = {l["nome"]: l["massa_g"] for l in linhas}
     R = g["R_e"]; cc = g["cotas"]
-    # tubo: preenche o furo da luva (colado), parede até o diâmetro interno de 18 mm
     p0, p1 = g["tubo_p0"], g["tubo_p1"]
     eixo = (p1 - p0)
     cil = lambda r: cq.Solid.makeCylinder(r, eixo.Length, p0, eixo.normalized())
     tubo = cil(P["tubo_D"] / 2 + 0.1).cut(cil(P["tubo_d"] / 2))
-    # parte que gira + ligações (o braço do servo preenche o bolsão; o inserto do lado de fora recebe o parafuso)
-    yt = R.y + cc["y_topo"]; bi0 = R.y + cc["b_in"][0]
-    bo0, bo1 = R.y + cc["b_out"][0], R.y + cc["b_out"][1]
-    yp0 = bo1 + 3.0
-    liga = b3.U(b3.CY(4.2, yt + 0.2, bi0 + 4.1, 0.0, R.z), b3.CY(2.0, bo0 - 0.1, bo1, 0.0, R.z),
-                b3.CY(1.5, bo1 - 0.5, yp0 + P["rol_B"] + 0.5, 0.0, R.z))
-    rotor = b3.U(gir["berço esq."], gir["motor esq."], gir["braço do servo esq."], g["cubo_e"], liga)
+    yf = R.y + cc["y_f"]
+    # ligações: dente cheio (braço do servo colado no berço) e o parafuso M3 que é o eixo do lado de fora
+    dente = b3.CY(P["ressalto_furo_r"] - 0.6, yf + 2.2, R.y + cc["yw"][0], 0.0, R.z)
+    parafuso = b3.CY(1.6, R.y + cc["yb_out"][0] - 4.0, R.y + cc["y_po1"], 0.0, R.z)
+    rotor = b3.U(gir["berço esq."], gir["motor esq."], gir["braço do servo esq."], gir["espaçador esq."],
+                 g["cubo_e"], dente, parafuso)
     zc = R.z + cc["z_helice"]; Rp = P["helice_D"] / 2
     pas = b3.U(b3.B(-Rp, Rp, R.y - 9, R.y + 9, zc - 1.0, zc + 1.0), b3.B(-9, 9, R.y - Rp, R.y + Rp, zc - 1.0, zc + 1.0))
     pas = pas.cut(g["cubo_e"])
     servo = fix["servo esq."].cut(rotor)
-    rol = fix["rolamento esq."].cut(rotor)
     braco = fix["braço esq."].cut(tubo)
     mh = m["hélice esq."]
-    massas = {"braco": m["braço esq."], "tubo": m["tubo do braço esq."], "servo": m["servo esq."],
-              "rolamento": m["rolamento esq."],
-              "rotor": m["berço esq."] + m["motor esq."] + m["braço do servo esq."] + 0.3 * mh, "pas": 0.7 * mh}
-    return {"rotor": rotor, "pas": pas, "servo": servo, "rolamento": rol, "tubo": tubo, "braco": braco}, massas
+    massas = {"braco": m["braço esq."], "tampa": m["tampa do servo esq."], "tubo": m["tubo do braço esq."],
+              "servo": m["servo esq."], "rolamento": m["rolamento esq."], "rolamento_grande": m["rolamento grande esq."],
+              "rotor": m["berço esq."] + m["motor esq."] + m["braço do servo esq."] + m["espaçador esq."] + 0.3 * mh,
+              "pas": 0.7 * mh}
+    corpos = {"rotor": rotor, "pas": pas, "servo": servo, "rolamento": fix["rolamento esq."],
+              "rolamento_grande": fix["rolamento grande esq."], "tubo": tubo, "braco": braco, "tampa": fix["tampa do servo esq."]}
+    if os.environ.get("HELICE_CONCENTRADA"):
+        # a hélice e o sino giram soltos no eixo do motor: o giro deles em torno do eixo do motor não entra num
+        # modo da estrutura. Aqui a massa das pás vai para o corpo do rotor (sem a inércia em torno do eixo do
+        # motor, mas também sem a inércia de tombar da hélice: os modos de tombar saem um pouco altos)
+        # (as pás continuam na malha, com massa quase nula, para a malha ser a mesma do outro caso)
+        massas["rotor"] += massas["pas"]
+        massas["pas"] = 1e-6
+    return corpos, massas
 
 
 def malhar(corpos, h, pasta):
@@ -91,10 +101,20 @@ def malhar(corpos, h, pasta):
     for i, n in enumerate(nomes):
         gmsh.model.addPhysicalGroup(3, grupos[n], i + 1, name=n)
     gmsh.option.setNumber("Mesh.MeshSizeMax", h)
-    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.4)
+    gmsh.option.setNumber("Mesh.MeshSizeMin", 0.8)
+    gmsh.option.setNumber("Mesh.Algorithm3D", 10)          # HXT: mais robusto com as paredes finas da v3.1
     gmsh.option.setNumber("Mesh.MinimumCirclePoints", 8)
     gmsh.option.setNumber("Mesh.ElementOrder", 1)
-    gmsh.model.mesh.generate(3)
+    for alg in (10, 1, 4):                                  # HXT; se falhar, Delaunay; depois Frontal
+        gmsh.option.setNumber("Mesh.Algorithm3D", alg)
+        try:
+            gmsh.model.mesh.clear()
+            gmsh.model.mesh.generate(3)
+            break
+        except Exception as ex:
+            if alg == 4:
+                raise
+            print(f"malha 3D falhou com o algoritmo {alg} ({ex}); tentando outro", file=sys.stderr)
     msh = os.path.join(pasta, "braco_v3.msh")
     gmsh.write(msh)
     gmsh.finalize()
@@ -201,7 +221,7 @@ def faixa(f):
     return "fora das faixas"
 
 
-def rodar(out, h=2.5):
+def rodar(out, h=3.2):
     import bicoptero_v3 as b3
     g, linhas, M, cg, I = b3.ajustar()
     corpos, massas = solidos_fe(g, b3.P, linhas)
@@ -216,14 +236,18 @@ def rodar(out, h=2.5):
                                 tamanho_mm=h), massas_g={k: round(v, 2) for k, v in massas.items()},
                      faixas_Hz={"rotacao": [131, 273], "passagem_das_pas": [262, 545]}, casos={})
     for nome, (apoio, Ep, Ec) in casos.items():
-        mat = {"braco": (Ep, 0.38), "tubo": (Ec, 0.30), "servo": (3e9, 0.35), "rolamento": (200e9, 0.30),
-               "rotor": (70e9, 0.33), "pas": (70e9, 0.33)}
+        mat = {"braco": (Ep, 0.38), "tampa": (Ep, 0.38), "tubo": (Ec, 0.30), "servo": (3e9, 0.35),
+               "rolamento": (200e9, 0.30), "rolamento_grande": (200e9, 0.30), "rotor": (70e9, 0.33), "pas": (70e9, 0.33)}
+        mat = {k: v for k, v in mat.items() if k in sub}
         md, ndof = modos(mesh, sub, massas, mat, apoio, b3.P, g)
         for x in md:
             x["onde"] = faixa(x["f_Hz"])
         resultado["casos"][nome] = md
         resultado["graus_de_liberdade"] = ndof
-    with open(os.path.join(out, "modos_v3.json"), "w", encoding="utf-8") as f:
+    nome_arq = "modos_v3_helice_concentrada.json" if os.environ.get("HELICE_CONCENTRADA") else "modos_v3.json"
+    resultado["helice"] = ("massa das pás no rotor, sem a inércia de giro em torno do eixo do motor"
+                           if os.environ.get("HELICE_CONCENTRADA") else "pás como duas barras em cruz coladas no rotor")
+    with open(os.path.join(out, nome_arq), "w", encoding="utf-8") as f:
         json.dump(resultado, f, ensure_ascii=False, indent=1)
     return resultado
 

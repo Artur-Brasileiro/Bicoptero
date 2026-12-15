@@ -44,8 +44,14 @@ def checar(g, impressas):
     if sob:
         res["falhas"].append("peças fixas se cruzando")
     # 2 e 3. varredura da inclinação
-    fixas_sem_servo = {"esq": [(n, s) for (n, s) in fixas if not n.startswith("servo esq")],
-                       "dir": [(n, s) for (n, s) in fixas if not n.startswith("servo dir")]}
+    # peças que giram encostam de propósito no que as segura: braço do servo no eixo do servo, berço no anel de
+    # fora do 6803 (rolamento grande), espaçador no anel de dentro do 683 (rolamento)
+    encaixe = {"braço do servo": "servo", "berço": "rolamento grande", "espaçador": "rolamento"}
+    def alvos(n, lado):
+        for k, v in encaixe.items():
+            if n.startswith(k):
+                return [(m, s) for (m, s) in fixas if m != f"{v} {lado}."]
+        return fixas
     comp = {lado: cq.Compound.makeCompound([s for (_, s) in fixas]) for lado in ("esq", "dir")}
     varr = []
     min_rotor, min_disco, min_discos, min_dentro = 1e9, 1e9, 1e9, 1e9
@@ -60,7 +66,7 @@ def checar(g, impressas):
                 if n.startswith("hélice"):
                     continue
                 sr = girar_rotor(s, R, ang)
-                alvo = fixas_sem_servo[lado] if n.startswith("braço do servo") else fixas
+                alvo = alvos(n, lado)
                 d = min(b3.distancia(sr, t) for (_, t) in alvo)
                 lin[f"{n}"] = round(d, 2)
                 min_rotor = min(min_rotor, d)

@@ -1,24 +1,27 @@
 {
  "com GPS": {
-  "massa_g": 740.5,
-  "pairado_min": 29.7,
-  "potencia_W": 116.3,
-  "acelerador": 42,
-  "empuxo_peso_fim": 2.63,
-  "rpm_pairado": 7930,
+  "massa_g": 783.1,
+  "pairado_min": 27.6,
+  "potencia_W": 125.3,
+  "acelerador_pct": 44,
+  "empuxo_peso_fim": 2.49,
+  "rpm_pairado": 8155,
   "rpm_max": 16349,
-  "f1_pairado_Hz": 132.2,
-  "f1_max_Hz": 272.5
+  "f1_pairado_Hz": 135.9,
+  "f1_max_Hz": 272.5,
+  "corrente_motor_max_A": 34.2
  },
  "sem GPS (mestrado)": {
-  "massa_g": 728.5,
-  "pairado_min": 30.4,
-  "potencia_W": 113.8,
-  "acelerador": 41,
-  "empuxo_peso_fim": 2.68,
-  "rpm_pairado": 7866,
+  "massa_g": 771.1,
+  "pairado_min": 28.2,
+  "potencia_W": 122.7,
+  "acelerador_pct": 44,
+  "empuxo_peso_fim": 2.53,
+  "rpm_pairado": 8092,
   "rpm_max": 16349,
-  "f1_pairado_Hz": 131.1,
-  "f1_max_Hz": 272.5
- }
+  "f1_pairado_Hz": 134.9,
+  "f1_max_Hz": 272.5,
+  "corrente_motor_max_A": 34.2
+ },
+ "versao_cad": "CAD v3.1 (15/12/2026): V, ponta fechada (servo dentro, 2 rolamentos), hélice 8\", Li-ion 4S1P"
 }

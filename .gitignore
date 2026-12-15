@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .DS_Store
 cad/v3/saida/fe/
+cad/v3/render/*.glb
+cad/v3/render/*.png
+cad/v3/render/*.json

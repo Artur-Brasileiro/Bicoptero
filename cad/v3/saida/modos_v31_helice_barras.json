@@ -1,0 +1,128 @@
+
+{
+ "malha": {
+  "elementos": 40712,
+  "nos": 12162,
+  "pecas_soltas": 0,
+  "tamanho_mm": 3.2
+ },
+ "massas_g": {
+  "braco": 36.5,
+  "tampa": 1.67,
+  "tubo": 3.88,
+  "servo": 20.0,
+  "rolamento": 0.5,
+  "rolamento_grande": 4.0,
+  "rotor": 59.91,
+  "pas": 8.12
+ },
+ "faixas_Hz": {
+  "rotacao": [
+   131,
+   273
+  ],
+  "passagem_das_pas": [
+   262,
+   545
+  ]
+ },
+ "casos": {
+  "teto (dobradiça apertada, PETG 2,1 GPa, carbono 90 GPa)": [
+   {
+    "f_Hz": 92.3,
+    "rotor_principal": "sobe-desce (z)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 106.8,
+    "rotor_principal": "frente-trás (x)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 232.9,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de rotação (1 por volta)"
+   },
+   {
+    "f_Hz": 356.3,
+    "rotor_principal": "ao longo do braço (y)",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 361.5,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "ao longo do braço (y)",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   }
+  ],
+  "meio (dobradiça apertada, PETG 1,5 GPa, carbono 40 GPa)": [
+   {
+    "f_Hz": 77.2,
+    "rotor_principal": "sobe-desce (z)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 89.4,
+    "rotor_principal": "frente-trás (x)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 196.6,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de rotação (1 por volta)"
+   },
+   {
+    "f_Hz": 347.9,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 351.2,
+    "rotor_principal": "tomba para o lado",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "ao longo do braço (y)",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   }
+  ],
+  "piso (só os pinos, PETG 1,5 GPa, carbono 40 GPa)": [
+   {
+    "f_Hz": 64.4,
+    "rotor_principal": "sobe-desce (z)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 75.6,
+    "rotor_principal": "frente-trás (x)",
+    "onde": "fora das faixas"
+   },
+   {
+    "f_Hz": 183.3,
+    "rotor_principal": "gira em torno do motor",
+    "onde": "dentro da faixa de rotação (1 por volta)"
+   },
+   {
+    "f_Hz": 342.3,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 349.4,
+    "rotor_principal": "tomba para o lado",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "ao longo do braço (y)",
+    "onde": "dentro da faixa de passagem das pás (2 por volta)"
+   }
+  ]
+ },
+ "graus_de_liberdade": 226962
+}
