@@ -1,0 +1,54 @@
+{
+ "rotores a 112 mm": {
+  "20 ms": {
+   "estavel": true,
+   "servo_torque_max_kgfcm": 2.97,
+   "desvio_max_graus": [
+    37.7,
+    4.9,
+    12.8
+   ],
+   "guinada_J": 36.7
+  },
+  "30 ms": {
+   "guinada": null
+  }
+ },
+ "rotores a 127 mm": {
+  "20 ms": {
+   "estavel": true,
+   "servo_torque_max_kgfcm": 2.67,
+   "desvio_max_graus": [
+    33.2,
+    3.6,
+    12
+   ],
+   "guinada_J": 37.11
+  },
+  "30 ms": {
+   "guinada": null
+  }
+ },
+ "rotores a 141 mm": {
+  "20 ms": {
+   "estavel": true,
+   "servo_torque_max_kgfcm": 2.73,
+   "desvio_max_graus": [
+    35.7,
+    6.3,
+    12.2
+   ],
+   "guinada_J": 27.75
+  },
+  "30 ms": {
+   "estavel": true,
+   "servo_torque_max_kgfcm": 2.66,
+   "desvio_max_graus": [
+    35.3,
+    5.4,
+    11.8
+   ],
+   "guinada_J": 31.01
+  }
+ }
+}
