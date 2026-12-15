@@ -30,9 +30,10 @@ const PECAS = (() => {
       { item: "Receptor do rádio", qtd: 1,
         a: { nome: "RadioMaster RP2 V2 (ExpressLRS)", preco: 128.59, imposto: 26.35, loja: AE + " (RM Radio RC Store)", url: "https://pt.aliexpress.com/item/1005008094569835.html", obs: "0,55 g" },
         porque: "ExpressLRS fala com o ArduPilot por uma porta serial (CRSF), com atraso baixo. Antena cerâmica basta para voo em sala." },
-      { item: "Bateria 4S 1500 mAh", qtd: 3,
+      { item: "Bateria 4S 1500 mAh", qtd: 2,
         a: { nome: "CNHL Black Series V2 4S 1500 mAh 130C", preco: 299.99, loja: ML + " (RAZOR_PRODUCTS)", url: "https://www.mercadolivre.com.br/bateria-cnhl-black-series-v2-lipo-1500mah-148v-4s-130c-xt60/up/MLBU5918973513", obs: "o anúncio que você achou; frete grátis; conferir o peso (o modelo usou 183 g)" },
-        porque: "Mesma classe da bateria do dimensionamento. Três para revezar: uma voa, uma carrega, uma esfria. Bateria de lítio quase não vem por correio internacional, então a compra é no Brasil." }
+        b: { nome: "CNHL 4S 1300 mAh 100C", preco: 249, loja: ML, url: "https://www.mercadolivre.com.br/bateria-lipo-1300-cnhl-1300mah-148v-4s-100c-xt60-drone-race/p/MLB2084240837", obs: "R$ 51 mais barata por unidade; ~13% menos carga, então menos tempo de voo" },
+        porque: "Mesma classe da bateria do dimensionamento. Duas bastam: uma é usada enquanto a outra carrega (~1 h a 1C). Uma terceira só se os testes começarem a esperar pela carga. Bateria de lítio quase não vem por correio internacional: no AliExpress, 2 unidades de 1300 mAh saem R$ 409 + R$ 154 de imposto + R$ 219 de frete, mais caro que aqui." }
     ]},
     { id: "radio", nome: "Rádio, carga e segurança", total: true, itens: [
       { item: "Rádio (controle)", qtd: 1,
