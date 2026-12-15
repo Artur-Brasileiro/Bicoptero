@@ -33,6 +33,7 @@
     <li class="sub"><a href="#sim-contra">Contraesterço</a></li>
     <li class="sub"><a href="#sim-servo">Carga no servo</a></li>
     <li class="sub"><a href="#sim-propulsao">Propulsão</a></li>
+    <li><a href="#pecas">Lista de peças</a></li>
     <li><a href="#construcao">Plano de construção</a></li>
     <li><a href="#referencias">Referências</a></li>
     <li><a href="#glossario">Glossário</a></li>
@@ -45,7 +46,7 @@
 <!-- ============================== INÍCIO ============================== -->
 <section id="inicio">
 <h1>Bicóptero com rotores inclináveis</h1>
-<p class="meta">Caderno vivo do projeto · última atualização: 14/12/2026</p>
+<p class="meta">Caderno vivo do projeto · última atualização: 14/12/2026, 21h40</p>
 <p class="lead">Um drone de <b>duas hélices lado a lado</b> em que dois servos inclinam os rotores para a frente e para trás. Ele é a plataforma experimental de uma pesquisa de controle: comparar o <b>PID em cascata</b> do ArduPilot (o padrão dos drones) com um <b>controle preditivo (MPC)</b> que conhece os limites do servo.</p>
 
 <div class="box drone"><span class="label">A pergunta da pesquisa</span>
@@ -58,6 +59,7 @@
   <div class="stat"><b>KST DS215MG</b><span>servo escolhido (a confirmar)</span></div>
   <div class="stat"><b>ArduPilot</b><span>firmware (PID de referência)</span></div>
   <div class="stat"><b>±25°</b><span>inclinação dos rotores, só para equilibrar</span></div>
+  <div class="stat"><b>~R$ 4,5 mil</b><span>custo estimado das peças (v1)</span></div>
 </div>
 
 <h3>Duas regras do projeto</h3>
@@ -250,6 +252,7 @@
 <div class="card"><h4><span class="tag ok">decidido</span>Hélice de 6" com bateria 4S (14/12)</h4>
 <p><b>Porquê:</b> pelo <a href="#sim-propulsao">dimensionamento</a>, 3S não dá sobra de empuxo para 5" e 6"; entre 5", 6" e 7" em 4S, o 6" equilibra tempo de voo (~13 min), resposta do motor (rolagem) e carga giroscópica no servo, com ~40 cm de largura.</p>
 <p><span class="tag prop">proposta</span> Motor 2506 de ~1500KV (exemplo: iFlight XING2 2506 1500KV, 38,2 g) e bateria 4S 1500 mAh. Modelo exato na lista de peças.</p></div>
+<div class="card"><h4><span class="tag prop">proposta</span>Eletrônica da lista v1 (14/12)</h4><p><b>Controladora Holybro Kakute H743-Wing:</b> já traz o regulador dos servos, o sensor de corrente e o cartão de logs, então saem da lista o regulador separado e o medidor de corrente. <b>ESC AM32</b> com DShot bidirecional. <b>Rádio ExpressLRS</b> (Pocket + RP2). Detalhes e porquês na <a href="#pecas">lista de peças</a>.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Voo só em ambiente fechado</h4><p>O drone passa de 250 g, e ao ar livre isso traz regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA). Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo, em sala fechada e com proteção.</p></div>
 </section>
@@ -331,6 +334,41 @@
 <div class="chart-box"><canvas id="p-chart"></canvas></div>
 <div class="table-wrap"><table id="p-table"></table></div>
 <div class="box hip"><span class="label">Hipóteses</span><p>Controladora 12 g, ESC 15 g, receptor 2 g, BEC 10 g, fios 20 g; estrutura 90 / 105 / 120 g para 5" / 6" / 7"; hélices 4,5 / 5,5 / 7,5 g; aviônica 5 W; 80% da bateria usável; ESC 95%. Os dados de 5" são os mais fracos (só 2 linhas publicadas). Na 1ª versão do cálculo, a massa das hélices entrou como ~0 g por erro de unidade; os números aqui já estão corrigidos.</p></div>
+</section>
+
+<!-- ============================== PEÇAS ============================== -->
+<section id="pecas">
+<h2>Lista de peças v1</h2>
+<p class="lead">Cada peça tem o porquê, a opção A (recomendada), uma alternativa e o preço conferido na fonte. <b>Nada é comprado antes das simulações.</b></p>
+<div class="grid3" id="pc-resumo"></div>
+<div class="box hip"><span class="label">Como o preço foi estimado</span>
+<p>Para peças importadas: preço de referência na loja oficial ou numa loja grande + impostos da Remessa Conforme, no câmbio de <b>R$ 5,74</b> (fechamento de 11/12). Pedido de até US$ 50: <b>sem imposto de importação</b>, só ICMS de 17% "por dentro" (+20,5% no preço). Acima de US$ 50: <b>imposto de importação de 60%</b>, com desconto de US$ 30, mais o ICMS. Cada linha foi calculada como um pedido só. <b>Frete não incluído.</b> O AliExpress mostra o valor final no carrinho, que pode ser maior ou menor que esta estimativa.</p></div>
+<div id="pc-lista"></div>
+<h3>Confere com a simulação?</h3>
+<p>Sim. A eletrônica escolhida pesa ~5 g a mais que a estimativa do modelo (controladora com placa de energia 28 g; ESC 15,6 g; receptor 0,55 g). Refazendo a propulsão: <b>~480 g</b>, empuxo/peso <b>2,67</b> no fim da bateria, pairado a <b>45%</b>, <b>~12,9 min</b>. A recomendação não muda.</p>
+<h3>Como liga (proposta)</h3>
+<div class="table-wrap"><table>
+<tr><th>Saída da controladora</th><th>Vai para</th><th>Por quê</th></tr>
+<tr><td>Saídas 1 e 2 (grupo 1)</td><td>ESC → motores esquerdo e direito</td><td>DShot bidirecional; o grupo 1 (saídas 1–4) fica só com motores</td></tr>
+<tr><td>Saídas 5 e 6 (grupo 2)</td><td>servos esquerdo e direito</td><td>outro timer: dá para usar 333 Hz sem afetar os motores</td></tr>
+<tr><td>Trilho de servo (regulador próprio, 6 A)</td><td>alimentação dos 2 servos</td><td>6 V de fábrica; as fontes divergem sobre a outra posição do jumper (7,2 V ou 8 V). As duas servem ao DS215MG (6,0–8,4 V). <b>Medir com multímetro antes de ligar o servo.</b></td></tr>
+<tr><td>Porta serial (UART)</td><td>receptor RP2 (CRSF)</td><td>comando do rádio, com telemetria de volta</td></tr>
+<tr><td>Entrada de bateria (XT60)</td><td>bateria 4S</td><td>sensor de corrente na placa: mede consumo sem peça extra</td></tr>
+</table></div>
+<h3>O que ficou de fora, e por quê</h3>
+<ul>
+<li><b>GPS e bússola:</b> o voo é em sala e a pesquisa é de atitude. Dentro de casa o GPS não funciona.</li>
+<li><b>Câmera, transmissor de vídeo e óculos:</b> não medem nada para a pesquisa e somariam peso.</li>
+<li><b>Regulador separado para os servos e medidor de corrente:</b> a controladora escolhida já tem os dois.</li>
+<li><b>Frame comprado:</b> a estrutura é impressa, com cada forma justificada no CAD.</li>
+<li><b>Computador de bordo:</b> fica como plano B; o MPC roda primeiro na própria controladora.</li>
+</ul>
+<div class="box drone"><span class="label">Cuidados na compra</span>
+<ul><li>Comprar controladora e ESC em <b>loja oficial</b>: a Matek avisou sobre cópias falsas da H743-Wing vendidas no AliExpress (relato no fórum do ArduPilot).</li>
+<li>Os motores precisam ser um par idêntico, do mesmo lote se possível.</li>
+<li>Bateria de lítio nem sempre vem por correio internacional. Se o envio for recusado, compre a opção nacional.</li></ul></div>
+<h3>Bancada (fase 4), fora do total por enquanto</h3>
+<p>Célula de carga de 5 kg + HX711 para medir empuxo (o ESP32 e o encoder você já tem). O consumo sai do sensor de corrente da controladora e a rotação, do DShot bidirecional.</p>
 </section>
 
 <!-- ============================== CONSTRUÇÃO ============================== -->
@@ -435,6 +473,7 @@
 <div class="ev"><b>14/12</b> — Medição do atraso do servo definida como a primeira tarefa depois da compra.</div>
 <div class="ev"><b>14/12</b> — Dimensionamento de propulsão (modelo validado com dados T-Motor). Decidido: hélice de 6" com bateria 4S. Corrigido um erro de unidade na massa das hélices.</div>
 <div class="ev"><b>14/12</b> — Criação deste caderno.</div>
+<div class="ev"><b>14/12</b> — Lista de peças v1 com preços conferidos: ~R$ 4,5 mil (estimativa), controladora Kakute H743-Wing proposta. Nada comprado ainda.</div>
 </div>
 </section>
 
@@ -445,6 +484,7 @@
 </div>
 <script src="assets/vendor/chart.umd.js"></script>
 <script src="assets/sim.js"></script>
+<script src="assets/pecas.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -227,6 +227,26 @@
   $("p-table").innerHTML = th + rows.map(({ label, r, pick }) =>
     `<tr class="${pick ? "hl" : ""}"><td>${label}${pick ? " (recomendado)" : ""}</td><td>${fmt(r.auw, 0)} g</td><td>${fmt(r.TW, 2)}</td><td>${fmt(r.hoverPct, 0)}%</td><td>${fmt(r.tMin, 1)} min</td><td>${fmt(r.gyro, 2)} kgf·cm</td><td>${fmt(r.tauMs, 0)} ms</td><td>${fmt(r.spanCm, 0)} cm</td></tr>`).join("");
 
+  /* ======================= lista de peças ======================= */
+  if (typeof PECAS !== "undefined") {
+    const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+    const ref = o => !o ? "" : o.preco == null ? "" :
+      (o.moeda === "BRL" ? brl(o.preco).replace(/\s/g, " ") + (o.estimativa ? " (estimativa)" : " (preço final)") : "US$ " + fmt(o.preco, 2));
+    const opt = (o, tag) => !o ? "" : `<p class="opt"><span class="tag ${tag === "A" ? "ok" : "prop"}">${tag}</span>` +
+      (o.url ? `<a href="${o.url}" rel="noopener">${o.nome}</a>` : `<b>${o.nome}</b>`) +
+      (o.preco != null ? ` · ${ref(o)}` : "") + (o.loja ? ` · <span class="meta">${o.loja}</span>` : "") +
+      (o.obs ? ` · <span class="meta">${o.obs}</span>` : "") + `</p>`;
+    $("pc-lista").innerHTML = PECAS.grupos.map(g => `<h3>${g.nome}${g.total ? "" : " — fora do total"}</h3>` +
+      g.itens.map(it => `<div class="card peca"><div class="peca-top"><h4>${it.item} <span class="meta">× ${it.qtd}</span></h4>` +
+        `<span class="peca-est">${it.est == null ? "—" : brl(it.est)}</span></div>` +
+        `<p>${it.porque}</p>${opt(it.a, "A")}${opt(it.b, "B")}</div>`).join("") +
+      `<p class="peca-sub">Subtotal: <b>${brl(PECAS.porGrupo[g.id])}</b></p>`).join("");
+    $("pc-resumo").innerHTML =
+      `<div class="stat"><b>${brl(PECAS.porGrupo.drone)}</b><span>o drone (motores, hélices, ESC, controladora, servos, receptor, baterias)</span></div>` +
+      `<div class="stat"><b>${brl(PECAS.total)}</b><span>total estimado: drone + rádio, carregador e segurança + mecânica</span></div>` +
+      `<div class="stat"><b>${brl(PECAS.total + PECAS.reservas)}</b><span>com motor e servo de reserva</span></div>`;
+  }
+
   /* ======================= navegação ativa ======================= */
   const links = [...document.querySelectorAll("nav.side a")];
   const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
