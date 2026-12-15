@@ -63,6 +63,9 @@
 <div class="box drone"><span class="label">A pergunta da pesquisa</span>
 <p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
 
+<div class="box drone"><span class="label">15/12, tarde: nova direção (v3 em V)</span>
+<p>O drone vai ganhar uma finalidade além da tese: <b>voar muito tempo para filmar, mapear e inspecionar</b>, no estilo do V-Coptr Falcon. Braços em V subindo, rotores acima do corpo, hélices maiores, bateria Li-ion dentro do corpo e braços que dobram. A pesquisa (PID × MPC com o servo) não muda. Os números desta página ainda são da v2.3 até o CAD v3 ficar pronto. Estimativa da v3: ~30–35 min de pairado (a v2.3 faz ~9,5 min no ar de Uberlândia).</p></div>
+
 <div class="grid3">
   <div class="stat"><b>~582 g</b><span>peso total (CAD v2.3)</span></div>
   <div class="stat"><b>6" · 4S</b><span>hélice e bateria (decidido)</span></div>
@@ -309,6 +312,12 @@
 <section id="decisoes">
 <h2>Decisões e porquês</h2>
 <p><span class="tag ok">decidido</span> já fechado · <span class="tag prop">proposta</span> recomendação ainda a confirmar · <span class="tag no">descartado</span></p>
+
+<div class="card"><h4><span class="tag ok">decidido</span>Finalidade: drone de voo longo, em V (15/12, tarde)</h4>
+<p>Você não aceitou que a tese fosse a única razão do drone, e achou que braços retos com a bateria pendurada não eram o caminho. Pesquisa: o bicóptero ganha em eficiência <b>só porque cabem hélices maiores</b> no mesmo tamanho (Gemini, HKU, RA-L 2020; V-Coptr Falcon: 50 min com 69,3 Wh). Com hélices e massa iguais, um estudo de 2025 abaixo de 250 g achou o quadricóptero 6–22% mais econômico. Dois motores, sozinhos, não economizam nada.</p>
+<p><b>Escolha sua:</b> voar muito tempo para filmar, mapear e inspecionar. <b>O truque do V:</b> com os rotores acima do corpo, as hélices passam por cima dele (hélices grandes num drone compacto). O eixo de inclinação já fica bem acima do centro de gravidade, então o braço do empuxo vem de graça, sem pendurar a bateria.</p>
+<p><b>O que muda:</b> projeto novo (v3): motores, hélices, bateria e CAD. <b>O que não muda:</b> a pesquisa, a controladora, o ESC, o servo e o rádio. Sai o fator "altura da bateria" do experimento; o atraso do servo injetado no firmware continua sendo o fator principal.</p>
+<p><span class="tag prop">em escolha</span> Onde fica o servo (na ponta ou na raiz do braço) e o tamanho da hélice (8, 9 ou 10"). Contas em <code>cad/analises/v3_abordagens.json</code>.</p></div>
 
 <div class="card"><h4><span class="tag ok">decidido</span>Sem modo avião no mestrado (13/12)</h4><p>Os rotores inclinam só ±25° para equilibrar. Aviões convencionais já fazem bem o voo de cruzeiro; o foco é o controle de atitude. Continua valendo para o mestrado; o modo avião ficou como futuro da plataforma (15/12, abaixo).</p><p><b>15/12: o drone do mestrado também não leva asa, fuselagem nem cauda.</b> Você perguntou se valia construir já o avião e usar só o pairado. Na simulação (peças de avião estimadas), o conjunto completo pesaria ~800 g: o empuxo no fim da bateria cairia para 1,6× o peso, abaixo da meta de 2. A inércia de arfagem ficaria ~6× maior, o que quase apaga o efeito do atraso do servo que a pesquisa estuda, e o ventilador de rajada passaria a medir a asa. O que custa caro (controladora, motores, servos, rádio, baterias) já serve para o avião depois. Contas em <code>cad/analises/aviao_no_mestrado.json</code>.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Servos no corpo girando os braços (13/12)</h4><p><b>Porquê:</b> servos protegidos, fios dos servos não correm pelo braço, menos massa nas pontas (o drone gira mais fácil). <b>Cuidados:</b> rolamento no braço (o servo só gira, quem segura a carga é o corpo), motor centrado no eixo do braço (o empuxo passa pelo eixo e não torce o servo), folga nos fios do motor.</p></div>
@@ -724,6 +733,7 @@
 <div class="ev"><b>15/12</b> — CAD v2.2, ideia sua: sem pernas, a bateria fica numa gaiola e o patim embaixo dela é o apoio no chão (o drone nunca pousa na bateria). Bateria 45 mm abaixo do corpo: braço do empuxo de 39 para 47 mm, ~567 g, mesma altura. Na gangorra, o erro do PID com servo de 40 ms cai 43%; nos 3 eixos, a arfagem na turbulência com 40 ms vai de 6,1° para 3,8°. Pinos da gangorra numa peça de teste separada.</div>
 <div class="ev"><b>15/12</b> — Você perguntou se valia construir já o avião (asa, fuselagem, cauda) e usar só o pairado no mestrado. Na simulação, o empuxo ficaria curto (1,6× o peso) e a inércia ~6× maior apagaria o efeito do atraso do servo. Decisão sua: manter como está.</div>
 <div class="ev"><b>15/12</b> — Checagem do CAD a seu pedido (v2.3). Controladora e servo agora com as medidas dos desenhos oficiais (a furação da controladora estava errada, e ela não cabia no corpo). Disco do servo trocado por um braço de alumínio KST. A gaiola da bateria foi refeita, porque não dava para montar e vibraria dentro da faixa dos motores: a bateria agora fica no patim, pendurado em 4 pilares de carbono. Corpo de 27 mm. 582 g; braço do empuxo de 48,5 mm; o PID melhorou ~4%.</div>
+<div class="ev"><b>15/12</b> — Nova direção: o drone ganha uma finalidade além da tese, <b>voar muito tempo para filmar, mapear e inspecionar</b>, num formato em V como o V-Coptr Falcon. Os rotores ficam acima do corpo, com hélices maiores e bateria Li-ion dentro do corpo. Estimativa: ~30–35 min de pairado contra ~9,5 min da v2.3, já com o ar de Uberlândia (~870 m, ar ~13% menos denso). A pesquisa não muda; sai o fator "altura da bateria".</div>
 </div>
 </section>
 
