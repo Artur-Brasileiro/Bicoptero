@@ -28,6 +28,7 @@
     <li class="sub"><a href="#propulsao-conceitos">Motor, hélice e bateria</a></li>
     <li class="sub"><a href="#vibracao">Vibração</a></li>
     <li><a href="#drone">O drone</a></li>
+    <li class="sub"><a href="#bi-vs-quadri">Bicóptero × quadricóptero</a></li>
     <li><a href="#decisoes">Decisões e porquês</a></li>
     <li><a href="#simulacoes">Simulações interativas</a></li>
     <li class="sub"><a href="#sim-gangorra">Gangorra virtual</a></li>
@@ -240,6 +241,30 @@
 <li><b>Projeto para teste</b> — ponto de fixação no CG para a gangorra e o suporte de 3 eixos; peças impressas fáceis de trocar.</li>
 </ol>
 <div class="box hip"><span class="label">Corpo</span><p>O formato do corpo sai desses critérios no CAD (eixo de inclinação no alto, bateria embaixo, corpo compacto e curto de frente para trás). O desenho oval inicial era só ilustrativo.</p></div>
+
+<h3 id="bi-vs-quadri">Bicóptero × quadricóptero: ganha em quê?</h3>
+<p>Ter <b>dois motores em vez de quatro não economiza energia por si só</b>. O que economiza é a <b>área de hélice</b>: para sustentar o mesmo peso, uma hélice grande empurra muito ar devagar, e uma pequena empurra pouco ar depressa, o que gasta mais. É como remar com um remo largo em vez de uma colher. O bicóptero só ganha quando usa isso: hélices maiores num drone do mesmo tamanho.</p>
+<div class="table-wrap"><table>
+<tr><th>Pelo nosso modelo de propulsão</th><th>Carga no disco</th><th>Potência no pairado</th><th>Pairado</th></tr>
+<tr class="destaque"><td>Nosso bicóptero (2 × 6", 551 g, CAD v2)</td><td>143 N/m²</td><td>98 W</td><td>~10,8 min</td></tr>
+<tr><td>Quadricóptero com as mesmas hélices (4 × 6", ~600 g estimados)</td><td>78 N/m²</td><td>91 W</td><td>~11,7 min</td></tr>
+<tr><td>Quadricóptero mais compacto (4 × 5", ~576 g estimados)</td><td>107 N/m²</td><td>113 W</td><td>~9,5 min</td></tr>
+</table></div>
+<p class="meta">Mesma bateria (4S 1500 mAh) e mesmo modelo validado. Os pesos dos quadricópteros são estimativas (sem servos e mecanismo de inclinação, com mais 2 motores, hélices, suportes e braços). Os dados de 5" são os mais fracos do modelo.</p>
+<div class="grid2">
+<div class="box drone"><span class="label">Onde o bicóptero ganha</span><ul>
+<li><b>Estreito:</b> com só dois rotores lado a lado, cabe em lugares estreitos com hélices maiores. É o argumento do Gemini (HKU, 2020), que achou o bicóptero a configuração mais eficiente e prática para uso em ambientes fechados entre 12 configurações comuns.</li>
+<li><b>Corpo reto ao andar:</b> quem inclina é o rotor, não o drone. O corpo não precisa empinar para acelerar.</li>
+<li><b>Menos peças de propulsão:</b> 2 motores e 2 hélices (mas entram 2 servos).</li>
+</ul></div>
+<div class="box hip"><span class="label">Onde ele perde</span><ul>
+<li><b>Controle mais difícil:</b> arfagem e guinada dependem do servo, com atraso, limite de velocidade e contraesterço. É exatamente o que a pesquisa estuda.</li>
+<li><b>Menos estável:</b> num estudo com drones de menos de 250 g e massa parecida, o quadricóptero gastou de 6 a 22% menos energia e ficou mais parado no lugar (Energies, 2025).</li>
+<li><b>Sem redundância:</b> servo travado ou motor parado = queda.</li>
+<li><b>Mais mecânica:</b> rolamentos, eixos e servos que um quadricóptero não tem; o modo bicóptero do ArduPilot é pouco usado.</li>
+</ul></div>
+</div>
+<p>Para a pesquisa, a fraqueza é a vantagem: o bicóptero é o caso em que o servo mais pesa no controle, e por isso é onde um MPC que conhece o servo tem mais a mostrar. Se um dia o objetivo for voar mais tempo, o caminho é hélice maior (7" ou mais) com o mesmo corpo estreito; o 6" foi escolhido pensando também na carga no servo.</p>
 </section>
 
 <!-- ============================== DECISÕES ============================== -->
@@ -613,6 +638,7 @@
 <div class="ev"><b>14/12</b> — Baterias: 2 em vez de 3 (−R$ 300). Total ~R$ 5,2 mil.</div>
 <div class="ev"><b>15/12</b> — CAD v1: drone completo em CadQuery, ~551 g (o dimensionamento estimava ~480 g), H ~68 mm. A inércia de arfagem real saiu menor que a hipótese, o que deixa o PID mais sensível ao atraso do servo; com a bateria 30 mm abaixo do corpo, o erro do PID cai pela metade nos casos de 40 ms e do servo da literatura. Corrigido na lista: tubo 10 × 8 mm (o de 12 × 10 mm não entra no rolamento).</div>
 <div class="ev"><b>15/12</b> — CAD v2, com desempenho como critério. Os testes da v1 mostraram o braço vibrando em cima da rotação do motor no pairado. Você escolheu o braço fixo 20 × 18 mm com o eixo 12 × 10 mm por dentro (rolamentos 6701ZZ). Junto vieram a bateria deitada, o corpo estreito com a controladora dentro e os motores mais perto do corpo. Resultado: mesmo peso (~551 g), braço vibrando acima de 396 Hz, −14% de área contra o vento, −19% de inércia de rolagem; custo de R$ 215 a mais e de 7% de área embaixo da hélice.</div>
+<div class="ev"><b>15/12</b> — Comprar pronto ou construir? Não existe bicóptero pronto que rode ArduPilot com controlador próprio; um quadricóptero mudaria a pergunta da pesquisa. Da lista de ~R$ 5,4 mil, só ~10% é a estrutura que se constrói; o resto é eletrônica, rádio e baterias, necessários de qualquer jeito. Decisão sua: construir. Comparação bicóptero × quadricóptero registrada na seção "O drone".</div>
 <div class="ev"><b>14/12</b> — Revisão de compatibilidade das peças: nada impede o voo. Motores nas saídas 1 e 3; receptor na UART5.</div>
 <div class="ev"><b>14/12</b> — Decisão: compra só no mestrado, com a bolsa. Até a seleção, deixar o projeto inteiro pronto (CAD, simulações, firmware no simulador, lista, ligação, roteiros).</div>
 </div>

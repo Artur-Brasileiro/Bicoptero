@@ -1,0 +1,42 @@
+[
+ {
+  "nome": "Bicóptero v2 (2× 6\", 551 g, CAD)",
+  "carga_disco_N_m2": 143.4,
+  "potencia_ideal_W": 41.8,
+  "potencia_pairado_W": 98.2,
+  "W_por_kg": 178.2,
+  "tempo_min": 10.8,
+  "empuxo_peso_fim": 2.33,
+  "acelerador_pct": 48
+ },
+ {
+  "nome": "Quadri 4× 6\", mesmo peso (551 g)",
+  "carga_disco_N_m2": 71.7,
+  "potencia_ideal_W": 29.6,
+  "potencia_pairado_W": 82.5,
+  "W_por_kg": 149.6,
+  "tempo_min": 12.9,
+  "empuxo_peso_fim": 4.65,
+  "acelerador_pct": 34
+ },
+ {
+  "nome": "Quadri 4× 6\", peso estimado (600 g)",
+  "carga_disco_N_m2": 78,
+  "potencia_ideal_W": 33.6,
+  "potencia_pairado_W": 90.8,
+  "W_por_kg": 151.3,
+  "tempo_min": 11.7,
+  "empuxo_peso_fim": 4.27,
+  "acelerador_pct": 35
+ },
+ {
+  "nome": "Quadri 4× 5\" (F60 1750KV), peso estimado (576 g)",
+  "carga_disco_N_m2": 107.2,
+  "potencia_ideal_W": 37.8,
+  "potencia_pairado_W": 112.5,
+  "W_por_kg": 195.3,
+  "tempo_min": 9.5,
+  "empuxo_peso_fim": 3.98,
+  "acelerador_pct": 37
+ }
+]
