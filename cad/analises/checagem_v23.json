@@ -1,0 +1,47 @@
+{
+ "data": "2026-12-15",
+ "versao": "CAD v2.3 (15/12/2026): medidas oficiais do servo e da controladora, corpo de 27 mm, pilares de carbono na gaiola da bateria",
+ "fontes": {
+  "servo": "KST, DS215MG V8.0 Technical Specification (desenho)",
+  "controladora": "Holybro, Kakute H743-Wing, Dimensions (desenho)",
+  "motor": "iFlight (16x16 M3, eixo de 5 mm saindo 15 mm, fios de 160 mm 20 AWG)",
+  "esc": "Holybro/lojas (46,6 x 38 x 6 mm, 20 x 20, furos de 3,8 mm com grommets M2/M3)",
+  "bateria": "CNHL/lojas (36 x 33 x 76 mm, 'variação de 1 a 5 mm', 12 AWG)",
+  "helice": "T6143: 6,1 pol, cubo de 7 mm (T-Hobby), furo de 5 mm"
+ },
+ "modo_lateral_da_bateria": {
+  "hipotese": "colunas engastadas nas duas pontas (k = 12EI/L^3), juntas perfeitas: é um teto; massa pendurada = bateria + patim + tampões + espuma (g)",
+  "massa_pendurada_g": 203.5,
+  "v2_2_espacadores_45mm_Hz": 215,
+  "v2_3_pilares_12x10": {
+   "nivel_30": {
+    "E_40GPa_Hz": 799,
+    "E_70GPa_Hz": 1057,
+    "pilar_mm": 58.2
+   },
+   "nivel_45": {
+    "E_40GPa_Hz": 567,
+    "E_70GPa_Hz": 750,
+    "pilar_mm": 73.2
+   },
+   "nivel_60": {
+    "E_40GPa_Hz": 428,
+    "E_70GPa_Hz": 567,
+    "pilar_mm": 88.2
+   }
+  },
+  "faixa_de_rotacao_dos_motores_Hz": [
+   162,
+   358
+  ]
+ },
+ "resistencia": {
+  "hipotese": "ordem de grandeza; PETG ~50 MPa em compressão",
+  "torque_servo_travado_8_4V_Nm": 0.392,
+  "pino_do_cubo_MPa": 6.5,
+  "bolsao_do_braco_MPa": 7.8,
+  "bracadeira_do_motor_Nm_antes_de_escorregar": 1.44,
+  "soquete_do_braco_MPa": 0.6,
+  "queda_50cm_N_por_pilar": 235
+ }
+}

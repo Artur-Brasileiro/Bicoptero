@@ -1,88 +1,114 @@
 {
- "versao": "CAD v2.2 (15/12/2026): gaiola da bateria com patim, bateria a 45 mm",
- "massa_total_g": 566.9,
- "massa_estimada_g": 193.2,
+ "versao": "CAD v2.3 (15/12/2026): medidas oficiais do servo e da controladora, corpo de 27 mm, pilares de carbono na gaiola da bateria",
+ "massa_total_g": 581.7,
+ "massa_estimada_g": 192.8,
  "cg_mm": [
-  -0.0,
-  -0.0,
-  -43.7
+  0.2,
+  0.1,
+  -44.9
  ],
  "I_cg_kgm2": {
-  "Ixx_rolagem": 0.004287943242917898,
-  "Iyy_arfagem": 0.0018665478349301824,
-  "Izz_guinada": 0.0030078342418370465,
-  "Ixy": 7.716765115589591e-08,
-  "Ixz": 5.665979393472191e-05,
-  "Iyz": 3.7317563944639777e-08
+  "Ixx_rolagem": 0.0043120096825858874,
+  "Iyy_arfagem": 0.0019309742700000282,
+  "Izz_guinada": 0.0030484302080441192,
+  "Ixy": 1.57390826901136e-06,
+  "Ixz": 4.813124287588373e-05,
+  "Iyz": -8.566867190689897e-07
  },
  "z_helice_mm": 33.2,
- "H_mm": 76.9,
- "H_eixo_mm": 43.7,
- "braco_empuxo_mm": 47.4,
+ "H_mm": 78.1,
+ "H_eixo_mm": 44.9,
+ "braco_empuxo_mm": 48.5,
  "y_motor_mm": 141,
  "y_lateral_mm": 43.0,
- "z_pes_mm": -128.7,
+ "z_pes_mm": -129.2,
  "envergadura_mm": 436.9,
  "comprimento_mm": 141.9,
- "altura_mm": 173.1,
+ "altura_mm": 173.6,
  "parte_que_gira": {
-  "massa_g": 66.8,
+  "massa_g": 66.0,
   "cg_mm": [
    -0.0,
-   128.2,
-   15.5
+   129.3,
+   15.7
   ],
-  "Im_eixo_kgm2": 3.495435434450837e-05,
+  "Im_eixo_kgm2": 3.4926832184401404e-05,
   "Im_motor_helice_sozinhos_kgm2": 3.373915556446676e-05
  },
- "bateria_dx_mm": 4.5,
- "pino_gangorra_z_mm": -43.7,
+ "bateria_dx_mm": 3.7,
+ "pino_gangorra_z_mm": -44.9,
  "bateria_desce_mm": 45.0,
+ "pilar_comprimento_mm": 73.2,
+ "vao_corpo_bateria_mm": 40.2,
+ "pilares_xy_mm": [
+  [
+   49.7,
+   7.0
+  ],
+  [
+   49.7,
+   -7.0
+  ],
+  [
+   -42.8,
+   10.0
+  ],
+  [
+   -42.8,
+   -10.0
+  ]
+ ],
  "configuracoes_bateria": [
   {
    "bateria_desce_mm": 30.0,
-   "massa_g": 563.7,
+   "pilar_comprimento_mm": 58.2,
+   "vao_corpo_bateria_mm": 25.2,
+   "massa_g": 578.6,
    "cg_mm": [
-    -0.0,
-    -0.0,
-    -38.0
+    0.2,
+    0.1,
+    -39.3
    ],
-   "H_mm": 71.2,
-   "H_eixo_mm": 38.0,
-   "braco_empuxo_mm": 41.7,
-   "Ixx": 0.003911494868430801,
-   "Iyy": 0.0014876891731988142,
-   "Izz": 0.003003787454215642
+   "H_mm": 72.5,
+   "H_eixo_mm": 39.3,
+   "braco_empuxo_mm": 42.9,
+   "Ixx": 0.0039362414128587715,
+   "Iyy": 0.0015487318602854282,
+   "Izz": 0.003041395947523826
   },
   {
    "bateria_desce_mm": 45.0,
-   "massa_g": 566.9,
+   "pilar_comprimento_mm": 73.2,
+   "vao_corpo_bateria_mm": 40.2,
+   "massa_g": 581.7,
    "cg_mm": [
-    -0.0,
-    -0.0,
-    -43.7
+    0.2,
+    0.1,
+    -44.9
    ],
-   "H_mm": 76.9,
-   "H_eixo_mm": 43.7,
-   "braco_empuxo_mm": 47.4,
-   "Ixx": 0.004287943242917898,
-   "Iyy": 0.0018665478349301824,
-   "Izz": 0.0030078342418370465
+   "H_mm": 78.1,
+   "H_eixo_mm": 44.9,
+   "braco_empuxo_mm": 48.5,
+   "Ixx": 0.0043120096825858874,
+   "Iyy": 0.0019309742700000282,
+   "Izz": 0.0030484302080441192
   },
   {
    "bateria_desce_mm": 60.0,
-   "massa_g": 570.0,
+   "pilar_comprimento_mm": 88.2,
+   "vao_corpo_bateria_mm": 55.2,
+   "massa_g": 584.8,
    "cg_mm": [
-    -0.0,
-    -0.0,
-    -49.4
+    0.2,
+    0.1,
+    -50.5
    ],
-   "H_mm": 82.6,
-   "H_eixo_mm": 49.4,
-   "braco_empuxo_mm": 53.1,
-   "Ixx": 0.004724555848486808,
-   "Iyy": 0.0023055707277405088,
-   "Izz": 0.0030118810294528396
+   "H_mm": 83.7,
+   "H_eixo_mm": 50.5,
+   "braco_empuxo_mm": 54.1,
+   "Ixx": 0.00474897457991877,
+   "Iyy": 0.0023744129583700467,
+   "Izz": 0.00305546411875481
   }
  ],
  "verificacoes": {
@@ -174,7 +200,7 @@
     "angulo": -77.2,
     "folga_mm": 0.27,
     "entrada_graus": 99,
-    "comprimento_mm": 39.3,
+    "comprimento_mm": 38.7,
     "ponto": [
      4.0,
      -19.1
@@ -184,7 +210,7 @@
     "angulo": -45.0,
     "folga_mm": 0.6,
     "entrada_graus": 44,
-    "comprimento_mm": 35.6,
+    "comprimento_mm": 35.1,
     "ponto": [
      8.0,
      -19.1
@@ -194,7 +220,7 @@
     "angulo": -25.0,
     "folga_mm": 0.7,
     "entrada_graus": 5,
-    "comprimento_mm": 34.0,
+    "comprimento_mm": 33.5,
     "ponto": [
      8.0,
      -19.1
@@ -204,7 +230,7 @@
     "angulo": 0.0,
     "folga_mm": 0.71,
     "entrada_graus": 0,
-    "comprimento_mm": 26.9,
+    "comprimento_mm": 26.2,
     "ponto": [
      0.0,
      -19.1
@@ -214,7 +240,7 @@
     "angulo": 25.0,
     "folga_mm": 0.7,
     "entrada_graus": 5,
-    "comprimento_mm": 25.8,
+    "comprimento_mm": 25.0,
     "ponto": [
      -8.0,
      -19.1
@@ -224,7 +250,7 @@
     "angulo": 45.0,
     "folga_mm": 0.6,
     "entrada_graus": 44,
-    "comprimento_mm": 27.4,
+    "comprimento_mm": 26.6,
     "ponto": [
      -8.0,
      -19.1
@@ -234,7 +260,7 @@
     "angulo": 77.2,
     "folga_mm": 0.27,
     "entrada_graus": 99,
-    "comprimento_mm": 34.9,
+    "comprimento_mm": 34.2,
     "ponto": [
      -4.0,
      -19.1
@@ -246,7 +272,7 @@
     "angulo": -44.7,
     "folga_mm": 0.27,
     "entrada_graus": 99,
-    "comprimento_mm": 39.3,
+    "comprimento_mm": 38.7,
     "ponto": [
      4.0,
      -19.1
@@ -256,7 +282,7 @@
     "angulo": -25.0,
     "folga_mm": 0.57,
     "entrada_graus": 63,
-    "comprimento_mm": 37.5,
+    "comprimento_mm": 37.0,
     "ponto": [
      8.0,
      -19.1
@@ -266,7 +292,7 @@
     "angulo": 0.0,
     "folga_mm": 0.66,
     "entrada_graus": 20,
-    "comprimento_mm": 34.3,
+    "comprimento_mm": 33.8,
     "ponto": [
      8.0,
      -19.1
@@ -276,7 +302,7 @@
     "angulo": 32.5,
     "folga_mm": 0.71,
     "entrada_graus": 0,
-    "comprimento_mm": 26.9,
+    "comprimento_mm": 26.2,
     "ponto": [
      0.0,
      -19.1
@@ -286,7 +312,7 @@
     "angulo": 45.0,
     "folga_mm": 0.71,
     "entrada_graus": 2,
-    "comprimento_mm": 25.5,
+    "comprimento_mm": 24.7,
     "ponto": [
      -4.0,
      -19.1
@@ -296,7 +322,7 @@
     "angulo": 70.0,
     "folga_mm": 0.63,
     "entrada_graus": 30,
-    "comprimento_mm": 26.5,
+    "comprimento_mm": 25.7,
     "ponto": [
      -8.0,
      -19.1
@@ -306,7 +332,7 @@
     "angulo": 90.0,
     "folga_mm": 0.57,
     "entrada_graus": 63,
-    "comprimento_mm": 29.3,
+    "comprimento_mm": 28.5,
     "ponto": [
      -8.0,
      -19.1
@@ -316,7 +342,7 @@
     "angulo": 109.7,
     "folga_mm": 0.27,
     "entrada_graus": 99,
-    "comprimento_mm": 34.9,
+    "comprimento_mm": 34.2,
     "ponto": [
      -4.0,
      -19.1
@@ -329,9 +355,9 @@
    "tiltrotor_uso_folga_min_mm": 0.57,
    "tiltrotor_uso_entrada_max_graus": 63,
    "fim_de_curso_folga_min_mm": 0.27,
-   "comprimento_min_mm": 25.5,
-   "comprimento_max_mm": 39.3,
-   "sobra_de_fio_mm": 13.8
+   "comprimento_min_mm": 24.7,
+   "comprimento_max_mm": 38.7,
+   "sobra_de_fio_mm": 14.0
   },
   "cubo_tiltrotor_viga_mm": 1.84,
   "cubo_viga_mm": 1.84,
@@ -341,12 +367,12 @@
   "helice_lateral_y_mm": 20.5
  },
  "massa_por_grupo_g": {
-  "impressa": 134.9,
+  "impressa": 133.6,
+  "mecanismo": 59.5,
   "servo": 40.0,
   "bateria": 174.0,
   "eletronica": 49.1,
-  "miudezas": 30.0,
-  "mecanismo": 47.4,
+  "miudezas": 34.0,
   "propulsao": 91.4
  },
  "pecas": [
@@ -354,12 +380,12 @@
    "id": "viga_do_eixo",
    "nome": "viga do eixo",
    "grupo": "impressa",
-   "massa_g": 48.87,
+   "massa_g": 48.73,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     -1.9,
-    -0.0,
+    0.0,
     -13.3
    ]
   },
@@ -367,104 +393,195 @@
    "id": "corpo",
    "nome": "corpo",
    "grupo": "impressa",
-   "massa_g": 19.77,
+   "massa_g": 29.96,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -2.0,
-    -0.2,
-    -35.8
+    0.4,
+    -0.1,
+    -41.3
    ]
   },
   {
-   "id": "placa_da_bateria",
-   "nome": "placa da bateria",
-   "grupo": "impressa",
-   "massa_g": 7.48,
-   "fonte": "CAD (PETG, 4 filetes, 30 %)",
-   "estimativa": true,
+   "id": "pilar_da_bateria_1",
+   "nome": "pilar da bateria 1",
+   "grupo": "mecanismo",
+   "massa_g": 3.81,
+   "fonte": "anúncio (26 g por 50 cm, tubo 12 x 10) x comprimento",
+   "estimativa": false,
    "cg_mm": [
-    -0.0,
-    -0.0,
-    -88.2
+    49.7,
+    7.0,
+    -86.6
    ]
   },
   {
-   "id": "espacador_da_bateria_1",
-   "nome": "espaçador da bateria 1",
-   "grupo": "impressa",
-   "massa_g": 2.35,
-   "fonte": "CAD (PETG, 4 filetes, 30 %)",
-   "estimativa": true,
+   "id": "pilar_da_bateria_2",
+   "nome": "pilar da bateria 2",
+   "grupo": "mecanismo",
+   "massa_g": 3.81,
+   "fonte": "anúncio (26 g por 50 cm, tubo 12 x 10) x comprimento",
+   "estimativa": false,
    "cg_mm": [
-    32.0,
-    16.0,
-    -64.7
+    49.7,
+    -7.0,
+    -86.6
    ]
   },
   {
-   "id": "espacador_da_bateria_2",
-   "nome": "espaçador da bateria 2",
-   "grupo": "impressa",
-   "massa_g": 2.35,
-   "fonte": "CAD (PETG, 4 filetes, 30 %)",
-   "estimativa": true,
+   "id": "pilar_da_bateria_3",
+   "nome": "pilar da bateria 3",
+   "grupo": "mecanismo",
+   "massa_g": 3.81,
+   "fonte": "anúncio (26 g por 50 cm, tubo 12 x 10) x comprimento",
+   "estimativa": false,
    "cg_mm": [
-    32.0,
-    -16.0,
-    -64.7
+    -42.8,
+    10.0,
+    -86.6
    ]
   },
   {
-   "id": "espacador_da_bateria_3",
-   "nome": "espaçador da bateria 3",
-   "grupo": "impressa",
-   "massa_g": 2.35,
-   "fonte": "CAD (PETG, 4 filetes, 30 %)",
-   "estimativa": true,
+   "id": "pilar_da_bateria_4",
+   "nome": "pilar da bateria 4",
+   "grupo": "mecanismo",
+   "massa_g": 3.81,
+   "fonte": "anúncio (26 g por 50 cm, tubo 12 x 10) x comprimento",
+   "estimativa": false,
    "cg_mm": [
-    -32.0,
-    16.0,
-    -64.7
+    -42.8,
+    -10.0,
+    -86.6
    ]
   },
   {
-   "id": "espacador_da_bateria_4",
-   "nome": "espaçador da bateria 4",
+   "id": "tampao_do_pilar_1",
+   "nome": "tampão do pilar 1",
    "grupo": "impressa",
-   "massa_g": 2.35,
+   "massa_g": 0.65,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -32.0,
-    -16.0,
-    -64.7
+    49.7,
+    7.0,
+    -119.2
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_2",
+   "nome": "tampão do pilar 2",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    49.7,
+    7.0,
+    -54.0
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_3",
+   "nome": "tampão do pilar 3",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    49.7,
+    -7.0,
+    -119.2
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_4",
+   "nome": "tampão do pilar 4",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    49.7,
+    -7.0,
+    -54.0
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_5",
+   "nome": "tampão do pilar 5",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -42.8,
+    10.0,
+    -119.2
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_6",
+   "nome": "tampão do pilar 6",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -42.8,
+    10.0,
+    -54.0
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_7",
+   "nome": "tampão do pilar 7",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -42.8,
+    -10.0,
+    -119.2
+   ]
+  },
+  {
+   "id": "tampao_do_pilar_8",
+   "nome": "tampão do pilar 8",
+   "grupo": "impressa",
+   "massa_g": 0.65,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -42.8,
+    -10.0,
+    -54.0
    ]
   },
   {
    "id": "tampa_dos_servos",
    "nome": "tampa dos servos",
    "grupo": "impressa",
-   "massa_g": 2.99,
+   "massa_g": 3.33,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -0.0,
     0.0,
-    7.8
+    0.0,
+    7.9
    ]
   },
   {
    "id": "patim_da_bateria",
    "nome": "patim da bateria",
    "grupo": "impressa",
-   "massa_g": 25.42,
+   "massa_g": 23.87,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -0.0,
-    -0.0,
-    -123.5
+    1.3,
+    0.0,
+    -126.8
    ]
   },
   {
@@ -475,9 +592,9 @@
    "fonte": "ficha KST",
    "estimativa": false,
    "cg_mm": [
-    -0.0,
-    15.1,
-    -5.4
+    0.0,
+    15.0,
+    -5.6
    ]
   },
   {
@@ -488,9 +605,9 @@
    "fonte": "ficha KST",
    "estimativa": false,
    "cg_mm": [
-    -0.0,
-    -15.1,
-    -5.4
+    0.0,
+    -15.0,
+    -5.6
    ]
   },
   {
@@ -501,7 +618,7 @@
    "fonte": "lojas (KiwiQuads, RaceDayQuads)",
    "estimativa": false,
    "cg_mm": [
-    4.5,
+    3.7,
     -0.0,
     -106.7
    ]
@@ -516,7 +633,7 @@
    "cg_mm": [
     -19.0,
     -0.0,
-    -34.0
+    -40.8
    ]
   },
   {
@@ -528,8 +645,8 @@
    "estimativa": false,
    "cg_mm": [
     23.5,
-    0.0,
-    -30.3
+    -0.0,
+    -36.5
    ]
   },
   {
@@ -541,8 +658,8 @@
    "estimativa": false,
    "cg_mm": [
     -0.0,
-    0.0,
-    10.2
+    -0.0,
+    10.0
    ]
   },
   {
@@ -553,9 +670,9 @@
    "fonte": "estimativa",
    "estimativa": true,
    "cg_mm": [
-    -45.0,
-    0.0,
-    -35.7
+    -21.0,
+    14.0,
+    -32.3
    ]
   },
   {
@@ -568,7 +685,7 @@
    "cg_mm": [
     -66.0,
     0.0,
-    -33.7
+    -41.5
    ]
   },
   {
@@ -650,41 +767,41 @@
    ]
   },
   {
-   "id": "disco_do_servo_esq",
-   "nome": "disco do servo esq.",
+   "id": "braco_do_servo_esq",
+   "nome": "braço do servo esq.",
    "grupo": "mecanismo",
-   "massa_g": 2.0,
-   "fonte": "estimativa",
+   "massa_g": 0.4,
+   "fonte": "RJX (0,5 g inteiro; cortado)",
    "estimativa": true,
    "cg_mm": [
-    -0.0,
-    32.3,
-    -0.0
+    0.0,
+    31.5,
+    1.6
    ]
   },
   {
    "id": "cubo_esq",
    "nome": "cubo esq.",
    "grupo": "impressa",
-   "massa_g": 2.31,
+   "massa_g": 3.08,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     -0.0,
-    38.2,
-    0.0
+    36.6,
+    -0.2
    ]
   },
   {
    "id": "eixo_esq",
    "nome": "eixo esq.",
    "grupo": "mecanismo",
-   "massa_g": 8.65,
+   "massa_g": 8.69,
    "fonte": "anúncio (26 g por 50 cm) x comprimento + fios do motor (estimativa)",
    "estimativa": true,
    "cg_mm": [
     -0.0,
-    95.1,
+    94.7,
     0.0
    ]
   },
@@ -741,41 +858,41 @@
    ]
   },
   {
-   "id": "disco_do_servo_dir",
-   "nome": "disco do servo dir.",
+   "id": "braco_do_servo_dir",
+   "nome": "braço do servo dir.",
    "grupo": "mecanismo",
-   "massa_g": 2.0,
-   "fonte": "estimativa",
+   "massa_g": 0.4,
+   "fonte": "RJX (0,5 g inteiro; cortado)",
    "estimativa": true,
    "cg_mm": [
-    -0.0,
-    -32.3,
-    -0.0
+    0.0,
+    -31.5,
+    1.6
    ]
   },
   {
    "id": "cubo_dir",
    "nome": "cubo dir.",
    "grupo": "impressa",
-   "massa_g": 2.31,
+   "massa_g": 3.08,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     -0.0,
-    -38.2,
-    0.0
+    -36.6,
+    -0.2
    ]
   },
   {
    "id": "eixo_dir",
    "nome": "eixo dir.",
    "grupo": "mecanismo",
-   "massa_g": 8.65,
+   "massa_g": 8.69,
    "fonte": "anúncio (26 g por 50 cm) x comprimento + fios do motor (estimativa)",
    "estimativa": true,
    "cg_mm": [
     -0.0,
-    -95.1,
+    -94.7,
     0.0
    ]
   },
@@ -835,7 +952,7 @@
    "id": "parafusos_e_porcas",
    "nome": "parafusos e porcas",
    "grupo": "miudezas",
-   "massa_g": 14.0,
+   "massa_g": 18.0,
    "fonte": "estimativa",
    "estimativa": true,
    "cg_mm": [
@@ -870,59 +987,33 @@
    "cabe_na_mesa": true,
    "so_tiltrotor": false,
    "so_teste": false,
-   "massa_g": 48.9
+   "massa_g": 48.7
   },
   {
    "arquivo": "stl/corpo.stl",
    "quantidade": 1,
    "caixa_mm": [
     127.1,
-    56.2,
-    19.5
+    56.1,
+    27.1
    ],
    "cabe_na_mesa": true,
    "so_tiltrotor": false,
    "so_teste": false,
-   "massa_g": 19.8
-  },
-  {
-   "arquivo": "stl/placa_da_bateria.stl",
-   "quantidade": 1,
-   "caixa_mm": [
-    80.0,
-    52.0,
-    2.0
-   ],
-   "cabe_na_mesa": true,
-   "so_tiltrotor": false,
-   "so_teste": false,
-   "massa_g": 7.5
-  },
-  {
-   "arquivo": "stl/espacador_da_bateria.stl",
-   "quantidade": 4,
-   "caixa_mm": [
-    8.0,
-    8.0,
-    45.0
-   ],
-   "cabe_na_mesa": true,
-   "so_tiltrotor": false,
-   "so_teste": false,
-   "massa_g": 9.4
+   "massa_g": 30.0
   },
   {
    "arquivo": "stl/tampa_dos_servos.stl",
    "quantidade": 1,
    "caixa_mm": [
     26.0,
-    41.0,
-    5.8
+    41.8,
+    6.0
    ],
    "cabe_na_mesa": true,
    "so_tiltrotor": false,
    "so_teste": false,
-   "massa_g": 3.0
+   "massa_g": 3.3
   },
   {
    "arquivo": "stl/patim_da_bateria.stl",
@@ -930,25 +1021,38 @@
    "caixa_mm": [
     120.0,
     86.0,
-    39.5
+    6.0
    ],
    "cabe_na_mesa": true,
    "so_tiltrotor": false,
    "so_teste": false,
-   "massa_g": 25.4
+   "massa_g": 23.9
+  },
+  {
+   "arquivo": "stl/tampao_do_pilar.stl",
+   "quantidade": 8,
+   "caixa_mm": [
+    9.9,
+    9.9,
+    8.0
+   ],
+   "cabe_na_mesa": true,
+   "so_tiltrotor": false,
+   "so_teste": false,
+   "massa_g": 5.2
   },
   {
    "arquivo": "stl/suporte_da_gangorra.stl",
    "quantidade": 2,
    "caixa_mm": [
     28.0,
-    28.7,
+    29.9,
     7.0
    ],
    "cabe_na_mesa": true,
    "so_tiltrotor": false,
    "so_teste": true,
-   "massa_g": 4.9
+   "massa_g": 5.0
   },
   {
    "arquivo": "stl/cubo_do_servo.stl",
@@ -956,12 +1060,12 @@
    "caixa_mm": [
     21.0,
     21.0,
-    12.0
+    14.8
    ],
    "cabe_na_mesa": true,
    "so_tiltrotor": false,
    "so_teste": false,
-   "massa_g": 4.6
+   "massa_g": 6.2
   },
   {
    "arquivo": "stl/cubo_do_servo_tiltrotor.stl",
@@ -969,12 +1073,12 @@
    "caixa_mm": [
     21.0,
     21.0,
-    12.0
+    14.8
    ],
    "cabe_na_mesa": true,
    "so_tiltrotor": true,
    "so_teste": false,
-   "massa_g": 4.6
+   "massa_g": 6.2
   },
   {
    "arquivo": "stl/suporte_do_motor.stl",
@@ -988,32 +1092,6 @@
    "so_tiltrotor": false,
    "so_teste": false,
    "massa_g": 16.3
-  },
-  {
-   "arquivo": "stl/espacador_da_bateria_30mm.stl",
-   "quantidade": 4,
-   "caixa_mm": [
-    8.0,
-    8.0,
-    30.0
-   ],
-   "cabe_na_mesa": true,
-   "so_tiltrotor": false,
-   "so_teste": true,
-   "massa_g": 6.3
-  },
-  {
-   "arquivo": "stl/espacador_da_bateria_60mm.stl",
-   "quantidade": 4,
-   "caixa_mm": [
-    8.0,
-    8.0,
-    60.0
-   ],
-   "cabe_na_mesa": true,
-   "so_tiltrotor": false,
-   "so_teste": true,
-   "massa_g": 12.6
   }
  ],
  "parametros": {
@@ -1022,13 +1100,14 @@
   "servo_H": 27.5,
   "servo_m": 20.0,
   "servo_costas_y": 1.0,
-  "servo_eixo_do_topo": 6.0,
-  "servo_estria_h": 4.0,
-  "orelha_vao": 32.5,
+  "servo_eixo_do_topo": 5.8,
+  "servo_estria_h": 3.5,
+  "orelha_vao": 32.0,
   "orelha_furos": 28.0,
-  "orelha_y": 19.5,
-  "orelha_t": 2.0,
-  "disco_servo_m": 2.0,
+  "orelha_furos_x": 7.0,
+  "orelha_y": 19.9,
+  "orelha_t": 1.2,
+  "braco_servo_m": 0.4,
   "servo_curso": 70.0,
   "servo_dentes": 25,
   "tilt_desloc": 32.5,
@@ -1052,6 +1131,8 @@
   "helice_m": 6.5,
   "folga_helice_lateral": 20.0,
   "fc_m": 28.0,
+  "fc_furos": 25.0,
+  "apoio_h": 5.0,
   "esc_m": 15.6,
   "rx_m": 0.55,
   "bat_m": 174.0,
@@ -1059,30 +1140,34 @@
   "fios_potencia_m": 12.0,
   "fios_motor_m": 3.0,
   "fios_sinal_m": 4.0,
-  "parafusos_m": 14.0,
+  "parafusos_m": 18.0,
   "rho_petg": 0.00127,
   "parede": 1.6,
   "preenchimento": 0.3,
   "corpo_parede": 1.2,
-  "corpo_chanfro": 6.0,
+  "corpo_chanfro": 2.0,
+  "corpo_h": 27.0,
   "bateria_desce": 45.0,
-  "coluna_x": 36.0,
-  "coluna_y": 22.5,
-  "coluna_r": 3.0,
+  "bateria_ref_z": -42.2,
+  "pilar_D": 12.0,
+  "pilar_d": 10.0,
+  "pilar_g_por_mm": 0.052,
+  "pilar_frente_y": 7.0,
+  "pilar_tras_y": 10.0,
+  "espuma": 2.0,
+  "folga_bateria_x": 2.5,
   "patim_x": 60.0,
   "patim_y": 43.0,
-  "patim_t": 3.0,
-  "patim_folga": 2.5,
-  "bateria_dx": 4.5,
-  "pino_z": -43.7
+  "bateria_dx": 3.7,
+  "pino_z": -44.9
  },
  "cotas_y_mm": {
-  "disco0": 31.5,
-  "disco1": 34.0,
-  "cubo0": 34.0,
-  "cubo_flange1": 37.0,
-  "cubo_janela1": 41.0,
-  "eixo0": 41.0,
+  "braco_servo0": 29.0,
+  "braco_servo1": 33.4,
+  "cubo0": 31.2,
+  "cubo_flange1": 36.2,
+  "cubo_janela1": 40.2,
+  "eixo0": 40.2,
   "cubo1": 46.0,
   "tubo0": 46.0,
   "rol_in0": 46.0,

@@ -11,7 +11,7 @@
     const p = c.propulsao_cad;
     $("cad-stats").innerHTML = [
       [f(m.massa_total_g, 0) + " g", "peso total (" + f(m.massa_estimada_g, 0) + " g disso são estimativas)"],
-      [f(m.braco_empuxo_mm, 0) + " mm", "braço do empuxo na arfagem: do CG até o eixo de inclinação (" + f(m.H_eixo_mm, 0) + " mm) + o motor que inclina junto"],
+      [f(m.braco_empuxo_mm, 1) + " mm", "braço do empuxo na arfagem: do CG até o eixo de inclinação (" + f(m.H_eixo_mm, 0) + " mm) + o motor que inclina junto"],
       [f(m.envergadura_mm / 10, 1) + " cm", "envergadura, de ponta a ponta das hélices"],
       [f(m.altura_mm / 10, 1) + " cm", "altura, do pé ao topo do eixo do motor"],
       [f(p.empuxo_peso_fim_bateria, 1), "empuxo / peso no fim da bateria (meta: 2 ou mais)"],
@@ -36,10 +36,10 @@
       ["Altura dos pinos da gangorra", f(m.pino_gangorra_z_mm, 1) + " mm", "abaixo do eixo de inclinação, no CG"],
     ].map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td><td class="meta">${l[2]}</td></tr>`).join("");
 
-    $("cad-config").innerHTML = "<tr><th>Bateria abaixo do corpo</th><th>Peso</th><th>Braço do empuxo</th><th>I<sub>yy</sub> (arfagem)</th><th>Contraesterço (comando de 5°)</th></tr>" +
+    $("cad-config").innerHTML = "<tr><th>Nível da bateria (pilar)</th><th>Peso</th><th>Braço do empuxo</th><th>I<sub>yy</sub> (arfagem)</th><th>Contraesterço (comando de 5°)</th></tr>" +
       m.configuracoes_bateria.map(k => {
         const s = c["CAD, bateria " + k.bateria_desce_mm + " mm abaixo"];
-        return `<tr${k.bateria_desce_mm === m.bateria_desce_mm ? ' class="destaque"' : ""}><td>${f(k.bateria_desce_mm, 0)} mm${k.bateria_desce_mm === m.bateria_desce_mm ? " (padrão)" : ""}</td><td>${f(k.massa_g, 0)} g</td><td>${f(k.braco_empuxo_mm, 0)} mm</td><td>${e(k.Iyy)} kg·m²</td><td>${f(s.recuo_graus, 2)}°</td></tr>`;
+        return `<tr${k.bateria_desce_mm === m.bateria_desce_mm ? ' class="destaque"' : ""}><td>${f(k.bateria_desce_mm, 0)} mm${k.bateria_desce_mm === m.bateria_desce_mm ? " (padrão)" : ""}${k.pilar_comprimento_mm ? " (" + f(k.pilar_comprimento_mm, 0) + " mm)" : ""}</td><td>${f(k.massa_g, 0)} g</td><td>${f(k.braco_empuxo_mm, 1)} mm</td><td>${e(k.Iyy)} kg·m²</td><td>${f(s.recuo_graus, 2)}°</td></tr>`;
       }).join("") +
       `<tr><td class="meta">hipótese da gangorra v1</td><td class="meta">500 g</td><td class="meta">50 mm</td><td class="meta">${e(1.24e-3)} kg·m²</td><td class="meta">${f(c["v1 (hipóteses)"].recuo_graus, 2)}°</td></tr>`;
 
@@ -70,18 +70,15 @@
     ].map(l => `<tr><td>${l[0]}</td><td>${l[1]}</td></tr>`).join("");
 
     const NOTA = {
-      viga_do_eixo: "Convés (fundo) na mesa, sem suporte. Os soquetes dos braços têm furo em gota: imprima antes um anel de teste de 20,1 mm e ajuste a folga com o tubo na mão.",
-      corpo: "Fundo na mesa, aberto em cima; o chanfro de 45° imprime sem suporte. Casca de 1,2 mm (3 filetes).",
-      placa_da_bateria: "Deitada. Passe as fitas da bateria pelas fendas.",
-      espacador_da_bateria: "Em pé. 4 de 45 mm (padrão).",
-      espacador_da_bateria_30mm: "Só para os testes de altura da bateria (nível do experimento). Em pé.",
-      espacador_da_bateria_60mm: "Só para os testes de altura da bateria (nível do experimento). Em pé.",
-      tampa_dos_servos: "Plana na mesa, blocos das pontas para cima.",
-      patim_da_bateria: "Moldura na mesa, colunas para cima (sem suporte). É o apoio no chão: se quiser amortecer os pousos, cole tiras de TPU ou borracha embaixo da moldura.",
-      suporte_da_gangorra: "Só para a gangorra (teste), não voa. Deitado, face de fora na mesa. Aparafusa nos furos onde ficava o trem de pouso.",
-      cubo_do_servo: "Flange na mesa.",
-      cubo_do_servo_tiltrotor: "Só para o tiltrotor (futuro): não precisa imprimir agora. Igual ao do mestrado, com os furos do disco e a janela dos fios girados 32,5°. Flange na mesa.",
-      suporte_do_motor: "Prato do motor na mesa. PETG obrigatório (o motor esquenta).",
+      viga_do_eixo: "PETG, 4 paredes, 40% giroide. Convés (fundo) na mesa, sem suporte. Os soquetes têm furo em gota: imprima antes um anel de teste de 20,1 mm e ajuste a folga com o tubo na mão. Não aperte demais a braçadeira: nas laterais do soquete as camadas trabalham descoladas umas das outras.",
+      corpo: "PETG, 3 paredes (a casca de 1,2 mm é só parede). Fundo na mesa, aberto em cima, sem suporte. Depois de impresso: 8 insertos M2 nos pinos da controladora e do ESC (com ferro de solda).",
+      tampa_dos_servos: "PETG, 4 paredes, 40%. Plana na mesa, blocos das pontas para cima.",
+      patim_da_bateria: "PETG, 3 paredes, 30%. Deitado na mesa, sem suporte. Cole uma espuma de 2 mm (EVA ou antiderrapante) em cima da bandeja. Se quiser amortecer os pousos, tiras de TPU ou borracha embaixo da moldura.",
+      tampao_do_pilar: "PETG, 100%, em pé. 8 por jogo de pilares (2 em cada). Inserto M3 com ferro de solda, depois cole no tubo com epóxi.",
+      suporte_da_gangorra: "Só para a gangorra (teste), não voa. PETG, 4 paredes, 40%. Deitado, face de fora na mesa. Aparafusa nos furos M3 embaixo da ponte.",
+      cubo_do_servo: "PETG, 100% (ou 6 paredes). Flange na mesa. Imprima só com o braço de alumínio do servo na mão: o bolsão tem a forma dele (estimativa) e precisa encaixar sem folga.",
+      cubo_do_servo_tiltrotor: "Só para o tiltrotor (futuro): não precisa imprimir agora. Igual ao do mestrado, com o bolsão do braço e a janela dos fios girados 32,5°. Flange na mesa.",
+      suporte_do_motor: "PETG obrigatório (o motor esquenta), 6 paredes, 60% giroide. Prato do motor na mesa. Parafusos do motor: M3 × 8 com arruela de 1 mm (no máximo 4 mm dentro do motor).",
     };
     $("cad-imp").innerHTML = "<tr><th>Peça</th><th>Qtd.</th><th>Massa (todas)</th><th>Tamanho (mm)</th><th>Como imprimir</th></tr>" +
       m.impressas.map(i => {
