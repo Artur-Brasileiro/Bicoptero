@@ -132,17 +132,19 @@ async function init() {
     new THREE.MeshBasicMaterial({ color: 0x1971c2, depthTest: false, transparent: true, opacity: 0.85 }));
   eixo.renderOrder = 9;
   marc.add(eixo);  // cilindro do three.js já nasce ao longo de Y = eixo de inclinação no CAD
-  const linhaH = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, mm(dados.H_mm), 8),
+  // linha do CG até o eixo de inclinação: é esse braço que vale para o empuxo (correção de 15/12)
+  const hEixo = dados.H_eixo_mm != null ? dados.H_eixo_mm : -cg[2];
+  const linhaH = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, mm(hEixo), 8),
     new THREE.MeshBasicMaterial({ color: 0xd6336c, depthTest: false }));
   linhaH.rotation.x = Math.PI / 2;
-  linhaH.position.set(0, mm(cg[1]), mm(cg[2] + dados.H_mm / 2));
+  linhaH.position.set(0, mm(cg[1]), mm(cg[2] + hEixo / 2));
   linhaH.renderOrder = 10;
   marc.add(linhaH);
 
   // rótulos em HTML que seguem pontos 3D
   const rotulos = [
     { txt: 'CG', p: () => bolaCG.getWorldPosition(new THREE.Vector3()) },
-    { txt: 'H = ' + fmt(dados.H_mm, 0) + ' mm', p: () => linhaH.getWorldPosition(new THREE.Vector3()) },
+    { txt: 'CG → eixo: ' + fmt(hEixo, 0) + ' mm', p: () => linhaH.getWorldPosition(new THREE.Vector3()) },
     { txt: 'eixo de inclinação', p: () => base.localToWorld(new THREE.Vector3(0, mm(-dados.y_motor_mm + 25), 0)) },
   ].map(r => { const d = document.createElement('div'); d.className = 'cad-rotulo'; d.textContent = r.txt; palco.appendChild(d); return { ...r, d }; });
 
