@@ -38,6 +38,29 @@ const GRUPO = { impressa: 'peça impressa', servo: 'servo', bateria: 'bateria', 
 const el = document.getElementById('cad3d');
 if (el) init().catch(e => { el.querySelector('.cad-status').textContent = 'Não consegui carregar o modelo 3D: ' + e.message; });
 
+// O modelo vem em glTF de texto (o buffer em base64), porque o servidor do artefato não entrega .glb.
+// Remonta um GLB na memória e entrega ao GLTFLoader: assim nada precisa buscar um endereço "data:",
+// que alguns servidores bloqueiam.
+async function carregarModelo(url) {
+  const doc = await fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+  const b64 = doc.buffers[0].uri.split(',')[1];
+  const txt = atob(b64);
+  const bin = new Uint8Array(txt.length);
+  for (let i = 0; i < txt.length; i++) bin[i] = txt.charCodeAt(i);
+  delete doc.buffers[0].uri;
+  const js = new TextEncoder().encode(JSON.stringify(doc));
+  const pad4 = n => (n + 3) & ~3;
+  const jl = pad4(js.length), bl = pad4(bin.length);
+  const glb = new Uint8Array(12 + 8 + jl + 8 + bl);
+  const dv = new DataView(glb.buffer);
+  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.length, true);
+  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true);
+  glb.set(js, 20); glb.fill(0x20, 20 + js.length, 20 + jl);
+  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true);
+  glb.set(bin, 28 + jl);
+  return new GLTFLoader().parseAsync(glb.buffer, '');
+}
+
 function fmt(v, d = 1) { return v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d }); }
 
 async function init() {
@@ -78,7 +101,7 @@ async function init() {
   chao.receiveShadow = true;
   scene.add(chao);
 
-  const gltf = await new GLTFLoader().loadAsync('cad/bicoptero_gltf.json');   // glTF em texto: abre em qualquer servidor
+  const gltf = await carregarModelo('cad/bicoptero_gltf.json');
   const modelo = gltf.scene;
   scene.add(modelo);
   const malhas = [];
