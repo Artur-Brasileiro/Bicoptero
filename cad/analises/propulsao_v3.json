@@ -1,0 +1,83 @@
+{
+ "hipoteses": "Propulsão v3 (8\", Li-ion 4S1P) com o modelo de motor CC validado da v2 (assets/sim.js).\nHélice: dados estáticos da UIUC (Brandt & Selig) — APC 8x3.8 SF (proxy da Gemfan F8041 dobrável, passo 4.1)\ne APC 8x4 E (Thin Electric, conferência). Coeficientes no RPM mais alto medido (~7000 rpm; ESTIMATIVA além disso).\nMotores: dados de fabricante já usados na v2 (T-Motor F90; iFlight XING2 2506, I0 estimada).\nBateria: Li-ion 4S1P P50B: 14,4 V nominal; fim usável 3,2 V/célula sob carga (ESTIMATIVA); 72 Wh, 80 % usável.\n",
+ "resultados": [
+  {
+   "helice": "APC 8x3.8SF (proxy F8041)",
+   "motor": "XING2 2506 1500KV",
+   "massa_g": 671,
+   "rpm_pairado": 7547,
+   "acelerador_pairado": 40,
+   "potencia_W": 103.9,
+   "pairado_min": 33.3,
+   "empuxo_peso_fim": 2.77,
+   "corrente_max_A": 32.4,
+   "pico_motor_A": 33,
+   "corrente_pairado_bat_A": 7.2
+  },
+  {
+   "helice": "APC 8x3.8SF (proxy F8041)",
+   "motor": "F90 1300KV",
+   "massa_g": 687,
+   "rpm_pairado": 7641,
+   "acelerador_pairado": 46,
+   "potencia_W": 103.3,
+   "pairado_min": 33.4,
+   "empuxo_peso_fim": 2.24,
+   "corrente_max_A": 23.7,
+   "pico_motor_A": 45.1,
+   "corrente_pairado_bat_A": 7.2
+  },
+  {
+   "helice": "APC 8x3.8SF (proxy F8041)",
+   "motor": "F90 1500KV",
+   "massa_g": 688,
+   "rpm_pairado": 7642,
+   "acelerador_pairado": 40,
+   "potencia_W": 105.4,
+   "pairado_min": 32.8,
+   "empuxo_peso_fim": 2.84,
+   "corrente_max_A": 34.2,
+   "pico_motor_A": 47.4,
+   "corrente_pairado_bat_A": 7.3
+  },
+  {
+   "helice": "APC 8x4E",
+   "motor": "XING2 2506 1500KV",
+   "massa_g": 671,
+   "rpm_pairado": 8158,
+   "acelerador_pairado": 43,
+   "potencia_W": 108.4,
+   "pairado_min": 31.9,
+   "empuxo_peso_fim": 2.48,
+   "corrente_max_A": 28.6,
+   "pico_motor_A": 33,
+   "corrente_pairado_bat_A": 7.5
+  },
+  {
+   "helice": "APC 8x4E",
+   "motor": "F90 1300KV",
+   "massa_g": 687,
+   "rpm_pairado": 8260,
+   "acelerador_pairado": 49,
+   "potencia_W": 108.0,
+   "pairado_min": 32.0,
+   "empuxo_peso_fim": 1.98,
+   "corrente_max_A": 20.7,
+   "pico_motor_A": 45.1,
+   "corrente_pairado_bat_A": 7.5
+  },
+  {
+   "helice": "APC 8x4E",
+   "motor": "F90 1500KV",
+   "massa_g": 688,
+   "rpm_pairado": 8261,
+   "acelerador_pairado": 43,
+   "potencia_W": 110.2,
+   "pairado_min": 31.4,
+   "empuxo_peso_fim": 2.52,
+   "corrente_max_A": 30.0,
+   "pico_motor_A": 47.4,
+   "corrente_pairado_bat_A": 7.7
+  }
+ ]
+}

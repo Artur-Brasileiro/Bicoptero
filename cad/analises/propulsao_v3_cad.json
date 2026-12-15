@@ -1,0 +1,24 @@
+{
+ "com GPS": {
+  "massa_g": 740.5,
+  "pairado_min": 29.7,
+  "potencia_W": 116.3,
+  "acelerador": 42,
+  "empuxo_peso_fim": 2.63,
+  "rpm_pairado": 7930,
+  "rpm_max": 16349,
+  "f1_pairado_Hz": 132.2,
+  "f1_max_Hz": 272.5
+ },
+ "sem GPS (mestrado)": {
+  "massa_g": 728.5,
+  "pairado_min": 30.4,
+  "potencia_W": 113.8,
+  "acelerador": 41,
+  "empuxo_peso_fim": 2.68,
+  "rpm_pairado": 7866,
+  "rpm_max": 16349,
+  "f1_pairado_Hz": 131.1,
+  "f1_max_Hz": 272.5
+ }
+}

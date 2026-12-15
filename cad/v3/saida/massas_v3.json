@@ -1,0 +1,589 @@
+{
+ "versao": "CAD v3 (15/12/2026): V, servo na ponta, hélice 8\", Li-ion 4S1P",
+ "massa_total_g": 740.5,
+ "massa_estimada_g": 535.6,
+ "cg_mm": [
+  0.0,
+  0.0,
+  -9.2
+ ],
+ "I_cg_kgm2": {
+  "Ixx_rolagem": 0.0032813133095710547,
+  "Iyy_arfagem": 0.0015805512221392115,
+  "Izz_guinada": 0.0034627936773337495,
+  "Ixy": -8.72457661671433e-21,
+  "Ixz": 1.9370885122737012e-05,
+  "Iyz": -2.637534635141492e-20
+ },
+ "z_eixo_mm": 32.7,
+ "z_helice_mm": 55.2,
+ "H_eixo_mm": 41.9,
+ "braco_empuxo_mm": 43.4,
+ "H_helice_mm": 64.4,
+ "y_motor_mm": 111.7,
+ "comprimento_mm": 203.3,
+ "largura_sem_helices_mm": 282.3,
+ "altura_mm": 124.3,
+ "envergadura_com_helices_mm": 426.6,
+ "viga_do_braco_mm": 21.4,
+ "parte_que_gira": {
+  "massa_g": 65.8,
+  "cg_mm": [
+   0.0,
+   111.4,
+   41.2
+  ],
+  "cg_acima_do_eixo_mm": 8.5,
+  "Im_eixo_kgm2": 3.436774559711696e-05
+ },
+ "bateria_dx_mm": 0.3,
+ "pino_gangorra_z_mm": -9.2,
+ "massa_por_grupo_g": {
+  "impressa": 170.8,
+  "bateria": 300.0,
+  "eletronica": 61.1,
+  "mecanismo": 6.0,
+  "servo": 40.0,
+  "propulsao": 116.6,
+  "miudezas": 46.0
+ },
+ "pecas": [
+  {
+   "id": "corpo",
+   "nome": "corpo",
+   "grupo": "impressa",
+   "massa_g": 78.16,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.4,
+    0.0,
+    -32.4
+   ]
+  },
+  {
+   "id": "tampa",
+   "nome": "tampa",
+   "grupo": "impressa",
+   "massa_g": 18.52,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -0.0,
+    0.4
+   ]
+  },
+  {
+   "id": "escotilha",
+   "nome": "escotilha",
+   "grupo": "impressa",
+   "massa_g": 10.22,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -0.0,
+    -51.8
+   ]
+  },
+  {
+   "id": "bateria",
+   "nome": "bateria",
+   "grupo": "bateria",
+   "massa_g": 300.0,
+   "fonte": "4 x Molicel P50B (~70 g, lojas) + 20 g de níquel, fios e capa (estimativa)",
+   "estimativa": true,
+   "cg_mm": [
+    0.3,
+    -0.0,
+    -27.5
+   ]
+  },
+  {
+   "id": "controladora",
+   "nome": "controladora",
+   "grupo": "eletronica",
+   "massa_g": 28.0,
+   "fonte": "Holybro (com placa USB)",
+   "estimativa": false,
+   "cg_mm": [
+    68.2,
+    -0.0,
+    -32.5
+   ]
+  },
+  {
+   "id": "esc",
+   "nome": "ESC",
+   "grupo": "eletronica",
+   "massa_g": 15.6,
+   "fonte": "Holybro",
+   "estimativa": false,
+   "cg_mm": [
+    -69.0,
+    0.0,
+    -36.8
+   ]
+  },
+  {
+   "id": "capacitor",
+   "nome": "capacitor",
+   "grupo": "eletronica",
+   "massa_g": 5.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    -69.0,
+    0.0,
+    -28.3
+   ]
+  },
+  {
+   "id": "receptor",
+   "nome": "receptor",
+   "grupo": "eletronica",
+   "massa_g": 0.55,
+   "fonte": "RaceDayQuads",
+   "estimativa": false,
+   "cg_mm": [
+    68.2,
+    -0.0,
+    -7.5
+   ]
+  },
+  {
+   "id": "gps_reserva",
+   "nome": "GPS (reserva)",
+   "grupo": "eletronica",
+   "massa_g": 12.0,
+   "fonte": "estimativa (GPS M10 pequeno, reserva)",
+   "estimativa": true,
+   "cg_mm": [
+    -55.0,
+    0.0,
+    5.2
+   ]
+  },
+  {
+   "id": "braco_esq",
+   "nome": "braço esq.",
+   "grupo": "impressa",
+   "massa_g": 24.81,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.5,
+    91.9,
+    3.2
+   ]
+  },
+  {
+   "id": "tubo_do_braco_esq",
+   "nome": "tubo do braço esq.",
+   "grupo": "mecanismo",
+   "massa_g": 2.11,
+   "fonte": "anúncio (45 g por 50 cm) x comprimento",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    67.0,
+    -4.6
+   ]
+  },
+  {
+   "id": "servo_esq",
+   "nome": "servo esq.",
+   "grupo": "servo",
+   "massa_g": 20.0,
+   "fonte": "ficha KST",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    73.6,
+    27.1
+   ]
+  },
+  {
+   "id": "rolamento_esq",
+   "nome": "rolamento esq.",
+   "grupo": "mecanismo",
+   "massa_g": 0.5,
+   "fonte": "estimativa (683ZZ)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    137.6,
+    32.7
+   ]
+  },
+  {
+   "id": "braco_dir",
+   "nome": "braço dir.",
+   "grupo": "impressa",
+   "massa_g": 24.81,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.5,
+    -91.9,
+    3.2
+   ]
+  },
+  {
+   "id": "tubo_do_braco_dir",
+   "nome": "tubo do braço dir.",
+   "grupo": "mecanismo",
+   "massa_g": 2.11,
+   "fonte": "anúncio (45 g por 50 cm) x comprimento",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -67.0,
+    -4.6
+   ]
+  },
+  {
+   "id": "servo_dir",
+   "nome": "servo dir.",
+   "grupo": "servo",
+   "massa_g": 20.0,
+   "fonte": "ficha KST",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    -73.6,
+    27.1
+   ]
+  },
+  {
+   "id": "rolamento_dir",
+   "nome": "rolamento dir.",
+   "grupo": "mecanismo",
+   "massa_g": 0.5,
+   "fonte": "estimativa (683ZZ)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -137.6,
+    32.7
+   ]
+  },
+  {
+   "id": "berco_esq",
+   "nome": "berço esq.",
+   "grupo": "impressa",
+   "massa_g": 7.12,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    110.2,
+    28.4
+   ]
+  },
+  {
+   "id": "motor_esq",
+   "nome": "motor esq.",
+   "grupo": "propulsao",
+   "massa_g": 46.7,
+   "fonte": "T-Motor (F90 1500KV)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    111.7,
+    39.7
+   ]
+  },
+  {
+   "id": "helice_esq",
+   "nome": "hélice esq.",
+   "grupo": "propulsao",
+   "massa_g": 11.6,
+   "fonte": "GetFPV (Gemfan F8041; outra ficha: 7,79 g)",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    111.6,
+    55.2
+   ]
+  },
+  {
+   "id": "braco_do_servo_esq",
+   "nome": "braço do servo esq.",
+   "grupo": "mecanismo",
+   "massa_g": 0.4,
+   "fonte": "RJX (0,5 g inteiro; cortado)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    89.7,
+    30.7
+   ]
+  },
+  {
+   "id": "berco_dir",
+   "nome": "berço dir.",
+   "grupo": "impressa",
+   "massa_g": 7.12,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -110.2,
+    28.4
+   ]
+  },
+  {
+   "id": "motor_dir",
+   "nome": "motor dir.",
+   "grupo": "propulsao",
+   "massa_g": 46.7,
+   "fonte": "T-Motor (F90 1500KV)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -111.7,
+    39.7
+   ]
+  },
+  {
+   "id": "helice_dir",
+   "nome": "hélice dir.",
+   "grupo": "propulsao",
+   "massa_g": 11.6,
+   "fonte": "GetFPV (Gemfan F8041; outra ficha: 7,79 g)",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    -111.6,
+    55.2
+   ]
+  },
+  {
+   "id": "braco_do_servo_dir",
+   "nome": "braço do servo dir.",
+   "grupo": "mecanismo",
+   "massa_g": 0.4,
+   "fonte": "RJX (0,5 g inteiro; cortado)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -89.7,
+    30.7
+   ]
+  },
+  {
+   "id": "xt60_e_fios_de_potencia",
+   "nome": "XT60 e fios de potência",
+   "grupo": "miudezas",
+   "massa_g": 12.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    0,
+    -25.5
+   ]
+  },
+  {
+   "id": "cabos_de_sinal",
+   "nome": "cabos de sinal",
+   "grupo": "miudezas",
+   "massa_g": 6.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    0,
+    -10
+   ]
+  },
+  {
+   "id": "parafusos,_insertos_e_pinos",
+   "nome": "parafusos, insertos e pinos",
+   "grupo": "miudezas",
+   "massa_g": 22.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    0,
+    -15
+   ]
+  },
+  {
+   "id": "fios_do_motor_esq",
+   "nome": "fios do motor esq.",
+   "grupo": "miudezas",
+   "massa_g": 3.0,
+   "fonte": "estimativa (extensão dos fios)",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    86.7,
+    12.7
+   ]
+  },
+  {
+   "id": "fios_do_motor_dir",
+   "nome": "fios do motor dir.",
+   "grupo": "miudezas",
+   "massa_g": 3.0,
+   "fonte": "estimativa (extensão dos fios)",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    -86.7,
+    12.7
+   ]
+  }
+ ],
+ "impressas": [
+  {
+   "arquivo": "stl/corpo.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    190.0,
+    98.0,
+    61.0
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/tampa.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    190.0,
+    58.0,
+    4.2
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/escotilha_da_bateria.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    101.0,
+    50.0,
+    1.6
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/braco_com_capsula.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    28.8,
+    104.0,
+    64.7
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/berco_do_motor.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    38.0,
+    45.0,
+    16.0
+   ],
+   "cabe_na_mesa": true
+  }
+ ],
+ "parametros": {
+  "motor_D": 33.4,
+  "motor_corpo_h": 22.0,
+  "motor_total_h": 34.7,
+  "motor_m": 46.7,
+  "motor_furo_r": [
+   9.5,
+   13.4
+  ],
+  "helice_D": 203.3,
+  "helice_m": 11.6,
+  "helice_cubo_h": 7.25,
+  "helice_cubo_D": 26.0,
+  "folga_discos": 20.0,
+  "helice_acima_eixo": 22.5,
+  "servo_L": 23.0,
+  "servo_W": 12.0,
+  "servo_H": 27.5,
+  "servo_m": 20.0,
+  "servo_eixo_do_topo": 5.8,
+  "servo_estria_h": 3.5,
+  "orelha_vao": 32.0,
+  "orelha_furos": 28.0,
+  "orelha_furos_x": 7.0,
+  "orelha_desce": 6.4,
+  "orelha_t": 1.2,
+  "braco_servo_m": 0.4,
+  "rol_d": 3.0,
+  "rol_D": 7.0,
+  "rol_B": 3.0,
+  "rol_m": 0.5,
+  "bat": [
+   78.0,
+   45.0,
+   45.0
+  ],
+  "bat_m": 300.0,
+  "fc": [
+   45.0,
+   30.0,
+   14.6
+  ],
+  "fc_m": 28.0,
+  "fc_furos": 25.0,
+  "apoio_h": 5.0,
+  "esc": [
+   46.6,
+   38.0,
+   6.0
+  ],
+  "esc_m": 15.6,
+  "esc_furos": 20.0,
+  "rx": [
+   13.0,
+   11.0,
+   3.0
+  ],
+  "rx_m": 0.55,
+  "capacitor_m": 5.0,
+  "gps_m": 12.0,
+  "gps": [
+   20.0,
+   20.0,
+   8.0
+  ],
+  "fios_potencia_m": 12.0,
+  "fios_motor_m": 3.0,
+  "fios_sinal_m": 6.0,
+  "parafusos_m": 22.0,
+  "rho_petg": 0.00127,
+  "parede": 1.6,
+  "preenchimento": 0.3,
+  "corpo_L": 190.0,
+  "corpo_W": 58.0,
+  "corpo_H": 51.0,
+  "corpo_parede": 1.2,
+  "corpo_raio": 12.0,
+  "tampa_t": 1.2,
+  "escotilha_t": 1.6,
+  "patim_h": 10.0,
+  "patim_w": 4.5,
+  "dobra_y": 43.0,
+  "dobra_z": [
+   -22.0,
+   0.0
+  ],
+  "trava_dx": 11.0,
+  "braco_ang": 30.0,
+  "luva_r": 12.0,
+  "tubo_D": 20.0,
+  "tubo_d": 18.0,
+  "tubo_g_por_mm": 0.09,
+  "bateria_dx": 0.3,
+  "pino_z": -9.2
+ }
+}

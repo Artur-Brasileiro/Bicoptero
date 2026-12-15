@@ -1,0 +1,265 @@
+{
+ "falhas": [],
+ "sobreposicoes_fixas": [],
+ "varredura": [
+  {
+   "ang": -30,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 14.8,
+   "disco esq dentro": 7.8,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 14.8,
+   "disco dir dentro": 7.8,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 21.2
+  },
+  {
+   "ang": -25,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.0,
+   "disco esq dentro": 7.9,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.0,
+   "disco dir dentro": 7.9,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.8
+  },
+  {
+   "ang": -20,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.2,
+   "disco esq dentro": 8.1,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.2,
+   "disco dir dentro": 8.1,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.5
+  },
+  {
+   "ang": -15,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.5,
+   "disco esq dentro": 8.4,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.5,
+   "disco dir dentro": 8.4,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.3
+  },
+  {
+   "ang": -10,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.8,
+   "disco esq dentro": 8.8,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.8,
+   "disco dir dentro": 8.8,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.1
+  },
+  {
+   "ang": -5,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 16.2,
+   "disco esq dentro": 9.3,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 16.2,
+   "disco dir dentro": 9.3,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.0
+  },
+  {
+   "ang": 0,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 16.6,
+   "disco esq dentro": 9.9,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 16.6,
+   "disco dir dentro": 9.9,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.0
+  },
+  {
+   "ang": 5,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 16.2,
+   "disco esq dentro": 9.3,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 16.2,
+   "disco dir dentro": 9.3,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.0
+  },
+  {
+   "ang": 10,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.8,
+   "disco esq dentro": 8.8,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.8,
+   "disco dir dentro": 8.8,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.1
+  },
+  {
+   "ang": 15,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.5,
+   "disco esq dentro": 8.4,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.5,
+   "disco dir dentro": 8.4,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.3
+  },
+  {
+   "ang": 20,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.2,
+   "disco esq dentro": 8.1,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.2,
+   "disco dir dentro": 8.1,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.5
+  },
+  {
+   "ang": 25,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 15.0,
+   "disco esq dentro": 7.9,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 15.0,
+   "disco dir dentro": 7.9,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 20.8
+  },
+  {
+   "ang": 30,
+   "berço esq.": 1.0,
+   "motor esq.": 4.3,
+   "braço do servo esq.": 8.05,
+   "disco esq fora": 14.8,
+   "disco esq dentro": 7.8,
+   "berço dir.": 1.0,
+   "motor dir.": 4.3,
+   "braço do servo dir.": 8.05,
+   "disco dir fora": 14.8,
+   "disco dir dentro": 7.8,
+   "discos_conjunta": 20.0,
+   "discos_diferencial": 21.2
+  }
+ ],
+ "folga_min_rotor_mm": 1.0,
+ "folga_min_helice_pecas_mm": 15.0,
+ "folga_min_helice_miolo_mm": 7.9,
+ "folga_min_entre_helices_mm": 20.0,
+ "dobrado_cruzamentos": [],
+ "dobrado_caixa_mm": [
+  193.2,
+  124.0,
+  124.3
+ ],
+ "dobrado_folga_min_corpo_mm": 0.5,
+ "bateria_sai_cruzando_mm3": 0.0,
+ "impressas": [
+  {
+   "arquivo": "stl/corpo.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    190.0,
+    98.0,
+    61.0
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/tampa.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    190.0,
+    58.0,
+    4.2
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/escotilha_da_bateria.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    101.0,
+    50.0,
+    1.6
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/braco_com_capsula.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    28.8,
+    104.0,
+    64.7
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/berco_do_motor.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    38.0,
+    45.0,
+    16.0
+   ],
+   "cabe_na_mesa": true
+  }
+ ]
+}
