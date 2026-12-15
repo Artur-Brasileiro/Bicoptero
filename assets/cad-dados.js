@@ -75,7 +75,7 @@
     $("cad-imp").innerHTML = "<tr><th>Peça</th><th>Qtd.</th><th>Massa (todas)</th><th>Tamanho (mm)</th><th>Como imprimir</th></tr>" +
       m.impressas.map(i => {
         const id = i.arquivo.replace("stl/", "").replace(".stl", "");
-        return `<tr><td><a href="cad/${i.arquivo}" download>${id.replace(/_/g, " ")}</a></td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
+        return `<tr><td><a href="https://github.com/Artur-Brasileiro/Bicoptero/raw/main/cad/${i.arquivo}">${id.replace(/_/g, " ")}</a></td><td>${i.quantidade}</td><td>${f(i.massa_g, 1)} g</td><td>${i.caixa_mm.map(v => f(v, 0)).join(" × ")}</td><td class="meta">${NOTA[id] || ""}</td></tr>`;
       }).join("");
   }).catch(err => { $("cad-stats").innerHTML = '<p class="meta">Não consegui ler os números do CAD (' + err.message + "). Abra a página por um servidor (GitHub Pages), não direto do arquivo.</p>"; });
 })();

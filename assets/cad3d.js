@@ -78,7 +78,7 @@ async function init() {
   chao.receiveShadow = true;
   scene.add(chao);
 
-  const gltf = await new GLTFLoader().loadAsync('cad/bicoptero.glb');
+  const gltf = await new GLTFLoader().loadAsync('cad/bicoptero_gltf.json');   // glTF em texto: abre em qualquer servidor
   const modelo = gltf.scene;
   scene.add(modelo);
   const malhas = [];

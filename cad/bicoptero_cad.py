@@ -555,7 +555,21 @@ def exportar(g, out):
                 roughnessFactor=0.55, alphaMode="BLEND" if alpha < 255 else "OPAQUE", doubleSided=True))
             cena.add_geometry(m, node_name=f"{lado}__{slug(n)}", geom_name=f"{lado}__{slug(n)}", parent_node_name=lado)
     cena.export(os.path.join(out, "bicoptero.glb"))
+    glb_para_json(os.path.join(out, "bicoptero.glb"), os.path.join(out, "bicoptero_gltf.json"))
     return impressas
+
+
+def glb_para_json(glb, saida):
+    """mesmo modelo em glTF de texto (buffer em base64), para servidores que não entregam .glb"""
+    import base64, struct
+    dados = open(glb, "rb").read()
+    n_json = struct.unpack_from("<I", dados, 12)[0]
+    doc = json.loads(dados[20:20 + n_json])
+    n_bin = struct.unpack_from("<I", dados, 20 + n_json)[0]
+    binario = dados[28 + n_json:28 + n_json + n_bin]
+    doc["buffers"][0]["uri"] = "data:application/octet-stream;base64," + base64.b64encode(binario).decode()
+    with open(saida, "w") as f:
+        json.dump(doc, f, separators=(",", ":"))
 
 
 # ----------------------------------------------------------------------------
