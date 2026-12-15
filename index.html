@@ -253,6 +253,7 @@
 <p><b>Porquê:</b> pelo <a href="#sim-propulsao">dimensionamento</a>, 3S não dá sobra de empuxo para 5" e 6"; entre 5", 6" e 7" em 4S, o 6" equilibra tempo de voo (~13 min), resposta do motor (rolagem) e carga giroscópica no servo, com ~40 cm de largura.</p>
 <p><span class="tag prop">proposta</span> Motor 2506 de ~1500KV (exemplo: iFlight XING2 2506 1500KV, 38,2 g) e bateria 4S 1500 mAh. Modelo exato na lista de peças.</p></div>
 <div class="card"><h4><span class="tag prop">proposta</span>Eletrônica da lista de peças (14/12)</h4><p><b>Controladora Holybro Kakute H743-Wing:</b> já traz o regulador dos servos, o sensor de corrente e o cartão de logs, então saem da lista o regulador separado e o medidor de corrente. <b>ESC AM32</b> com DShot bidirecional. <b>Rádio ExpressLRS</b> (Pocket + RP2). Detalhes e porquês na <a href="#pecas">lista de peças</a>.</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Compra das peças só no mestrado, com a bolsa (14/12)</h4><p>Até lá, o objetivo é deixar o <b>projeto inteiro pronto</b>, para mostrar aos avaliadores que só falta comprar as peças: CAD completo com massa, centro de gravidade e inércia; simulações em 1 e 3 eixos; o próprio firmware do ArduPilot voando o modelo do drone no simulador; lista de peças com preços; esquema de ligação; parâmetros prontos; roteiro de montagem e de testes.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Voo só em ambiente fechado</h4><p>O drone passa de 250 g, e ao ar livre isso traz regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA). Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo, em sala fechada e com proteção.</p></div>
 </section>
@@ -380,6 +381,7 @@
 <!-- ============================== CONSTRUÇÃO ============================== -->
 <section id="construcao">
 <h2>Plano de construção</h2>
+<div class="box drone"><span class="label">Estratégia até o início do mestrado</span><p>Sem compras agora: as peças saem com a bolsa. Até a seleção, tudo o que dá para fazer sem peças fica pronto: projeto mecânico, simulações (inclusive o firmware real do ArduPilot no simulador), lista de compras, esquema de ligação, parâmetros e roteiros. Quando a bolsa sair, a construção começa direto pela compra, sem nenhuma decisão pendente.</p></div>
 <ol>
 <li><b>Dimensionamento e lista de peças</b> (sem comprar): Python + lista com 2 opções por item, preço e link.</li>
 <li><b>CAD paramétrico</b> com as peças reais → massa, centro de gravidade e inércia.</li>
@@ -482,6 +484,7 @@
 <div class="ev"><b>14/12</b> — Lista de peças v1: ~R$ 4,5 mil, controladora Kakute H743-Wing proposta.</div>
 <div class="ev"><b>14/12</b> — Lista v2 com preços reais do Mercado Livre e do AliExpress: ~R$ 5,5 mil (a v1 subestimava, principalmente a bateria). Nada comprado ainda.</div>
 <div class="ev"><b>14/12</b> — Baterias: 2 em vez de 3 (−R$ 300). Total ~R$ 5,2 mil.</div>
+<div class="ev"><b>14/12</b> — Decisão: compra só no mestrado, com a bolsa. Até a seleção, deixar o projeto inteiro pronto (CAD, simulações, firmware no simulador, lista, ligação, roteiros).</div>
 </div>
 </section>
 
