@@ -1,0 +1,20 @@
+{
+ "v31_com_LiPo_da_v23": {
+  "bateria": "LiPo CNHL 4S 1500 (a da v2.3)",
+  "massa_g": 666,
+  "energia_Wh": 22.2,
+  "Wh_por_kg": 121,
+  "potencia_W": 101.1,
+  "pairado_min": 10.5,
+  "W_por_kg_do_drone": 152
+ },
+ "v31_com_Li_ion": {
+  "bateria": "Li-ion 4S1P P50B (a da v3)",
+  "massa_g": 783,
+  "energia_Wh": 72,
+  "Wh_por_kg": 240,
+  "potencia_W": 125.3,
+  "pairado_min": 27.6,
+  "W_por_kg_do_drone": 160
+ }
+}
