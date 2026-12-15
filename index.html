@@ -55,7 +55,7 @@
   <div class="stat"><b>~474 g</b><span>peso total estimado</span></div>
   <div class="stat"><b>6" · 4S</b><span>hélice e bateria (decidido)</span></div>
   <div class="stat"><b>~13 min</b><span>de pairado (estimativa)</span></div>
-  <div class="stat"><b>KST DS215MG</b><span>servo escolhido (ainda não comprado)</span></div>
+  <div class="stat"><b>KST DS215MG</b><span>servo escolhido (a confirmar)</span></div>
   <div class="stat"><b>ArduPilot</b><span>firmware (PID de referência)</span></div>
   <div class="stat"><b>±25°</b><span>inclinação dos rotores, só para equilibrar</span></div>
 </div>
@@ -242,7 +242,7 @@
 <div class="card"><h4><span class="tag ok">decidido</span>Servos no corpo girando os braços (13/12)</h4><p><b>Porquê:</b> servos protegidos, fios dos servos não correm pelo braço, menos massa nas pontas (o drone gira mais fácil). <b>Cuidados:</b> rolamento no braço (o servo só gira, quem segura a carga é o corpo), motor centrado no eixo do braço (o empuxo passa pelo eixo e não torce o servo), folga nos fios do motor.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Firmware ArduPilot</h4><p>Já suporta bicóptero e já voa com PID, que é a referência justa da comparação. O recurso de <b>controlador personalizado</b> permite rodar um controlador novo dentro da controladora e alternar PID ↔ MPC por uma chave do rádio, decolando e pousando sempre com o controlador padrão.</p></div>
 <div class="card"><h4><span class="tag prop">proposta</span>Controladora STM32H7</h4><p><b>Porquê:</b> mais folga de processamento e memória para compilar o firmware com o controlador personalizado; serve tanto para o MPC na controladora quanto para um computador de bordo, se um dia for preciso.</p></div>
-<div class="card"><h4><span class="tag ok">decidido</span>Servo KST DS215MG V8.0 (14/12)</h4>
+<div class="card"><h4><span class="tag prop">proposta</span>Servo KST DS215MG V8.0 (escolhido em 14/12, confirma depois das simulações)</h4>
 <p>Micro, 20 g, digital, motor coreless, engrenagem metálica, 2 rolamentos, aceita 333 Hz. 3,1 kgf·cm e 0,06 s/60° a 6,0 V; 3,7 kgf·cm e 0,05 s/60° a 7,4 V; 4,0 kgf·cm a 8,4 V. Alta tensão: alimentação própria de 7,4–8,4 V, nunca 5 V.</p>
 <p><b>Porquê:</b> o mais rápido entre os micro de qualidade encontrados; folga de força de 2,7× a 5,2× no dimensionamento; usado há anos em cauda e cíclico de helicópteros 450 (correções pequenas e rápidas, o mesmo tipo de uso).</p>
 <p><b>Alternativa:</b> KST X12-508 (mesma carcaça e encaixe, mais forte, ~40% mais lento). Na gangorra virtual os dois empataram: o que decide é o atraso real, que só a medição dá.</p>
@@ -251,7 +251,7 @@
 <p><b>Porquê:</b> pelo <a href="#sim-propulsao">dimensionamento</a>, 3S não dá sobra de empuxo para 5" e 6"; entre 5", 6" e 7" em 4S, o 6" equilibra tempo de voo (~13 min), resposta do motor (rolagem) e carga giroscópica no servo, com ~40 cm de largura.</p>
 <p><span class="tag prop">proposta</span> Motor 2506 de ~1500KV (exemplo: iFlight XING2 2506 1500KV, 38,2 g) e bateria 4S 1500 mAh. Modelo exato na lista de peças.</p></div>
 <div class="card"><h4><span class="tag ok">decidido</span>Medição do servo é a primeira tarefa após a compra (14/12)</h4><p>Sem compra antecipada só para teste. Até a compra, as simulações usam valores documentados; quando o servo chegar, mede-se o atraso com um encoder e um ESP32 (<a href="#medicao">método</a>).</p></div>
-<div class="card"><h4><span class="tag prop">proposta</span>Testes presos primeiro, voo livre em local fechado</h4><p>Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo e com proteção. O drone passa de 250 g: antes de qualquer voo ao ar livre, conferir as regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA).</p></div>
+<div class="card"><h4><span class="tag ok">decidido</span>Voo só em ambiente fechado</h4><p>O drone passa de 250 g, e ao ar livre isso traz regras de cadastro (ANAC) e de uso do espaço aéreo (DECEA). Os testes começam presos (gangorra, suporte de 3 eixos) e o voo livre fica por último, baixo, em sala fechada e com proteção.</p></div>
 </section>
 
 <!-- ============================== SIMULAÇÕES ============================== -->

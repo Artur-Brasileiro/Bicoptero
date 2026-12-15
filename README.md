@@ -29,8 +29,8 @@ Os modelos em JavaScript são portes diretos desses scripts e foram conferidos c
 
 ## Estado (14/12/2026)
 
-- Decidido: sem modo avião; servos no corpo girando os braços; ArduPilot; servo KST DS215MG V8.0; hélice de 6" com bateria 4S.
-- Recomendado (a confirmar): motor 2506 ~1500KV; controladora STM32H7.
+- Decidido: sem modo avião; servos no corpo girando os braços; ArduPilot; hélice de 6" com bateria 4S; voo só em ambiente fechado.
+- Recomendado (a confirmar depois das simulações): servo KST DS215MG V8.0; motor 2506 ~1500KV; controladora STM32H7.
 - Regra do projeto: **simular antes de comprar** e **tudo com um porquê**.
 
 Valores marcados como hipótese no site ainda não foram medidos.
