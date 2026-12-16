@@ -15,6 +15,7 @@
   <div class="brand">Bicóptero<small>Caderno do projeto · página viva</small></div>
   <ol>
     <li><a href="#inicio">Início</a></li>
+    <li><a href="#v4">v4: asa inteiriça (16/12)</a></li>
     <li><a href="#conceitos">Conceitos para estudar</a></li>
     <li class="sub"><a href="#equilibrio">Por que o drone não para sozinho</a></li>
     <li class="sub"><a href="#movimentos">Os 4 movimentos</a></li>
@@ -57,11 +58,14 @@
 <!-- ============================== INÍCIO ============================== -->
 <section id="inicio">
 <h1>Bicóptero com rotores inclináveis</h1>
-<p class="meta">Caderno vivo do projeto · última atualização: 15/12/2026</p>
+<p class="meta">Caderno vivo do projeto · última atualização: 16/12/2026</p>
 <p class="lead">Um drone de <b>duas hélices lado a lado</b> em que dois servos inclinam os rotores para a frente e para trás. Ele é a plataforma experimental de uma pesquisa de controle: comparar o <b>PID em cascata</b> do ArduPilot (o padrão dos drones) com um <b>controle preditivo (MPC)</b> que conhece os limites do servo.</p>
 
 <div class="box drone"><span class="label">A pergunta da pesquisa</span>
 <p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
+
+<div class="box drone"><span class="label">16/12, madrugada: v4 (proposta, aguarda aprovação)</span>
+<p>O braço virou uma <b>asa inteiriça de motor a motor</b>, com o servo e os rolamentos dentro, sobre uma fuselagem com capota e gaveta da bateria por trás. Mesmas peças compradas, mesmo braço do empuxo, ~773 g e ~27 min de pairado. <b>Manhã de 16/12:</b> a asa da primeira entrega (07h30) tinha um defeito (faltava uma faixa da casca de um lado), já corrigido; e a variante v4.5 foi medida e descartada. Ver <a href="#v4">a seção da v4</a>.</p></div>
 
 <div class="box drone"><span class="label">15/12, tarde: nova direção (v3 em V)</span>
 <p>O drone vai ganhar uma finalidade além da tese: <b>voar muito tempo para filmar, mapear e inspecionar</b>, no estilo do V-Coptr Falcon. Braços em V subindo, rotores acima do corpo, hélices maiores, bateria Li-ion dentro do corpo e braços que dobram. A pesquisa (PID × MPC com o servo) não muda. Os números desta página ainda são da v2.3 até o CAD v3 ficar pronto. <b>v3.1 (15/12, noite):</b> ponta fechada com o servo dentro, ~783 g e ~27,6 min de pairado (a v2.3 faz ~9,5 min no ar de Uberlândia). Detalhes em Decisões.</p></div>
@@ -81,6 +85,58 @@
 <div class="box ok"><span class="label">Tudo tem um porquê</span><p>Cada peça e cada forma da estrutura entra com uma justificativa: equilíbrio, aerodinâmica, rigidez, segurança ou medição. Quando um número ainda é estimativa, ele aparece marcado como <span class="tag hip">hipótese</span>.</p></div>
 
 <p>Como ler: comece por <a href="#conceitos">Conceitos</a> (tudo com analogias), depois veja <a href="#decisoes">Decisões</a> e brinque nas <a href="#simulacoes">Simulações</a>: mexer nos controles é o jeito mais rápido de entender.</p>
+</section>
+
+<!-- ============================== V4 ============================== -->
+<section id="v4">
+<h2>v4: uma asa só, de motor a motor (16/12)</h2>
+<p class="meta">Proposta feita pelo chat durante a madrugada, a pedido do Artur. Ramo <code>cad-v4</code> no GitHub (sem merge no main). Diário completo em <code>docs/handoff/diario-v4.md</code>. <b>Atualizada na manhã de 16/12:</b> asa corrigida e v4.5 medida (seção 10 do diário).</p>
+<p class="lead">Na v3.2 cada lado tinha três peças em fila (cápsula, tubo e copo). Na v4 é <b>uma asa fechada que vai de um motor ao outro</b>, como a asa alta de um avião de treinamento pousada numa fuselagem. Analogia: um varal com dois postes virou uma ponte de viga única apoiada num pilar no meio.</p>
+<figure><img src="cad/v4/v4_frente_34.png" alt="Bicóptero v4 visto de frente e de cima, com a asa em gaivota cinza-grafite, copos dos motores laranja e fitas de carbono pretas" style="width:100%;height:auto"><figcaption>v4 final. Grafite: corpo, asa e capota. Laranja: gaveta, cauda e copos dos motores. Preto: fitas de carbono.</figcaption></figure>
+
+<div class="grid3">
+  <div class="stat"><b>773,3 g</b><span>massa (v3.2: 778,7 g)</span></div>
+  <div class="stat"><b>50,6 mm</b><span>braço do empuxo (v3.2: 50,9)</span></div>
+  <div class="stat"><b>26,6–28,1 min</b><span>de pairado no ar de Uberlândia</span></div>
+  <div class="stat"><b>2,42</b><span>empuxo/peso no fim da bateria (regra: ≥ 2)</span></div>
+  <div class="stat"><b>3,9 %</b><span>perda de empuxo pela sombra (v3.2: 4,0 %)</span></div>
+  <div class="stat"><b>0</b><span>peças que pedem suporte na impressão (10 peças, 194 g)</span></div>
+</div>
+
+<h3>Da v3.2 até a final</h3>
+<figure><img src="cad/v4/versoes_lado_a_lado.png" alt="Quatro versões lado a lado: v3.2 laranja com cápsulas, v4.2 com asa em duas metades, v4 em grafite com asa fechada e v4.5 com o fundo da asa mais baixo" style="width:100%;height:auto"><figcaption>Cada versão foi simulada inteira e comparada com a melhor até então. As ideias descartadas, com o porquê, estão no diário.</figcaption></figure>
+
+<h3>Por que a asa é fechada</h3>
+<p>O torque do servo chega ao corpo pela torção da asa. Um tubo fechado torce cerca de dez vezes menos que duas meias-canas parafusadas (conta de livro: ~500 contra ~40 N·m/rad). Com a asa aberta, a emenda viraria uma folga a mais justamente no eixo que a pesquisa estuda. As <b>fitas de carbono</b> coladas por fora são as "abas" da viga: o PETG é dezenas de vezes mais mole que o carbono.</p>
+
+<h3>O que ficou mais fácil para quem usa</h3>
+<div class="grid3">
+  <figure><img src="cad/v4/explodida_braco.png" alt="Vista explodida do braço: asa, fitas, tampa do servo, servo vermelho, acoplamento, eixo, copo laranja, motor e hélice" style="width:100%;height:auto"><figcaption><b>Servo:</b> 3 parafusos na tampa da frente da asa; o servo sai pela frente sem mexer no motor.</figcaption></figure>
+  <figure><img src="cad/v4/explodida_eletronica.png" alt="Vista explodida da eletrônica: capota levantada e o chassi com as placas saindo por cima do nariz" style="width:100%;height:auto"><figcaption><b>Eletrônica:</b> 3 parafusos na capota; o chassi sobe inteiro com a controladora, o ESC e o XT60.</figcaption></figure>
+  <figure><img src="cad/v4/explodida_gaveta.png" alt="Vista explodida da gaveta: cauda laranja, bandeja laranja, bateria preta e o túnel vazio da fuselagem" style="width:100%;height:auto"><figcaption><b>Bateria:</b> puxar a cauda; a bandeja sai guiada e o XT60 desencaixa sozinho. Sem ferramenta.</figcaption></figure>
+</div>
+
+<h3>A regra de vibração (decidida nesta noite)</h3>
+<p>Cada peça tem seu ritmo próprio, como um balanço de parque; quem empurra são os rotores, uma vez por volta (desbalanceamento) e uma vez por pá (a pá passando sobre a asa). A regra: <b>nenhum modo em que o rotor participa a ±15 % da rotação de pairado</b> (117 a 158 Hz), nada da estrutura abaixo de 60 Hz, e a vibração calculada na controladora abaixo de 3 m/s² com a hélice balanceada.</p>
+<figure><img src="cad/v4/mapa_de_modos_v4.png" alt="Mapa de modos: pontos de frequência por hipótese de material e servo; o frente-trás cai na faixa de 1× com material mole e fica na borda com o rígido" style="width:100%;height:auto"><figcaption>Elementos finitos da aeronave inteira solta no ar (asa corrigida). O modo de frente-trás da asa não tem folga da faixa: com PETG rígido fica na borda (158,3 Hz com servo mole, 0,2 Hz para dentro; 165,5 Hz com servo médio) e com PETG mole cai dentro (136 a 157 Hz). A vibração calculada na controladora continua baixa (1 a 3 m/s²; o ArduPilot trata até 30 como aceitável). O teste de batida e o primeiro pairado preso decidem.</figcaption></figure>
+<div class="box hip"><span class="label">O maior risco é o servo, não a carcaça</span><p>O fabricante não publica a rigidez do servo. Se ele for "duro", o rotor balança junto com a torção da asa a ~130–136 Hz, dentro da faixa. Por isso medir o servo continua sendo a primeira tarefa depois da compra.</p></div>
+
+<h3>Manhã de 16/12: um defeito na asa e a v4.5</h3>
+<div class="box hip"><span class="label">Não imprimir o asa.stl da madrugada</span><p>A asa da primeira entrega (07h30, commit <code>a90e0de</code>) saiu do CAD sem uma faixa de 6,5 mm da casca do lado direito, junto ao corpo (1433 mm³, 1,8 g). Já está corrigida no ramo <code>cad-v4</code>; as outras nove peças não mudaram.</p></div>
+<figure><img src="cad/v4/defeito_da_asa_v4.png" alt="Dois cortes da parede de trás da asa: no de cima, da asa da primeira entrega, falta a parede numa faixa do lado direito; no de baixo, da asa corrigida, os dois lados são iguais" style="width:100%;height:auto"><figcaption>Corte da parede de trás da asa. Em cima, a asa da primeira entrega (07h30), sem parede de 21,7 a 28,2 mm do meio, do lado direito. Embaixo, a corrigida.</figcaption></figure>
+<p><b>A causa:</b> depois de cada colagem de peças, o programa de CAD "lixa" as emendas. Ele lixava a peça de verdade em vez de uma cópia; quando a lixa escapava, arrancava um pedaço sem avisar. Agora a limpeza é feita numa cópia e só vale se a peça sair inteira e com o mesmo volume, e o verificador ganhou uma regra nova: cada peça tem de ser um sólido só e a asa tem de ser igual ao próprio espelho.</p>
+<p><b>A v4.5</b> (fundo da asa 8 mm mais baixo) era a ideia para tirar o frente-trás da faixa. Foi terminada e medida: o modo que devia subir subiu 0,4 %, o frente-trás simétrico caiu 5 a 6 Hz, e ela custa 1,4 g e 6,8 cm² de área de frente. <b>Não foi adotada.</b> As contas mostram por quê: a flexibilidade está espalhada pela asa, pelo teto do corpo e pelas peças presas nele; não existe uma "mola" só para trocar.</p>
+<figure><img src="cad/v4/modos_v4_contra_v45.png" alt="Modos da v4 e da v4.5 lado a lado em quatro hipóteses: o frente-trás antissimétrico não sai do lugar, o simétrico desce e o sobe-desce sobe" style="width:100%;height:auto"><figcaption>v4 contra v4.5, duas linhas por hipótese de material e servo. Baixar o fundo da asa não tira o frente-trás da faixa de 1×.</figcaption></figure>
+<figure><img src="cad/v4/v4_contra_v45_de_frente.png" alt="A v4 e a v4.5 vistas de frente: na v4.5 o fundo da asa fica mais perto do teto do corpo" style="width:100%;height:auto"><figcaption>De frente: a v4 (fundo da asa 13 mm acima do corpo) e a v4.5 descartada (5 mm).</figcaption></figure>
+
+<h3>O que ainda depende de medir</h3>
+<ul>
+<li>Fita de carbono: teste de flexão de 5 minutos antes de colar (o anúncio não diz o módulo).</li>
+<li>Servo: rigidez e folga.</li>
+<li>Teste de batida na asa montada, para saber onde o frente-trás cai de verdade.</li>
+<li>Primeiro pairado preso lendo a vibração na controladora; depois, filtro harmônico seguindo a rotação pelo ESC. Só vale redesenhar a raiz da asa se a vibração medida passar de 15 m/s².</li>
+<li>Bateria Li-ion 4S1P de 21700: não achei pronta no Brasil em 16/12.</li>
+</ul>
 </section>
 
 <!-- ============================== CONCEITOS ============================== -->

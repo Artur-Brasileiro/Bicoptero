@@ -534,3 +534,14 @@ V4_ZB=-41 python cad/v4/checar_v4.py /tmp/v45                      # verificador
 V4_ZB=-41 V4_DIAG=1 python cad/v4/modos_v4.py aeronave /tmp/fe45 5.5   # modos da v4.5 (12 min)
 python cad/v4/diag/tabela_modos.py "v4=cad/v4/saida_fe/vibracao_v4.json" "v4.5=cad/v4/versoes/vibracao_v4.5.json"
 ```
+
+### 10.7 Onde ficou cada coisa (16/12, ~11h30)
+
+- **Código, resultados, STL e imagens:** este ramo (`cad-v4`). O `main` não foi mexido.
+- **Página de estudo:** a seção "v4" foi escrita na página do claude.ai e conferida lá (texto, números e as 9 imagens;
+  os visualizadores 3D não puderam ser conferidos porque o ambiente de checagem não tem WebGL). O `index.html` deste
+  ramo e as imagens em `cad/v4/*.png` são a cópia dessa página; até o commit seguinte ao `ba232b9` a cópia do
+  repositório ainda era a de 15/12 (v3.2), sem a seção da v4.
+- **Documento de construção e mural do Projeto:** atualizados com os números da v4 corrigida e com o resultado da v4.5.
+- **Zip dos STL:** o que vale é o `STL_bicoptero_v4_corrigido.zip` (enviado no chat; os mesmos arquivos estão em
+  `cad/v4/saida/stl/`). O zip enviado às 07h30 tem a asa com defeito.
