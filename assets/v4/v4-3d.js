@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const DEG = Math.PI / 180;
 const MM = 0.001;
@@ -192,6 +193,14 @@ function modelo() {
     const gltf = await new GLTFLoader().parseAsync(glb.buffer, '');
     gltf.scene.traverse(o => {
       if (!o.isMesh) return;
+      // O glTF da v4 traz as normais da superfície exata do CAD (cad/v4/bicoptero_v4.py, malha_com_normais). Se um
+      // modelo vier sem elas, o GLTFLoader pinta cada triângulo chapado; aí as normais são refeitas aqui (lisas nas
+      // curvas, quina viva acima de 35°).
+      if (!o.geometry.attributes.normal || o.material.flatShading) {
+        o.geometry = toCreasedNormals(o.geometry, 35 * DEG);
+        o.material.flatShading = false;
+        o.material.needsUpdate = true;
+      }
       o.material.side = THREE.DoubleSide;
       if (o.name.includes('helice')) { o.material.transparent = true; o.material.depthWrite = false; }
     });

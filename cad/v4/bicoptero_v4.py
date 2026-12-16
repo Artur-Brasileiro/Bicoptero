@@ -1012,6 +1012,45 @@ def exportar(g, out, nome="bicoptero_v4"):
         cx = b3.caixa(s2)
         impressas.append(dict(arquivo=f"stl/{arq}.stl", quantidade=q, caixa_mm=cx, como_imprimir=como,
                               cabe_na_mesa=max(cx[:2]) <= 220 and cx[2] <= 250))
+    exportar_glb(g, out, nome)
+    return impressas
+
+
+def malha_com_normais(s, tol, ang):
+    """Triângulos de cada face com as normais da superfície exata do CAD, sem juntar vértices de faces diferentes:
+    no visualizador as curvas ficam lisas e as quinas entre faces continuam vivas. (Sem normais no glTF, o three.js
+    pinta cada triângulo chapado e as peças curvas parecem facetadas.)"""
+    import numpy as np
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.BRep import BRep_Tool
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.BRepLib import BRepLib_ToolTriangulatedShape
+    from OCP.TopAbs import TopAbs_REVERSED
+    BRepMesh_IncrementalMesh(s.wrapped, tol, False, ang, True)
+    Vs, Ns, Ts, o = [], [], [], 0
+    for f in s.Faces():
+        loc = TopLoc_Location()
+        tri = BRep_Tool.Triangulation_s(f.wrapped, loc)
+        if tri is None or tri.NbTriangles() == 0:
+            continue
+        BRepLib_ToolTriangulatedShape.ComputeNormals_s(f.wrapped, tri)
+        tr = loc.Transformation()
+        v = np.array([(lambda q: (q.X(), q.Y(), q.Z()))(tri.Node(i).Transformed(tr)) for i in range(1, tri.NbNodes() + 1)])
+        nn = np.array([(lambda d: (d.X(), d.Y(), d.Z()))(tri.Normal(i).Transformed(tr)) for i in range(1, tri.NbNodes() + 1)])
+        t = np.array([tri.Triangle(i).Get() for i in range(1, tri.NbTriangles() + 1)]) - 1
+        if f.wrapped.Orientation() == TopAbs_REVERSED:
+            t = t[:, [0, 2, 1]]
+        # normal dos vértices no mesmo sentido da face (para fora): confere contra a normal geométrica dos triângulos
+        gn = np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]).sum(axis=0)
+        if np.dot(gn, nn[t].sum(axis=(0, 1))) < 0:
+            nn = -nn
+        Vs.append(v); Ns.append(nn); Ts.append(t + o); o += len(v)
+    return np.vstack(Vs), np.vstack(Ns), np.vstack(Ts)
+
+
+def exportar_glb(g, out, nome="bicoptero_v4"):
+    import trimesh
+    import numpy as np
     cena = trimesh.Scene()
     to_gl = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], dtype=float)
     cena.graph.update(frame_to="bicoptero", frame_from=cena.graph.base_frame, matrix=to_gl)
@@ -1023,8 +1062,8 @@ def exportar(g, out, nome="bicoptero_v4"):
     for lado, lista in (("fixo", g["fixas"]), ("rotor_esq", g["gira_e"]), ("rotor_dir", g["gira_d"])):
         for (n, gr, s) in lista:
             fino_ = n.startswith(("corpo", "capota", "asa", "cauda"))
-            vs, ts = s.tessellate(0.04 if fino_ else 0.08, 0.10 if fino_ else 0.25)
-            m = trimesh.Trimesh(vertices=np.array([(v.x, v.y, v.z) for v in vs]) / 1000.0 - piv[lado], faces=np.array(ts), process=True)
+            vs, ns, ts = malha_com_normais(s, 0.04 if fino_ else 0.08, 0.10 if fino_ else 0.25)
+            m = trimesh.Trimesh(vertices=vs / 1000.0 - piv[lado], faces=ts, vertex_normals=ns, process=False)
             c = [((v + 0.055) / 1.055) ** 2.4 for v in cor(n, gr)]
             alpha = 150 if n.startswith("hélice") else 255
             m.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
@@ -1032,8 +1071,7 @@ def exportar(g, out, nome="bicoptero_v4"):
                 metallicFactor=0.25 if gr in ("mecanismo", "propulsao") else 0.0, roughnessFactor=0.55,
                 alphaMode="BLEND" if alpha < 255 else "OPAQUE", doubleSided=True))
             cena.add_geometry(m, node_name=f"{lado}__{slug(n)}", geom_name=f"{lado}__{slug(n)}", parent_node_name=lado)
-    cena.export(os.path.join(out, nome + ".glb"))
-    return impressas
+    cena.export(os.path.join(out, nome + ".glb"), include_normals=True)
 
 
 def resumo(g, linhas, M, cg, I, impressas=()):

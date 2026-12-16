@@ -343,6 +343,9 @@
 </ul>
 <div class="box hip"><span class="label">O que ainda não sabemos</span><p>Os fabricantes não publicam o atraso. Até a compra, usamos valores documentados para servos parecidos: atraso de 15 a 30 ms e constante de tempo de ~20 a ~86 ms. Depois da compra, a <a href="#medicao">primeira tarefa</a> é medir o nosso.</p></div>
 
+<div class="box hip"><span class="label">Quantos ms tem o nosso servo? (16/12)</span>
+<p><b>Ainda não se sabe.</b> A KST publica a velocidade do DS215MG (0,055 s/60° a 7,4 V; 0,060 s/60° a 6 V) e o pulso de 3 ms (333 Hz), mas não o <b>atraso</b>: o tempo em que ele fica parado depois de receber a ordem. Esse é o número dos "servos de 5, 20 e 40 ms" das simulações (o "servo de 20 ms" = 20 ms parado + ~20 ms para chegar perto do ângulo; o "da literatura" é outro servo, medido num artigo: 30 ms + 33 ms).</p>
+<p>O piso, só pela conta, é de 3 a 5 ms: a ordem espera até 3 ms pelo próximo pulso, e o servo só sabe o ângulo pedido quando o pulso termina. O resto (chip e motor do servo) ninguém publicou. Palpite, não dado: por ser um dos micro servos mais rápidos (cauda de helicóptero), deve ficar mais perto de 5–20 ms que de 40. Por isso as simulações cobrem 5 a 40 ms, e medir o servo com o encoder é a primeira tarefa quando as peças chegarem: o programa de análise já pronto devolve o atraso e escolhe os ganhos de partida.</p></div>
 <h3 id="contraesterco">7. Contraesterço (fase não mínima)</h3>
 <p><b>Em uma frase:</b> quando o servo empurra o rotor para a frente, a reação empurra o corpo para trás; o drone começa a ir para o lado errado antes de ir para o certo.</p>
 <div class="box analogia"><span class="label">Analogia: a bicicleta</span><p>Para virar à direita, o ciclista primeiro esterça um pouco para a esquerda, sem perceber. Em controle, sistemas que "começam ao contrário" são chamados de <b>fase não mínima</b>, e eles limitam o quão rápido qualquer controlador pode ser.</p></div>
