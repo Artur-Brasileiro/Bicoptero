@@ -1,5 +1,6 @@
-/* Seção "Simulação de 3 eixos": roda assets/sim3d.js no navegador com os ganhos achados em
-   cad/sim3eixos.json e os números de cad/massas.json. */
+/* Seção "Simulação de 3 eixos": roda assets/sim3d.js no navegador com a planta e os ganhos da v4,
+   lidos de cad/v4/sim3eixos_v4.json (gerado por simulacoes/sim3eixos_v4.js). A versão antiga (v2.3)
+   continua em cad/sim3eixos.json + cad/massas.json, só como histórico. */
 "use strict";
 (() => {
   const $ = id => document.getElementById(id);
@@ -35,8 +36,8 @@
     turb: { nome: "Turbulência nos 3 eixos (5 s)", t: () => ({ T: 5, ref: () => [0, 0, 0], dist: () => [0, 0, 0] }), turb: true },
   };
   let cad = null, res = null;
-  Promise.all([fetch("cad/massas.json").then(r => r.json()), fetch("cad/sim3eixos.json").then(r => r.json())]).then(([m, r]) => {
-    cad = m; res = r;
+  fetch("cad/v4/sim3eixos_v4.json").then(r => r.json()).then(r => {
+    cad = r.cad; res = r;
     $("t3-servo").innerHTML = Object.keys(r.ganhos).filter(k => r.ganhos[k] && r.ganhos[k].y)
       .map(k => `<option value="${k}"${k === "20 ms" ? " selected" : ""}>${k === "literatura 30 ms + τ 33 ms" ? "servo da literatura (30 ms + τ 33 ms)" : "atraso de " + k}</option>`).join("");
     $("t3-teste").innerHTML = Object.entries(TESTES).map(([k, v]) => `<option value="${k}">${v.nome}</option>`).join("");
@@ -48,7 +49,7 @@
     const sk = $("t3-servo").value, tk = $("t3-teste").value, T = TESTES[tk];
     const sv = res.ganhos[sk], fx = sk.startsWith("literatura") ? [0.033, 0.030] : [0.020, parseFloat(sk) / 1000];
     const out = SIM3.simulate({ ganhos: { r: sv.r, p: sv.p, y: sv.y }, sv: SIM3.servo({ tau: fx[0], delay: fx[1] }),
-                                pl: SIM3.planta(cad), teste: T.t(), record: 10, turb: T.turb ? { sigma: 0.01, fc: 2, seed: 1 } : null });
+                                pl: SIM3.planta(cad, { prop: res.prop }), teste: T.t(), record: 10, turb: T.turb ? { sigma: 0.01, fc: 2, seed: 1 } : null });
     const T1 = out.t[out.t.length - 1];
     chA.data.datasets = [ds("rolagem", xy(out.t, out.phi), COR.rol), ds("arfagem", xy(out.t, out.th), COR.arf, [6, 3]),
                          ds("guinada", xy(out.t, out.psi), COR.gui, [2, 2])];

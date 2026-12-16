@@ -110,6 +110,28 @@ const SIM = (() => {
     return best;
   }
 
+  /* Mesma busca, na grade ampliada usada desde a v2.3 (cad/v4/conferir_v4.js): é a que a página usa,
+     para o botão "Achar o melhor PID" dar os números da tabela da v4. */
+  function tuneAmplo(sv, pl, gust = 0.02) {
+    const KANG = [1.5, 2, 3, 4.5, 6, 9, 12, 15, 18], KP = [], KD = [0, 0.001, 0.002, 0.005, 0.01, 0.02];
+    for (let i = 0; i < 61; i++) KP.push(10 ** (-3 + 3 * i / 60));
+    const gt = gustTest(gust);
+    let best = null;
+    for (const Kang of KANG) for (const Kp of KP) for (const Kd of KD) {
+      const r1 = simulate({ Kang, Kp, Ki: Kp, Kd, sv, pl, test: stepTest, record: 0 }); if (!r1.stable) continue;
+      const r2 = simulate({ Kang, Kp, Ki: Kp, Kd, sv, pl, test: gt, record: 0 }); if (!r2.stable) continue;
+      const J = r1.iae + r2.iae; if (best && J >= best.J) continue;
+      const m1 = simulate({ Kang, Kp: 1.6 * Kp, Ki: 1.6 * Kp, Kd: 1.6 * Kd, sv, pl, test: stepTest, record: 0 }); if (!m1.stable) continue;
+      const m2 = simulate({ Kang, Kp: 1.6 * Kp, Ki: 1.6 * Kp, Kd: 1.6 * Kd, sv, pl, test: gt, record: 0 }); if (!m2.stable) continue;
+      best = { Kang, Kp, Kd, J, iaeStep: r1.iae, iaeGust: r2.iae, dev: r2.maxdev };
+    }
+    return best;
+  }
+
+  /* Planta da gangorra com os números do CAD v4 (cad/v4/conferir_v4.json): massa 773,3 g, braço do empuxo 50,6 mm,
+     corpo sem a parte que gira Iyy − 2·Im = 2,10e-3 kg·m², parte que gira 2,85e-5 kg·m² por lado. */
+  const V4 = { M: 0.7733, H: 0.0506, Ib: 0.0021003088098246097, ImSingle: 2.8495705180971844e-05 };
+
   /* ---------------- servo: dimensionamento v1 ---------------- */
   // HIPÓTESES: motor 30 g com CG 15 mm acima do eixo; hélice 30 mm acima do eixo;
   // suporte 8 g a 10 mm; sino 12 g (anel r = 13 mm); Ct = 0,10; empuxo máx. = 2× peso;
@@ -194,7 +216,7 @@ const SIM = (() => {
   /* contraesterço: zero de fase não mínima */
   function nmpZero(pl) { return Math.sqrt(pl.G * pl.H / pl.Im2); }
 
-  return { DEG, AMP, plant, servo, simulate, tune, stepTest, gustTest, servoLoad, propulsion, PROPS, MOTORS, BATTS, nmpZero };
+  return { DEG, AMP, plant, servo, simulate, tune, tuneAmplo, V4, stepTest, gustTest, servoLoad, propulsion, PROPS, MOTORS, BATTS, nmpZero };
 })();
 
 if (typeof module !== "undefined") module.exports = SIM;

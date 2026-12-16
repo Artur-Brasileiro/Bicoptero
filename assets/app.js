@@ -29,7 +29,8 @@
   const lineDS = (label, data, color, opts = {}) => Object.assign({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, tension: 0 }, opts);
 
   /* ======================= Gangorra virtual ======================= */
-  const BASE = { Kang: 12, Kp: 10 ** -0.9, Kd: 0.002 };
+  // ganhos de partida = melhor PID da v4 para o servo de 20 ms (cad/v4/conferir_v4.json)
+  const BASE = { Kang: 12, Kp: 0.1413, Kd: 0.002 };
   let gains = { ...BASE }, tunedInfo = null;
   const gIds = ["g-delay", "g-tau", "g-wmax", "g-gain", "g-gust", "g-H"];
   const gChart = new Chart($("g-chart"), {
@@ -53,9 +54,9 @@
     $("g-wmax-o").textContent = v["g-wmax"] + " °/s";
     $("g-gain-o").textContent = "×" + fmt(mult, 2);
     $("g-gust-o").textContent = fmt(v["g-gust"], 3) + " N·m";
-    $("g-H-o").textContent = fmt(v["g-H"], 1) + " cm";
+    $("g-H-o").textContent = fmt(10 * v["g-H"], 1) + " mm";
     const sv = SIM.servo({ tau: v["g-tau"] / 1000, delay: v["g-delay"] / 1000, wmax: v["g-wmax"] * SIM.DEG });
-    const pl = SIM.plant({ H: v["g-H"] / 100 });
+    const pl = SIM.plant({ ...SIM.V4, H: v["g-H"] / 100 });   // drone v4; o controle de H só muda o braço
     return { v, mult, sv, pl };
   }
   function gRun() {
@@ -81,7 +82,7 @@
     const btn = $("g-tune"); btn.disabled = true; btn.textContent = "Procurando...";
     setTimeout(() => {
       const { v, sv, pl } = gRead();
-      const best = SIM.tune(sv, pl, v["g-gust"] || 0.02);
+      const best = SIM.tuneAmplo(sv, pl, v["g-gust"] || 0.02);
       if (best) {
         gains = { Kang: best.Kang, Kp: best.Kp, Kd: best.Kd };
         $("g-gain").value = 0;
@@ -94,27 +95,27 @@
     }, 30);
   });
   $("g-reset").addEventListener("click", () => {
-    const def = { "g-delay": 20, "g-tau": 20, "g-wmax": 900, "g-gain": 0, "g-gust": 0.02, "g-H": 5 };
+    const def = { "g-delay": 20, "g-tau": 20, "g-wmax": 900, "g-gain": 0, "g-gust": 0.02, "g-H": 5.06 };
     Object.entries(def).forEach(([k, val]) => ($(k).value = val));
     gains = { ...BASE }; tunedInfo = null; gRun();
   });
   gRun();
 
-  // resultado da busca em Python: IAE × atraso
+  // resultado da busca completa: melhor erro do PID × atraso do servo (v4: cad/v4/conferir_v4.json; v1: hipóteses de 14/12)
   new Chart($("g-delay-chart"), {
     type: "line",
     data: {
       datasets: [
-        lineDS("X12-508 (τ = 20 ms)", [[5, 6.93], [10, 8.77], [20, 11.33], [30, 14.79], [40, 32.29]].map(([x, y]) => ({ x, y })), ORANGE, { pointRadius: 7, pointStyle: "rect", pointBackgroundColor: "#fff", borderDash: [6, 3] }),
-        lineDS("DS215MG (τ = 20 ms)", [[5, 6.90], [10, 8.75], [20, 11.32], [30, 14.78], [40, 32.28]].map(([x, y]) => ({ x, y })), BLUE, { pointRadius: 3.5 }),
-        { label: "servo da literatura (30 ms + τ 33 ms)", data: [{ x: 30, y: 21.71 }], type: "scatter", pointStyle: "star", pointRadius: 9, borderColor: "#4d4d4d", backgroundColor: "#4d4d4d" }
+        lineDS("drone v4 (τ = 20 ms)", [[5, 3.79], [10, 4.86], [20, 7.34], [30, 9.83], [40, 13.45]].map(([x, y]) => ({ x, y })), BLUE, { pointRadius: 3.5, borderWidth: 2.2 }),
+        { label: "v4 com o servo da literatura (30 ms + τ 33 ms)", data: [{ x: 30, y: 10.17 }], type: "scatter", pointStyle: "star", pointRadius: 9, borderColor: "#4d4d4d", backgroundColor: "#4d4d4d" },
+        lineDS("hipóteses da v1, 14/12 (histórico)", [[5, 6.90], [10, 8.75], [20, 11.32], [30, 14.78], [40, 32.28]].map(([x, y]) => ({ x, y })), "#9aa0a8", { pointRadius: 2.5, borderDash: [6, 3], borderWidth: 1.3 })
       ]
     },
     options: {
       maintainAspectRatio: false, parsing: false,
       scales: { x: { type: "linear", min: 0, max: 45, title: { display: true, text: "atraso puro do servo (ms)" } },
                 y: { min: 0, max: 35, title: { display: true, text: "melhor IAE (graus·s) — menor = melhor" } } },
-      plugins: { legend: { position: "bottom" }, title: { display: true, text: "O atraso pesa mais que a velocidade de catálogo (as duas curvas coincidem)" } }
+      plugins: { legend: { position: "bottom" }, title: { display: true, text: "Na v4, o melhor PID erra 3,5× mais com 40 ms de atraso do que com 5 ms" } }
     }
   });
 
@@ -134,7 +135,7 @@
   });
   function cRun() {
     const v = Object.fromEntries(cIds.map(id => [id, parseFloat($(id).value)]));
-    $("c-H-o").textContent = fmt(v["c-H"], 1) + " cm";
+    $("c-H-o").textContent = fmt(10 * v["c-H"], 1) + " mm";
     $("c-Im-o").textContent = v["c-Im"] + " g·cm²";
     $("c-M-o").textContent = fmt(v["c-M"], 2) + " kg";
     $("c-Ib-o").textContent = fmt(v["c-Ib"] / 10, 1) + "×10⁻³ kg·m²";

@@ -353,7 +353,7 @@
 <p><b>Em uma frase:</b> quando o servo empurra o rotor para a frente, a reação empurra o corpo para trás; o drone começa a ir para o lado errado antes de ir para o certo.</p>
 <div class="box analogia"><span class="label">Analogia: a bicicleta</span><p>Para virar à direita, o ciclista primeiro esterça um pouco para a esquerda, sem perceber. Em controle, sistemas que "começam ao contrário" são chamados de <b>fase não mínima</b>, e eles limitam o quão rápido qualquer controlador pode ser.</p></div>
 <p>A força do efeito depende de três coisas: o peso do drone, a altura <b>H</b> entre o centro de gravidade e o eixo dos rotores, e a inércia da parte que o servo gira. Quanto maior H e mais leve a parte que gira, menor o recuo.</p>
-<div class="box drone"><span class="label">No nosso drone</span><p>Pela simulação, o recuo é real mas pequeno: menos de 0,1° para um comando de 5°, e dura de 20 a 40 ms. Por isso, neste tamanho de drone, o atraso do servo é o efeito principal e o contraesterço é secundário. Ele cresce quando a parte que o servo gira é pesada em relação a "peso do drone × H". Teste no <a href="#sim-contra">simulador</a>.</p></div>
+<div class="box drone"><span class="label">No nosso drone</span><p>Pela simulação, o recuo é real mas pequeno: menos de 0,1° para um comando de 5° (na v4, −0,05°, com o zero em 82 rad/s, ~13 Hz), e dura algumas dezenas de milissegundos. Por isso, neste tamanho de drone, o atraso do servo é o efeito principal e o contraesterço é secundário. Ele cresce quando a parte que o servo gira é pesada em relação a "peso do drone × H". Teste no <a href="#sim-contra">simulador</a>.</p></div>
 
 <h3 id="giroscopio">8. Efeito giroscópio</h3>
 <p><b>Em uma frase:</b> uma roda girando resiste a mudar de direção; tentar inclinar a hélice (ou o corpo) cria um torque "de lado".</p>
@@ -389,8 +389,8 @@
 <ul>
 <li><b>Frente–trás:</b> o CG fica exatamente embaixo da linha dos motores. Se ficar deslocado, o drone paira torto ou os servos ficam inclinados o tempo todo, gastando curso.</li>
 <li><b>Esquerda–direita:</b> simétrico.</li>
-<li><b>Altura:</b> o CG fica abaixo do eixo dos rotores, a uma distância H calculada (não no chute). H maior dá mais "alavanca" para a arfagem e diminui o contraesterço, mas deixa o drone mais alto. Por isso a bateria terá altura ajustável.</li>
-<li><b>Onde se mede o H:</b> no nosso drone o eixo do motor cruza o eixo de inclinação, então a linha do empuxo sempre passa por esse eixo. O H que vale é do CG até o <b>eixo de inclinação</b> (45 mm na v2.3, bateria no nível de 45 mm), não até a hélice (78 mm). Quando o rotor inclina, o motor vai junto para a frente e empurra o CG um pouco; isso soma ~4 mm, e o braço efetivo fica em <b>~48,5 mm</b>. É como uma porta: o que importa é a distância da maçaneta até a dobradiça, não o tamanho da porta.</li>
+<li><b>Altura:</b> o CG fica abaixo do eixo dos rotores, a uma distância H calculada (não no chute). H maior dá mais "alavanca" para a arfagem e diminui o contraesterço, mas deixa o drone mais alto. Nas versões de 6" a bateria tinha altura ajustável; na v4 ela fica numa gaveta dentro da fuselagem, e o H sai do CAD.</li>
+<li><b>Onde se mede o H:</b> no nosso drone o eixo do motor cruza o eixo de inclinação, então a linha do empuxo sempre passa por esse eixo. O H que vale é do CG até o <b>eixo de inclinação</b> (49 mm na v4), não até a hélice. Quando o rotor inclina, o motor vai junto para a frente e empurra o CG um pouco; isso soma ~1,6 mm, e o braço efetivo fica em <b>50,6 mm</b>. É como uma porta: o que importa é a distância da maçaneta até a dobradiça, não o tamanho da porta.</li>
 </ul>
 
 <h3 id="propulsao-conceitos">10. Motor, hélice e bateria em português claro</h3>
@@ -402,7 +402,7 @@
 <dt>3S, 4S</dt><dd>Número de células da bateria em série (3,7 V cada, nominal). Mais células = mais tensão = mais rotação para o mesmo KV.</dd>
 <dt>Constante de tempo do motor</dt><dd>Quanto o conjunto motor + hélice demora para mudar de rotação. Pesa na rolagem, que é feita por diferença de empuxo.</dd>
 </dl>
-<div class="box analogia"><span class="label">Analogia: pneus de carro</span><p>Hélice de 5" é o carro esportivo: reage rápido, mas gasta mais. 7" é o caminhão: econômico, mas lento de reação e pesado de "esterçar" (mais carga giroscópica no servo). 6" fica no meio em tudo, e foi a escolha.</p></div>
+<div class="box analogia"><span class="label">Analogia: pneus de carro</span><p>Hélice de 5" é o carro esportivo: reage rápido, mas gasta mais. 7" é o caminhão: econômico, mas lento de reação e pesado de "esterçar" (mais carga giroscópica no servo). 6" fica no meio em tudo, e foi a 1ª escolha. Quando o drone ganhou a finalidade de voo longo (v3), a hélice passou para 8": voa muito mais (~27 min na v4), em troca de mais efeito giroscópio, conferido na simulação de 3 eixos.</p></div>
 
 <h3 id="vibracao">11. Vibração e o filtro que acompanha o motor</h3>
 <p>O sensor da controladora confunde vibração com movimento. O ArduPilot tem um filtro (notch harmônico) que "persegue" a frequência do motor; ele funciona melhor quando o ESC manda a rotação real de volta (DShot bidirecional). Bônus: a rotação fica gravada no log e vira medição para a pesquisa.</p>
@@ -415,14 +415,14 @@
 <h3>Critérios de projeto (ordem de importância)</h3>
 <ol>
 <li><b>Servo e mecanismo de inclinação</b> — é o que a pesquisa mede e o elo mais fraco. Servo digital, rápido, engrenagem metálica, sem folga; eixo em rolamentos; acoplamento sem folga; parte que gira leve e com massa perto do eixo.</li>
-<li><b>Centro de gravidade</b> — na linha dos motores, centrado, abaixo dos rotores a uma distância H calculada; bateria com altura ajustável.</li>
-<li><b>Sobra de empuxo</b> — motores que juntos levantam ~2,7× o peso; par idêntico e suave; hélices balanceadas; ESC com DShot bidirecional.</li>
+<li><b>Centro de gravidade</b> — na linha dos motores, centrado, abaixo dos rotores a uma distância H calculada (na v4, 49 mm até o eixo de inclinação; braço do empuxo de 50,6 mm).</li>
+<li><b>Sobra de empuxo</b> — motores que juntos levantam pelo menos 2× o peso no fim da bateria (2,42× na v4); par idêntico e suave; hélices balanceadas; ESC com DShot bidirecional.</li>
 <li><b>Rigidez e pouca vibração</b> — estrutura firme, principalmente no eixo de inclinação; controladora sobre amortecedores.</li>
-<li><b>Peso</b> — consequência, não objetivo: o menor que comporte os itens acima (~474 g estimados no dimensionamento; ~551 g no CAD v1 e na v2; ~567 g na v2.2, com a gaiola da bateria; ~582 g na v2.3, com o corpo mais fundo e os pilares de carbono).</li>
+<li><b>Peso</b> — consequência, não objetivo: o menor que comporte os itens acima (~474 g estimados no dimensionamento; ~551 g no CAD v1 e na v2; ~567 g na v2.2, com a gaiola da bateria; ~582 g na v2.3, com o corpo mais fundo e os pilares de carbono; ~783 g na v3.1, já com hélice de 8" e bateria Li-ion; <b>773,3 g na v4</b>).</li>
 <li><b>Eletrônica</b> — controladora STM32H7 com firmware compilado (controlador personalizado); servos num grupo de saída separado dos motores; BEC próprio + capacitor para os servos.</li>
 <li><b>Projeto para teste</b> — ponto de fixação no CG para a gangorra e o suporte de 3 eixos; peças impressas fáceis de trocar.</li>
 </ol>
-<div class="box hip"><span class="label">Corpo</span><p>O formato do corpo sai desses critérios no CAD (eixo de inclinação no alto, bateria embaixo, corpo compacto e curto de frente para trás). O desenho oval inicial era só ilustrativo.</p></div>
+<div class="box hip"><span class="label">Corpo</span><p>O formato do corpo sai desses critérios no CAD (eixo de inclinação no alto, bateria embaixo, corpo compacto e curto de frente para trás). O desenho oval inicial era só ilustrativo. Na v4 virou uma fuselagem com uma asa inteiriça por cima, de motor a motor.</p></div>
 
 <h3 id="bi-vs-quadri">Bicóptero × quadricóptero: ganha em quê?</h3>
 <p>Ter <b>dois motores em vez de quatro não economiza energia por si só</b>. O que economiza é a <b>área de hélice</b>: para sustentar o mesmo peso, uma hélice grande empurra muito ar devagar, e uma pequena empurra pouco ar depressa, o que gasta mais. É como remar com um remo largo em vez de uma colher. O bicóptero só ganha quando usa isso: hélices maiores num drone do mesmo tamanho.</p>
@@ -432,7 +432,7 @@
 <tr><td>Quadricóptero com as mesmas hélices (4 × 6", ~600 g estimados)</td><td>78 N/m²</td><td>91 W</td><td>~11,7 min</td></tr>
 <tr><td>Quadricóptero mais compacto (4 × 5", ~576 g estimados)</td><td>107 N/m²</td><td>113 W</td><td>~9,5 min</td></tr>
 </table></div>
-<p class="meta">Mesma bateria (4S 1500 mAh) e mesmo modelo validado. Os pesos dos quadricópteros são estimativas (sem servos e mecanismo de inclinação, com mais 2 motores, hélices, suportes e braços). Os dados de 5" são os mais fracos do modelo.</p>
+<p class="meta">Tabela de 15/12, com a v2.3. Mesma bateria (4S 1500 mAh) e mesmo modelo validado. Os pesos dos quadricópteros são estimativas (sem servos e mecanismo de inclinação, com mais 2 motores, hélices, suportes e braços). Os dados de 5" são os mais fracos do modelo.</p>
 <div class="grid2">
 <div class="box drone"><span class="label">Onde o bicóptero ganha</span><ul>
 <li><b>Estreito:</b> com só dois rotores lado a lado, cabe em lugares estreitos com hélices maiores. É o argumento do Gemini (HKU, 2020), que achou o bicóptero a configuração mais eficiente e prática para uso em ambientes fechados entre 12 configurações comuns.</li>
@@ -446,7 +446,7 @@
 <li><b>Mais mecânica:</b> rolamentos, eixos e servos que um quadricóptero não tem; o modo bicóptero do ArduPilot é pouco usado.</li>
 </ul></div>
 </div>
-<p>Para a pesquisa, a fraqueza é a vantagem: o bicóptero é o caso em que o servo mais pesa no controle, e por isso é onde um MPC que conhece o servo tem mais a mostrar. Se um dia o objetivo for voar mais tempo, o caminho é hélice maior (7" ou mais) com o mesmo corpo estreito; o 6" foi escolhido pensando também na carga no servo.</p>
+<p>Para a pesquisa, a fraqueza é a vantagem: o bicóptero é o caso em que o servo mais pesa no controle, e por isso é onde um MPC que conhece o servo tem mais a mostrar. Para voar mais tempo, o caminho é hélice maior com o mesmo corpo estreito, e foi o que a v4 fez: hélice de 8" e bateria Li-ion, ~27 min de pairado. O preço é mais efeito giroscópio e mais carga no servo, conferidos na simulação de 3 eixos.</p>
 <h3 id="dois-rotores">Dois rotores fazem tudo? E para levar carga?</h3>
 <p><b>Dois rotores bastam, sem motor na cauda.</b> É o mesmo princípio dos tiltrotores de verdade, como o V-22 Osprey: dois rotores lado a lado. <b>Rolagem:</b> um rotor puxa mais que o outro. <b>Arfagem:</b> os dois inclinam juntos. <b>Guinada:</b> inclinam em sentidos opostos, um empurrando para a frente e o outro para trás (no modelo 3D: "juntos" e "opostos"). O V-22 faz a mesma coisa inclinando o disco da hélice com prato cíclico, e no voo rápido usa também superfícies de avião (profundor, leme). O nosso inclina o rotor inteiro com o servo.</p>
 <div class="cards">
@@ -455,15 +455,16 @@
 <div class="card"><h4>Motor na cauda</h4><p>Funciona (vira um tricóptero), mas tira do servo o trabalho da arfagem, e com isso some a pergunta da pesquisa. Ele também gasta energia sem carregar o drone.</p></div>
 </div>
 <div class="box hip"><span class="label">O ponto fraco para carga: o centro de gravidade</span>
-<p>Com os rotores lado a lado, se a carga desloca o CG para a frente, o drone só se segura inclinando o corpo até o eixo ficar em cima do CG, com os servos parados num ângulo fixo. É como carregar uma bandeja segurando só pelo meio: a carga tem que ficar no centro. Com o braço do empuxo de 48,5 mm (CAD v2.3, bateria no nível de 45 mm; em 15/12 corrigi um erro meu: eu tinha usado 69 mm, a distância até a hélice, e os limites tinham saído quase o dobro):</p>
+<p>Com os rotores lado a lado, se a carga desloca o CG para a frente, o drone só se segura inclinando o corpo até o eixo ficar em cima do CG, com os servos parados num ângulo fixo. É como carregar uma bandeja segurando só pelo meio: a carga tem que ficar no centro. Com o braço do empuxo da v4, 50,7 mm (em 15/12 corrigi um erro meu numa versão anterior: eu tinha usado 69 mm, a distância até a hélice, e os limites tinham saído quase o dobro):</p>
 <ul>
-<li>usando os 25° inteiros só para compensar, o CG pode sair no máximo <b>~23 mm</b> do eixo, sem sobrar nada para controlar;</li>
+<li>usando os 25° inteiros só para compensar, o CG pode sair no máximo <b>~24 mm</b> do eixo, sem sobrar nada para controlar;</li>
 <li>deixando metade para controlar, <b>~11 mm</b>;</li>
-<li>uma carga de 110 g (20% da massa) presa 60 mm à frente já deixa os servos parados em <b>~11°</b> o tempo todo; uma de 275 g no mesmo lugar pede 22°, quase o curso inteiro.</li>
+<li>uma carga de 110 g (14% da massa) presa 60 mm à frente já deixa os servos parados em <b>~8°</b> o tempo todo; uma de 275 g no mesmo lugar pede ~17°, dois terços do curso.</li>
 </ul>
 <p>Helicópteros de carga pesada costumam ter os dois rotores um na frente do outro (como o Chinook), justamente porque isso aceita uma faixa maior de posições do CG. Para um estudo de carga com bicóptero, as perguntas boas são: como estimar e compensar a carga em voo (continuação natural do MPC do mestrado), carga pendurada por cabo (um pêndulo embaixo do drone), e lado a lado × um na frente do outro.</p></div>
 
 <h3 id="futuro-tiltrotor">E depois do mestrado? Tiltrotor</h3>
+<div class="box hip"><span class="label">Histórico (v2.1)</span><p>Esta seção é de 15/12, de manhã. À tarde, entre voo longo e tiltrotor, a escolha foi <b>voo longo</b> (v3), e o preparo para 90° saiu do CAD: a v4 inclina só o necessário para equilibrar (verificada até ±30°). O tiltrotor fica como ideia em aberto para depois do mestrado.</p></div>
 <p>Só pairando, o bicóptero perde para o quadricóptero. O futuro dele é virar avião: decolar como drone e inclinar os rotores até 90° para voar com asa, que gasta muito menos para levar carga longe. Você escolheu esse caminho em 15/12, para depois do mestrado. <b>O mestrado não muda</b>: ±25°, PID × MPC. O CAD v2.1 só deixa a porta aberta, e de graça.</p>
 <div class="cards">
 <div class="card"><h4>Troca de 2 peças impressas</h4><p>O servo gira ±70°. No mestrado, o centro do servo deixa o rotor em pé. Para o tiltrotor existe um segundo cubo (<code>cubo_do_servo_tiltrotor.stl</code>, ~2,3 g cada), com os furos do disco girados 32,5°: o centro do servo passa a deixar o rotor 32,5° à frente, e o curso vai de −37,5° a +102,5°. Isso cobre de −25° (para trás) a +90° (avião) com 12,5° de sobra de cada lado (~5° no pior encaixe do estriado). É como tirar o ponteiro de um relógio e encaixá-lo de novo apontando para outra hora: o mecanismo é o mesmo, só muda para onde aponta o "meio-dia".</p></div>
@@ -543,7 +544,8 @@
 <!-- ============================== SIMULAÇÕES ============================== -->
 <section id="simulacoes">
 <h2>Simulações interativas</h2>
-<p>Estas simulações rodam no seu navegador e reproduzem os scripts Python do repositório (conferidos: mesmos números). Mexa nos controles e observe o que muda.</p>
+<p>Estas simulações rodam no seu navegador e reproduzem os scripts do repositório (conferidos: mesmos números). Mexa nos controles e observe o que muda.</p>
+<div class="box drone"><span class="label">Qual drone (revisto em 16/12)</span><p>A gangorra, os 3 eixos e o contraesterço usam o <b>drone v4</b> (773,3 g; braço do empuxo 50,6 mm; hélice de 8"). As duas últimas, carga no servo e propulsão, são do dimensionamento inicial com hélice de 6" e ficam como histórico de como chegamos às peças; os números da v4 estão num quadro logo abaixo de cada uma.</p></div>
 
 <h3 id="sim-gangorra">Gangorra virtual — o dilema do PID</h3>
 <p>O drone preso num eixo que só deixa arfar, com o pivô no centro de gravidade. Uma rajada (o "ventilador") empurra o drone entre 0,2 s e 1,7 s. O controle é do tipo ArduPilot (P de ângulo → PID de taxa a 400 Hz), e o servo tem atraso, constante de tempo e limite de velocidade.</p>
@@ -554,7 +556,7 @@
     <div class="ctrl"><label>Velocidade máx. do servo <output id="g-wmax-o"></output></label><input type="range" id="g-wmax" min="200" max="1500" step="10" value="900"></div>
     <div class="ctrl"><label>Ganho do PID (multiplicador) <output id="g-gain-o"></output></label><input type="range" id="g-gain" min="-1.2" max="1.2" step="0.01" value="0"></div>
     <div class="ctrl"><label>Força da rajada <output id="g-gust-o"></output></label><input type="range" id="g-gust" min="0" max="0.05" step="0.001" value="0.02"></div>
-    <div class="ctrl"><label>Altura H (CG → eixo dos rotores) <output id="g-H-o"></output></label><input type="range" id="g-H" min="2" max="12" step="0.5" value="5"></div>
+    <div class="ctrl"><label>Braço do empuxo (CG → eixo de inclinação) <output id="g-H-o"></output></label><input type="range" id="g-H" min="2" max="12" step="0.02" value="5.06"></div>
   </div>
   <div class="btns"><button id="g-tune">Achar o melhor PID para este servo</button><button class="ghost" id="g-reset">Voltar ao caso-base</button></div>
   <div class="chart-box tall"><canvas id="g-chart"></canvas></div>
@@ -563,20 +565,30 @@
 <div class="box analogia"><span class="label">O que observar</span>
 <ul><li>Abaixe o ganho: o drone desvia muito na rajada ("mole"). Suba: ele começa a tremer (oscila).</li>
 <li>Aumente o atraso e clique em "Achar o melhor PID": o melhor erro possível piora rápido. É aqui que um controlador que conhece o atraso (MPC) tem motivo para ganhar.</li>
-<li>Mexa na velocidade máxima: quase não muda nada nas correções pequenas. Por isso DS215MG e X12-508 empataram.</li></ul></div>
-<div class="box hip"><span class="label">Hipóteses</span><p>Corpo de 0,5 kg; inércia do corpo 1,2×10⁻³ kg·m²; parte que gira 2×10⁻⁵ kg·m² por lado; servo de 2ª ordem; filtros de 20 Hz. Valores a refazer com o CAD e com o atraso medido. A busca de ganhos exige estabilidade também com os ganhos de taxa ×1,6 (margem).</p></div>
+<li>Mexa na velocidade máxima: quase não muda nada nas correções pequenas. Por isso, na 1ª simulação (14/12), DS215MG e X12-508 empataram.</li>
+<li>Mexa no braço do empuxo: braço maior dá mais "alavanca" ao servo e o mesmo atraso pesa menos.</li></ul></div>
+<div class="box hip"><span class="label">Números do drone (CAD v4) e o que ainda é hipótese</span><p>Massa 773,3 g; braço do empuxo 50,6 mm (do CG até o eixo de inclinação); inércia de arfagem do corpo 2,10×10⁻³ kg·m² (sem a parte que gira); parte que gira 2,85×10⁻⁵ kg·m² por lado. Ainda é hipótese: o servo (atraso, constante de tempo e velocidade são modelados, não medidos). Filtros de 20 Hz. A busca de ganhos exige estabilidade também com os ganhos de taxa ×1,6 (margem).</p></div>
 
-<h4>Resultado da busca completa (Python)</h4>
+<h4>Resultado da busca completa (drone v4)</h4>
+<div class="table-wrap"><table>
+<tr><th>Atraso do servo</th><th>5 ms</th><th>10 ms</th><th>20 ms</th><th>30 ms</th><th>40 ms</th></tr>
+<tr class="destaque"><td>Melhor erro acumulado do PID (degrau + rajada, graus·s)</td><td>3,79</td><td>4,86</td><td>7,34</td><td>9,83</td><td>13,45</td></tr>
+<tr><td>Maior desvio na rajada</td><td>2,4°</td><td>3,1°</td><td>5,0°</td><td>6,9°</td><td>8,7°</td></tr>
+</table></div>
+<p class="meta">Servo "da literatura" (30 ms de atraso + 33 ms de constante de tempo): 10,17 graus·s e 6,8°. τ = 20 ms nas outras colunas. É o mesmo teste e a mesma regra desde a 1ª simulação (PID com I = P, ganhos numa grade, exigido estável também com ×1,6), e o botão "Achar o melhor PID" acima faz exatamente essa busca. Esse PID é a referência simples: na comparação com o MPC, o PID ganhou o "I" livre e as mesmas provas de ruído e de erro de atraso (ver <a href="#mpc">O MPC contra o PID</a>). Números em <code>cad/v4/conferir_v4.json</code>.</p>
+<details><summary>Histórico: a 1ª simulação (14/12), com hipóteses de antes do CAD</summary>
+<p>Corpo de 0,5 kg; inércia do corpo 1,2×10⁻³ kg·m²; parte que gira 2×10⁻⁵ kg·m² por lado; braço de 5 cm. Grade de ganhos menor.</p>
 <div class="table-wrap"><table>
 <tr><th>Atraso do servo</th><th>5 ms</th><th>10 ms</th><th>20 ms</th><th>30 ms</th><th>40 ms</th></tr>
 <tr><td>Melhor erro acumulado (IAE, graus·s) — DS215MG</td><td>6,90</td><td>8,75</td><td>11,32</td><td>14,78</td><td>32,28</td></tr>
 <tr><td>Melhor erro acumulado (IAE, graus·s) — X12-508</td><td>6,93</td><td>8,77</td><td>11,33</td><td>14,79</td><td>32,29</td></tr>
 </table></div>
-<p class="meta">Servo "da literatura" (30 ms de atraso + 33 ms de constante de tempo): 21,71 graus·s. τ = 20 ms nas duas linhas.</p>
+<p class="meta">Servo "da literatura": 21,71 graus·s. A conclusão daquele dia continua valendo na v4: o atraso do servo é o que mais pesa, e a velocidade de catálogo quase não muda nada.</p>
+</details>
 <div class="chart-box"><canvas id="g-delay-chart"></canvas></div>
 
 <h3 id="sim-3eixos">Simulação de 3 eixos: o drone inteiro</h3>
-<p>A gangorra só deixa o drone arfar. Aqui ele está solto no ar, e os três "botões" trabalham juntos: <b>rolagem</b> com um motor puxando mais que o outro, <b>arfagem</b> com os dois servos inclinando juntos e <b>guinada</b> com os servos inclinando em sentidos opostos. Entram também a demora do motor para mudar de rotação (~27 ms), o torque de reação das hélices (cada uma gira para um lado), o efeito giroscópio e o contraesterço. Os números são os do CAD v2.3, com a bateria no nível de 45 mm. O controle é o mesmo da gangorra (tipo ArduPilot), agora nos três eixos, e o PID de cada eixo foi ajustado pela mesma regra.</p>
+<p>A gangorra só deixa o drone arfar. Aqui ele está solto no ar, e os três "botões" trabalham juntos: <b>rolagem</b> com um motor puxando mais que o outro, <b>arfagem</b> com os dois servos inclinando juntos e <b>guinada</b> com os servos inclinando em sentidos opostos. Entram também a demora do motor para mudar de rotação (~27 ms), o torque de reação das hélices (cada uma gira para um lado), o efeito giroscópio e o contraesterço. Os números são os do <b>CAD v4</b> (773,3 g; hélice de 8"). O controle é o mesmo da gangorra (tipo ArduPilot), agora nos três eixos. A arfagem usa os ganhos da gangorra da v4; rolagem e guinada foram ajustadas <b>juntas</b>, porque com a hélice de 8" o efeito giroscópio liga um eixo ao outro, e ajustar um de cada vez não achava ganho estável.</p>
 <div class="box analogia"><span class="label">Gangorra × drone inteiro</span><p>A gangorra é como testar o volante de um carro com ele erguido no elevador da oficina: dá para ver se a direção responde, mas não como ela se comporta com o carro andando, freando e fazendo curva ao mesmo tempo. Os 3 eixos são o carro na rua.</p></div>
 <div class="sim" id="t3-sim">
   <div class="controls">
@@ -588,30 +600,32 @@
   <div class="results" id="t3-results"></div>
 </div>
 <div class="cards">
-<div class="card"><h4>O modelo confere com a gangorra</h4><p>Mexendo só na arfagem, com empuxo fixo e motor instantâneo, os 3 eixos dão o mesmo erro da gangorra, com diferença de no máximo 0,3%. Com tudo ligado (motores com demora, giroscópio, altura segura pelo empuxo), a diferença fica em no máximo 0,7%. Ou seja: a gangorra mede a arfagem do drone de verdade, e é por isso que ela pode ser a etapa principal da pesquisa.</p></div>
-<div class="card"><h4>A arfagem é o eixo difícil</h4><p>Na turbulência (torques aleatórios nos 3 eixos), o desvio médio da arfagem cresce 2,6× de 5 para 40 ms de atraso do servo (de 1,4° para 3,6°). A rolagem, que é dos motores, quase não muda (~1,1°). A guinada também usa os servos, mas sofre menos (0,7° → 1,8°). Ela tem um braço de 141 mm, contra 48,5 mm da arfagem, e não tem contraesterço: quando os servos inclinam em sentidos opostos, as reações deles se cancelam.</p></div>
-<div class="card"><h4>Um eixo mexe no outro</h4><p>Numa rolagem forte de 30°, a guinada desvia 6,3 a 7,9°: para rolar, um motor gira mais rápido que o outro, e o torque de reação das hélices deixa de se cancelar. Quem corrige são os servos. Um degrau de 10° na guinada mexe 2,4 a 3,1° na rolagem pelo mesmo motivo. A arfagem sente pouco a rolagem (1,5 a 4,3°).</p></div>
-<div class="card"><h4>O servo aguenta com folga</h4><p>O maior torque pedido ao servo foi 0,93 kgf·cm, na rolagem de 30°: acelerar o rotor e segurar o efeito giroscópio quando o corpo gira. O DS215MG trava em 3,7 kgf·cm a 7,4 V, ~4× isso. Os motores só bateram no limite em 0,3% do tempo, também na rolagem de 30°.</p></div>
+<div class="card"><h4>O modelo confere com a gangorra</h4><p>Mexendo só na arfagem, com empuxo fixo e motor instantâneo, os 3 eixos dão o mesmo erro da gangorra da v4, com diferença de no máximo 0,13%. Com tudo ligado (motores com demora, giroscópio, altura segura pelo empuxo), a diferença fica em no máximo 0,7%. Ou seja: a gangorra mede a arfagem do drone de verdade, e é por isso que ela pode ser a etapa principal da pesquisa.</p></div>
+<div class="card"><h4>A arfagem é o eixo que piora com o atraso</h4><p>Na turbulência (torques aleatórios nos 3 eixos), o desvio médio da arfagem cresce 3,5× de 5 para 40 ms de atraso do servo (de 1,0° para 3,4°). A rolagem, que é dos motores, fica entre 1,2 e 1,8°. A guinada também usa os servos, mas sofre menos (1,2° → 2,0°): ela tem um braço de 125 mm, contra 50,6 mm da arfagem, e não tem contraesterço, porque quando os servos inclinam em sentidos opostos as reações deles se cancelam. No firmware real do ArduPilot (<a href="#sitl">SITL</a>) a diferença é ainda maior: arfagem de 1,5° a 4,8°, rolagem de 0,6 a 0,8°.</p></div>
+<div class="card"><h4>Um eixo mexe no outro</h4><p>Numa rolagem forte de 30°, a guinada desvia 4,7 a 7,9°: para rolar, um motor gira mais rápido que o outro, e o torque de reação das hélices deixa de se cancelar. Quem corrige são os servos. Um degrau de 10° na guinada mexe 2,1 a 4,2° na rolagem pelo mesmo motivo, somado ao giroscópio da hélice de 8". A arfagem sente a rolagem forte em 2,9 a 5,4°.</p></div>
+<div class="card"><h4>O servo aguenta</h4><p>O maior torque pedido ao servo foi 1,3 a 1,8 kgf·cm (conforme o servo), na rolagem de 30°: acelerar o rotor e segurar o efeito giroscópio quando o corpo gira. O DS215MG trava em 3,7 kgf·cm a 7,4 V, ~2× isso. A folga caiu em relação às versões de 6" (que pediam ~0,9) por causa da hélice maior. Os motores só bateram no limite em até 0,3% do tempo, também na rolagem de 30°.</p></div>
 </div>
 <div class="table-wrap"><table id="t3-tab"></table></div>
-<p class="meta">Erro acumulado do melhor PID de cada eixo (degrau de 10° + rajada de 0,02 N·m; graus·s; menor é melhor). A rolagem não depende do servo, então o número é o mesmo em todas as linhas. Turbulência: média de 3 sorteios de 20 s com torques aleatórios de ~0,01 N·m nos 3 eixos. Números em <code>cad/sim3eixos.json</code>; modelo em <code>assets/sim3d.js</code> e testes em <code>simulacoes/sim3eixos.js</code>.</p>
-<div class="box hip"><span class="label">O que este modelo ainda não tem</span><p>O ArduPilot real tem mais coisas que este controle (modelagem da entrada, pré-alimentação, filtro notch, limites de aceleração), e o misturador do bicóptero dele pode dividir rolagem e guinada de outro jeito. O servo é modelado, não medido, e a inércia de giro da hélice é estimativa. O vento entra só como torque, sem empurrar o drone de lado. O próximo passo é voar este mesmo drone com o firmware de verdade no simulador do ArduPilot (SITL).</p></div>
+<p class="meta">Erro acumulado do melhor PID de cada eixo (degrau de 10° + rajada de 0,02 N·m; graus·s; menor é melhor). Rolagem e guinada foram ajustadas juntas para cada servo, por isso a rolagem também muda de linha para linha. Turbulência: média de 3 sorteios de 20 s com torques aleatórios de ~0,01 N·m nos 3 eixos. Números da v4 em <code>cad/v4/sim3eixos_v4.json</code> (gerados por <code>simulacoes/sim3eixos_v4.js</code>); modelo em <code>assets/sim3d.js</code>. Os números antigos (v2.3) continuam em <code>cad/sim3eixos.json</code>.</p>
+<div class="box hip"><span class="label">O que este modelo ainda não tem</span><p>O ArduPilot real tem mais coisas que este controle (modelagem da entrada, pré-alimentação, filtro notch, limites de aceleração), e o misturador do bicóptero dele pode dividir rolagem e guinada de outro jeito. O servo é modelado, não medido, e a inércia de giro da hélice é estimativa. O vento entra só como torque, sem empurrar o drone de lado. Por isso a v4 também foi voada com o firmware de verdade no simulador do ArduPilot: ver <a href="#sitl">A v4 voando no firmware real (SITL)</a>.</p></div>
 
 <h3 id="sim-contra">Contraesterço</h3>
 <p>Sem controle: o servo recebe um comando de 5° e o corpo responde. Os primeiros milissegundos mostram o recuo para o lado errado.</p>
 <div class="sim">
   <div class="controls">
-    <div class="ctrl"><label>Altura H <output id="c-H-o"></output></label><input type="range" id="c-H" min="1" max="12" step="0.5" value="5"></div>
-    <div class="ctrl"><label>Inércia da parte que gira (por lado) <output id="c-Im-o"></output></label><input type="range" id="c-Im" min="5" max="300" step="5" value="200"></div>
-    <div class="ctrl"><label>Peso do drone <output id="c-M-o"></output></label><input type="range" id="c-M" min="0.25" max="2" step="0.05" value="0.5"></div>
-    <div class="ctrl"><label>Inércia do corpo <output id="c-Ib-o"></output></label><input type="range" id="c-Ib" min="4" max="40" step="1" value="12"></div>
+    <div class="ctrl"><label>Braço do empuxo <output id="c-H-o"></output></label><input type="range" id="c-H" min="1" max="12" step="0.02" value="5.06"></div>
+    <div class="ctrl"><label>Inércia da parte que gira (por lado) <output id="c-Im-o"></output></label><input type="range" id="c-Im" min="5" max="400" step="5" value="285"></div>
+    <div class="ctrl"><label>Peso do drone <output id="c-M-o"></output></label><input type="range" id="c-M" min="0.25" max="2" step="0.01" value="0.77"></div>
+    <div class="ctrl"><label>Inércia do corpo <output id="c-Ib-o"></output></label><input type="range" id="c-Ib" min="4" max="40" step="1" value="21"></div>
   </div>
   <div class="chart-box"><canvas id="c-chart"></canvas></div>
   <div class="results" id="c-results"></div>
 </div>
-<div class="box analogia"><span class="label">O que observar</span><p>Aumente a inércia da parte que gira (motor e hélice mais pesados) e diminua H: o recuo cresce e demora mais para virar. Aumente o peso do drone: o recuo diminui, porque o empuxo maior "vence" a reação do servo mais cedo. O que manda é a razão entre a parte que gira e peso × H.</p></div>
+<p class="meta">Os controles começam com os números da v4 (braço 50,6 mm; parte que gira 285 g·cm² por lado; 0,77 kg; inércia do corpo 2,1×10⁻³ kg·m²): recuo de −0,05° e zero em 82 rad/s (13 Hz).</p>
+<div class="box analogia"><span class="label">O que observar</span><p>Aumente a inércia da parte que gira (motor e hélice mais pesados) e diminua o braço: o recuo cresce e demora mais para virar. Aumente o peso do drone: o recuo diminui, porque o empuxo maior "vence" a reação do servo mais cedo. O que manda é a razão entre a parte que gira e peso × H.</p></div>
 
-<h3 id="sim-servo">Carga no servo (dimensionamento v1)</h3>
+<h3 id="sim-servo">Carga no servo (dimensionamento v1, histórico)</h3>
+<div class="box drone"><span class="label">Na v4</span><p>Este cálculo é de 14/12, para hélice de 6". Na v4 (hélice de 8"), a simulação de 3 eixos dá no máximo <b>1,3 a 1,8 kgf·cm</b> no servo, na rolagem de 30°, contra 3,7 kgf·cm de travamento a 7,4 V: folga de ~2×.</p></div>
 <p>Quanto de força o servo precisa fazer para girar braço, motor e hélice, somando: acelerar a parte que gira, o efeito giroscópio quando o corpo rola e "o resto" (desalinhamento, atrito, peso fora do eixo).</p>
 <div class="sim">
   <div class="controls">
@@ -625,7 +639,8 @@
 </div>
 <div class="box hip"><span class="label">Hipóteses</span><p>Motor de 30 g com CG 15 mm acima do eixo; hélice 30 mm acima; Ct = 0,10; empuxo máximo = 2× o peso; 1 mm de desalinhamento; atrito 0,005 N·m; o servo chega à velocidade máxima em 15 ms. "Velocidade que sobra" usa um modelo linear de motor CC.</p></div>
 
-<h3 id="sim-propulsao">Propulsão: motor, hélice e bateria</h3>
+<h3 id="sim-propulsao">Propulsão: motor, hélice e bateria (comparação de 6", histórico)</h3>
+<div class="box drone"><span class="label">Na v4</span><p>A v4 usa motor T-Motor F90 1500KV, hélice Gemfan F8041 (8") e bateria Li-ion 4S1P 21700. No ar de Uberlândia: <b>26,6 a 28,1 min</b> de pairado (com e sem a perda pela sombra da asa), 123 a 130 W, ~8100 a 8300 rpm e empuxo/peso de 2,42 a 2,52 no fim da bateria. Números em <code>cad/analises/aero_propulsao_v4.json</code>. Este simulador ainda não tem a hélice de 8" nem a bateria Li-ion.</p></div>
 <p>Modelo de motor elétrico (KV, resistência, corrente em vazio) com coeficientes de hélice tirados das tabelas de bancada da T-Motor. <b>Validado:</b> reproduz a potência medida com erro de −4% a +7% na faixa do pairado. O empuxo máximo foi calibrado pelo ponto medido e calculado com a bateria no fim (3,5 V/célula).</p>
 <div class="sim">
   <div class="controls">
@@ -1100,12 +1115,16 @@ redirecionador, pedir a uma loja brasileira de packs que monte um 4S1P de 21700,
 <section id="construcao">
 <h2>Plano de construção</h2>
 <div class="box drone"><span class="label">Estratégia até o início do mestrado</span><p>Sem compras agora: as peças saem com a bolsa. Até a seleção, tudo o que dá para fazer sem peças fica pronto: projeto mecânico, simulações (inclusive o firmware real do ArduPilot no simulador), lista de compras, esquema de ligação, parâmetros e roteiros. Quando a bolsa sair, a construção começa direto pela compra, sem nenhuma decisão pendente.</p></div>
+<p><b>Feito antes da compra (14 a 16/12):</b> dimensionamento e lista de peças; CAD paramétrico (v4) com massa, CG e inércia; simulações de 1 e 3 eixos; o firmware real do ArduPilot voando a v4 no simulador (SITL); o MPC de arfagem compilado no firmware e comparado com o PID; o programa que vai analisar o servo, testado com medições inventadas.</p>
+<p><b>Com as peças, nesta ordem:</b></p>
 <ol>
-<li><b>Dimensionamento e lista de peças</b> (sem comprar): Python + lista com 2 opções por item, preço e link.</li>
-<li><b>CAD paramétrico</b> com as peças reais → massa, centro de gravidade e inércia.</li>
-<li><b>Simulações antes da compra</b>: eixo de arfagem com o servo, depois os 3 eixos; se possível, o simulador do próprio ArduPilot.</li>
-<li><b>Bancada</b> (com as peças): empuxo do motor na balança e resposta do servo; comparar com a simulação.</li>
-<li><b>Montagem e gangorra</b> com o PID padrão do ArduPilot.</li>
+<li><b>Preparar</b> o esquema de ligação, o roteiro de montagem e o programa do ESP32 da bancada (ficaram para quando as peças chegarem).</li>
+<li><b>Medir o servo</b> com o encoder (atraso, constante de tempo, velocidade, folga, zona morta) → escolher os ganhos de partida.</li>
+<li><b>Rigidez e folga do servo</b> com torque (decide a vibração da asa).</li>
+<li><b>Teste de flexão das fitas de carbono</b> e <b>teste de batida</b> na asa.</li>
+<li><b>Pairado preso</b>, com a vibração lida no log (FFT) e o filtro harmônico ligado.</li>
+<li><b>Gangorra com o PID</b> do ArduPilot (partindo dos parâmetros do SITL).</li>
+<li><b>Gangorra com o MPC</b>, ajustado de novo com o servo medido.</li>
 <li><b>Suporte de 3 eixos</b> e, por último, <b>voo livre</b> baixo, em sala fechada, com proteção.</li>
 </ol>
 
@@ -1129,7 +1148,12 @@ redirecionador, pedir a uma loja brasileira de packs que monte um 4S1P de 21700,
 <tr><td>Engrenagens quebradas em queda</td><td>rolamentos no braço, servo reserva, testes presos antes do voo livre</td></tr>
 <tr><td>Servo travado em voo (não há redundância)</td><td>voo livre por último, baixo e com proteção</td></tr>
 <tr><td>Peça falsificada</td><td>conferir a loja antes de comprar</td></tr>
-<tr><td>Hélices e bateria LiPo</td><td>testes em etapas, proteção, carregador adequado</td></tr>
+<tr><td>Hélices e bateria</td><td>testes em etapas, proteção, carregador adequado; não voar de novo a mesma bateria ainda quente</td></tr>
+<tr><td>Atraso real do servo desconhecido (o fabricante não publica)</td><td>medir antes de tudo; as simulações cobrem de 5 a 40 ms</td></tr>
+<tr><td>Rigidez do servo: um modo da asa cai perto da rotação do pairado (~150 Hz)</td><td>medir a rigidez do servo, teste de batida, filtro harmônico; vibração no log antes de soltar o drone</td></tr>
+<tr><td>Ganhos de fábrica do ArduCopter (de quadricóptero) não estabilizam este bicóptero</td><td>partir do arquivo de parâmetros do SITL (<code>sitl/params_v4_partida.parm</code>)</td></tr>
+<tr><td>MPC ajustado só na gangorra perdeu do PID no voo 3D com servos de 30–40 ms</td><td>ajustar o MPC de novo com o servo medido e no ambiente completo (SITL, 3 eixos)</td></tr>
+<tr><td>Bateria Li-ion 4S1P 21700 não achada pronta no Brasil</td><td>decidir na compra (importar ou montar com células e BMS)</td></tr>
 </table></div>
 </section>
 
@@ -1215,6 +1239,8 @@ redirecionador, pedir a uma loja brasileira de packs que monte um 4S1P de 21700,
 <div class="ev"><b>15/12</b> — Nova direção: o drone ganha uma finalidade além da tese, <b>voar muito tempo para filmar, mapear e inspecionar</b>, num formato em V como o V-Coptr Falcon. Os rotores ficam acima do corpo, com hélices maiores e bateria Li-ion dentro do corpo. Estimativa: ~30–35 min de pairado contra ~9,5 min da v2.3, já com o ar de Uberlândia (~870 m, ar ~13% menos denso). A pesquisa não muda; sai o fator "altura da bateria".</div>
 <div class="ev"><b>15/12</b> — CAD v3 em V: corpo baixo em linha (controladora, bateria Li-ion, ESC), braços que dobram, servo na ponta girando o motor, hélice dobrável de 8" com motor F90 1500KV. ~740 g e ~30 min de pairado. O verificador automático passou. A simulação achou a estrutura impressa mole demais (vibração na faixa dos motores) e um acoplamento forte entre guinada e rolagem pelo giroscópio da hélice grande. Tudo isso antes de comprar qualquer peça.</div>
 <div class="ev"><b>15/12</b> — v3.1, ponta fechada, depois da sua crítica ("parece gambiarra"). O servo fica dentro de uma caixa e o berço gira em dois rolamentos (6703 e 683), então o servo só segura o giro. O balanço do rotor saiu da faixa do motor (155–182 Hz → ~345 Hz). Ajustando a rolagem e a guinada juntas, a hélice de 8" fica estável com folga até 40 ms de atraso do servo: a 8" fica. Custo: +43 g, ~27,6 min de pairado.</div>
+<div class="ev"><b>16/12</b> — v4 aprovada (asa inteiriça de motor a motor, 773,3 g, ~27 min). No mesmo dia: o firmware real do ArduPilot voou a v4 no simulador (SITL) com servos de 5 a 40 ms; o MPC de arfagem foi compilado no firmware e comparado com o PID pelas mesmas regras (gangorra: ~25 % melhor; voo 3D: melhor até 20 ms, pior com 30–40 ms). Planejamento do drone fechado às 17h09; a compra fica para o mestrado.</div>
+<div class="ev"><b>16/12 (noite)</b> — Página revista para a v4: a gangorra, os 3 eixos e o contraesterço passaram a usar os números do CAD v4 (os números da 1ª simulação, com 0,5 kg, foram para um "histórico"); carga no servo e propulsão ficaram marcadas como dimensionamento de 6", com os números da v4 ao lado; conceitos, critérios, carga, tiltrotor, plano de construção e riscos atualizados.</div>
 </div>
 </section>
 
