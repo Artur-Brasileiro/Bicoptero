@@ -1,6 +1,6 @@
 """Voa o bicóptero v4 no SITL do ArduPilot (ArduCopter 4.7.3) com a física de sitl/fisica_v4.py.
 
-Uso: python3 sitl/voar_v4.py CASO [yaw_flte=0] [ganhos=nosso|padrao] [pas=2]
+Uso: python3 sitl/voar_v4.py CASO [yaw_flte=0] [qual=nosso|padrao|comparacao] [pas=2] [mpc=0|1] [mpc_caso=CASO]
 CASO: "5 ms", "10 ms", "20 ms", "30 ms", "40 ms" ou "literatura 30 ms + τ 33 ms" (atraso e τ do servo, como em
 cad/v4/conferir_v4.js). Os ganhos "nosso" são os do nosso ajuste para esse caso: arfagem da gangorra
 (cad/v4/conferir_v4.json, I = P) e rolagem + guinada do ajuste conjunto (cad/v4/ajuste_rg_v4.json).
@@ -10,6 +10,11 @@ Roteiro do voo: arma em GUIDED, decola a 5 m, passa para ALT_HOLD (como um pilot
 cada um: rajadas de 0,02 N·m por 1,5 s em arfagem, rolagem e guinada (as mesmas das nossas simulações); degraus de
 10° de arfagem e de rolagem no manche (2 s); 30°/s de guinada (2 s); 20 s de turbulência (0,01 N·m RMS, até 2 Hz);
 pousa em LAND.
+
+qual=comparacao: arfagem com o PID reajustado pelas regras R1–R3 de mpc/comparar.py (mpc/resultados/comparacao_v4.json),
+rolagem e guinada iguais às do "nosso". mpc=1: o MPC de arfagem (CC_TYPE = 3, firmware com firmware/aplicar.sh) é
+ligado pelo canal 7 do rádio (função 109) logo depois de entrar em ALT_HOLD, antes do pairado e de todos os testes;
+mpc_caso escolhe o servo que o MPC supõe (padrão: o próprio CASO).
 """
 import json, os, shutil, signal, socket, subprocess, sys, time
 from pymavlink import mavutil
@@ -32,6 +37,10 @@ def ganhos(caso, qual):
     g = json.load(open(os.path.join(RAIZ, "cad/v4/conferir_v4.json")))["v4"]["melhor_IAE_grade_ampliada"][caso]
     rg = json.load(open(os.path.join(RAIZ, "cad/v4/ajuste_rg_v4.json")))["v4"]["casos"][caso]["ganhos"]
     out = {"ATC_ANG_PIT_P": g["Kang"], "ATC_RAT_PIT_P": g["Kp"], "ATC_RAT_PIT_I": g["Kp"], "ATC_RAT_PIT_D": g["Kd"]}
+    if qual == "comparacao":
+        pc = json.load(open(os.path.join(RAIZ, "mpc/resultados/comparacao_v4.json")))["casos"][caso]["pid"]["parametros"]
+        out = {"ATC_ANG_PIT_P": pc["Kang"], "ATC_RAT_PIT_P": pc["Kp"], "ATC_RAT_PIT_I": pc.get("Ki", pc["Kp"]),
+               "ATC_RAT_PIT_D": pc["Kd"]}
     for eixo, nome in (("r", "RLL"), ("y", "YAW")):
         k = rg[eixo]
         out.update({f"ATC_ANG_{nome}_P": k["Kang"], f"ATC_RAT_{nome}_P": k["Kp"], f"ATC_RAT_{nome}_I": k["Ki"],
@@ -39,14 +48,17 @@ def ganhos(caso, qual):
     return out
 
 
-def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de=""):
+def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de="", mpc=0, mpc_caso=""):
     tau, atraso = SERVO[caso]
-    nome = nome or f"{caso.split()[0]}_{qual}_flte{yaw_flte:g}_{pas}pas" + (f"_ganhos{ganhos_de.split()[0]}" if ganhos_de else "")
+    nome = nome or f"{caso.split()[0]}_{qual}_flte{yaw_flte:g}_{pas}pas" + (f"_ganhos{ganhos_de.split()[0]}" if ganhos_de else "") \
+        + (f"_mpc{(mpc_caso or caso).split()[0]}" if mpc else "")
     pasta = os.path.join(RAIZ, "sitl", "saida", nome)
     shutil.rmtree(pasta, ignore_errors=True)
     os.makedirs(pasta)
     g = ganhos(ganhos_de or caso, qual)
     g["ATC_RAT_YAW_FLTE"] = yaw_flte
+    if mpc:
+        g.update({"CC_TYPE": 3, "CC_AXIS_MASK": 2, "CC3_CASO": list(SERVO).index(mpc_caso or caso), "RC7_OPTION": 109})
     with open(os.path.join(pasta, "caso.parm"), "w") as f:
         for k, v in g.items():
             f.write(f"{k} {v:.6g}\n")
@@ -75,7 +87,7 @@ def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de=""):
                 time.sleep(0.5)
         m.wait_heartbeat(timeout=60)
         m.mav.request_data_stream_send(m.target_system, m.target_component, mavutil.mavlink.MAV_DATA_STREAM_ALL, 20, 1)
-        rc = [1500, 1500, 1000, 1500, 0, 0, 0, 0]
+        rc = [1500, 1500, 1000, 1500, 0, 0, 1000 if mpc else 0, 0]
 
         def bombear(seg):
             t0 = estado["t"]
@@ -125,7 +137,13 @@ def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de=""):
         bombear(4)
         rc[2] = 1500
         m.set_mode(MODO["ALT_HOLD"])
-        bombear(8)
+        if mpc:
+            bombear(4)
+            evento("mpc_ligado")
+            rc[6] = 2000
+            bombear(4)
+        else:
+            bombear(8)
         evento("pairado")
         bombear(6)
         for eixo, nm in ((1, "rajada_arfagem"), (0, "rajada_rolagem"), (2, "rajada_guinada")):
@@ -162,7 +180,7 @@ def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de=""):
         time.sleep(1.0)
         sitl.kill()
         fis.kill()
-    json.dump({"caso": caso, "ganhos": qual, "ganhos_do_caso": ganhos_de or caso, "yaw_flte": yaw_flte, "pas": pas, "ganhos_usados": g,
+    json.dump({"caso": caso, "ganhos": qual, "mpc": bool(mpc), "mpc_caso": (mpc_caso or caso) if mpc else None, "ganhos_do_caso": ganhos_de or caso, "yaw_flte": yaw_flte, "pas": pas, "ganhos_usados": g,
                "servo": {"tau_s": tau, "atraso_s": atraso}, "roteiro_ok": ok, "eventos": eventos,
                "statustext": texto}, open(os.path.join(pasta, "voo.json"), "w"), ensure_ascii=False, indent=1)
     print(nome, "ok" if ok else "FALHOU", len(eventos), "eventos;", "; ".join(t for _, t in texto[-3:]))
@@ -170,9 +188,9 @@ def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de=""):
 
 
 if __name__ == "__main__":
-    a = dict(yaw_flte=0.0, qual="nosso", pas=2, ganhos_de="")
+    a = dict(yaw_flte=0.0, qual="nosso", pas=2, ganhos_de="", mpc=0, mpc_caso="")
     caso = sys.argv[1]
     for arg in sys.argv[2:]:
         k, v = arg.split("=")
-        a[k] = type(a[k])(v) if k not in ("qual", "ganhos_de") else v
+        a[k] = type(a[k])(v) if k not in ("qual", "ganhos_de", "mpc_caso") else v
     main(caso, **a)

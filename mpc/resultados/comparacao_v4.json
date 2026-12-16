@@ -1,0 +1,1025 @@
+{
+ "planta": {
+  "M": 0.7733,
+  "H": 0.0506,
+  "Ib": 0.0021003088098246097,
+  "Im": 2.8495705180971844e-05
+ },
+ "regras": {
+  "R1": "ganho ×1,6",
+  "R2": "ruído {'ruido_th': 0.002, 'ruido_g': 0.05}, esforço ≤ 300.0 °/s",
+  "R3": "atraso ±10 ms"
+ },
+ "grade_mpc": {
+  "horizonte": [
+   0.1,
+   0.15,
+   0.25,
+   0.4,
+   0.6
+  ],
+  "Qq": [
+   0.0003,
+   0.001,
+   0.003,
+   0.01,
+   0.03
+  ],
+  "Rdu": [
+   1.0,
+   3.0,
+   10.0,
+   30.0,
+   100.0,
+   300.0
+  ],
+  "w_d": [
+   0.03,
+   0.1,
+   0.3,
+   1.0
+  ],
+  "ruido_obs": [
+   0.25,
+   1.0,
+   4.0
+  ]
+ },
+ "casos": {
+  "5 ms": {
+   "pid": {
+    "J": 2.2203206709772245,
+    "iae_degrau": 1.443725059875433,
+    "iae_rajada": 0.7765956111017916,
+    "desvio_rajada": 2.0200893978376873,
+    "sobressinal": 0.37760610480630064,
+    "estavel": true,
+    "batente": 0.006666666666666667,
+    "esforco": 32.6108640503013,
+    "parametros": {
+     "Kang": 18,
+     "Kp": 0.1778279410038923,
+     "Kd": 0.003808,
+     "Ki": 0.9785089150503776
+    },
+    "testados": 3294,
+    "melhores_reprovados_por": {
+     "R1": 134,
+     "R2": 0,
+     "R3": 1
+    },
+    "grade": {
+     "J": 4.190995916102551,
+     "parametros": {
+      "Kang": 18,
+      "Kp": 0.1778279410038923,
+      "Kd": 0.002
+     }
+    },
+    "margem_ganho": 1.6317138671875,
+    "atraso_tolerado_ms": {
+     "a_mais": 12.24609375,
+     "a_menos": 5.0
+    },
+    "turbulencia": {
+     "rms": 0.9318244245563396,
+     "desvio_max": 3.293457951208638,
+     "esforco": 41.72405259207926,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 0.9313643675228013,
+     "desvio_max": 3.242855849500461,
+     "esforco": 247.36035964871044,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 2.275473473051709,
+     "iae_degrau": 1.458231810283741,
+     "iae_rajada": 0.8172416627679683,
+     "desvio_rajada": 2.0638948924303957,
+     "sobressinal": 0.3768704914982651,
+     "estavel": true,
+     "batente": 0.006666666666666667,
+     "esforco": 257.7342320027073
+    }
+   },
+   "mpc": {
+    "J": 1.6709319264147218,
+    "iae_degrau": 1.1048384054575644,
+    "iae_rajada": 0.5660935209571573,
+    "desvio_rajada": 1.6949714810663938,
+    "sobressinal": 0.01980717152600544,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 15.709212933708976,
+    "parametros": {
+     "horizonte": 0.1,
+     "Qq": 0.0007692307692307692,
+     "Rdu": 5.2521008403361344,
+     "w_d": 0.3,
+     "ruido_obs": 1.0
+    },
+    "testados": 1800,
+    "melhores_reprovados_por": {
+     "R1": 220,
+     "R2": 23,
+     "R3": 0
+    },
+    "grade": {
+     "J": 1.8750724430353498,
+     "parametros": {
+      "horizonte": 0.1,
+      "Qq": 0.001,
+      "Rdu": 10.0,
+      "w_d": 0.3,
+      "ruido_obs": 1.0
+     }
+    },
+    "margem_ganho": 1.61029052734375,
+    "atraso_tolerado_ms": {
+     "a_mais": 12.24609375,
+     "a_menos": 5.0
+    },
+    "turbulencia": {
+     "rms": 0.7606880283776037,
+     "desvio_max": 2.606878455719355,
+     "esforco": 46.24949939801983,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 0.7800310482755376,
+     "desvio_max": 2.8284597722258105,
+     "esforco": 295.86734157109186,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 2.202453646542543,
+     "iae_degrau": 1.2751961378757344,
+     "iae_rajada": 0.9272575086668083,
+     "desvio_rajada": 2.1251134947342183,
+     "sobressinal": 0.049821045721672695,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 299.79248403835766
+    },
+    "tamanho": {
+     "fila": 3,
+     "blocos": 10,
+     "restricoes": 19,
+     "horizonte_passos": 40
+    }
+   }
+  },
+  "10 ms": {
+   "pid": {
+    "J": 2.7319916074714072,
+    "iae_degrau": 1.5181751153115541,
+    "iae_rajada": 1.2138164921598533,
+    "desvio_rajada": 2.5805760133057865,
+    "sobressinal": 0.3755798483428444,
+    "estavel": true,
+    "batente": 0.0033333333333333335,
+    "esforco": 31.466149159053234,
+    "parametros": {
+     "Kang": 15,
+     "Kp": 0.1778279410038923,
+     "Kd": 0.0034,
+     "Ki": 0.7482715232738183
+    },
+    "testados": 3294,
+    "melhores_reprovados_por": {
+     "R1": 130,
+     "R2": 0,
+     "R3": 2
+    },
+    "grade": {
+     "J": 4.855168703090106,
+     "parametros": {
+      "Kang": 15,
+      "Kp": 0.1778279410038923,
+      "Kd": 0.002
+     }
+    },
+    "margem_ganho": 1.61175537109375,
+    "atraso_tolerado_ms": {
+     "a_mais": 11.25,
+     "a_menos": 10.0
+    },
+    "turbulencia": {
+     "rms": 1.1412900146974547,
+     "desvio_max": 3.9566306866349095,
+     "esforco": 40.13735987718359,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 1.1405192436892955,
+     "desvio_max": 3.9089932177601847,
+     "esforco": 192.1273601179016,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 2.764456130896251,
+     "iae_degrau": 1.5322362297472412,
+     "iae_rajada": 1.2322199011490103,
+     "desvio_rajada": 2.6100444539873755,
+     "sobressinal": 0.374653278933854,
+     "estavel": true,
+     "batente": 0.0033333333333333335,
+     "esforco": 203.2027772923676
+    }
+   },
+   "mpc": {
+    "J": 1.9681486025120374,
+    "iae_degrau": 1.2472738509489123,
+    "iae_rajada": 0.7208747515631252,
+    "desvio_rajada": 2.1021562008301076,
+    "sobressinal": 0.06472729809211106,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 14.158341004808115,
+    "parametros": {
+     "horizonte": 0.15,
+     "Qq": 1e-06,
+     "Rdu": 10.0,
+     "w_d": 0.3,
+     "ruido_obs": 1.0
+    },
+    "testados": 1800,
+    "melhores_reprovados_por": {
+     "R1": 271,
+     "R2": 7,
+     "R3": 0
+    },
+    "grade": {
+     "J": 2.0093115397549735,
+     "parametros": {
+      "horizonte": 0.15,
+      "Qq": 0.0003,
+      "Rdu": 10.0,
+      "w_d": 0.3,
+      "ruido_obs": 1.0
+     }
+    },
+    "margem_ganho": 1.6119384765625,
+    "atraso_tolerado_ms": {
+     "a_mais": 13.247070312500002,
+     "a_menos": 10.0
+    },
+    "turbulencia": {
+     "rms": 0.9677124574806734,
+     "desvio_max": 3.2854605041988743,
+     "esforco": 44.02790066500592,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 0.9873429687535179,
+     "desvio_max": 3.5733926809597945,
+     "esforco": 290.95411344894836,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 2.5759832025260803,
+     "iae_degrau": 1.4411212802145004,
+     "iae_rajada": 1.1348619223115801,
+     "desvio_rajada": 2.5865441701449052,
+     "sobressinal": 0.09206747983089567,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 294.3578835359408
+    },
+    "tamanho": {
+     "fila": 5,
+     "blocos": 11,
+     "restricoes": 21,
+     "horizonte_passos": 60
+    }
+   }
+  },
+  "20 ms": {
+   "pid": {
+    "J": 4.429887289144169,
+    "iae_degrau": 1.9985056609361869,
+    "iae_rajada": 2.4313816282079816,
+    "desvio_rajada": 3.970798634273599,
+    "sobressinal": 0.4357320448597427,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 29.463296198930642,
+    "parametros": {
+     "Kang": 13.440000000000001,
+     "Kp": 0.1412537544622754,
+     "Kd": 0.0034,
+     "Ki": 0.40822335039597585
+    },
+    "testados": 3294,
+    "melhores_reprovados_por": {
+     "R1": 128,
+     "R2": 0,
+     "R3": 2
+    },
+    "grade": {
+     "J": 7.335481438551129,
+     "parametros": {
+      "Kang": 12,
+      "Kp": 0.1412537544622754,
+      "Kd": 0.002
+     }
+    },
+    "margem_ganho": 1.6416015625,
+    "atraso_tolerado_ms": {
+     "a_mais": 10.747070312499998,
+     "a_menos": 20.0
+    },
+    "turbulencia": {
+     "rms": 1.7561253403046369,
+     "desvio_max": 6.336777381925628,
+     "esforco": 34.42182512963003,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 1.7549827786885415,
+     "desvio_max": 6.367588061690772,
+     "esforco": 160.76873772889533,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 4.4693222683598375,
+     "iae_degrau": 2.015837501120902,
+     "iae_rajada": 2.453484767238936,
+     "desvio_rajada": 3.9888726040746145,
+     "sobressinal": 0.4348786581170817,
+     "estavel": true,
+     "batente": 0.0016666666666666668,
+     "esforco": 171.44447025142188
+    }
+   },
+   "mpc": {
+    "J": 3.277292513266187,
+    "iae_degrau": 1.7528517364206118,
+    "iae_rajada": 1.5244407768455752,
+    "desvio_rajada": 3.2108748764392643,
+    "sobressinal": 0.015821199975731302,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 8.274917941244384,
+    "parametros": {
+     "horizonte": 0.168,
+     "Qq": 0.003,
+     "Rdu": 30.0,
+     "w_d": 0.3,
+     "ruido_obs": 1.12
+    },
+    "testados": 1800,
+    "melhores_reprovados_por": {
+     "R1": 621,
+     "R2": 4,
+     "R3": 0
+    },
+    "grade": {
+     "J": 3.3958157749973763,
+     "parametros": {
+      "horizonte": 0.15,
+      "Qq": 0.003,
+      "Rdu": 30.0,
+      "w_d": 0.3,
+      "ruido_obs": 1.0
+     }
+    },
+    "margem_ganho": 1.60443115234375,
+    "atraso_tolerado_ms": {
+     "a_mais": 18.247070312500004,
+     "a_menos": 20.0
+    },
+    "turbulencia": {
+     "rms": 1.426356577157705,
+     "desvio_max": 4.922939604598436,
+     "esforco": 38.83228564831853,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 1.4445999501379048,
+     "desvio_max": 4.777992655156106,
+     "esforco": 219.7056730461909,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 3.8850410852921167,
+     "iae_degrau": 1.9077437396766477,
+     "iae_rajada": 1.9772973456154692,
+     "desvio_rajada": 3.76967816929945,
+     "sobressinal": 0.04630854749341591,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 220.36047868642848
+    },
+    "tamanho": {
+     "fila": 9,
+     "blocos": 12,
+     "restricoes": 22,
+     "horizonte_passos": 67
+    }
+   }
+  },
+  "30 ms": {
+   "pid": {
+    "J": 5.456958098490695,
+    "iae_degrau": 2.249205510197129,
+    "iae_rajada": 3.2077525882935665,
+    "desvio_rajada": 5.336759066660639,
+    "sobressinal": 0.3063931179538127,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 22.85646697193873,
+    "parametros": {
+     "Kang": 9,
+     "Kp": 0.12589254117941676,
+     "Kd": 0.00442,
+     "Ki": 0.4729782772110688
+    },
+    "testados": 3294,
+    "melhores_reprovados_por": {
+     "R1": 115,
+     "R2": 0,
+     "R3": 4
+    },
+    "grade": {
+     "J": 10.236241580502119,
+     "parametros": {
+      "Kang": 9,
+      "Kp": 0.12589254117941676,
+      "Kd": 0.002
+     }
+    },
+    "margem_ganho": 1.6214599609375,
+    "atraso_tolerado_ms": {
+     "a_mais": 16.2451171875,
+     "a_menos": 30.0
+    },
+    "turbulencia": {
+     "rms": 2.442569637877892,
+     "desvio_max": 8.902474247360452,
+     "esforco": 30.005515321833233,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 2.43957917419139,
+     "desvio_max": 8.900132994685373,
+     "esforco": 128.46287603483654,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 5.498917850969216,
+     "iae_degrau": 2.2500531237777017,
+     "iae_rajada": 3.248864727191514,
+     "desvio_rajada": 5.3896200512084835,
+     "sobressinal": 0.3058716324591062,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 137.69022304201877
+    }
+   },
+   "mpc": {
+    "J": 4.6088186577594215,
+    "iae_degrau": 2.125857937326583,
+    "iae_rajada": 2.482960720432839,
+    "desvio_rajada": 4.646174324479477,
+    "sobressinal": 0.06361041424625817,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 6.97766932917261,
+    "parametros": {
+     "horizonte": 0.25,
+     "Qq": 1.12e-06,
+     "Rdu": 176.47058823529412,
+     "w_d": 0.3,
+     "ruido_obs": 0.7692307692307692
+    },
+    "testados": 1800,
+    "melhores_reprovados_por": {
+     "R1": 862,
+     "R2": 6,
+     "R3": 0
+    },
+    "grade": {
+     "J": 4.927967644062145,
+     "parametros": {
+      "horizonte": 0.25,
+      "Qq": 0.0003,
+      "Rdu": 300.0,
+      "w_d": 0.3,
+      "ruido_obs": 1.0
+     }
+    },
+    "margem_ganho": 1.602783203125,
+    "atraso_tolerado_ms": {
+     "a_mais": 19.248046875000004,
+     "a_menos": 30.0
+    },
+    "turbulencia": {
+     "rms": 2.0637817641050185,
+     "desvio_max": 6.988059222584336,
+     "esforco": 34.34790684493437,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 2.1218528976163338,
+     "desvio_max": 6.762803020793298,
+     "esforco": 213.14157145555365,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 5.759173631802016,
+     "iae_degrau": 2.44721019981538,
+     "iae_rajada": 3.311963431986636,
+     "desvio_rajada": 5.714960466407924,
+     "sobressinal": 0.13650835896273375,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 213.87250169288154
+    },
+    "tamanho": {
+     "fila": 13,
+     "blocos": 13,
+     "restricoes": 23,
+     "horizonte_passos": 100
+    }
+   }
+  },
+  "40 ms": {
+   "pid": {
+    "J": 8.574975466645215,
+    "iae_degrau": 2.9240360532699983,
+    "iae_rajada": 5.650939413375217,
+    "desvio_rajada": 7.3794951645581754,
+    "sobressinal": 0.4324295149773313,
+    "estavel": true,
+    "batente": 0.0033333333333333335,
+    "esforco": 24.87659431491718,
+    "parametros": {
+     "Kang": 13.440000000000001,
+     "Kp": 0.0707945784384138,
+     "Kd": 0.005,
+     "Ki": 0.17523074055076185
+    },
+    "testados": 3294,
+    "melhores_reprovados_por": {
+     "R1": 111,
+     "R2": 0,
+     "R3": 7
+    },
+    "grade": {
+     "J": 13.452127599501468,
+     "parametros": {
+      "Kang": 12,
+      "Kp": 0.0707945784384138,
+      "Kd": 0.005
+     }
+    },
+    "margem_ganho": 1.6163330078125,
+    "atraso_tolerado_ms": {
+     "a_mais": 10.2490234375,
+     "a_menos": 40.0
+    },
+    "turbulencia": {
+     "rms": 3.12743370058362,
+     "desvio_max": 10.200679294355691,
+     "esforco": 25.90684931355634,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 3.1218551859452064,
+     "desvio_max": 10.269119873576932,
+     "esforco": 190.38100649779742,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 8.63962679120937,
+     "iae_degrau": 2.962045597596875,
+     "iae_rajada": 5.677581193612494,
+     "desvio_rajada": 7.396209391742457,
+     "sobressinal": 0.4347505075443296,
+     "estavel": true,
+     "batente": 0.0033333333333333335,
+     "esforco": 202.11348630871876
+    }
+   },
+   "mpc": {
+    "J": 6.933364086772084,
+    "iae_degrau": 2.0867557895807574,
+    "iae_rajada": 4.8466082971913265,
+    "desvio_rajada": 6.595274777898164,
+    "sobressinal": 0.053445749121496355,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 7.451572118087297,
+    "parametros": {
+     "horizonte": 0.25,
+     "Qq": 2.5641025641025636e-05,
+     "Rdu": 100.0,
+     "w_d": 0.1,
+     "ruido_obs": 0.3333333333333333
+    },
+    "testados": 1800,
+    "melhores_reprovados_por": {
+     "R1": 1041,
+     "R2": 8,
+     "R3": 1
+    },
+    "grade": {
+     "J": 7.070474943630099,
+     "parametros": {
+      "horizonte": 0.25,
+      "Qq": 0.0003,
+      "Rdu": 100.0,
+      "w_d": 0.1,
+      "ruido_obs": 1.0
+     }
+    },
+    "margem_ganho": 1.599853515625,
+    "atraso_tolerado_ms": {
+     "a_mais": 20.747070312499996,
+     "a_menos": 40.0
+    },
+    "turbulencia": {
+     "rms": 2.6315303587870447,
+     "desvio_max": 8.590756896683363,
+     "esforco": 29.240605946031593,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 2.694799970596982,
+     "desvio_max": 8.450340375927656,
+     "esforco": 295.9837746453718,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 8.25885796864511,
+     "iae_degrau": 2.4303502199161575,
+     "iae_rajada": 5.828507748728952,
+     "desvio_rajada": 7.845909971044144,
+     "sobressinal": 0.13536991701492412,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 299.0698765295065
+    },
+    "tamanho": {
+     "fila": 17,
+     "blocos": 13,
+     "restricoes": 23,
+     "horizonte_passos": 100
+    }
+   }
+  },
+  "literatura 30 ms + τ 33 ms": {
+   "pid": {
+    "J": 7.672515437525569,
+    "iae_degrau": 2.732618881469313,
+    "iae_rajada": 4.939896556056256,
+    "desvio_rajada": 6.602010914878842,
+    "sobressinal": 0.5196577390914356,
+    "estavel": true,
+    "batente": 0.0033333333333333335,
+    "esforco": 26.68030759946361,
+    "parametros": {
+     "Kang": 15,
+     "Kp": 0.07943282347242814,
+     "Kd": 0.005,
+     "Ki": 0.17554653987406618
+    },
+    "testados": 3294,
+    "melhores_reprovados_por": {
+     "R1": 106,
+     "R2": 0,
+     "R3": 5
+    },
+    "grade": {
+     "J": 10.165377253209055,
+     "parametros": {
+      "Kang": 15,
+      "Kp": 0.07943282347242814,
+      "Kd": 0.005
+     }
+    },
+    "margem_ganho": 1.62823486328125,
+    "atraso_tolerado_ms": {
+     "a_mais": 11.748046875,
+     "a_menos": 30.0
+    },
+    "turbulencia": {
+     "rms": 2.8186232930575272,
+     "desvio_max": 9.84138743953014,
+     "esforco": 29.31192590306101,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 2.8139111806028136,
+     "desvio_max": 9.830082905908297,
+     "esforco": 215.43927104601417,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 7.743817483253467,
+     "iae_degrau": 2.758850902155632,
+     "iae_rajada": 4.984966581097836,
+     "desvio_rajada": 6.634081045909492,
+     "sobressinal": 0.5180027873376526,
+     "estavel": true,
+     "batente": 0.0033333333333333335,
+     "esforco": 226.13398571111765
+    }
+   },
+   "mpc": {
+    "J": 5.899044750584762,
+    "iae_degrau": 2.4431926818929726,
+    "iae_rajada": 3.45585206869179,
+    "desvio_rajada": 5.7218274628660835,
+    "sobressinal": 0.038922104272534244,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 6.158592938557382,
+    "parametros": {
+     "horizonte": 0.5357142857142857,
+     "Qq": 1.12e-06,
+     "Rdu": 300.0,
+     "w_d": 0.3,
+     "ruido_obs": 1.0
+    },
+    "testados": 1800,
+    "melhores_reprovados_por": {
+     "R1": 962,
+     "R2": 8,
+     "R3": 0
+    },
+    "grade": {
+     "J": 5.94552616782541,
+     "parametros": {
+      "horizonte": 0.6,
+      "Qq": 0.0003,
+      "Rdu": 300.0,
+      "w_d": 0.3,
+      "ruido_obs": 1.0
+     }
+    },
+    "margem_ganho": 1.61138916015625,
+    "atraso_tolerado_ms": {
+     "a_mais": 20.2490234375,
+     "a_menos": 30.0
+    },
+    "turbulencia": {
+     "rms": 2.43359023835569,
+     "desvio_max": 8.156045867811244,
+     "esforco": 34.72884520398012,
+     "estavel": false
+    },
+    "turbulencia_com_ruido": {
+     "rms": 2.4650813117355352,
+     "desvio_max": 7.839141803568246,
+     "esforco": 182.0542296622838,
+     "estavel": false
+    },
+    "com_ruido": {
+     "J": 6.784523714485411,
+     "iae_degrau": 2.6274283798652545,
+     "iae_rajada": 4.1570953346201565,
+     "desvio_rajada": 6.584253792653716,
+     "sobressinal": 0.07196680199918859,
+     "estavel": true,
+     "batente": 0.0,
+     "esforco": 181.6740266706004
+    },
+    "tamanho": {
+     "fila": 13,
+     "blocos": 15,
+     "restricoes": 25,
+     "horizonte_passos": 214
+    }
+   }
+  }
+ },
+ "projetado_20ms": {
+  "5 ms": {
+   "pid": {
+    "J": 3.9912766475837698,
+    "iae_degrau": 1.5627922208490503,
+    "iae_rajada": 2.428484426734719,
+    "desvio_rajada": 3.3433696852619255,
+    "sobressinal": 0.2672407198408873,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 22.78641085866133
+   },
+   "mpc": {
+    "J": 3.431687588080946,
+    "iae_degrau": 1.8448398873711036,
+    "iae_rajada": 1.5868477007098425,
+    "desvio_rajada": 2.7677966825617313,
+    "sobressinal": 0.04199065126394608,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 20.87123336931974
+   }
+  },
+  "10 ms": {
+   "pid": {
+    "J": 4.075371060822213,
+    "iae_degrau": 1.6458021224667025,
+    "iae_rajada": 2.4295689383555104,
+    "desvio_rajada": 3.4857100794170557,
+    "sobressinal": 0.30141989764934307,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 23.76271871987402
+   },
+   "mpc": {
+    "J": 3.382134498265011,
+    "iae_degrau": 1.8165232500565254,
+    "iae_rajada": 1.5656112482084854,
+    "desvio_rajada": 2.887980512676872,
+    "sobressinal": 0.03451589789866318,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 10.32478000997358
+   }
+  },
+  "20 ms": {
+   "pid": {
+    "J": 4.429887289144169,
+    "iae_degrau": 1.9985056609361869,
+    "iae_rajada": 2.4313816282079816,
+    "desvio_rajada": 3.970798634273599,
+    "sobressinal": 0.4357320448597427,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 29.463296198930642
+   },
+   "mpc": {
+    "J": 3.277292513266187,
+    "iae_degrau": 1.7528517364206118,
+    "iae_rajada": 1.5244407768455752,
+    "desvio_rajada": 3.2108748764392643,
+    "sobressinal": 0.015821199975731302,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 8.274917941244384
+   }
+  },
+  "30 ms": {
+   "pid": {
+    "J": 5.89813004397473,
+    "iae_degrau": 3.319548421829969,
+    "iae_rajada": 2.578581622144761,
+    "desvio_rajada": 4.70872149008676,
+    "sobressinal": 0.6970393518403466,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 46.180891892274616
+   },
+   "mpc": {
+    "J": 3.301444374165525,
+    "iae_degrau": 1.7575549011756506,
+    "iae_rajada": 1.5438894729898742,
+    "desvio_rajada": 3.8893331266081677,
+    "sobressinal": 0.025354247736572154,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 13.546406373710266
+   }
+  },
+  "40 ms": {
+   "pid": {
+    "J": 17.99624435456542,
+    "iae_degrau": 11.494617208444675,
+    "iae_rajada": 6.501627146120744,
+    "desvio_rajada": 5.59338545703888,
+    "sobressinal": 1.4282398120004136,
+    "estavel": false,
+    "batente": 0.0016666666666666668,
+    "esforco": 136.50951590674728
+   },
+   "mpc": {
+    "J": 6.896786374119703,
+    "iae_degrau": 3.1294036603157043,
+    "iae_rajada": 3.767382713803999,
+    "desvio_rajada": 5.054480053829021,
+    "sobressinal": 0.2353754435494869,
+    "estavel": false,
+    "batente": 0.0,
+    "esforco": 53.76477867225367
+   }
+  },
+  "literatura 30 ms + τ 33 ms": {
+   "pid": {
+    "J": 24.178031081287976,
+    "iae_degrau": 12.768669165432513,
+    "iae_rajada": 11.409361915855463,
+    "desvio_rajada": 10.010398988650143,
+    "sobressinal": 1.8392595285655524,
+    "estavel": false,
+    "batente": 0.04666666666666667,
+    "esforco": 156.17385965152923
+   },
+   "mpc": {
+    "J": 7.663842270511799,
+    "iae_degrau": 3.2075957742361365,
+    "iae_rajada": 4.456246496275662,
+    "desvio_rajada": 5.779008957600119,
+    "sobressinal": 0.24013203176554487,
+    "estavel": false,
+    "batente": 0.0,
+    "esforco": 53.22765880356975
+   }
+  }
+ },
+ "inercia": {
+  "20 ms, inércia ×0.8": {
+   "pid": {
+    "J": 3.922167610417861,
+    "iae_degrau": 1.489264173717915,
+    "iae_rajada": 2.432903436699946,
+    "desvio_rajada": 3.971079846278122,
+    "sobressinal": 0.3922809583210626,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 30.54005078812816
+   },
+   "mpc": {
+    "J": 3.338141734467169,
+    "iae_degrau": 1.793062889671992,
+    "iae_rajada": 1.5450788447951773,
+    "desvio_rajada": 3.1744854048601954,
+    "sobressinal": 0.01872102779661162,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 10.393869134872705
+   }
+  },
+  "20 ms, inércia ×1.2": {
+   "pid": {
+    "J": 5.034191813155418,
+    "iae_degrau": 2.60327704381428,
+    "iae_rajada": 2.4309147693411384,
+    "desvio_rajada": 4.01773730476449,
+    "sobressinal": 0.5002920509147902,
+    "estavel": true,
+    "batente": 0.0016666666666666668,
+    "esforco": 30.37953534172319
+   },
+   "mpc": {
+    "J": 3.529572482038577,
+    "iae_degrau": 1.8895862897320088,
+    "iae_rajada": 1.6399861923065684,
+    "desvio_rajada": 3.296170051361049,
+    "sobressinal": 0.06695908530492681,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 8.772982599309135
+   }
+  },
+  "40 ms, inércia ×0.8": {
+   "pid": {
+    "J": 7.84266630134316,
+    "iae_degrau": 2.207133250466835,
+    "iae_rajada": 5.635533050876325,
+    "desvio_rajada": 7.074940537828444,
+    "sobressinal": 0.3123504293435282,
+    "estavel": true,
+    "batente": 0.0033333333333333335,
+    "esforco": 27.319540898981977
+   },
+   "mpc": {
+    "J": 6.893309520887298,
+    "iae_degrau": 2.0317586617769297,
+    "iae_rajada": 4.861550859110369,
+    "desvio_rajada": 6.51510476768685,
+    "sobressinal": 0.022923097432953198,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 9.739828745081255
+   }
+  },
+  "40 ms, inércia ×1.2": {
+   "pid": {
+    "J": 10.126262439170043,
+    "iae_degrau": 3.733574530170405,
+    "iae_rajada": 6.392687908999639,
+    "desvio_rajada": 7.6351373027893095,
+    "sobressinal": 0.5255223183575675,
+    "estavel": false,
+    "batente": 0.0033333333333333335,
+    "esforco": 25.207011087865737
+   },
+   "mpc": {
+    "J": 7.318122054517307,
+    "iae_degrau": 2.4665807841179315,
+    "iae_rajada": 4.851541270399375,
+    "desvio_rajada": 6.772360058212043,
+    "sobressinal": 0.14438475458399863,
+    "estavel": true,
+    "batente": 0.0,
+    "esforco": 7.584994222572321
+   }
+  }
+ },
+ "tempo_s": 56.88280510902405
+}

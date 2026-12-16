@@ -19,6 +19,14 @@ import numpy as np
 from scipy.linalg import expm, solve_discrete_are
 import simular as S
 
+def _f(x):
+    """número em float literal de C/C++ válido (sempre com ponto ou expoente)"""
+    t = f"{float(x):.9g}"
+    if not any(c in t for c in ".en"):
+        t += ".0"
+    return t + "f"
+
+
 F32 = C.POINTER(C.c_float)
 S.LIB.mpc_passo.restype = C.c_float
 S.LIB.mpc_passo.argtypes = [C.POINTER(S.MpcDados), C.POINTER(S.MpcEstado), F32, C.c_float]
@@ -205,11 +213,11 @@ class MPC:
                   f"τ {self.sv.tau*1e3:.1f} ms; pesos {self.p}; observador {self.o}. */",
                   "#pragma once", '#include "mpc_nucleo.h"']
         for k, v in self._arr.items():
-            corpo = ", ".join(f"{x:.9g}f" for x in v)
+            corpo = ", ".join(_f(x) for x in v)
             linhas.append(f"static const float {nome}_{k}[{v.size}] = {{{corpo}}};")
         linhas.append(f"static const mpc_dados {nome} = {{7, {self.nb}, {self.nz}, {self.m}, {self.n_atraso}, "
                       + ", ".join(f"{nome}_{k}" for k in ("Ao", "G0", "G1", "L", "Co", "Fxi", "Fr", "Kinv", "W1",
                                                             "Cq", "Pa"))
-                      + f", {self.umax:.9g}f, {self.lim_vel:.9g}f, {self.rho:.9g}f, {self.sigma:.9g}f, {self.alfa:.9g}f, "
-                        f"{self.iters}, {self.gh:.9g}f}};")
+                      + f", {_f(self.umax)}, {_f(self.lim_vel)}, {_f(self.rho)}, {_f(self.sigma)}, {_f(self.alfa)}, "
+                        f"{self.iters}, {_f(self.gh)}}};")
         return "\n".join(linhas) + "\n"
