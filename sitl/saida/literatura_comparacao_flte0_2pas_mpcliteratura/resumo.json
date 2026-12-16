@@ -1,0 +1,113 @@
+{
+ "caso": "literatura 30 ms + τ 33 ms",
+ "ganhos": "comparacao",
+ "ganhos_do_caso": "literatura 30 ms + τ 33 ms",
+ "yaw_flte": 0.0,
+ "pas": 2,
+ "roteiro_ok": true,
+ "testes": {
+  "rajada_arfagem": {
+   "desvio_max_graus": 7.8,
+   "iae_graus_s": 6.03,
+   "sd_fim_graus": 0.154,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0
+  },
+  "rajada_rolagem": {
+   "desvio_max_graus": 1.5,
+   "iae_graus_s": 2.5,
+   "sd_fim_graus": 0.035,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.06,
+   "motor_no_max_pct": 0.0
+  },
+  "rajada_guinada": {
+   "desvio_max_graus": 5.49,
+   "iae_graus_s": 7.49,
+   "sd_fim_graus": 1.072,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.05,
+   "motor_no_max_pct": 0.0
+  },
+  "degrau_arfagem": {
+   "desvio_max_graus": 12.39,
+   "iae_graus_s": 18.49,
+   "sd_fim_graus": 0.336,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": 12.39
+  },
+  "degrau_arfagem_volta": {
+   "desvio_max_graus": 12.6,
+   "iae_graus_s": 55.14,
+   "sd_fim_graus": 0.179,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0
+  },
+  "degrau_rolagem": {
+   "desvio_max_graus": 12.1,
+   "iae_graus_s": 20.56,
+   "sd_fim_graus": 0.153,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.3,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": 12.1
+  },
+  "degrau_rolagem_volta": {
+   "desvio_max_graus": 12.17,
+   "iae_graus_s": 55.55,
+   "sd_fim_graus": 0.03,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.3,
+   "motor_no_max_pct": 0.0
+  },
+  "degrau_guinada": {
+   "desvio_max_graus": 173.39,
+   "iae_graus_s": 156.81,
+   "sd_fim_graus": 6.568,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.07,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": null,
+   "taxa_guinada_max_graus_s": 133.3
+  },
+  "degrau_guinada_volta": {
+   "desvio_max_graus": 22.6,
+   "iae_graus_s": 87.92,
+   "sd_fim_graus": 1.361,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.06,
+   "motor_no_max_pct": 0.0
+  },
+  "turbulencia": {
+   "rms_rolagem_graus": 0.74,
+   "rms_arfagem_graus": 4.25,
+   "rms_taxa_guinada_graus_s": 19.86,
+   "torque_servo_max_kgfcm": 0.13,
+   "servo_no_batente_pct": 0.0
+  }
+ },
+ "pairado": {
+  "altura_m": 5.0,
+  "pwm_motores": [
+   1409.0,
+   1408.0
+  ],
+  "rpm": [
+   8266.0,
+   8258.0
+  ],
+  "corrente_bateria_A": 6.8,
+  "inclinacao_servos_graus": [
+   0.09,
+   0.03
+  ],
+  "sd_arfagem_graus": 0.17,
+  "sd_rolagem_graus": 0.029
+ },
+ "estavel": true,
+ "torque_servo_max_voo_kgfcm": 0.3
+}

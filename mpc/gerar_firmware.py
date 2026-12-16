@@ -20,6 +20,10 @@ def _f(x):
 CAMPOS = ("Ao", "G0", "G1", "L", "Co", "Fxi", "Fr", "Kinv", "W1", "Cq", "Pa")
 
 
+# Conjuntos extras (diagnóstico do SITL): mesmos pesos, supondo atraso a mais no caminho do sinal (s).
+EXTRAS = [("30 ms", 0.0025), ("30 ms", 0.005), ("40 ms", 0.0025), ("40 ms", 0.005)]
+
+
 def gerar(arq_resultados=os.path.join(AQUI, "resultados", "comparacao_v4.json"), saida=SAIDA):
     res = json.load(open(arq_resultados))
     linhas = ["/* Gerado por mpc/gerar_firmware.py a partir de mpc/resultados/comparacao_v4.json — não editar à mão.",
@@ -31,6 +35,21 @@ def gerar(arq_resultados=os.path.join(AQUI, "resultados", "comparacao_v4.json"),
         m = K.mpc_de(par, K.servo(nome))
         v = f"mpc_c{i}"
         linhas.append(f"/* CC3_CASO = {i}: servo {nome}; pesos {par} */")
+        for k in CAMPOS:
+            arr = m._arr[k]
+            linhas.append(f"static const float {v}_{k}[{arr.size}] = {{" + ", ".join(_f(x) for x in arr) + "};")
+        linhas.append(f"static const mpc_dados {v} = {{7, {m.nb}, {m.nz}, {m.m}, {m.n_atraso}, "
+                      + ", ".join(f"{v}_{k}" for k in CAMPOS)
+                      + f", {_f(m.umax)}, {_f(m.lim_vel)}, {_f(m.rho)}, {_f(m.sigma)}, {_f(m.alfa)}, {m.iters}, "
+                        f"{_f(m.gh)}}};")
+        linhas.append("")
+        nomes.append(v)
+    for j, (nome, extra) in enumerate(EXTRAS):
+        i = len(nomes)
+        par = res["casos"][nome]["mpc"]["parametros"]
+        m = K.mpc_de(par, K.servo(nome, extra))
+        v = f"mpc_c{i}"
+        linhas.append(f"/* CC3_CASO = {i}: servo {nome} + {1000 * extra:.1f} ms de atraso a mais no modelo; pesos {par} */")
         for k in CAMPOS:
             arr = m._arr[k]
             linhas.append(f"static const float {v}_{k}[{arr.size}] = {{" + ", ".join(_f(x) for x in arr) + "};")

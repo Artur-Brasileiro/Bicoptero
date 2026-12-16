@@ -1,0 +1,289 @@
+{
+ "caso": "30 ms",
+ "ganhos": "comparacao",
+ "mpc": true,
+ "mpc_caso": "30 ms",
+ "ganhos_do_caso": "30 ms",
+ "yaw_flte": 0.0,
+ "pas": 2,
+ "ganhos_usados": {
+  "ATC_ANG_PIT_P": 9,
+  "ATC_RAT_PIT_P": 0.12589254117941676,
+  "ATC_RAT_PIT_I": 0.4729782772110688,
+  "ATC_RAT_PIT_D": 0.00442,
+  "ATC_ANG_RLL_P": 13.64897379644951,
+  "ATC_RAT_RLL_P": 0.020658557819227208,
+  "ATC_RAT_RLL_I": 0.020658557819227208,
+  "ATC_RAT_RLL_D": 0.001383566378971781,
+  "ATC_ANG_YAW_P": 12.482454739245377,
+  "ATC_RAT_YAW_P": 0.07059923578936672,
+  "ATC_RAT_YAW_I": 0.07059923578936672,
+  "ATC_RAT_YAW_D": 0.0002018831163221653,
+  "ATC_RAT_YAW_FLTE": 0.0,
+  "CC_TYPE": 3,
+  "CC_AXIS_MASK": 2,
+  "RC7_OPTION": 109,
+  "CC3_CASO": 6
+ },
+ "servo": {
+  "tau_s": 0.02,
+  "atraso_s": 0.03
+ },
+ "roteiro_ok": true,
+ "eventos": [
+  [
+   45.45,
+   "decolagem"
+  ],
+  [
+   58.6,
+   "mpc_ligado"
+  ],
+  [
+   62.6,
+   "pairado"
+  ],
+  [
+   68.65,
+   "rajada_arfagem"
+  ],
+  [
+   74.66,
+   "rajada_rolagem"
+  ],
+  [
+   80.66,
+   "rajada_guinada"
+  ],
+  [
+   86.66,
+   "degrau_arfagem"
+  ],
+  [
+   88.66,
+   "degrau_arfagem_volta"
+  ],
+  [
+   93.7,
+   "degrau_rolagem"
+  ],
+  [
+   95.7,
+   "degrau_rolagem_volta"
+  ],
+  [
+   100.7,
+   "degrau_guinada"
+  ],
+  [
+   102.7,
+   "degrau_guinada_volta"
+  ],
+  [
+   107.7,
+   "turbulencia"
+  ],
+  [
+   127.75,
+   "pouso"
+  ],
+  [
+   141.06,
+   "fim"
+  ]
+ ],
+ "statustext": [
+  [
+   5.25,
+   "EKF3 IMU1 tilt alignment complete"
+  ],
+  [
+   5.25,
+   "EKF3 IMU0 tilt alignment complete"
+  ],
+  [
+   5.36,
+   "EKF3 IMU1 MAG0 initial yaw alignment complete"
+  ],
+  [
+   5.36,
+   "EKF3 IMU0 MAG0 initial yaw alignment complete"
+  ],
+  [
+   6.0,
+   "Arm: Accels inconsistent"
+  ],
+  [
+   6.0,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   9.26,
+   "GPS 1: probing for u-blox at 230400 baud"
+  ],
+  [
+   9.26,
+   "GPS 1: detected u-blox"
+  ],
+  [
+   10.05,
+   "Arm: Accels inconsistent"
+  ],
+  [
+   10.05,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   14.11,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   14.11,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   18.16,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   18.16,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   19.45,
+   "EKF3 IMU0 origin set"
+  ],
+  [
+   19.45,
+   "EKF3 IMU1 origin set"
+  ],
+  [
+   19.5,
+   "Field Elevation Set: 870m"
+  ],
+  [
+   22.2,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   22.2,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   26.25,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   30.3,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   30.91,
+   "PreArm: Need Position Estimate"
+  ],
+  [
+   34.35,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   38.41,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   40.85,
+   "EKF3 IMU1 is using GPS"
+  ],
+  [
+   41.26,
+   "EKF3 IMU0 is using GPS"
+  ],
+  [
+   42.45,
+   "Arming motors"
+  ],
+  [
+   48.45,
+   "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+  ],
+  [
+   48.45,
+   "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+  ],
+  [
+   58.8,
+   "Custom controller is ON"
+  ],
+  [
+   58.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   63.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   68.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   73.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   78.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   83.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   88.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   93.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   98.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   103.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   108.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   113.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   118.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   123.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   128.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   133.8,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   138.81,
+   "MPC: 0 us medio, 0 us max"
+  ],
+  [
+   140.96,
+   "Disarming motors"
+  ]
+ ]
+}

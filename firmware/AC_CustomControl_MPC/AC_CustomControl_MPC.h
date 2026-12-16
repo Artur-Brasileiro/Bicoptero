@@ -32,7 +32,7 @@ protected:
 
     mpc_estado _estado;
     int8_t _caso_ativo = -1;
-    // tempo de cálculo (medido neste computador; não é o tempo na controladora)
+    // tempo de cálculo (na placa: tempo real; no SITL o relógio é simulado e dá 0)
     uint32_t _us_max, _us_soma, _n, _ultimo_aviso_ms;
 };
 

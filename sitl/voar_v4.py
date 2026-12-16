@@ -48,17 +48,18 @@ def ganhos(caso, qual):
     return out
 
 
-def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de="", mpc=0, mpc_caso=""):
+def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de="", mpc=0, mpc_caso="", cc3_caso=-1):
     tau, atraso = SERVO[caso]
     nome = nome or f"{caso.split()[0]}_{qual}_flte{yaw_flte:g}_{pas}pas" + (f"_ganhos{ganhos_de.split()[0]}" if ganhos_de else "") \
-        + (f"_mpc{(mpc_caso or caso).split()[0]}" if mpc else "")
+        + (f"_mpc{(mpc_caso or caso).split()[0]}" if mpc else "") + (f"_cc{cc3_caso}" if cc3_caso >= 0 else "")
     pasta = os.path.join(RAIZ, "sitl", "saida", nome)
     shutil.rmtree(pasta, ignore_errors=True)
     os.makedirs(pasta)
     g = ganhos(ganhos_de or caso, qual)
     g["ATC_RAT_YAW_FLTE"] = yaw_flte
     if mpc:
-        g.update({"CC_TYPE": 3, "CC_AXIS_MASK": 2, "CC3_CASO": list(SERVO).index(mpc_caso or caso), "RC7_OPTION": 109})
+        g.update({"CC_TYPE": 3, "CC_AXIS_MASK": 2, "RC7_OPTION": 109,
+                  "CC3_CASO": cc3_caso if cc3_caso >= 0 else list(SERVO).index(mpc_caso or caso)})
     with open(os.path.join(pasta, "caso.parm"), "w") as f:
         for k, v in g.items():
             f.write(f"{k} {v:.6g}\n")
@@ -188,7 +189,7 @@ def main(caso, yaw_flte=0.0, qual="nosso", pas=2, nome=None, ganhos_de="", mpc=0
 
 
 if __name__ == "__main__":
-    a = dict(yaw_flte=0.0, qual="nosso", pas=2, ganhos_de="", mpc=0, mpc_caso="")
+    a = dict(yaw_flte=0.0, qual="nosso", pas=2, ganhos_de="", mpc=0, mpc_caso="", cc3_caso=-1)
     caso = sys.argv[1]
     for arg in sys.argv[2:]:
         k, v = arg.split("=")

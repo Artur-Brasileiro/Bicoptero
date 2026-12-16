@@ -1,0 +1,237 @@
+{
+ "caso": "40 ms",
+ "ganhos": "comparacao",
+ "mpc": false,
+ "mpc_caso": null,
+ "ganhos_do_caso": "40 ms",
+ "yaw_flte": 0.0,
+ "pas": 2,
+ "ganhos_usados": {
+  "ATC_ANG_PIT_P": 13.440000000000001,
+  "ATC_RAT_PIT_P": 0.0707945784384138,
+  "ATC_RAT_PIT_I": 0.17523074055076185,
+  "ATC_RAT_PIT_D": 0.005,
+  "ATC_ANG_RLL_P": 14.574712612565287,
+  "ATC_RAT_RLL_P": 0.01690440931643264,
+  "ATC_RAT_RLL_I": 0.01690440931643264,
+  "ATC_RAT_RLL_D": 0.0016206901774839311,
+  "ATC_ANG_YAW_P": 10.680706965936855,
+  "ATC_RAT_YAW_P": 0.07709034690644301,
+  "ATC_RAT_YAW_I": 0.07709034690644301,
+  "ATC_RAT_YAW_D": 0.00015631476426409538,
+  "ATC_RAT_YAW_FLTE": 0.0
+ },
+ "servo": {
+  "tau_s": 0.02,
+  "atraso_s": 0.04
+ },
+ "roteiro_ok": true,
+ "eventos": [
+  [
+   45.13,
+   "decolagem"
+  ],
+  [
+   62.13,
+   "pairado"
+  ],
+  [
+   68.18,
+   "rajada_arfagem"
+  ],
+  [
+   74.18,
+   "rajada_rolagem"
+  ],
+  [
+   80.18,
+   "rajada_guinada"
+  ],
+  [
+   86.18,
+   "degrau_arfagem"
+  ],
+  [
+   88.18,
+   "degrau_arfagem_volta"
+  ],
+  [
+   93.18,
+   "degrau_rolagem"
+  ],
+  [
+   95.18,
+   "degrau_rolagem_volta"
+  ],
+  [
+   100.18,
+   "degrau_guinada"
+  ],
+  [
+   102.18,
+   "degrau_guinada_volta"
+  ],
+  [
+   107.18,
+   "turbulencia"
+  ],
+  [
+   127.18,
+   "pouso"
+  ],
+  [
+   141.18,
+   "fim"
+  ]
+ ],
+ "statustext": [
+  [
+   0.0,
+   "Barometer 1 calibration complete"
+  ],
+  [
+   0.0,
+   "Barometer 2 calibration complete"
+  ],
+  [
+   0.0,
+   "ArduPilot Ready"
+  ],
+  [
+   0.0,
+   "AHRS: DCM active"
+  ],
+  [
+   3.88,
+   "EKF3 IMU0 initialised"
+  ],
+  [
+   3.88,
+   "EKF3 IMU1 initialised"
+  ],
+  [
+   3.88,
+   "AHRS: EKF3 active"
+  ],
+  [
+   5.23,
+   "EKF3 IMU1 tilt alignment complete"
+  ],
+  [
+   5.23,
+   "EKF3 IMU0 tilt alignment complete"
+  ],
+  [
+   5.33,
+   "EKF3 IMU1 MAG0 initial yaw alignment complete"
+  ],
+  [
+   5.33,
+   "EKF3 IMU0 MAG0 initial yaw alignment complete"
+  ],
+  [
+   6.03,
+   "Arm: Accels inconsistent"
+  ],
+  [
+   6.03,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   9.23,
+   "GPS 1: probing for u-blox at 230400 baud"
+  ],
+  [
+   9.28,
+   "GPS 1: detected u-blox"
+  ],
+  [
+   10.08,
+   "Arm: Accels inconsistent"
+  ],
+  [
+   10.08,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   14.08,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   14.08,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   18.13,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   18.13,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   19.48,
+   "EKF3 IMU0 origin set"
+  ],
+  [
+   19.48,
+   "EKF3 IMU1 origin set"
+  ],
+  [
+   19.48,
+   "Field Elevation Set: 870m"
+  ],
+  [
+   22.13,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   22.13,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   26.13,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   30.13,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   30.88,
+   "PreArm: Need Position Estimate"
+  ],
+  [
+   34.13,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   38.13,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   40.88,
+   "EKF3 IMU1 is using GPS"
+  ],
+  [
+   41.28,
+   "EKF3 IMU0 is using GPS"
+  ],
+  [
+   42.13,
+   "Arming motors"
+  ],
+  [
+   48.13,
+   "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+  ],
+  [
+   48.13,
+   "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+  ],
+  [
+   140.73,
+   "Disarming motors"
+  ]
+ ]
+}

@@ -61,13 +61,14 @@ Vector3f AC_CustomControl_MPC::update(void)
     const float med[MPC_NY] = { att_corpo.get_euler_pitch(), _ahrs->get_gyro_latest().y };
     const float ref = att_alvo.get_euler_pitch();
 
+    // tempo de cálculo: na placa é o tempo real; no SITL o relógio é simulado e não anda durante a conta (dá 0)
     const uint32_t t0 = AP_HAL::micros();
     const float u = mpc_passo(dados(), &_estado, med, ref);       // inclinação do servo (rad), nariz para cima > 0
     const uint32_t dt_us = AP_HAL::micros() - t0;
     _us_max = MAX(_us_max, dt_us); _us_soma += dt_us; _n++;
     const uint32_t agora = AP_HAL::millis();
     if (agora - _ultimo_aviso_ms > 5000 && _n > 0) {
-        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "MPC: %u us medio, %u us max (neste PC)", (unsigned)(_us_soma / _n), (unsigned)_us_max);
+        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "MPC: %u us medio, %u us max", (unsigned)(_us_soma / _n), (unsigned)_us_max);
         _ultimo_aviso_ms = agora;
         _us_max = _us_soma = _n = 0;
     }

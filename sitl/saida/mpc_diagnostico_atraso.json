@@ -1,0 +1,110 @@
+{
+ "30 ms cc6": {
+  "estavel": true,
+  "rajada": {
+   "desvio_max_graus": 6.78,
+   "iae_graus_s": 7.14,
+   "sd_fim_graus": 0.287,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.03,
+   "motor_no_max_pct": 0.0
+  },
+  "turbulencia": {
+   "rms_rolagem_graus": 0.69,
+   "rms_arfagem_graus": 4.68,
+   "rms_taxa_guinada_graus_s": 18.21,
+   "torque_servo_max_kgfcm": 0.13,
+   "servo_no_batente_pct": 0.0
+  },
+  "degrau": {
+   "desvio_max_graus": 12.52,
+   "iae_graus_s": 18.17,
+   "sd_fim_graus": 0.571,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": 12.52
+  }
+ },
+ "30 ms cc7": {
+  "estavel": true,
+  "rajada": {
+   "desvio_max_graus": 6.7,
+   "iae_graus_s": 6.99,
+   "sd_fim_graus": 0.293,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.03,
+   "motor_no_max_pct": 0.0
+  },
+  "turbulencia": {
+   "rms_rolagem_graus": 0.69,
+   "rms_arfagem_graus": 4.51,
+   "rms_taxa_guinada_graus_s": 18.03,
+   "torque_servo_max_kgfcm": 0.14,
+   "servo_no_batente_pct": 0.0
+  },
+  "degrau": {
+   "desvio_max_graus": 12.55,
+   "iae_graus_s": 18.14,
+   "sd_fim_graus": 0.567,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": 12.55
+  }
+ },
+ "40 ms cc8": {
+  "estavel": true,
+  "rajada": {
+   "desvio_max_graus": 10.22,
+   "iae_graus_s": 9.17,
+   "sd_fim_graus": 0.237,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.03,
+   "motor_no_max_pct": 0.0
+  },
+  "turbulencia": {
+   "rms_rolagem_graus": 0.81,
+   "rms_arfagem_graus": 5.48,
+   "rms_taxa_guinada_graus_s": 20.26,
+   "torque_servo_max_kgfcm": 0.14,
+   "servo_no_batente_pct": 0.0
+  },
+  "degrau": {
+   "desvio_max_graus": 13.02,
+   "iae_graus_s": 19.01,
+   "sd_fim_graus": 0.662,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": 13.02
+  }
+ },
+ "40 ms cc9": {
+  "estavel": true,
+  "rajada": {
+   "desvio_max_graus": 9.42,
+   "iae_graus_s": 9.07,
+   "sd_fim_graus": 0.236,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.03,
+   "motor_no_max_pct": 0.0
+  },
+  "turbulencia": {
+   "rms_rolagem_graus": 0.81,
+   "rms_arfagem_graus": 5.26,
+   "rms_taxa_guinada_graus_s": 20.31,
+   "torque_servo_max_kgfcm": 0.14,
+   "servo_no_batente_pct": 0.0
+  },
+  "degrau": {
+   "desvio_max_graus": 12.82,
+   "iae_graus_s": 18.81,
+   "sd_fim_graus": 0.631,
+   "servo_no_batente_pct": 0.0,
+   "torque_servo_max_kgfcm": 0.02,
+   "motor_no_max_pct": 0.0,
+   "chegou_graus": 12.82
+  }
+ }
+}
