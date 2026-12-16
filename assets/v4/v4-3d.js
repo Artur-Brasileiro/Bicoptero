@@ -228,7 +228,34 @@ class Drone {
     this.ang = { esq: Math.random() * 6, dir: Math.random() * 6 };
   }
   atitudeGraus(rol, arf, gui) { this.atitude.rotation.set(rol * DEG, -gui * DEG, arf * DEG, 'YZX'); }
-  servos(dL, dR) { this.rotor.esq.rotation.y = dL * DEG; this.rotor.dir.rotation.y = dR * DEG; }
+  servos(dL, dR) {
+    this.rotor.esq.rotation.y = dL * DEG; this.rotor.dir.rotation.y = dR * DEG;
+    if (this.ind) { this.ind.esq.definir(dL); this.ind.dir.definir(dR); }
+  }
+  // leque em cada rotor: vai da vertical do corpo (tracejada) até o eixo do motor; mostra quanto o servo inclinou
+  indicadores(cor = 0xf08c00) {
+    this.ind = {};
+    for (const [l, s] of [['esq', 1], ['dir', -1]]) {
+      const b = this.base['rotor_' + l], R = 0.105;
+      const g = new THREE.Group(); g.position.set(b.x, b.y + s * 0.026, b.z);   // um pouco para fora do motor, para aparecer de lado
+      const mat = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
+      const leque = new THREE.Mesh(new THREE.BufferGeometry(), mat); leque.rotation.x = Math.PI / 2;
+      const ref = linha([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, R + 0.02)], 0x495057, true);
+      const eixo = new THREE.Group(); eixo.add(linha([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, R + 0.02)], cor));
+      g.add(leque, ref, eixo);
+      this.rotor[l].parent.add(g);
+      let ult = NaN;
+      this.ind[l] = { g, definir(d) {
+        if (Math.abs(d - ult) < 0.05) return; ult = d;
+        eixo.rotation.y = d * DEG;
+        leque.geometry.dispose();
+        const a = Math.abs(d);
+        leque.visible = a > 0.05;
+        leque.geometry = new THREE.CircleGeometry(R, Math.max(2, Math.ceil(a / 2)), (90 - Math.max(d, 0)) * DEG, a * DEG);
+      } };
+    }
+    return this.ind;
+  }
   girar(dt, rpmE, rpmD) {   // em sentidos opostos
     this.ang.esq += rpmE * RPM_VISUAL * dt;
     this.ang.dir -= rpmD * RPM_VISUAL * dt;
@@ -485,9 +512,9 @@ function amostrar(V, t) {
 async function vizVoo(caixa) {
   const p = new Palco(caixa, { altura: 470 });
   const divisor = el('div', 'v3-divisor'); p.sobre.append(divisor);
-  const paineis = ['pid', 'mpc'].map((c, i) => { const d = el('div', 'v3-painel ' + c); d.style[i ? 'right' : 'left'] = '8px'; p.sobre.append(d); return d; });
+  const paineis = ['pid', 'mpc'].map((c, i) => { const d = el('div', 'v3-painel ' + c); d.style[i ? 'right' : 'left'] = '8px'; d.style.top = 'auto'; d.style.bottom = '8px'; p.sobre.append(d); return d; });
   const b1 = barra(caixa), b2 = barra(caixa), chips = el('div', 'v3-chips'); b2.after(chips);
-  const est = { caso: '20', exag: 1, seguir: true, rastro: true, setas: true, eixoGraf: 'pitch' };
+  const est = { caso: '20', exag: 1, exagS: 3, seguir: true, rastro: true, setas: true, eixoGraf: 'pitch', camera: 'lado' };
   const rel = new Relogio(-2, 80, { vel: 1 });
   const ct = controlesDeTempo(b1, rel, { velocidades: [[0.1, '0,1×'], [0.25, '0,25×'], [0.5, '0,5×'], [1, '1× (tempo real)'], [2, '2×'], [4, '4×']], vel: 1, rotuloT: t => `${fmt(t, 1)} s depois da decolagem` });
   const base = await modelo();
@@ -501,6 +528,7 @@ async function vizVoo(caixa) {
     cena.add(chao, grade);
     const d = new Drone(base);
     d.setasEmpuxo();
+    d.indicadores();
     const mom = { x: paraEixo(new SetaCurva(COR.momento), 'x'), z: paraEixo(new SetaCurva(COR.momento), 'z'), '-y': paraEixo(new SetaCurva(COR.momento), '-y') };
     for (const s of Object.values(mom)) d.atitude.add(s);
     cena.add(d.raiz);
@@ -513,6 +541,7 @@ async function vizVoo(caixa) {
     return { ctrl, cena, camera, d, mom, chao, grade, rastro, pos, N, prumo, V: null, ultimoPainel: 0 };
   });
   p.vistas = lados.map((l, i) => ({ cena: l.cena, camera: l.camera, x0: i * 0.5, x1: (i + 1) * 0.5 }));
+  const rotServo = lados.map((l, i) => p.rotulo('', l.d.ind.dir.g, { vista: i, cls: 'servo', dx: 14, dy: -34 }));
   let grafico = null;
   const caixaGraf = el('div'); caixa.append(caixaGraf);
 
@@ -545,16 +574,22 @@ async function vizVoo(caixa) {
       onClick: t => { rel.t = Math.max(rel.t0, Math.min(rel.t1, t)); },
     });
   }
+  // câmeras prontas, relativas ao nariz do drone: de lado (a melhor para ver a arfagem e os servos), atrás, 3/4, perto
+  const CAMERAS = { lado: [0, 1.25, 0.1], atras: [-1.2, 0, 0.3], tresquartos: [-0.85, 0.75, 0.42], perto: [0.04, 0.62, 0.06] };
+  const MIRA = new THREE.Vector3(0, 0.05, 0);   // a câmera mira um pouco acima do CG, perto do eixo de inclinação
   function enquadrarVoo(inicio) {
-    const s = amostrar(lados[0].V, rel.t), alvo = new THREE.Vector3(s.x, -s.z, s.y);
-    if (inicio) {   // atrás e acima do drone, olhando na direção do nariz na decolagem
-      const yaw = lados[0].V.yaw0 * DEG, atras = new THREE.Vector3(-Math.cos(yaw), 0, -Math.sin(yaw));
-      p.camera.position.copy(alvo).addScaledVector(atras, 0.95).add(new THREE.Vector3(0, 0.38, 0)).addScaledVector(new THREE.Vector3(-Math.sin(yaw), 0, Math.cos(yaw)), 0.55);
+    const s = amostrar(lados[0].V, rel.t), alvo = new THREE.Vector3(s.x, -s.z - lados[0].V.chao, s.y).add(MIRA);
+    if (inicio) {
+      const yaw = s.yaw * DEG, frente = new THREE.Vector3(Math.cos(yaw), 0, Math.sin(yaw)), direita = new THREE.Vector3(-Math.sin(yaw), 0, Math.cos(yaw));
+      const [f, dir, cima] = CAMERAS[est.camera];
+      p.camera.position.copy(alvo).addScaledVector(frente, f).addScaledVector(direita, dir).add(new THREE.Vector3(0, cima, 0));
     } else p.camera.position.add(alvo.clone().sub(p.ctl.target));
     p.ctl.target.copy(alvo);
   }
   seletor(b2, 'servo', [['5', 'servo de 5 ms'], ['20', 'servo de 20 ms'], ['40', 'servo de 40 ms'], ['literatura', 'servo da literatura (30 ms)']], est.caso, c => { est.caso = c; carregar(c); });
-  seletor(b2, 'exagerar ângulos', [[1, '×1 (real)'], [3, '×3'], [5, '×5'], [10, '×10']], 1, v => { est.exag = +v; });
+  seletor(b2, 'exagerar o corpo', [[1, '×1 (real)'], [3, '×3'], [5, '×5'], [10, '×10']], 1, v => { est.exag = +v; });
+  seletor(b2, 'exagerar os servos', [[1, '×1 (real)'], [3, '×3'], [5, '×5']], 3, v => { est.exagS = +v; });
+  seletor(b2, 'câmera', [['lado', 'de lado'], ['atras', 'atrás'], ['tresquartos', '3/4'], ['perto', 'perto do rotor']], 'lado', v => { est.camera = v; enquadrarVoo(true); });
   seletor(b2, 'gráfico', [['pitch', 'arfagem'], ['roll', 'rolagem'], ['yaw', 'guinada'], ['dL', 'servo esquerdo']], 'pitch', v => { est.eixoGraf = v; montarGrafico(); });
   marcar(b2, 'câmera segue', true, v => { est.seguir = v; });
   marcar(b2, 'rastro', true, v => { est.rastro = v; for (const l of lados) l.rastro.visible = v; });
@@ -571,9 +606,9 @@ async function vizVoo(caixa) {
       l.d.posicaoNED(s.x, s.y, s.z);
       l.d.raiz.position.y -= l.V.chao;
       l.d.atitudeGraus(s.roll * k, s.pitch * k, yawV);
-      l.d.servos(s.dL, s.dR);
+      l.d.servos(s.dL * est.exagS, s.dR * est.exagS);
       l.d.girar(dt * (rel.tocando ? rel.vel : 0), s.rpmL, s.rpmR);
-      l.d.empuxo(est.setas ? s.TL : 0, est.setas ? s.TR : 0);
+      l.d.empuxo(est.setas ? s.TL : 0, est.setas ? s.TR : 0, 0.04);
       l.mom.x.valor(est.setas ? s.Mx_ext : 0, ref.M); l.mom.z.valor(est.setas ? s.My_ext : 0, ref.M); l.mom['-y'].valor(est.setas ? s.Mz_ext : 0, ref.M);
       const P = l.d.raiz.position;
       l.grade.position.set(Math.round(P.x), 0.001, Math.round(P.z));
@@ -591,16 +626,17 @@ async function vizVoo(caixa) {
       if (performance.now() - l.ultimoPainel > 120) {
         l.ultimoPainel = performance.now();
         const caso = { '5': '5 ms', '20': '20 ms', '40': '40 ms', literatura: 'literatura' }[est.caso];
+        rotServo[i].d.innerHTML = `servo ${fmt(s.dR)}°`;
         paineis[i].innerHTML = `<b style="color:${i ? COR.mpc : COR.pid}">${i ? 'MPC' : 'PID do ArduPilot'}</b> · servo ${caso}<br>` +
           `arfagem ${fmt(s.pitch)}° · rolagem ${fmt(s.roll)}°<br>guinada ${fmt(s.yaw - l.V.yaw0)}° (desde a decolagem)<br>` +
-          `servos E/D ${fmt(s.dL)}° / ${fmt(s.dR)}°<br>rpm E/D ${fmt(s.rpmL, 0)} / ${fmt(s.rpmR, 0)}<br>altura ${fmt(-s.z - (-l.V.dados.z[0]), 2)} m` +
+          `servos E/D <b>${fmt(s.dL)}° / ${fmt(s.dR)}°</b> (real)<br>rpm E/D ${fmt(s.rpmL, 0)} / ${fmt(s.rpmR, 0)}<br>altura ${fmt(-s.z - (-l.V.dados.z[0]), 2)} m` +
           (s.Mx_ext + s.My_ext + s.Mz_ext > 1e-4 ? `<br><span style="color:#d9480f">rajada: ${fmt(Math.max(s.Mx_ext, s.My_ext, s.Mz_ext), 3)} N·m</span>` : '');
       }
     });
     if (est.seguir && lados[0].V) enquadrarVoo(false);
     p.ctl.update();
     // a câmera da direita copia a da esquerda, mas centrada no seu drone
-    const off = p.camera.position.clone().sub(p.ctl.target), alvo2 = lados[1].d.raiz.position;
+    const off = p.camera.position.clone().sub(p.ctl.target), alvo2 = lados[1].d.raiz.position.clone().add(MIRA);
     lados[1].camera.position.copy(alvo2).add(off);
     lados[1].camera.up.copy(p.camera.up);
     lados[1].camera.lookAt(alvo2);
@@ -620,6 +656,7 @@ async function vizExplorar(caixa) {
   p.cena.add(d.raiz);
   const marcas = marcasCG(d, p);
   d.setasEmpuxo(); d.empuxo(T_PAIRADO, T_PAIRADO, 0.026);
+  d.indicadores();
   const peca = Object.fromEntries(massas.pecas.map(x => [x.id, x]));
   const est = { incl: 0, modo: 'arfagem', exp: 0, expAlvo: 0, sel: null, helices: true };
   const aplicarIncl = () => d.servos(est.incl, est.modo === 'arfagem' ? est.incl : -est.incl);
@@ -678,6 +715,7 @@ async function vizEixos(caixa) {
   const base = await modelo();
   const d = new Drone(base);
   d.setasEmpuxo();
+  d.indicadores();
   const marcas = marcasCG(d, p);
   const arcos = { rolagem: paraEixo(new SetaCurva(COR.momento, 0.15), 'x'), arfagem: paraEixo(new SetaCurva(COR.momento, 0.15), 'z'), guinada: paraEixo(new SetaCurva(COR.momento, 0.17), '-y') };
   for (const a of Object.values(arcos)) d.atitude.add(a);
@@ -736,6 +774,7 @@ async function vizContra(caixa) {
   const base = await modelo();
   const d = new Drone(base);
   d.setasEmpuxo();
+  d.indicadores();
   const arcoR = paraEixo(new SetaCurva(COR.reacao, 0.12), 'z'), arcoE = paraEixo(new SetaCurva(COR.empuxo, 0.155), 'z');
   d.atitude.add(arcoR, arcoE);
   p.cena.add(d.raiz);
@@ -789,6 +828,7 @@ async function vizGiro(caixa) {
     const cena = i ? novaCena() : p.cena;
     const camera = i ? new THREE.PerspectiveCamera(30, 1, 0.005, 100) : p.camera;
     const d = new Drone(base);
+    d.indicadores();
     const L = { esq: new Seta(COR.giro, 0.003), dir: new Seta(COR.giro, 0.003) };
     L.esq.rotation.x = Math.PI / 2; L.dir.rotation.x = -Math.PI / 2;   // giram em sentidos opostos: momentos angulares opostos
     L.esq.position.z = L.dir.position.z = 0.03;
@@ -804,6 +844,8 @@ async function vizGiro(caixa) {
   const ts = lados[0].s.t, T = ts.at(-1);
   const rel = new Relogio(0, T, { vel: 0.25, laco: true });
   const ct = controlesDeTempo(b, rel, { velocidades: [[0.1, '0,1×'], [0.25, '0,25×'], [0.5, '0,5×'], [1, '1×']], vel: 0.25 });
+  const eg = { s: 3 };
+  seletor(b, 'exagerar os servos', [[1, '×1 (real)'], [3, '×3'], [5, '×5']], 3, v => { eg.s = +v; });
   marcar(b, 'setas do giro', true, v => { for (const l of lados) l.L.esq.visible = l.L.dir.visible = v; });
   const g = graficoLinhas(caixa, {
     series: [{ nome: 'guinada com giro e reação (°)', cor: '#2f9e44', dados: Array.from(ts, (t, i) => ({ x: t, y: lados[0].s.guinada[i] })) },
@@ -817,12 +859,13 @@ async function vizGiro(caixa) {
     lados.forEach((l, i) => {
       const s = l.s, rol = interp(s.rolagem, f), arf = interp(s.arfagem, f), gui = interp(s.guinada, f), TL = interp(s.TL, f), TR = interp(s.TR, f);
       l.d.atitudeGraus(rol, arf, gui);
-      l.d.servos(interp(s.dL, f), interp(s.dR, f));
+      const sL = interp(s.dL, f), sR = interp(s.dR, f);
+      l.d.servos(sL * eg.s, sR * eg.s);
       const wL = Math.sqrt(TL / T_PAIRADO), wR = Math.sqrt(TR / T_PAIRADO);
       l.d.girar(dt * rel.vel * 4, 8000 * wL, 8000 * wR);
       l.L.esq.comprimento(0.11 * wL); l.L.dir.comprimento(0.11 * wR);
       l.rumo.rotation.y = -gui * DEG;
-      pain[i].innerHTML = `<b>${i ? 'sem giroscópio e sem reação' : 'com giroscópio e reação (real)'}</b><br>rolagem ${fmt(rol)}°<br>guinada ${fmt(gui)}° · arfagem ${fmt(arf)}°<br>empuxo E/D ${fmt(TL, 2)} / ${fmt(TR, 2)} N`;
+      pain[i].innerHTML = `<b>${i ? 'sem giroscópio e sem reação' : 'com giroscópio e reação (real)'}</b><br>rolagem ${fmt(rol)}°<br>guinada ${fmt(gui)}° · arfagem ${fmt(arf)}°<br>servos E/D ${fmt(sL)}° / ${fmt(sR)}° (real)<br>empuxo E/D ${fmt(TL, 2)} / ${fmt(TR, 2)} N`;
     });
     p.ctl.update();
     lados[1].camera.position.copy(p.camera.position); lados[1].camera.lookAt(p.ctl.target);
@@ -846,6 +889,7 @@ async function vizFuturo(caixa) {
     const camera = i ? new THREE.PerspectiveCamera(30, 1, 0.005, 100) : p.camera;
     const d = new Drone(base);
     d.setasEmpuxo();
+    d.indicadores();
     const raj = paraEixo(new SetaCurva(COR.momento, 0.14), 'z');
     d.raiz.add(raj);
     cena.add(d.raiz);
@@ -856,9 +900,10 @@ async function vizFuturo(caixa) {
   p.vistas = lados.map((l, i) => ({ cena: l.cena, camera: l.camera, x0: i * 0.5, x1: (i + 1) * 0.5 }));
   const T = F.mpc.t.at(-1);
   const rel = new Relogio(0, T, { vel: 0.25, laco: true });
-  const est = { lupa: 5, fant: true };
+  const est = { lupa: 5, fant: true, exagS: 3 };
   const ct = controlesDeTempo(b, rel, { velocidades: [[0.05, '0,05×'], [0.1, '0,1×'], [0.25, '0,25×'], [1, '1×']], vel: 0.25 });
-  seletor(b, 'lupa no ângulo', [[1, '×1 (real)'], [3, '×3'], [5, '×5'], [10, '×10']], 5, v => { est.lupa = +v; });
+  seletor(b, 'lupa no corpo', [[1, '×1 (real)'], [3, '×3'], [5, '×5'], [10, '×10']], 5, v => { est.lupa = +v; });
+  seletor(b, 'exagerar os servos', [[1, '×1 (real)'], [3, '×3'], [5, '×5']], 3, v => { est.exagS = +v; });
   marcar(b, 'fantasmas da previsão', true, v => { est.fant = v; for (const f of lados[1].fantasmas) f.raiz.visible = v; });
   const pts = { data: [] };
   const g = graficoLinhas(caixa, {
@@ -873,14 +918,14 @@ async function vizFuturo(caixa) {
     lados.forEach((l, i) => {
       const s = l.s, f = indiceDe(s.t, rel.t), th = interp(s.th, f), al = interp(s.al, f);
       l.d.atitudeGraus(0, th * est.lupa, 0);
-      l.d.servos(-al, -al);
+      l.d.servos(-al * est.exagS, -al * est.exagS);
       l.d.empuxo(T_PAIRADO, T_PAIRADO);
       l.d.girar(dt * rel.vel * 4, 8000, 8000);
       l.raj.valor(rajada, F.rajada.Nm);
       let txt = `<b style="color:${i ? COR.mpc : COR.pid}">${i ? 'MPC' : 'PID'}</b> · servo de 20 ms<br>corpo ${fmt(th, 2)}° · servo ${fmt(al, 2)}°` + (rajada ? '<br><span style="color:#d9480f">rajada de 0,02 N·m</span>' : '');
       if (i) {
         const ii = Math.min(s.prev.length - 1, Math.round(f)), pv = s.prev[ii];
-        l.fantasmas.forEach((fa, j) => { fa.atitudeGraus(0, pv[j] * est.lupa, 0); fa.servos(-al, -al); });
+        l.fantasmas.forEach((fa, j) => { fa.atitudeGraus(0, pv[j] * est.lupa, 0); fa.servos(-al * est.exagS, -al * est.exagS); });
         txt += `<br>prevê: ${F.passos_prev_ms.map((ms, j) => `${ms} ms → ${fmt(pv[j], 1)}°`).join(' · ')}`;
         txt += `<br>perturbação estimada ${fmt(s.d_est[ii] * 1000, 1)} mN·m`;
         pts.data.length = 0;
