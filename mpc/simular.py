@@ -48,12 +48,13 @@ class _PID(C.Structure):
 
 class _Teste(C.Structure):
     _fields_ = [(n, C.c_double) for n in ("T", "ref_rad", "t_ref", "rajada", "t0", "t1", "turb_sigma", "turb_fc")] + \
-               [("semente", C.c_uint32)]
+               [("semente", C.c_uint32), ("ruido_th", C.c_double), ("ruido_g", C.c_double),
+                ("semente_ruido", C.c_uint32)]
 
 
 class _Metricas(C.Structure):
     _fields_ = [(n, C.c_double) for n in ("iae", "desvio_max", "dp_final", "rms", "frac_lim", "alfa_p_max",
-                                          "frac_wmax")] + [("estavel", C.c_int)]
+                                          "frac_wmax", "esforco")] + [("estavel", C.c_int)]
 
 
 _P = C.POINTER(C.c_float)
@@ -132,10 +133,13 @@ class Teste:
     turb_sigma: float = 0.0
     turb_fc: float = 2.0
     semente: int = 1
+    ruido_th: float = 0.0       # rad, ruído branco no ângulo medido
+    ruido_g: float = 0.0        # rad/s, ruído branco no giroscópio (antes do filtro de 20 Hz)
+    semente_ruido: int = 7
 
     def c(self):
         return _Teste(self.T, self.ref_graus * DEG, self.t_ref, self.rajada, self.t0, self.t1, self.turb_sigma,
-                      self.turb_fc, self.semente)
+                      self.turb_fc, self.semente, self.ruido_th, self.ruido_g, self.semente_ruido)
 
 
 DEGRAU = Teste(T=1.5, ref_graus=10.0, t_ref=0.05)
@@ -158,6 +162,7 @@ class Resultado:
     frac_lim: float
     alfa_p_max: float
     frac_wmax: float
+    esforco: float
     estavel: bool
     t: np.ndarray = field(default=None, repr=False)
     theta: np.ndarray = field(default=None, repr=False)
@@ -186,7 +191,8 @@ def simular(ctrl, servo, planta, teste, ganho_servo=1.0, dt=5e-4, gravar_cada=0)
                        C.byref(teste.c()), ganho_servo, dt, gravar_cada, n, *ptr, C.byref(m))
     if nrec < 0:
         raise ValueError("atraso grande demais para a fila da simulação")
-    r = Resultado(m.iae, m.desvio_max, m.dp_final, m.rms, m.frac_lim, m.alfa_p_max, m.frac_wmax, bool(m.estavel))
+    r = Resultado(m.iae, m.desvio_max, m.dp_final, m.rms, m.frac_lim, m.alfa_p_max, m.frac_wmax, m.esforco,
+                  bool(m.estavel))
     if gravar_cada:
         r.t, r.theta, r.alfa, r.u = (a[:nrec].copy() for a in arr)
     return r
