@@ -1,0 +1,73 @@
+# Parâmetros de PARTIDA do bicóptero v4 na Kakute H743-Wing (ArduCopter 4.7.3).
+# Gerado em 16/12/2026 a partir dos voos no SITL (sitl/, docs/handoff/sitl-v4.md).
+#
+# Ganhos: os do nosso ajuste para servo de 40 ms (o mais lento da faixa). No SITL eles voaram estáveis com servo de
+# 5, 20 e 40 ms e com o servo da literatura (30 ms + τ 33 ms): são a escolha segura enquanto o servo real não for
+# medido. Com o servo medido, troque pelos ganhos do caso mais perto (cad/v4/conferir_v4.json para a arfagem e
+# cad/v4/ajuste_rg_v4.json para rolagem e guinada): com servo rápido eles seguram a rajada até 3× melhor.
+#
+# NÃO voar com os ganhos de fábrica do ArduCopter (os de quadricóptero): no SITL, com servo de 20 ms, o drone passou
+# de 45° na turbulência e o servo chegou a 6,5 kgf·cm (trava em 3,7); com 40 ms ficou balançando sem parar.
+
+# --- quadro e saídas (testado no SITL)
+FRAME_CLASS 10
+FRAME_TYPE 0
+SERVO1_FUNCTION 73
+SERVO3_FUNCTION 74
+SERVO5_FUNCTION 75
+SERVO6_FUNCTION 76
+SERVO2_FUNCTION 0
+SERVO4_FUNCTION 0
+# curso de ±25°: ±250 µs é ESTIMATIVA (10 µs/°); calibrar com o encoder e ajustar MIN/MAX/TRIM.
+# Os dois servos ficam espelhados no drone: um deles quase certamente precisa de SERVOn_REVERSED = 1
+# (conferir no teste de motores/servos, com as hélices fora).
+SERVO5_MIN 1250
+SERVO5_MAX 1750
+SERVO5_TRIM 1500
+SERVO6_MIN 1250
+SERVO6_MAX 1750
+SERVO6_TRIM 1500
+MOT_SPIN_ARM 0.07
+MOT_SPIN_MIN 0.10
+MOT_HOVER_LEARN 2
+
+# --- ganhos (testados no SITL; ganhos do caso "40 ms")
+ATC_ANG_PIT_P 12
+ATC_RAT_PIT_P 0.0708
+ATC_RAT_PIT_I 0.0708
+ATC_RAT_PIT_D 0.005
+ATC_ANG_RLL_P 14.57
+ATC_RAT_RLL_P 0.0169
+ATC_RAT_RLL_I 0.0169
+ATC_RAT_RLL_D 0.0016
+ATC_ANG_YAW_P 10.68
+ATC_RAT_YAW_P 0.0771
+ATC_RAT_YAW_I 0.0771
+ATC_RAT_YAW_D 0.0002
+ATC_RAT_RLL_IMAX 0.5
+ATC_RAT_PIT_IMAX 0.5
+ATC_RAT_YAW_IMAX 0.5
+ATC_RAT_RLL_FF 0
+ATC_RAT_PIT_FF 0
+ATC_RAT_YAW_FF 0
+
+# --- filtros (testados no SITL)
+INS_GYRO_FILTER 20
+ATC_RAT_RLL_FLTD 20
+ATC_RAT_PIT_FLTD 20
+ATC_RAT_YAW_FLTD 20
+ATC_RAT_RLL_FLTT 20
+ATC_RAT_PIT_FLTT 20
+ATC_RAT_YAW_FLTT 20
+ATC_RAT_RLL_FLTE 0
+ATC_RAT_PIT_FLTE 0
+# O padrão do ArduCopter é 2,5 Hz. Neste drone a guinada vem dos servos (lenta) e esse filtro dobrou o desvio na
+# rajada de guinada e deixou a rolagem balançando depois de um degrau (rolagem e guinada estão ligadas pelo giroscópio
+# da hélice de 8"). Começar em 0 e olhar o ruído da guinada no registro.
+ATC_RAT_YAW_FLTE 0
+
+# --- NÃO testado no SITL (vem das notas de construção; conferir antes do 1º voo)
+# servo digital a 333 Hz (o DS215MG aceita; nunca ligar servo analógico assim)
+SERVO_RATE 333
+# corrente máxima: os dois motores no máximo com a bateria cheia pediriam ~56 A; a Li-ion aguenta 60 A contínuos
+MOT_BAT_CURR_MAX 50

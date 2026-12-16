@@ -8,3 +8,9 @@ cad/v3/render/*.json
 cad/v32/render/completo/
 cad/v32/render/*.png
 cad/v4/render/tmp/
+# SITL: registros grandes de cada voo (os resumos ficam)
+sitl/saida/*/fisica.csv
+sitl/saida/*/logs/
+sitl/saida/*/terrain/
+sitl/saida/*/eeprom.bin
+sitl/saida/*/*.out

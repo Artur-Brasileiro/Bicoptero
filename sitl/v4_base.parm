@@ -1,0 +1,50 @@
+# Parâmetros do ArduCopter 4.7.3 para o bicóptero v4 (base, iguais aos da controladora real, menos os do SITL).
+# Os ganhos de atitude vêm de um arquivo por caso (sitl/voar_v4.py) tirados do nosso ajuste (cad/v4/).
+FRAME_CLASS 10
+FRAME_TYPE 0
+# saídas: motores em 1 e 3 (DShot bidirecional na Kakute H743-Wing), servos de inclinação em 5 e 6
+SERVO1_FUNCTION 73
+SERVO2_FUNCTION 0
+SERVO3_FUNCTION 74
+SERVO4_FUNCTION 0
+SERVO5_FUNCTION 75
+SERVO6_FUNCTION 76
+# curso de ±25° = ±250 µs (ESTIMATIVA de 10 µs/°, calibrar com o encoder)
+SERVO5_MIN 1250
+SERVO5_MAX 1750
+SERVO5_TRIM 1500
+SERVO6_MIN 1250
+SERVO6_MAX 1750
+SERVO6_TRIM 1500
+SERVO1_MIN 1000
+SERVO1_MAX 2000
+SERVO3_MIN 1000
+SERVO3_MAX 2000
+MOT_PWM_MIN 1000
+MOT_PWM_MAX 2000
+MOT_SPIN_ARM 0.07
+MOT_SPIN_MIN 0.10
+MOT_THST_HOVER 0.35
+MOT_HOVER_LEARN 2
+# compensação de tensão desligada no SITL (a bateria do modelo fica em 15,2 V a vazio)
+MOT_BAT_VOLT_MAX 0
+# filtros como no nosso modelo: giroscópio 20 Hz, derivada 20 Hz, sem filtro no erro
+INS_GYRO_FILTER 20
+ATC_RAT_RLL_FLTD 20
+ATC_RAT_PIT_FLTD 20
+ATC_RAT_YAW_FLTD 20
+ATC_RAT_RLL_FLTT 20
+ATC_RAT_PIT_FLTT 20
+ATC_RAT_YAW_FLTT 20
+ATC_RAT_RLL_FLTE 0
+ATC_RAT_PIT_FLTE 0
+ATC_RAT_RLL_FF 0
+ATC_RAT_PIT_FF 0
+ATC_RAT_YAW_FF 0
+ATC_RAT_RLL_IMAX 0.5
+ATC_RAT_PIT_IMAX 0.5
+ATC_RAT_YAW_IMAX 0.5
+# SITL: sem failsafes de rádio e de estação, para os testes automáticos
+FS_THR_ENABLE 0
+FS_GCS_ENABLE 0
+RC_OPTIONS 0

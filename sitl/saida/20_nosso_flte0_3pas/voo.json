@@ -1,0 +1,206 @@
+{
+ "caso": "20 ms",
+ "ganhos": "nosso",
+ "yaw_flte": 0.0,
+ "pas": 3,
+ "ganhos_usados": {
+  "ATC_ANG_PIT_P": 12,
+  "ATC_RAT_PIT_P": 0.1413,
+  "ATC_RAT_PIT_I": 0.1413,
+  "ATC_RAT_PIT_D": 0.002,
+  "ATC_ANG_RLL_P": 17.68886632592256,
+  "ATC_RAT_RLL_P": 0.021409178345704646,
+  "ATC_RAT_RLL_I": 0.021409178345704646,
+  "ATC_RAT_RLL_D": 0.0007493763796367678,
+  "ATC_ANG_YAW_P": 11.028082338495519,
+  "ATC_RAT_YAW_P": 0.06908758310497996,
+  "ATC_RAT_YAW_I": 0.06908758310497996,
+  "ATC_RAT_YAW_D": 0.0008111478100379367,
+  "ATC_RAT_YAW_FLTE": 0.0
+ },
+ "servo": {
+  "tau_s": 0.02,
+  "atraso_s": 0.02
+ },
+ "roteiro_ok": true,
+ "eventos": [
+  [
+   45.02,
+   "decolagem"
+  ],
+  [
+   62.02,
+   "pairado"
+  ],
+  [
+   68.07,
+   "rajada_arfagem"
+  ],
+  [
+   74.07,
+   "rajada_rolagem"
+  ],
+  [
+   80.07,
+   "rajada_guinada"
+  ],
+  [
+   86.07,
+   "degrau_arfagem"
+  ],
+  [
+   88.07,
+   "degrau_arfagem_volta"
+  ],
+  [
+   93.07,
+   "degrau_rolagem"
+  ],
+  [
+   95.07,
+   "degrau_rolagem_volta"
+  ],
+  [
+   100.07,
+   "degrau_guinada"
+  ],
+  [
+   102.07,
+   "degrau_guinada_volta"
+  ],
+  [
+   107.07,
+   "turbulencia"
+  ],
+  [
+   127.07,
+   "pouso"
+  ],
+  [
+   141.07,
+   "fim"
+  ]
+ ],
+ "statustext": [
+  [
+   5.22,
+   "EKF3 IMU1 tilt alignment complete"
+  ],
+  [
+   5.22,
+   "EKF3 IMU0 tilt alignment complete"
+  ],
+  [
+   5.32,
+   "EKF3 IMU1 MAG0 initial yaw alignment complete"
+  ],
+  [
+   5.32,
+   "EKF3 IMU0 MAG0 initial yaw alignment complete"
+  ],
+  [
+   6.02,
+   "Arm: Accels inconsistent"
+  ],
+  [
+   6.02,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   9.27,
+   "GPS 1: probing for u-blox at 230400 baud"
+  ],
+  [
+   9.27,
+   "GPS 1: detected u-blox"
+  ],
+  [
+   10.02,
+   "Arm: Accels inconsistent"
+  ],
+  [
+   10.02,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   14.02,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   14.02,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   18.02,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   18.02,
+   "Arm: AHRS: waiting for home"
+  ],
+  [
+   19.47,
+   "EKF3 IMU0 origin set"
+  ],
+  [
+   19.47,
+   "EKF3 IMU1 origin set"
+  ],
+  [
+   19.47,
+   "Field Elevation Set: 870m"
+  ],
+  [
+   22.02,
+   "Arm: Gyros inconsistent"
+  ],
+  [
+   22.02,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   26.02,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   30.02,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   30.87,
+   "PreArm: Need Position Estimate"
+  ],
+  [
+   34.02,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   38.02,
+   "Arm: Need Position Estimate"
+  ],
+  [
+   40.87,
+   "EKF3 IMU1 is using GPS"
+  ],
+  [
+   41.27,
+   "EKF3 IMU0 is using GPS"
+  ],
+  [
+   42.02,
+   "Arming motors"
+  ],
+  [
+   48.02,
+   "EKF3 IMU0 MAG0 in-flight yaw alignment complete"
+  ],
+  [
+   48.02,
+   "EKF3 IMU1 MAG0 in-flight yaw alignment complete"
+  ],
+  [
+   140.37,
+   "Disarming motors"
+  ]
+ ]
+}
