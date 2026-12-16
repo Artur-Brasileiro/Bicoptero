@@ -1,0 +1,3077 @@
+{
+ "modelo": "asa",
+ "massa_total_g": 771.1,
+ "elementos": 31867,
+ "graus_de_liberdade": 180333,
+ "pecas_soltas": 0,
+ "massa_do_modelo_g": 240.9,
+ "casos": {
+  "simétrico; PETG 2.1 GPa, fita 135 GPa, servo duro": [
+   {
+    "f_Hz": 89.6,
+    "quem_se_mexe_pct": {
+     "rotor": 69.0,
+     "helice": 18.1,
+     "copo": 5.6,
+     "asa": 2.4
+    },
+    "onde_deforma_pct": {
+     "asa": 43.5,
+     "tampa": 19.5,
+     "fita_b": 8.0,
+     "servo": 6.5,
+     "fita_t": 5.6,
+     "acopl": 5.1,
+     "copo": 4.5,
+     "eixo": 3.3,
+     "estria": 3.2
+    },
+    "rotor": [
+     3.0520305364265394,
+     0.0015153502118963047,
+     -0.005104477656321379,
+     -0.08135386748246069,
+     56.31875812467338,
+     -41.63451731811238
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 164.0,
+    "quem_se_mexe_pct": {
+     "rotor": 69.5,
+     "helice": 21.4,
+     "copo": 6.9
+    },
+    "onde_deforma_pct": {
+     "copo": 35.7,
+     "asa": 25.0,
+     "tampa": 12.6,
+     "eixo": 10.8,
+     "servo": 4.7,
+     "fita_t": 3.9,
+     "fita_b": 3.8
+    },
+    "rotor": [
+     0.012560609985548967,
+     -0.3694108482752407,
+     3.304849076805979,
+     98.43708292770613,
+     -0.44634370187009487,
+     -0.4509859936229761
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 188.0,
+    "quem_se_mexe_pct": {
+     "helice": 57.5,
+     "rotor": 28.1,
+     "copo": 10.6
+    },
+    "onde_deforma_pct": {
+     "acopl": 22.6,
+     "servo": 22.0,
+     "estria": 14.9,
+     "asa": 12.0,
+     "copo": 6.8,
+     "tampa": 6.1,
+     "eixo": 6.1,
+     "rotor": 3.9,
+     "fita_b": 3.1
+    },
+    "rotor": [
+     -2.760267432460019,
+     0.001845078561899527,
+     0.008121206189948294,
+     0.4390067046924398,
+     206.22980323551496,
+     51.120401779884965
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 331.4,
+    "quem_se_mexe_pct": {
+     "helice": 50.0,
+     "servo": 16.5,
+     "asa": 10.0,
+     "rotor": 8.2,
+     "tampa": 3.7,
+     "rol_o": 3.3,
+     "copo": 2.4,
+     "rol_i": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 36.9,
+     "rotor": 18.1,
+     "copo": 17.4,
+     "tampa": 10.6,
+     "eixo": 9.1
+    },
+    "rotor": [
+     -0.4175523857338676,
+     -0.005562072369457383,
+     -0.002277757770823534,
+     -0.918944041923682,
+     24.841434175187626,
+     -112.91995808231108
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 460.4,
+    "quem_se_mexe_pct": {
+     "helice": 42.7,
+     "rotor": 28.2,
+     "asa": 7.8,
+     "servo": 6.3,
+     "copo": 4.7,
+     "rol_o": 3.6,
+     "rol_i": 2.4
+    },
+    "onde_deforma_pct": {
+     "copo": 31.1,
+     "asa": 25.3,
+     "rotor": 14.5,
+     "tampa": 14.2,
+     "servo": 3.8,
+     "eixo": 3.1,
+     "fita_t": 3.1
+    },
+    "rotor": [
+     0.00827947418848966,
+     -0.31128664876523976,
+     1.610141711330221,
+     -128.4134530612726,
+     -0.06909891770819904,
+     0.5451030745192176
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 696.9,
+    "quem_se_mexe_pct": {
+     "helice": 35.2,
+     "servo": 26.8,
+     "asa": 13.5,
+     "rotor": 10.2,
+     "tampa": 8.0
+    },
+    "onde_deforma_pct": {
+     "rotor": 49.9,
+     "asa": 31.1,
+     "tampa": 7.9,
+     "copo": 5.6
+    },
+    "rotor": [
+     -1.4218036011766908,
+     0.035436339831239394,
+     0.01726207649269301,
+     0.6155528911151865,
+     18.843983704805424,
+     23.059040659875638
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 1008.9,
+    "quem_se_mexe_pct": {
+     "helice": 48.1,
+     "rotor": 39.9,
+     "servo": 3.1,
+     "asa": 2.8,
+     "copo": 2.3
+    },
+    "onde_deforma_pct": {
+     "rotor": 56.8,
+     "copo": 8.9,
+     "helice": 8.7,
+     "asa": 8.7,
+     "tampa": 4.8,
+     "servo": 4.3,
+     "acopl": 3.8
+    },
+    "rotor": [
+     0.017530026632343012,
+     1.7159364958866892,
+     0.10960761039413665,
+     -67.38544148629676,
+     0.001072137349065016,
+     -1.608053858753685
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1127.7,
+    "quem_se_mexe_pct": {
+     "rotor": 33.9,
+     "servo": 20.7,
+     "asa": 11.4,
+     "copo": 9.2,
+     "helice": 7.0,
+     "rol_o": 4.4,
+     "tampa": 3.5,
+     "rol_i": 3.4,
+     "acopl": 3.0,
+     "eixo": 2.1
+    },
+    "onde_deforma_pct": {
+     "asa": 29.9,
+     "tampa": 13.2,
+     "servo": 12.9,
+     "rotor": 12.0,
+     "copo": 8.9,
+     "fita_t": 7.1,
+     "acopl": 5.9,
+     "eixo": 5.7
+    },
+    "rotor": [
+     -0.01851946314607878,
+     2.8306860594528582,
+     1.4270950769357609,
+     61.13589800433356,
+     3.3175729498567175,
+     -3.051963479665421
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 1193.5,
+    "quem_se_mexe_pct": {
+     "helice": 28.5,
+     "rotor": 21.0,
+     "asa": 20.9,
+     "copo": 7.3,
+     "tampa": 7.2,
+     "servo": 6.7,
+     "rol_o": 2.8
+    },
+    "onde_deforma_pct": {
+     "rotor": 53.1,
+     "asa": 20.8,
+     "helice": 7.3,
+     "tampa": 5.4,
+     "copo": 3.5
+    },
+    "rotor": [
+     -1.1613927238532296,
+     -0.0871428949332369,
+     -0.03709265827715328,
+     -0.1844956506251899,
+     138.7903239083171,
+     -54.30069982099578
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1343.7,
+    "quem_se_mexe_pct": {
+     "rotor": 39.3,
+     "helice": 19.5,
+     "asa": 15.0,
+     "copo": 11.0,
+     "tampa": 5.4,
+     "servo": 4.2
+    },
+    "onde_deforma_pct": {
+     "rotor": 55.5,
+     "asa": 15.7,
+     "helice": 5.4,
+     "copo": 5.4,
+     "eixo": 4.2,
+     "tampa": 4.2
+    },
+    "rotor": [
+     2.119775628089826,
+     -0.006852982009206698,
+     -0.020826444242520458,
+     1.2114925212394911,
+     -162.57036473570392,
+     -141.34457979690615
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1647.3,
+    "quem_se_mexe_pct": {
+     "asa": 38.2,
+     "servo": 26.5,
+     "tampa": 16.7,
+     "rotor": 6.0,
+     "rol_o": 4.3,
+     "fita_b": 3.0,
+     "copo": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 53.7,
+     "tampa": 24.3,
+     "servo": 5.2,
+     "rotor": 4.0,
+     "copo": 3.3,
+     "fita_b": 3.1
+    },
+    "rotor": [
+     0.3385159844777866,
+     0.017285774377882035,
+     0.00502751168234158,
+     0.7995365575677794,
+     -27.87209322088213,
+     79.76648902729087
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 2005.7,
+    "quem_se_mexe_pct": {
+     "servo": 35.9,
+     "rotor": 18.2,
+     "asa": 14.3,
+     "copo": 9.6,
+     "tampa": 7.4,
+     "rol_o": 3.5,
+     "helice": 3.2,
+     "rol_i": 2.6
+    },
+    "onde_deforma_pct": {
+     "asa": 40.4,
+     "tampa": 23.7,
+     "copo": 11.0,
+     "servo": 7.7,
+     "rotor": 7.4
+    },
+    "rotor": [
+     -0.03155241549179084,
+     -2.172159688759753,
+     0.26615918222599416,
+     -156.03445001453977,
+     1.4306761797478629,
+     -14.690180186302156
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2175.3,
+    "quem_se_mexe_pct": {
+     "asa": 39.8,
+     "servo": 18.0,
+     "rotor": 15.9,
+     "tampa": 12.2,
+     "copo": 5.1,
+     "fita_t": 3.9
+    },
+    "onde_deforma_pct": {
+     "asa": 39.8,
+     "tampa": 16.5,
+     "copo": 13.8,
+     "servo": 8.3,
+     "fita_t": 7.8,
+     "rotor": 5.7,
+     "eixo": 5.1
+    },
+    "rotor": [
+     -0.4364157730754138,
+     0.25025126998945524,
+     -0.02389679066189924,
+     16.049969008127967,
+     18.417490330590407,
+     -134.94564377446858
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 2520.3,
+    "quem_se_mexe_pct": {
+     "helice": 91.5,
+     "rotor": 6.7
+    },
+    "onde_deforma_pct": {
+     "helice": 90.4,
+     "rotor": 8.7
+    },
+    "rotor": [
+     0.002399024111911744,
+     0.17784056263956166,
+     1.151641994590919,
+     9.312096217782337,
+     -0.050427870318625306,
+     0.6403372072190999
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   }
+  ],
+  "simétrico; PETG 2.1 GPa, fita 135 GPa, servo médio": [
+   {
+    "f_Hz": 77.6,
+    "quem_se_mexe_pct": {
+     "rotor": 64.4,
+     "helice": 29.5,
+     "copo": 2.6
+    },
+    "onde_deforma_pct": {
+     "estria": 33.0,
+     "asa": 26.9,
+     "tampa": 12.1,
+     "servo": 6.9,
+     "acopl": 6.6,
+     "fita_b": 4.5,
+     "copo": 3.6,
+     "fita_t": 3.2
+    },
+    "rotor": [
+     -2.056008813077975,
+     -0.0011445650050205813,
+     0.003031233639344993,
+     0.028698056438308465,
+     -117.9224846887498,
+     27.740419753282637
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 137.2,
+    "quem_se_mexe_pct": {
+     "helice": 43.7,
+     "rotor": 33.6,
+     "copo": 14.1,
+     "asa": 2.8
+    },
+    "onde_deforma_pct": {
+     "estria": 33.0,
+     "asa": 24.3,
+     "tampa": 11.4,
+     "acopl": 6.7,
+     "servo": 6.6,
+     "fita_b": 6.3,
+     "fita_t": 3.9,
+     "copo": 3.0
+    },
+    "rotor": [
+     3.595394954136847,
+     -0.000651949460831247,
+     -0.0023502025976145633,
+     -0.1135862328647894,
+     -183.48785932126867,
+     -54.9813074974953
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 162.8,
+    "quem_se_mexe_pct": {
+     "rotor": 69.5,
+     "helice": 21.4,
+     "copo": 6.9
+    },
+    "onde_deforma_pct": {
+     "copo": 35.6,
+     "asa": 25.4,
+     "tampa": 12.6,
+     "eixo": 10.5,
+     "servo": 4.6,
+     "fita_t": 3.8,
+     "fita_b": 3.7
+    },
+    "rotor": [
+     0.0052576214585172195,
+     -0.3756544550725434,
+     3.302354966997745,
+     98.55404296551178,
+     -0.028610318306371684,
+     -0.3603640166045435
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 326.4,
+    "quem_se_mexe_pct": {
+     "helice": 50.6,
+     "servo": 16.2,
+     "asa": 9.9,
+     "rotor": 8.3,
+     "tampa": 3.7,
+     "rol_o": 3.2,
+     "copo": 2.2,
+     "rol_i": 2.1
+    },
+    "onde_deforma_pct": {
+     "asa": 39.2,
+     "rotor": 18.1,
+     "copo": 16.9,
+     "tampa": 11.4,
+     "eixo": 8.6
+    },
+    "rotor": [
+     0.27020276976284857,
+     0.006752169562677324,
+     0.0033863184306410932,
+     0.9781409142080433,
+     -10.74082217709489,
+     115.75245024910464
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 459.7,
+    "quem_se_mexe_pct": {
+     "helice": 42.5,
+     "rotor": 28.3,
+     "asa": 7.9,
+     "servo": 6.2,
+     "copo": 4.7,
+     "rol_o": 3.6,
+     "rol_i": 2.4
+    },
+    "onde_deforma_pct": {
+     "copo": 30.7,
+     "asa": 25.6,
+     "rotor": 14.4,
+     "tampa": 14.3,
+     "servo": 3.7,
+     "fita_t": 3.1,
+     "fita_b": 3.0,
+     "eixo": 3.0
+    },
+    "rotor": [
+     0.008903981636745823,
+     -0.303916622035422,
+     1.61671448158506,
+     -128.12035145156997,
+     -0.12498522868610049,
+     0.5390359950235512
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 693.2,
+    "quem_se_mexe_pct": {
+     "helice": 35.6,
+     "servo": 26.8,
+     "asa": 13.4,
+     "rotor": 10.0,
+     "tampa": 8.0
+    },
+    "onde_deforma_pct": {
+     "rotor": 49.7,
+     "asa": 31.4,
+     "tampa": 8.1,
+     "copo": 5.6
+    },
+    "rotor": [
+     -1.4314557639448813,
+     0.038565752667533815,
+     0.01806231953188946,
+     0.643239728366416,
+     20.501473345544273,
+     21.488331811917945
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 987.6,
+    "quem_se_mexe_pct": {
+     "rotor": 46.9,
+     "helice": 43.5,
+     "copo": 3.2
+    },
+    "onde_deforma_pct": {
+     "rotor": 48.7,
+     "asa": 10.1,
+     "copo": 10.1,
+     "helice": 7.6,
+     "tampa": 5.4,
+     "servo": 5.1,
+     "acopl": 4.7,
+     "estria": 3.8
+    },
+    "rotor": [
+     0.019288566379270823,
+     2.2442275388522024,
+     0.3317954703776851,
+     -50.198404474566196,
+     -0.02880414302742058,
+     -1.662033972366249
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 1103.8,
+    "quem_se_mexe_pct": {
+     "rotor": 27.3,
+     "servo": 21.1,
+     "asa": 12.4,
+     "helice": 11.3,
+     "copo": 8.9,
+     "rol_o": 4.8,
+     "tampa": 3.7,
+     "rol_i": 3.7,
+     "acopl": 3.2,
+     "eixo": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 29.1,
+     "rotor": 22.7,
+     "tampa": 12.8,
+     "servo": 9.1,
+     "copo": 5.8,
+     "fita_t": 5.8,
+     "eixo": 4.6,
+     "acopl": 3.1
+    },
+    "rotor": [
+     0.010933498985203524,
+     -2.5770615945932085,
+     -1.3831925533120732,
+     -75.33425568359937,
+     -2.081216923945892,
+     2.1468903496583263
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 1189.4,
+    "quem_se_mexe_pct": {
+     "helice": 27.6,
+     "asa": 21.7,
+     "rotor": 20.5,
+     "tampa": 7.4,
+     "copo": 7.1,
+     "servo": 6.8,
+     "rol_o": 3.0
+    },
+    "onde_deforma_pct": {
+     "rotor": 52.0,
+     "asa": 21.8,
+     "helice": 7.0,
+     "tampa": 5.7,
+     "copo": 3.6
+    },
+    "rotor": [
+     -1.1014524502891399,
+     -0.05798525100721008,
+     -0.023010539568021883,
+     -0.09243600128992224,
+     134.33132393666136,
+     -58.28809878306976
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1315.6,
+    "quem_se_mexe_pct": {
+     "rotor": 37.7,
+     "helice": 21.6,
+     "asa": 14.4,
+     "copo": 10.9,
+     "tampa": 5.3,
+     "servo": 4.7
+    },
+    "onde_deforma_pct": {
+     "rotor": 58.6,
+     "asa": 15.9,
+     "helice": 6.0,
+     "tampa": 4.6,
+     "copo": 4.4,
+     "eixo": 3.3
+    },
+    "rotor": [
+     -2.139848729695887,
+     0.005801867671266336,
+     0.018643057841436297,
+     -0.9836832147261101,
+     163.3085370827079,
+     132.77909459603205
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1608.9,
+    "quem_se_mexe_pct": {
+     "asa": 36.2,
+     "servo": 27.8,
+     "tampa": 15.9,
+     "rotor": 7.3,
+     "rol_o": 4.3,
+     "fita_b": 2.7,
+     "copo": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 53.8,
+     "tampa": 24.9,
+     "rotor": 5.1,
+     "servo": 4.2,
+     "copo": 3.1,
+     "fita_b": 3.1
+    },
+    "rotor": [
+     0.13797144011931117,
+     0.01804010157017899,
+     0.004687743520847975,
+     1.0621886972998846,
+     -10.626546868314671,
+     91.2954701840466
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1979.8,
+    "quem_se_mexe_pct": {
+     "servo": 35.4,
+     "rotor": 19.1,
+     "asa": 13.6,
+     "copo": 9.9,
+     "tampa": 7.1,
+     "helice": 3.7,
+     "rol_o": 3.3,
+     "rol_i": 2.7
+    },
+    "onde_deforma_pct": {
+     "asa": 39.8,
+     "tampa": 23.5,
+     "copo": 12.0,
+     "rotor": 8.1,
+     "servo": 6.1
+    },
+    "rotor": [
+     0.02860273599989002,
+     2.160780024169246,
+     -0.29904318900185545,
+     160.07020425247904,
+     -1.3422257891181955,
+     13.444791923499068
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2142.3,
+    "quem_se_mexe_pct": {
+     "asa": 40.9,
+     "servo": 18.4,
+     "rotor": 14.3,
+     "tampa": 12.7,
+     "copo": 4.6,
+     "fita_t": 4.1
+    },
+    "onde_deforma_pct": {
+     "asa": 41.7,
+     "tampa": 17.0,
+     "copo": 12.1,
+     "fita_t": 7.7,
+     "servo": 6.6,
+     "rotor": 5.3,
+     "eixo": 4.5
+    },
+    "rotor": [
+     0.3980885919783691,
+     -0.24691563774029746,
+     0.027307858261385543,
+     -16.316636163697424,
+     -16.677301529728133,
+     128.14132332730682
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 2519.9,
+    "quem_se_mexe_pct": {
+     "helice": 91.5,
+     "rotor": 6.6
+    },
+    "onde_deforma_pct": {
+     "helice": 90.4,
+     "rotor": 8.7
+    },
+    "rotor": [
+     -0.0020995479804322655,
+     -0.17765784095462817,
+     -1.1471611112734523,
+     -9.683155001668354,
+     0.03313118857443104,
+     -0.5911192126606338
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   }
+  ],
+  "simétrico; PETG 2.1 GPa, fita 135 GPa, servo mole": [
+   {
+    "f_Hz": 43.3,
+    "quem_se_mexe_pct": {
+     "rotor": 50.3,
+     "helice": 47.1,
+     "copo": 2.1
+    },
+    "onde_deforma_pct": {
+     "estria": 84.5,
+     "asa": 4.4,
+     "acopl": 3.4
+    },
+    "rotor": [
+     -0.44994632909649146,
+     -0.00033958901309461,
+     0.0007586088191969118,
+     0.00347373556405234,
+     -182.28977267397786,
+     5.873237835535099
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 114.9,
+    "quem_se_mexe_pct": {
+     "rotor": 48.1,
+     "helice": 25.0,
+     "copo": 14.9,
+     "asa": 4.0,
+     "servo": 2.6
+    },
+    "onde_deforma_pct": {
+     "asa": 45.9,
+     "tampa": 21.0,
+     "fita_b": 10.3,
+     "estria": 7.4,
+     "fita_t": 6.7,
+     "copo": 3.2
+    },
+    "rotor": [
+     4.128026062836398,
+     0.0006609589355264234,
+     -0.004674586295680691,
+     -0.11088446454115096,
+     -122.8763879652361,
+     -59.87492461014887
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 160.9,
+    "quem_se_mexe_pct": {
+     "rotor": 69.6,
+     "helice": 21.5,
+     "copo": 6.9
+    },
+    "onde_deforma_pct": {
+     "copo": 35.5,
+     "asa": 26.1,
+     "tampa": 12.7,
+     "eixo": 10.2,
+     "servo": 4.2,
+     "fita_t": 3.7,
+     "fita_b": 3.6
+    },
+    "rotor": [
+     -0.006627634264828562,
+     0.3917417821761282,
+     -3.2941674375451426,
+     -98.85901336369479,
+     0.1299622973061781,
+     0.3923406440493247
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 322.3,
+    "quem_se_mexe_pct": {
+     "helice": 51.1,
+     "servo": 15.5,
+     "asa": 9.8,
+     "rotor": 8.5,
+     "tampa": 3.6,
+     "rol_o": 3.3,
+     "rol_i": 2.2,
+     "copo": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 40.3,
+     "rotor": 18.1,
+     "copo": 16.8,
+     "tampa": 11.6,
+     "eixo": 8.3
+    },
+    "rotor": [
+     -0.2204599361855928,
+     -0.007125721016413067,
+     -0.003682713729979732,
+     -0.984889373310639,
+     5.404529724500193,
+     -117.53288925234176
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 458.1,
+    "quem_se_mexe_pct": {
+     "helice": 41.9,
+     "rotor": 28.5,
+     "asa": 8.1,
+     "servo": 6.1,
+     "copo": 4.7,
+     "rol_o": 3.7,
+     "rol_i": 2.5
+    },
+    "onde_deforma_pct": {
+     "copo": 29.8,
+     "asa": 26.3,
+     "tampa": 14.7,
+     "rotor": 14.2,
+     "servo": 3.7,
+     "fita_t": 3.2,
+     "fita_b": 3.2
+    },
+    "rotor": [
+     -0.00933535957649454,
+     0.291664054116737,
+     -1.6309631066145853,
+     127.52224153029479,
+     0.1592446202877147,
+     -0.5387445986194203
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 687.5,
+    "quem_se_mexe_pct": {
+     "helice": 34.8,
+     "servo": 28.1,
+     "asa": 13.4,
+     "rotor": 9.6,
+     "tampa": 8.1
+    },
+    "onde_deforma_pct": {
+     "rotor": 47.5,
+     "asa": 32.9,
+     "tampa": 8.9,
+     "copo": 5.4
+    },
+    "rotor": [
+     1.4279866943000983,
+     -0.04452179963364955,
+     -0.019788671681012563,
+     -0.6969754293022952,
+     -21.457527911943828,
+     -18.810898664111477
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 932.5,
+    "quem_se_mexe_pct": {
+     "rotor": 55.5,
+     "helice": 33.2,
+     "copo": 5.8
+    },
+    "onde_deforma_pct": {
+     "rotor": 34.1,
+     "asa": 16.0,
+     "copo": 10.7,
+     "estria": 10.2,
+     "tampa": 8.0,
+     "helice": 5.5,
+     "servo": 5.2,
+     "acopl": 3.8
+    },
+    "rotor": [
+     0.021361374014032448,
+     2.9726917073932966,
+     0.6339152459664386,
+     -17.496221175078958,
+     -0.09658584348693278,
+     -1.5194585916496495
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 1080.1,
+    "quem_se_mexe_pct": {
+     "helice": 21.1,
+     "servo": 19.6,
+     "rotor": 19.4,
+     "asa": 13.0,
+     "copo": 7.6,
+     "rol_o": 5.1,
+     "rol_i": 3.8,
+     "tampa": 3.6,
+     "acopl": 3.2,
+     "eixo": 2.3
+    },
+    "onde_deforma_pct": {
+     "rotor": 40.8,
+     "asa": 24.8,
+     "tampa": 10.7,
+     "helice": 5.4,
+     "servo": 5.0,
+     "fita_t": 3.7,
+     "eixo": 3.1
+    },
+    "rotor": [
+     0.009477658512218141,
+     -2.0459001516313275,
+     -1.2568826673546405,
+     -90.28229378258612,
+     -1.4067018266919262,
+     1.3625966869100135
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1178.9,
+    "quem_se_mexe_pct": {
+     "helice": 25.4,
+     "asa": 23.2,
+     "rotor": 19.6,
+     "tampa": 7.7,
+     "servo": 6.8,
+     "copo": 6.6,
+     "rol_o": 3.7,
+     "rol_i": 2.1,
+     "fita_t": 2.0
+    },
+    "onde_deforma_pct": {
+     "rotor": 49.5,
+     "asa": 23.4,
+     "helice": 6.2,
+     "tampa": 6.1,
+     "copo": 3.8,
+     "eixo": 3.1
+    },
+    "rotor": [
+     0.923110727765437,
+     0.038544702373940254,
+     0.01399449841789646,
+     0.23623093828511293,
+     -121.93354803637145,
+     71.70192805103827
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1296.2,
+    "quem_se_mexe_pct": {
+     "rotor": 39.0,
+     "helice": 25.3,
+     "copo": 11.5,
+     "asa": 11.5,
+     "tampa": 4.2,
+     "servo": 3.7
+    },
+    "onde_deforma_pct": {
+     "rotor": 65.2,
+     "asa": 13.0,
+     "helice": 7.0,
+     "tampa": 3.9,
+     "copo": 3.6
+    },
+    "rotor": [
+     2.212669334681633,
+     -0.003062326054106279,
+     -0.015990589503898138,
+     0.6618351758187079,
+     -170.6371749681957,
+     -128.8287468232869
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1559.5,
+    "quem_se_mexe_pct": {
+     "asa": 33.1,
+     "servo": 31.8,
+     "tampa": 14.7,
+     "rotor": 7.4,
+     "rol_o": 4.3,
+     "fita_b": 2.4,
+     "copo": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 52.3,
+     "tampa": 25.9,
+     "rotor": 5.5,
+     "estria": 4.3,
+     "servo": 3.5,
+     "fita_b": 3.4
+    },
+    "rotor": [
+     -0.06974716277147643,
+     -0.02343518643701792,
+     -0.001296647948590795,
+     -2.022189741754121,
+     3.931089463493027,
+     -92.15259518180787
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1931.7,
+    "quem_se_mexe_pct": {
+     "servo": 35.5,
+     "rotor": 20.0,
+     "asa": 12.3,
+     "copo": 9.9,
+     "tampa": 6.8,
+     "helice": 4.5,
+     "rol_o": 2.8,
+     "rol_i": 2.8
+    },
+    "onde_deforma_pct": {
+     "asa": 39.5,
+     "tampa": 24.0,
+     "copo": 13.7,
+     "rotor": 9.4,
+     "servo": 3.7,
+     "estria": 3.1
+    },
+    "rotor": [
+     -0.026474044545552414,
+     -2.0769911632163214,
+     0.36373457429055095,
+     -164.28400812533258,
+     1.2829956598901344,
+     -11.852197850187078
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2054.1,
+    "quem_se_mexe_pct": {
+     "asa": 45.4,
+     "servo": 19.6,
+     "tampa": 14.3,
+     "rotor": 8.6,
+     "fita_t": 4.5,
+     "copo": 2.8
+    },
+    "onde_deforma_pct": {
+     "asa": 49.6,
+     "tampa": 19.4,
+     "fita_t": 7.6,
+     "copo": 6.2,
+     "estria": 5.8,
+     "servo": 4.0,
+     "rotor": 3.4
+    },
+    "rotor": [
+     -0.298152728241048,
+     0.27727348354189374,
+     -0.04131891347459912,
+     19.921362172388132,
+     12.599355251477027,
+     -98.01910223600753
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 2519.1,
+    "quem_se_mexe_pct": {
+     "helice": 91.4,
+     "rotor": 6.5
+    },
+    "onde_deforma_pct": {
+     "helice": 90.2,
+     "rotor": 8.7
+    },
+    "rotor": [
+     0.0013856899527898941,
+     0.18688106520697315,
+     1.1370260082831103,
+     11.046670152744486,
+     -0.0033401099364387186,
+     0.41396031317635545
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   }
+  ],
+  "simétrico; PETG 1.5 GPa, fita 40 GPa, servo médio": [
+   {
+    "f_Hz": 67.6,
+    "quem_se_mexe_pct": {
+     "rotor": 67.4,
+     "helice": 23.3,
+     "copo": 3.8
+    },
+    "onde_deforma_pct": {
+     "asa": 38.2,
+     "estria": 21.0,
+     "tampa": 17.7,
+     "acopl": 5.6,
+     "servo": 4.9,
+     "fita_b": 3.7,
+     "copo": 3.6
+    },
+    "rotor": [
+     -2.55539700981519,
+     -0.0008619444383839436,
+     0.002847318282705185,
+     0.0297471066761399,
+     -90.0685405749519,
+     33.32413235320672
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 122.1,
+    "quem_se_mexe_pct": {
+     "helice": 49.0,
+     "rotor": 30.5,
+     "copo": 13.1,
+     "asa": 2.5
+    },
+    "onde_deforma_pct": {
+     "estria": 40.3,
+     "asa": 19.9,
+     "acopl": 10.7,
+     "tampa": 9.7,
+     "servo": 7.5,
+     "copo": 3.3
+    },
+    "rotor": [
+     3.2728087490233566,
+     -0.003766976440971348,
+     0.015021229510703315,
+     0.29907611813945256,
+     -199.09995558873678,
+     -48.829681486756165
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 137.0,
+    "quem_se_mexe_pct": {
+     "rotor": 70.0,
+     "helice": 20.0,
+     "copo": 7.1
+    },
+    "onde_deforma_pct": {
+     "copo": 33.2,
+     "asa": 28.4,
+     "tampa": 13.5,
+     "eixo": 7.5,
+     "fita_t": 6.7,
+     "fita_b": 5.5
+    },
+    "rotor": [
+     0.01088133226960788,
+     0.4178897151795521,
+     -3.3426479983421715,
+     -93.4016223436698,
+     -0.9467132586460958,
+     0.1840938425851276
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 288.3,
+    "quem_se_mexe_pct": {
+     "helice": 46.5,
+     "servo": 18.3,
+     "asa": 10.6,
+     "rotor": 8.7,
+     "tampa": 4.1,
+     "rol_o": 3.3,
+     "copo": 2.2,
+     "rol_i": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 42.9,
+     "copo": 18.6,
+     "tampa": 13.1,
+     "rotor": 13.0,
+     "eixo": 7.3
+    },
+    "rotor": [
+     0.11004805128213362,
+     0.008725735432726367,
+     0.0033494525685681515,
+     1.5530636449640822,
+     -8.189536786311667,
+     119.65086613787066
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 389.5,
+    "quem_se_mexe_pct": {
+     "helice": 39.7,
+     "rotor": 28.9,
+     "asa": 8.5,
+     "servo": 6.8,
+     "copo": 4.8,
+     "rol_o": 3.9,
+     "rol_i": 2.6
+    },
+    "onde_deforma_pct": {
+     "copo": 37.5,
+     "asa": 24.9,
+     "tampa": 13.0,
+     "rotor": 9.7,
+     "fita_t": 4.4,
+     "fita_b": 3.5,
+     "eixo": 3.3
+    },
+    "rotor": [
+     0.006540461358025262,
+     -0.32292271973340236,
+     1.4643416669208742,
+     -138.47384097868533,
+     -0.07754422513511554,
+     1.0451749014226168
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 634.2,
+    "quem_se_mexe_pct": {
+     "helice": 36.3,
+     "servo": 26.2,
+     "asa": 15.0,
+     "tampa": 8.9,
+     "rotor": 8.2
+    },
+    "onde_deforma_pct": {
+     "rotor": 43.1,
+     "asa": 32.4,
+     "copo": 10.4,
+     "tampa": 7.8
+    },
+    "rotor": [
+     1.3924022102946267,
+     -0.052921886127979434,
+     -0.022872841573100447,
+     -0.8325513799624554,
+     -22.73377126111507,
+     2.343230783641076
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 896.6,
+    "quem_se_mexe_pct": {
+     "rotor": 58.0,
+     "helice": 21.9,
+     "copo": 7.5,
+     "servo": 3.9,
+     "asa": 2.7
+    },
+    "onde_deforma_pct": {
+     "asa": 21.6,
+     "rotor": 16.2,
+     "copo": 12.2,
+     "fita_t": 10.4,
+     "tampa": 9.7,
+     "servo": 8.0,
+     "acopl": 7.3,
+     "estria": 5.0,
+     "eixo": 3.4
+    },
+    "rotor": [
+     0.031611992175101744,
+     3.243281830374968,
+     0.9465400166858566,
+     0.5846838724823122,
+     -0.0374294579748781,
+     -2.274935014861874
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 1007.7,
+    "quem_se_mexe_pct": {
+     "helice": 34.8,
+     "servo": 21.4,
+     "rotor": 13.1,
+     "asa": 11.3,
+     "rol_o": 3.9,
+     "copo": 3.8,
+     "tampa": 3.8,
+     "rol_i": 2.6,
+     "acopl": 2.4
+    },
+    "onde_deforma_pct": {
+     "rotor": 53.3,
+     "asa": 21.1,
+     "tampa": 9.4,
+     "helice": 7.3
+    },
+    "rotor": [
+     -0.00999429454230791,
+     0.9917833844028694,
+     1.1561991178767068,
+     74.4675369204295,
+     0.5069859131660873,
+     -0.08507521032982376
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1069.1,
+    "quem_se_mexe_pct": {
+     "asa": 34.3,
+     "helice": 14.5,
+     "tampa": 12.4,
+     "rotor": 12.4,
+     "servo": 12.1,
+     "rol_o": 3.5,
+     "fita_t": 3.0,
+     "copo": 2.9
+    },
+    "onde_deforma_pct": {
+     "asa": 39.7,
+     "rotor": 32.0,
+     "tampa": 11.9,
+     "copo": 3.9
+    },
+    "rotor": [
+     -0.107293412692555,
+     0.04176014659109484,
+     0.012087885364590219,
+     -1.664121052272109,
+     -48.05997696642509,
+     86.57712621576934
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1274.5,
+    "quem_se_mexe_pct": {
+     "rotor": 40.7,
+     "helice": 37.5,
+     "copo": 13.6,
+     "asa": 3.4
+    },
+    "onde_deforma_pct": {
+     "rotor": 78.6,
+     "helice": 10.8,
+     "asa": 4.7
+    },
+    "rotor": [
+     2.4306088253421114,
+     0.005516341314091733,
+     -0.012792195122018648,
+     0.9472310806742392,
+     -205.59657441062686,
+     -78.87514352754357
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1383.6,
+    "quem_se_mexe_pct": {
+     "asa": 36.6,
+     "servo": 22.4,
+     "tampa": 15.4,
+     "rotor": 9.7,
+     "rol_o": 4.5,
+     "copo": 2.7,
+     "fita_b": 2.6
+    },
+    "onde_deforma_pct": {
+     "asa": 52.5,
+     "tampa": 23.8,
+     "rotor": 10.0,
+     "copo": 3.5,
+     "servo": 3.4
+    },
+    "rotor": [
+     0.19347213543593458,
+     -0.009822924154128998,
+     -0.009479863471494534,
+     0.010173644295979025,
+     -7.696812801131397,
+     -104.06512293160033
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1704.7,
+    "quem_se_mexe_pct": {
+     "servo": 34.6,
+     "rotor": 18.4,
+     "asa": 14.3,
+     "copo": 9.1,
+     "tampa": 7.1,
+     "helice": 5.3,
+     "rol_o": 3.6,
+     "rol_i": 2.5
+    },
+    "onde_deforma_pct": {
+     "asa": 39.1,
+     "tampa": 22.5,
+     "rotor": 12.3,
+     "copo": 11.5,
+     "servo": 3.9,
+     "fita_t": 3.8
+    },
+    "rotor": [
+     -0.01507344530555664,
+     -1.9605110879222087,
+     0.26374154482908335,
+     -155.78186513995132,
+     0.7819870421623042,
+     -19.884602583593992
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1816.0,
+    "quem_se_mexe_pct": {
+     "asa": 38.6,
+     "servo": 18.0,
+     "rotor": 17.3,
+     "tampa": 11.1,
+     "copo": 5.3,
+     "fita_t": 3.8
+    },
+    "onde_deforma_pct": {
+     "asa": 38.3,
+     "tampa": 17.1,
+     "copo": 13.6,
+     "rotor": 9.0,
+     "servo": 6.4,
+     "fita_t": 5.9,
+     "eixo": 4.5
+    },
+    "rotor": [
+     -0.25086855590281365,
+     0.29389907858921305,
+     -0.03562417897570411,
+     20.793533928005328,
+     10.839504993021162,
+     -140.64207248017973
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 2395.2,
+    "quem_se_mexe_pct": {
+     "asa": 67.2,
+     "tampa": 31.8
+    },
+    "onde_deforma_pct": {
+     "asa": 69.1,
+     "tampa": 29.8
+    },
+    "rotor": [
+     0.025468950315069926,
+     0.09380770135868755,
+     -0.004743157782521719,
+     7.023915178155,
+     -1.0296247953747129,
+     5.136499407952983
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   }
+  ],
+  "antissimétrico; PETG 2.1 GPa, fita 135 GPa, servo duro": [
+   {
+    "f_Hz": 81.4,
+    "quem_se_mexe_pct": {
+     "rotor": 68.5,
+     "helice": 16.2,
+     "copo": 6.0,
+     "asa": 3.0,
+     "servo": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 54.1,
+     "tampa": 18.9,
+     "fita_b": 8.2,
+     "servo": 5.1,
+     "acopl": 3.9,
+     "copo": 3.5
+    },
+    "rotor": [
+     3.152274389198169,
+     -0.017293333636253294,
+     0.060136548497986574,
+     0.9031245989772814,
+     47.75019605684014,
+     -39.01681347928723
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 130.2,
+    "quem_se_mexe_pct": {
+     "rotor": 69.9,
+     "helice": 15.9,
+     "copo": 7.3,
+     "asa": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 54.6,
+     "copo": 19.5,
+     "tampa": 15.1,
+     "eixo": 6.0
+    },
+    "rotor": [
+     -0.05467774926268473,
+     -0.7561800367578027,
+     3.3500176990570063,
+     73.2217348868013,
+     -1.065572365015862,
+     1.3500015018940286
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 188.0,
+    "quem_se_mexe_pct": {
+     "helice": 57.0,
+     "rotor": 27.6,
+     "copo": 10.2
+    },
+    "onde_deforma_pct": {
+     "acopl": 24.5,
+     "servo": 23.8,
+     "estria": 16.1,
+     "asa": 10.7,
+     "copo": 7.0,
+     "eixo": 6.2,
+     "tampa": 4.7,
+     "rotor": 3.7
+    },
+    "rotor": [
+     -2.625002027401927,
+     0.0011009143763942575,
+     0.0024571934842937764,
+     0.2540853310684859,
+     208.9485388413587,
+     40.918395796320326
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 330.8,
+    "quem_se_mexe_pct": {
+     "helice": 55.5,
+     "servo": 14.1,
+     "rotor": 8.8,
+     "asa": 8.3,
+     "rol_o": 3.0,
+     "tampa": 2.8,
+     "copo": 2.2,
+     "rol_i": 2.0
+    },
+    "onde_deforma_pct": {
+     "asa": 29.7,
+     "copo": 20.9,
+     "rotor": 20.6,
+     "tampa": 11.7,
+     "eixo": 11.1
+    },
+    "rotor": [
+     -0.144751373208268,
+     0.02530010121994586,
+     0.007881090045375877,
+     3.7270233245186617,
+     12.166490084294773,
+     -119.95665126499372
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 394.2,
+    "quem_se_mexe_pct": {
+     "helice": 44.8,
+     "rotor": 17.9,
+     "servo": 9.8,
+     "asa": 9.8,
+     "copo": 5.0,
+     "rol_o": 4.1,
+     "rol_i": 2.7,
+     "tampa": 2.2
+    },
+    "onde_deforma_pct": {
+     "copo": 42.7,
+     "asa": 27.5,
+     "rotor": 11.8,
+     "eixo": 7.4,
+     "tampa": 6.7
+    },
+    "rotor": [
+     0.01766724039578211,
+     1.120403959857331,
+     -0.7048513577909897,
+     152.95333068298288,
+     -0.4289508074369732,
+     2.2601099110919622
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 691.6,
+    "quem_se_mexe_pct": {
+     "rotor": 56.0,
+     "servo": 10.8,
+     "copo": 8.8,
+     "asa": 7.9,
+     "helice": 6.8,
+     "tampa": 2.9
+    },
+    "onde_deforma_pct": {
+     "asa": 68.0,
+     "tampa": 11.7,
+     "copo": 7.8
+    },
+    "rotor": [
+     0.021106952721093357,
+     3.0204963942689194,
+     1.7141870435934845,
+     7.618119990469332,
+     -0.2566230220291086,
+     -0.3738772629819224
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 754.4,
+    "quem_se_mexe_pct": {
+     "helice": 36.2,
+     "servo": 27.3,
+     "rotor": 14.0,
+     "asa": 9.1,
+     "tampa": 5.5,
+     "copo": 2.0
+    },
+    "onde_deforma_pct": {
+     "rotor": 58.6,
+     "asa": 20.5,
+     "tampa": 11.0,
+     "copo": 3.3,
+     "servo": 3.2
+    },
+    "rotor": [
+     -1.531716723856875,
+     0.05022892902023557,
+     0.00950391582395437,
+     0.9032408083267346,
+     17.162488732569184,
+     47.42094788211985
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 1027.3,
+    "quem_se_mexe_pct": {
+     "helice": 49.2,
+     "rotor": 19.1,
+     "servo": 11.4,
+     "asa": 7.8,
+     "rol_o": 2.9,
+     "copo": 2.5,
+     "tampa": 2.2
+    },
+    "onde_deforma_pct": {
+     "rotor": 68.9,
+     "helice": 9.9,
+     "asa": 9.8,
+     "tampa": 4.2,
+     "copo": 3.2
+    },
+    "rotor": [
+     -0.013497081088352625,
+     -0.02159173071286996,
+     0.6968431778164464,
+     90.57573588322629,
+     0.3603982756488883,
+     0.632934873370544
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1260.6,
+    "quem_se_mexe_pct": {
+     "helice": 41.2,
+     "rotor": 38.0,
+     "copo": 13.5,
+     "asa": 2.7
+    },
+    "onde_deforma_pct": {
+     "rotor": 79.7,
+     "helice": 11.9,
+     "asa": 3.1
+    },
+    "rotor": [
+     -2.309541235225253,
+     0.008644444077475555,
+     0.013585283327639608,
+     0.26238552454712216,
+     209.45349782052102,
+     35.33608905300577
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1562.7,
+    "quem_se_mexe_pct": {
+     "asa": 31.9,
+     "rotor": 20.0,
+     "servo": 19.3,
+     "tampa": 14.0,
+     "copo": 4.9,
+     "rol_o": 3.7,
+     "helice": 2.4
+    },
+    "onde_deforma_pct": {
+     "asa": 30.3,
+     "tampa": 18.5,
+     "rotor": 15.8,
+     "copo": 11.6,
+     "eixo": 7.3,
+     "servo": 5.4,
+     "fita_b": 3.9
+    },
+    "rotor": [
+     -0.7113954495964817,
+     -0.029752652685544945,
+     -0.004824891387728717,
+     -0.156866984723873,
+     50.023563355013444,
+     144.08691517153625
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1652.7,
+    "quem_se_mexe_pct": {
+     "asa": 28.9,
+     "servo": 26.6,
+     "rotor": 14.9,
+     "tampa": 12.5,
+     "rol_o": 4.9,
+     "copo": 4.7,
+     "rol_i": 2.0,
+     "fita_b": 2.0
+    },
+    "onde_deforma_pct": {
+     "asa": 42.4,
+     "tampa": 21.7,
+     "rotor": 9.8,
+     "copo": 8.5,
+     "servo": 7.0,
+     "eixo": 4.8
+    },
+    "rotor": [
+     -0.2332797801089952,
+     -0.011495371561938583,
+     0.0005135091269575164,
+     -1.4893371254141985,
+     19.998674721622482,
+     -130.30795161791758
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1809.4,
+    "quem_se_mexe_pct": {
+     "servo": 40.9,
+     "rotor": 15.5,
+     "asa": 15.5,
+     "tampa": 7.3,
+     "helice": 5.8,
+     "rol_o": 3.5,
+     "copo": 3.5,
+     "acopl": 2.6
+    },
+    "onde_deforma_pct": {
+     "asa": 45.6,
+     "tampa": 20.8,
+     "copo": 19.4,
+     "rotor": 7.1
+    },
+    "rotor": [
+     -0.0006292649025418306,
+     -0.6377262886731,
+     0.6567130358203929,
+     -119.94273321303044,
+     0.18369167078372794,
+     1.3652121607286019
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2507.1,
+    "quem_se_mexe_pct": {
+     "helice": 75.0,
+     "servo": 7.0,
+     "asa": 5.7,
+     "rotor": 5.4,
+     "tampa": 2.5
+    },
+    "onde_deforma_pct": {
+     "helice": 73.8,
+     "asa": 9.4,
+     "rotor": 7.3,
+     "tampa": 4.4
+    },
+    "rotor": [
+     0.008591339809672994,
+     0.7385413107212869,
+     -0.900730080527641,
+     26.363894842092087,
+     -0.4688675167904386,
+     1.543088791817456
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 2584.8,
+    "quem_se_mexe_pct": {
+     "servo": 25.6,
+     "asa": 21.4,
+     "helice": 16.5,
+     "rotor": 12.7,
+     "tampa": 9.5,
+     "copo": 4.9,
+     "rol_o": 2.5
+    },
+    "onde_deforma_pct": {
+     "asa": 35.8,
+     "helice": 18.4,
+     "tampa": 15.0,
+     "servo": 7.8,
+     "acopl": 7.2,
+     "eixo": 4.8,
+     "copo": 4.8
+    },
+    "rotor": [
+     -0.02548863128063591,
+     -1.9497607483207406,
+     -0.8162513707498313,
+     -73.02389620495472,
+     1.1804690623388878,
+     -4.860579329426255
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   }
+  ],
+  "antissimétrico; PETG 2.1 GPa, fita 135 GPa, servo médio": [
+   {
+    "f_Hz": 72.9,
+    "quem_se_mexe_pct": {
+     "rotor": 66.1,
+     "helice": 25.4,
+     "copo": 3.2
+    },
+    "onde_deforma_pct": {
+     "asa": 37.7,
+     "estria": 26.1,
+     "tampa": 13.5,
+     "servo": 5.7,
+     "fita_b": 5.5,
+     "acopl": 5.3,
+     "copo": 3.1
+    },
+    "rotor": [
+     2.360160351066369,
+     -0.012171973235183486,
+     0.041680468349109316,
+     0.6089153394079767,
+     101.16277701637193,
+     -29.173170479235445
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 129.6,
+    "quem_se_mexe_pct": {
+     "rotor": 67.5,
+     "helice": 17.9,
+     "copo": 7.7,
+     "asa": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 50.8,
+     "copo": 18.3,
+     "tampa": 16.3,
+     "eixo": 5.6,
+     "estria": 3.4
+    },
+    "rotor": [
+     0.8115832093650501,
+     -0.7338651280155659,
+     3.2443109701994315,
+     71.11677132914203,
+     -49.21564859968713,
+     -10.26985525616317
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 131.7,
+    "quem_se_mexe_pct": {
+     "helice": 43.8,
+     "rotor": 33.3,
+     "copo": 13.1,
+     "asa": 3.1,
+     "servo": 2.3
+    },
+    "onde_deforma_pct": {
+     "estria": 37.5,
+     "asa": 27.8,
+     "acopl": 7.6,
+     "servo": 7.2,
+     "tampa": 6.9,
+     "fita_b": 4.4,
+     "copo": 3.7
+    },
+    "rotor": [
+     -3.2830876243521607,
+     -0.1845087815474642,
+     0.8324703078145931,
+     18.661574671244992,
+     186.7457502949505,
+     44.25727929294259
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 327.2,
+    "quem_se_mexe_pct": {
+     "helice": 55.8,
+     "servo": 13.8,
+     "rotor": 9.0,
+     "asa": 8.2,
+     "rol_o": 3.0,
+     "tampa": 2.8,
+     "copo": 2.1
+    },
+    "onde_deforma_pct": {
+     "asa": 31.1,
+     "copo": 20.5,
+     "rotor": 20.5,
+     "tampa": 12.5,
+     "eixo": 10.7
+    },
+    "rotor": [
+     0.05721016382510167,
+     -0.024670038167621033,
+     -0.007831764174756749,
+     -3.735192074162791,
+     -3.590304629068322,
+     121.54396490061988
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 392.8,
+    "quem_se_mexe_pct": {
+     "helice": 44.5,
+     "rotor": 17.8,
+     "asa": 9.9,
+     "servo": 9.8,
+     "copo": 5.0,
+     "rol_o": 4.2,
+     "rol_i": 2.8,
+     "tampa": 2.3
+    },
+    "onde_deforma_pct": {
+     "copo": 42.2,
+     "asa": 28.1,
+     "rotor": 11.7,
+     "eixo": 7.1,
+     "tampa": 6.8
+    },
+    "rotor": [
+     0.017745289302349063,
+     1.1232556810477219,
+     -0.707805268913502,
+     152.76760306545498,
+     -0.4201309919365657,
+     2.2946242235003087
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 682.8,
+    "quem_se_mexe_pct": {
+     "rotor": 57.0,
+     "servo": 10.1,
+     "copo": 8.9,
+     "asa": 7.5,
+     "helice": 6.9,
+     "tampa": 2.7
+    },
+    "onde_deforma_pct": {
+     "asa": 67.7,
+     "tampa": 11.7,
+     "copo": 7.9
+    },
+    "rotor": [
+     -0.018534069744135385,
+     -3.061137687737479,
+     -1.7122947248593372,
+     -8.097697028575537,
+     0.2546740419769063,
+     0.2791367372586229
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 750.6,
+    "quem_se_mexe_pct": {
+     "helice": 36.6,
+     "servo": 27.5,
+     "rotor": 13.8,
+     "asa": 8.9,
+     "tampa": 5.5
+    },
+    "onde_deforma_pct": {
+     "rotor": 58.5,
+     "asa": 20.9,
+     "tampa": 11.3,
+     "copo": 3.4
+    },
+    "rotor": [
+     1.5353026047735117,
+     -0.04593242438442502,
+     -0.0058686242599370825,
+     -0.9220786227542088,
+     -17.91564017214856,
+     -45.81285571881666
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 1022.0,
+    "quem_se_mexe_pct": {
+     "helice": 49.3,
+     "rotor": 18.6,
+     "servo": 11.6,
+     "asa": 7.9,
+     "rol_o": 2.9,
+     "copo": 2.4,
+     "tampa": 2.3
+    },
+    "onde_deforma_pct": {
+     "rotor": 69.0,
+     "asa": 10.0,
+     "helice": 9.9,
+     "tampa": 4.2
+    },
+    "rotor": [
+     0.01462593018395533,
+     0.0320065284160283,
+     -0.7159120306541449,
+     -87.99953931155588,
+     -0.4110763959461295,
+     -0.6491942866502987
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1251.5,
+    "quem_se_mexe_pct": {
+     "helice": 42.8,
+     "rotor": 37.9,
+     "copo": 13.5
+    },
+    "onde_deforma_pct": {
+     "rotor": 82.2,
+     "helice": 12.2
+    },
+    "rotor": [
+     -2.31494930898719,
+     0.006305955750008252,
+     0.01293636021136142,
+     0.14934526044428365,
+     208.8071728496545,
+     35.593012198250634
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1527.1,
+    "quem_se_mexe_pct": {
+     "asa": 35.0,
+     "servo": 20.6,
+     "rotor": 15.6,
+     "tampa": 15.3,
+     "copo": 3.9,
+     "rol_o": 3.8
+    },
+    "onde_deforma_pct": {
+     "asa": 35.8,
+     "tampa": 21.2,
+     "rotor": 13.0,
+     "copo": 9.3,
+     "eixo": 5.8,
+     "fita_b": 4.4,
+     "servo": 3.9
+    },
+    "rotor": [
+     0.6036334291283352,
+     0.03190516553843281,
+     0.005525048744648067,
+     0.35152021762231717,
+     -38.427225090162814,
+     -128.35514091602008
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1614.9,
+    "quem_se_mexe_pct": {
+     "servo": 27.2,
+     "asa": 25.9,
+     "rotor": 17.5,
+     "tampa": 11.1,
+     "copo": 5.2,
+     "rol_o": 5.0,
+     "rol_i": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 40.0,
+     "tampa": 21.1,
+     "rotor": 12.1,
+     "copo": 8.8,
+     "servo": 6.2,
+     "eixo": 4.8,
+     "estria": 3.2
+    },
+    "rotor": [
+     0.03642857418506128,
+     0.012137422905531103,
+     0.0004865121160319958,
+     1.5902424679568712,
+     -4.032196998474184,
+     142.32136854556808
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1801.0,
+    "quem_se_mexe_pct": {
+     "servo": 41.1,
+     "asa": 15.7,
+     "rotor": 15.3,
+     "tampa": 7.3,
+     "helice": 5.7,
+     "rol_o": 3.6,
+     "copo": 3.4,
+     "acopl": 2.6
+    },
+    "onde_deforma_pct": {
+     "asa": 46.4,
+     "tampa": 20.8,
+     "copo": 19.3,
+     "rotor": 7.0
+    },
+    "rotor": [
+     0.0007902882637108418,
+     0.6098599569572112,
+     -0.651712180844696,
+     118.27601472196265,
+     -0.18715127200991932,
+     -1.30904935066728
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2458.7,
+    "quem_se_mexe_pct": {
+     "servo": 28.3,
+     "asa": 22.3,
+     "helice": 13.2,
+     "rotor": 10.1,
+     "tampa": 10.0,
+     "copo": 5.5,
+     "rol_o": 3.0,
+     "rol_i": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 38.8,
+     "tampa": 16.5,
+     "helice": 13.4,
+     "acopl": 6.4,
+     "servo": 6.3,
+     "estria": 5.6,
+     "eixo": 4.3,
+     "copo": 4.0
+    },
+    "rotor": [
+     -0.012897421202345067,
+     -2.014510615612807,
+     0.15850366536933216,
+     -81.19204004488503,
+     0.6504367394014586,
+     -2.601390111532149
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2531.0,
+    "quem_se_mexe_pct": {
+     "helice": 78.4,
+     "rotor": 9.4,
+     "servo": 4.1,
+     "asa": 3.1,
+     "copo": 2.0
+    },
+    "onde_deforma_pct": {
+     "helice": 79.8,
+     "rotor": 8.0,
+     "asa": 5.0
+    },
+    "rotor": [
+     0.006491780377045856,
+     1.013400377268882,
+     1.1846993961061842,
+     42.292908332874184,
+     -0.2566664329893505,
+     1.4328266525229987
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   }
+  ],
+  "antissimétrico; PETG 2.1 GPa, fita 135 GPa, servo mole": [
+   {
+    "f_Hz": 42.9,
+    "quem_se_mexe_pct": {
+     "rotor": 51.5,
+     "helice": 46.0
+    },
+    "onde_deforma_pct": {
+     "estria": 82.3,
+     "asa": 6.5,
+     "acopl": 3.3
+    },
+    "rotor": [
+     0.5705607043183416,
+     -0.002571901352524719,
+     0.008344099510196478,
+     0.10844168152695186,
+     178.58780619897396,
+     -6.92867020737592
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 104.3,
+    "quem_se_mexe_pct": {
+     "rotor": 46.0,
+     "helice": 24.2,
+     "copo": 14.9,
+     "asa": 4.8,
+     "servo": 3.7,
+     "rol_o": 2.2
+    },
+    "onde_deforma_pct": {
+     "asa": 54.6,
+     "tampa": 18.6,
+     "estria": 9.7,
+     "fita_b": 9.4
+    },
+    "rotor": [
+     4.0918833096711325,
+     -0.03212703579013976,
+     0.12115973123961359,
+     2.1648627792523487,
+     -127.83225139965842,
+     -52.717334837126195
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 128.9,
+    "quem_se_mexe_pct": {
+     "rotor": 70.1,
+     "helice": 16.1,
+     "copo": 7.3,
+     "asa": 2.1
+    },
+    "onde_deforma_pct": {
+     "asa": 55.2,
+     "copo": 19.5,
+     "tampa": 14.9,
+     "eixo": 5.7
+    },
+    "rotor": [
+     -0.15031486883938486,
+     -0.7606062789273151,
+     3.3432434592386353,
+     74.0791019059422,
+     4.211232714275832,
+     2.6120274884262806
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 323.4,
+    "quem_se_mexe_pct": {
+     "helice": 56.1,
+     "servo": 13.1,
+     "rotor": 9.1,
+     "asa": 8.2,
+     "rol_o": 3.1,
+     "tampa": 2.7,
+     "copo": 2.2,
+     "rol_i": 2.0
+    },
+    "onde_deforma_pct": {
+     "asa": 31.9,
+     "rotor": 20.4,
+     "copo": 20.4,
+     "tampa": 12.6,
+     "eixo": 10.4
+    },
+    "rotor": [
+     -0.031058888344834296,
+     0.02396320198521129,
+     0.007395200668854412,
+     3.704758357572671,
+     0.49598065725512885,
+     -122.82856610145679
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 389.6,
+    "quem_se_mexe_pct": {
+     "helice": 44.0,
+     "rotor": 17.8,
+     "asa": 10.1,
+     "servo": 9.7,
+     "copo": 5.1,
+     "rol_o": 4.3,
+     "rol_i": 2.8,
+     "tampa": 2.3
+    },
+    "onde_deforma_pct": {
+     "copo": 41.1,
+     "asa": 29.5,
+     "rotor": 11.5,
+     "tampa": 7.1,
+     "eixo": 6.7
+    },
+    "rotor": [
+     0.018114243556518018,
+     1.1262675735286112,
+     -0.7160372672511823,
+     152.49266703564388,
+     -0.41452599846839394,
+     2.311623764786245
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 666.2,
+    "quem_se_mexe_pct": {
+     "rotor": 58.9,
+     "copo": 9.3,
+     "servo": 8.6,
+     "helice": 7.0,
+     "asa": 6.8,
+     "tampa": 2.4,
+     "rol_i": 2.0
+    },
+    "onde_deforma_pct": {
+     "asa": 67.6,
+     "tampa": 12.0,
+     "copo": 7.8,
+     "estria": 3.9
+    },
+    "rotor": [
+     0.014597736353299556,
+     3.148224236451099,
+     1.7031179498548465,
+     9.733935412396923,
+     -0.2178209349218855,
+     -0.14878730658009895
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 745.0,
+    "quem_se_mexe_pct": {
+     "helice": 35.9,
+     "servo": 29.1,
+     "rotor": 13.4,
+     "asa": 8.9,
+     "tampa": 5.6
+    },
+    "onde_deforma_pct": {
+     "rotor": 56.4,
+     "asa": 22.2,
+     "tampa": 12.3,
+     "copo": 3.3
+    },
+    "rotor": [
+     -1.5346013200021562,
+     0.0390887747566957,
+     0.0006992627098457437,
+     0.9333217453876175,
+     18.611323794005237,
+     42.90534599342414
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 1012.2,
+    "quem_se_mexe_pct": {
+     "helice": 49.4,
+     "rotor": 17.7,
+     "servo": 12.0,
+     "asa": 8.2,
+     "rol_o": 3.0,
+     "tampa": 2.4,
+     "copo": 2.2
+    },
+    "onde_deforma_pct": {
+     "rotor": 69.5,
+     "asa": 10.5,
+     "helice": 9.9,
+     "tampa": 4.2
+    },
+    "rotor": [
+     0.015145890231984104,
+     0.03194889383728228,
+     -0.7618012216784334,
+     -83.28674534412332,
+     -0.43389988897666004,
+     -0.610929632285775
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1244.5,
+    "quem_se_mexe_pct": {
+     "helice": 43.3,
+     "rotor": 36.9,
+     "copo": 13.4
+    },
+    "onde_deforma_pct": {
+     "rotor": 82.4,
+     "helice": 12.3
+    },
+    "rotor": [
+     -2.2803337785102333,
+     0.005354321588242783,
+     0.012427361485497095,
+     0.07064474801098004,
+     206.53026351807367,
+     28.418916004785483
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1471.3,
+    "quem_se_mexe_pct": {
+     "rotor": 27.1,
+     "asa": 23.2,
+     "servo": 18.5,
+     "tampa": 8.6,
+     "copo": 6.9,
+     "rol_o": 5.1,
+     "helice": 3.8,
+     "rol_i": 2.8
+    },
+    "onde_deforma_pct": {
+     "rotor": 24.7,
+     "asa": 22.6,
+     "tampa": 14.9,
+     "copo": 12.5,
+     "eixo": 7.5,
+     "estria": 7.2,
+     "servo": 3.8,
+     "fita_b": 3.2
+    },
+    "rotor": [
+     -0.651278486488504,
+     -0.023806372248117214,
+     -0.002990051734028006,
+     0.15987800593769116,
+     39.167935294112574,
+     171.14421104624864
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1556.3,
+    "quem_se_mexe_pct": {
+     "asa": 37.1,
+     "servo": 30.4,
+     "tampa": 16.8,
+     "rotor": 4.4,
+     "rol_o": 4.2,
+     "fita_b": 2.8
+    },
+    "onde_deforma_pct": {
+     "asa": 55.7,
+     "tampa": 29.1,
+     "rotor": 3.3,
+     "servo": 3.2,
+     "estria": 3.0
+    },
+    "rotor": [
+     -0.1204185192684139,
+     -0.030704339540405634,
+     -0.005075375223498351,
+     -1.7770659603787273,
+     6.875729120655892,
+     -70.48229165869152
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1794.5,
+    "quem_se_mexe_pct": {
+     "servo": 41.6,
+     "asa": 16.3,
+     "rotor": 14.6,
+     "tampa": 7.4,
+     "helice": 5.5,
+     "rol_o": 3.7,
+     "copo": 3.0,
+     "acopl": 2.6
+    },
+    "onde_deforma_pct": {
+     "asa": 47.7,
+     "tampa": 20.7,
+     "copo": 19.0,
+     "rotor": 6.6
+    },
+    "rotor": [
+     0.0008527993302568679,
+     0.5296322837138299,
+     -0.6477848645514289,
+     113.36935345415979,
+     -0.17673488523217054,
+     -0.8794515754599591
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2258.7,
+    "quem_se_mexe_pct": {
+     "servo": 32.2,
+     "asa": 22.3,
+     "rotor": 14.5,
+     "tampa": 10.2,
+     "copo": 8.1,
+     "rol_o": 2.9,
+     "rol_i": 2.8
+    },
+    "onde_deforma_pct": {
+     "asa": 45.9,
+     "tampa": 18.4,
+     "estria": 13.6,
+     "acopl": 4.6,
+     "copo": 4.3,
+     "eixo": 3.6,
+     "servo": 3.4,
+     "rotor": 3.3
+    },
+    "rotor": [
+     0.005758376229507476,
+     2.411567055864551,
+     0.12232262116609686,
+     110.4961258913728,
+     -0.33921949856697287,
+     1.2145874501907252
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2520.9,
+    "quem_se_mexe_pct": {
+     "helice": 91.0,
+     "rotor": 7.0
+    },
+    "onde_deforma_pct": {
+     "helice": 90.2,
+     "rotor": 8.8
+    },
+    "rotor": [
+     0.0002727575221437079,
+     0.37383318200540766,
+     1.1559103858070825,
+     18.670199202557214,
+     0.03573949039632359,
+     0.19493304978969922
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   }
+  ],
+  "antissimétrico; PETG 1.5 GPa, fita 40 GPa, servo médio": [
+   {
+    "f_Hz": 63.3,
+    "quem_se_mexe_pct": {
+     "rotor": 67.8,
+     "helice": 20.7,
+     "copo": 4.4,
+     "asa": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 46.8,
+     "tampa": 18.1,
+     "estria": 16.7,
+     "acopl": 4.5,
+     "servo": 4.1,
+     "fita_b": 4.1,
+     "copo": 3.1
+    },
+    "rotor": [
+     2.7356486073372146,
+     -0.014762590130715125,
+     0.04920349521505961,
+     0.7048276979361819,
+     78.11371117213531,
+     -33.01514001805317
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 110.7,
+    "quem_se_mexe_pct": {
+     "rotor": 69.8,
+     "helice": 15.5,
+     "copo": 7.4,
+     "asa": 2.4
+    },
+    "onde_deforma_pct": {
+     "asa": 55.7,
+     "copo": 19.0,
+     "tampa": 15.9,
+     "eixo": 4.4
+    },
+    "rotor": [
+     -0.0757298235852254,
+     0.7778238670617661,
+     -3.3517391883211403,
+     -71.1786271950471,
+     8.845537226434448,
+     0.3893083860840529
+    ],
+    "rotor_principal": "sobe-desce (z)"
+   },
+   {
+    "f_Hz": 120.1,
+    "quem_se_mexe_pct": {
+     "helice": 49.9,
+     "rotor": 29.2,
+     "copo": 12.4,
+     "asa": 2.7
+    },
+    "onde_deforma_pct": {
+     "estria": 44.9,
+     "asa": 18.3,
+     "acopl": 11.9,
+     "servo": 8.2,
+     "tampa": 6.8,
+     "copo": 3.3
+    },
+    "rotor": [
+     3.0929185865409363,
+     0.026172295107102173,
+     -0.12694558376055404,
+     -3.032308112863831,
+     -203.68857328396325,
+     -41.066970998815854
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 292.3,
+    "quem_se_mexe_pct": {
+     "helice": 51.9,
+     "servo": 15.6,
+     "rotor": 9.6,
+     "asa": 8.8,
+     "tampa": 3.2,
+     "rol_o": 3.1,
+     "copo": 2.3,
+     "rol_i": 2.1
+    },
+    "onde_deforma_pct": {
+     "asa": 34.2,
+     "copo": 22.6,
+     "rotor": 15.2,
+     "tampa": 14.3,
+     "eixo": 9.1
+    },
+    "rotor": [
+     -0.06531327018220659,
+     -0.028232456135208084,
+     -0.008100260981803532,
+     -4.141801609292098,
+     -1.3243000554509639,
+     125.53141032655088
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 343.0,
+    "quem_se_mexe_pct": {
+     "helice": 42.3,
+     "rotor": 19.1,
+     "servo": 10.2,
+     "asa": 10.1,
+     "copo": 5.2,
+     "rol_o": 4.2,
+     "rol_i": 2.8,
+     "tampa": 2.3
+    },
+    "onde_deforma_pct": {
+     "copo": 47.8,
+     "asa": 27.3,
+     "rotor": 8.5,
+     "tampa": 6.8,
+     "eixo": 6.3
+    },
+    "rotor": [
+     0.013719051043818901,
+     1.0913913405927196,
+     -0.6567119553851009,
+     158.15325349866413,
+     -0.331594199175119,
+     2.755243292021282
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 583.5,
+    "quem_se_mexe_pct": {
+     "rotor": 55.6,
+     "servo": 10.9,
+     "copo": 8.7,
+     "asa": 8.3,
+     "helice": 6.6,
+     "tampa": 3.0,
+     "rol_o": 2.1
+    },
+    "onde_deforma_pct": {
+     "asa": 68.5,
+     "tampa": 12.1,
+     "copo": 7.0,
+     "fita_b": 4.8
+    },
+    "rotor": [
+     0.010813747235658812,
+     3.021026147305776,
+     1.6833910832476568,
+     7.707618688516448,
+     -0.1667693421189256,
+     0.16607388238395124
+    ],
+    "rotor_principal": "ao longo da asa (y)"
+   },
+   {
+    "f_Hz": 697.8,
+    "quem_se_mexe_pct": {
+     "helice": 38.2,
+     "servo": 28.8,
+     "rotor": 11.7,
+     "asa": 8.9,
+     "tampa": 6.0
+    },
+    "onde_deforma_pct": {
+     "rotor": 53.5,
+     "asa": 21.0,
+     "tampa": 11.7,
+     "copo": 7.0
+    },
+    "rotor": [
+     1.568557808133277,
+     -0.031792485274092286,
+     0.0010323990829569651,
+     -0.9855548542628474,
+     -22.742612144863944,
+     -23.95195466569284
+    ],
+    "rotor_principal": "frente-trás (x)"
+   },
+   {
+    "f_Hz": 989.6,
+    "quem_se_mexe_pct": {
+     "helice": 49.7,
+     "rotor": 16.1,
+     "servo": 14.1,
+     "asa": 7.9,
+     "rol_o": 2.7,
+     "tampa": 2.7
+    },
+    "onde_deforma_pct": {
+     "rotor": 67.0,
+     "asa": 12.5,
+     "helice": 9.5,
+     "tampa": 5.7
+    },
+    "rotor": [
+     0.013769091071472462,
+     0.11372412187367997,
+     -0.815122504201458,
+     -71.9219797415008,
+     -0.39519903097557635,
+     -0.417931027466753
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 1225.6,
+    "quem_se_mexe_pct": {
+     "helice": 34.3,
+     "rotor": 26.2,
+     "asa": 13.1,
+     "copo": 9.6,
+     "servo": 7.4,
+     "tampa": 5.6
+    },
+    "onde_deforma_pct": {
+     "rotor": 63.3,
+     "asa": 13.4,
+     "helice": 9.5,
+     "tampa": 8.2
+    },
+    "rotor": [
+     1.7665604435921398,
+     -0.019825494432808455,
+     -0.015229922194250482,
+     -0.5554446934713889,
+     -173.27766610030733,
+     6.577767029303462
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1318.3,
+    "quem_se_mexe_pct": {
+     "asa": 32.0,
+     "servo": 18.6,
+     "rotor": 14.9,
+     "tampa": 14.6,
+     "helice": 10.1,
+     "copo": 4.7,
+     "rol_o": 2.5,
+     "fita_b": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 39.7,
+     "rotor": 24.4,
+     "tampa": 21.7,
+     "estria": 3.2,
+     "helice": 3.0
+    },
+    "rotor": [
+     1.47630961598443,
+     0.028537326984462652,
+     0.0021419130548596447,
+     0.8359280142753684,
+     -117.0621951601556,
+     -64.63068553937582
+    ],
+    "rotor_principal": "inclina como o servo (gira em y)"
+   },
+   {
+    "f_Hz": 1439.1,
+    "quem_se_mexe_pct": {
+     "rotor": 29.9,
+     "servo": 19.5,
+     "asa": 18.2,
+     "copo": 7.8,
+     "tampa": 7.2,
+     "rol_o": 5.2,
+     "helice": 4.5,
+     "rol_i": 3.1
+    },
+    "onde_deforma_pct": {
+     "rotor": 27.9,
+     "asa": 24.8,
+     "tampa": 14.2,
+     "copo": 13.8,
+     "eixo": 6.6,
+     "servo": 5.5
+    },
+    "rotor": [
+     0.524597055743387,
+     0.0017590448314521723,
+     0.0015875388660931485,
+     -1.5990770289124203,
+     -30.94156341273315,
+     -181.44953973912328
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   },
+   {
+    "f_Hz": 1572.5,
+    "quem_se_mexe_pct": {
+     "servo": 39.3,
+     "rotor": 17.1,
+     "asa": 14.7,
+     "helice": 7.6,
+     "tampa": 7.1,
+     "copo": 3.7,
+     "rol_o": 3.2,
+     "acopl": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 43.6,
+     "tampa": 20.0,
+     "copo": 18.6,
+     "rotor": 11.6
+    },
+    "rotor": [
+     -0.00440141865074078,
+     -0.5977016639635813,
+     0.6210541044905938,
+     -123.40416927665323,
+     0.45759009584704036,
+     1.6150618479181222
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2163.8,
+    "quem_se_mexe_pct": {
+     "servo": 30.9,
+     "asa": 26.3,
+     "tampa": 11.6,
+     "rotor": 11.3,
+     "copo": 5.5,
+     "rol_o": 3.3,
+     "fita_t": 2.9,
+     "rol_i": 2.3
+    },
+    "onde_deforma_pct": {
+     "asa": 45.1,
+     "tampa": 19.1,
+     "acopl": 7.6,
+     "servo": 6.2,
+     "copo": 5.7,
+     "estria": 5.5,
+     "eixo": 4.6
+    },
+    "rotor": [
+     0.025524861276802233,
+     2.089536208537342,
+     0.29137340569150233,
+     77.71594244616662,
+     -1.2215338027429,
+     6.06077629708962
+    ],
+    "rotor_principal": "tomba para o lado (gira em x)"
+   },
+   {
+    "f_Hz": 2291.2,
+    "quem_se_mexe_pct": {
+     "asa": 73.2,
+     "servo": 9.7,
+     "tampa": 8.0,
+     "rotor": 4.7
+    },
+    "onde_deforma_pct": {
+     "asa": 74.2,
+     "tampa": 12.6,
+     "copo": 4.6
+    },
+    "rotor": [
+     -0.3317793549875422,
+     0.23137856864762796,
+     0.01909643225009633,
+     9.088994535185032,
+     14.176229318738336,
+     -71.60799278945659
+    ],
+    "rotor_principal": "gira em torno do motor (z)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,630 @@
+{
+ "sombra": {
+  "alto": {
+   "area_pct": 4.64,
+   "perda_pct": 3.9,
+   "cd": "alto",
+   "por_parte": {
+    "asa": {
+     "area_pct": 2.65,
+     "forma": "arco",
+     "cd": 0.8,
+     "perda_pct": 2.12
+    },
+    "tampa do braço esq.": {
+     "area_pct": 1.42,
+     "forma": "arco",
+     "cd": 0.8,
+     "perda_pct": 1.13
+    },
+    "copo do motor esq.": {
+     "area_pct": 0.37,
+     "forma": "placa",
+     "cd": 1.28,
+     "perda_pct": 0.48
+    },
+    "corpo": {
+     "area_pct": 0.17,
+     "forma": "arco",
+     "cd": 0.8,
+     "perda_pct": 0.14
+    },
+    "eixo esq.": {
+     "area_pct": 0.02,
+     "forma": "placa",
+     "cd": 1.28,
+     "perda_pct": 0.02
+    },
+    "servo esq.": {
+     "area_pct": 0.01,
+     "forma": "placa",
+     "cd": 1.28,
+     "perda_pct": 0.01
+    }
+   }
+  },
+  "baixo": {
+   "area_pct": 4.64,
+   "perda_pct": 2.52,
+   "cd": "baixo",
+   "por_parte": {
+    "asa": {
+     "area_pct": 2.65,
+     "forma": "arco",
+     "cd": 0.5,
+     "perda_pct": 1.33
+    },
+    "tampa do braço esq.": {
+     "area_pct": 1.42,
+     "forma": "arco",
+     "cd": 0.5,
+     "perda_pct": 0.71
+    },
+    "copo do motor esq.": {
+     "area_pct": 0.37,
+     "forma": "placa",
+     "cd": 1.0,
+     "perda_pct": 0.37
+    },
+    "corpo": {
+     "area_pct": 0.17,
+     "forma": "arco",
+     "cd": 0.5,
+     "perda_pct": 0.09
+    },
+    "eixo esq.": {
+     "area_pct": 0.02,
+     "forma": "placa",
+     "cd": 1.0,
+     "perda_pct": 0.02
+    },
+    "servo esq.": {
+     "area_pct": 0.01,
+     "forma": "placa",
+     "cd": 1.0,
+     "perda_pct": 0.01
+    }
+   }
+  }
+ },
+ "fixas_cruzando": [
+  [
+   "corpo",
+   "gaveta",
+   9.3
+  ]
+ ],
+ "capsula_curso": {
+  "folga_min_mm": 0.4,
+  "varredura": [
+   {
+    "ang": -30.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.1
+   },
+   {
+    "ang": -27.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.24
+   },
+   {
+    "ang": -25.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.39
+   },
+   {
+    "ang": -22.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.55
+   },
+   {
+    "ang": -20.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.71
+   },
+   {
+    "ang": -17.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.89
+   },
+   {
+    "ang": -15.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.08
+   },
+   {
+    "ang": -12.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.27
+   },
+   {
+    "ang": -10.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.47
+   },
+   {
+    "ang": -7.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": -5.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": -2.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": 0.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": 2.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": 5.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": 7.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.5
+   },
+   {
+    "ang": 10.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.47
+   },
+   {
+    "ang": 12.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.27
+   },
+   {
+    "ang": 15.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 3.08
+   },
+   {
+    "ang": 17.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.89
+   },
+   {
+    "ang": 20.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.71
+   },
+   {
+    "ang": 22.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.55
+   },
+   {
+    "ang": 25.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.39
+   },
+   {
+    "ang": 27.5,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.24
+   },
+   {
+    "ang": 30.0,
+    "copo do motor esq.": 0.6,
+    "motor esq.": 12.2,
+    "eixo esq.": 0.78,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 2.1
+   }
+  ]
+ },
+ "helices": {
+  "ponta_mm": 10.2,
+  "miolo_mm": 10.2,
+  "entre_mm": 46.0,
+  "varredura": [
+   {
+    "ang": -30,
+    "esq fora": 10.6,
+    "esq miolo": 10.8,
+    "dir fora": 10.6,
+    "dir miolo": 10.8,
+    "entre conjunta": 46.0,
+    "entre diferencial": 47.3
+   },
+   {
+    "ang": -25,
+    "esq fora": 10.6,
+    "esq miolo": 10.7,
+    "dir fora": 10.6,
+    "dir miolo": 10.7,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.8
+   },
+   {
+    "ang": -20,
+    "esq fora": 10.5,
+    "esq miolo": 10.5,
+    "dir fora": 10.5,
+    "dir miolo": 10.5,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.5
+   },
+   {
+    "ang": -15,
+    "esq fora": 10.4,
+    "esq miolo": 10.4,
+    "dir fora": 10.4,
+    "dir miolo": 10.4,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.3
+   },
+   {
+    "ang": -10,
+    "esq fora": 10.3,
+    "esq miolo": 10.3,
+    "dir fora": 10.3,
+    "dir miolo": 10.3,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.1
+   },
+   {
+    "ang": -5,
+    "esq fora": 10.2,
+    "esq miolo": 10.2,
+    "dir fora": 10.2,
+    "dir miolo": 10.2,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.0
+   },
+   {
+    "ang": 0,
+    "esq fora": 10.2,
+    "esq miolo": 10.2,
+    "dir fora": 10.2,
+    "dir miolo": 10.2,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.0
+   },
+   {
+    "ang": 5,
+    "esq fora": 10.2,
+    "esq miolo": 10.2,
+    "dir fora": 10.2,
+    "dir miolo": 10.2,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.0
+   },
+   {
+    "ang": 10,
+    "esq fora": 10.3,
+    "esq miolo": 10.3,
+    "dir fora": 10.3,
+    "dir miolo": 10.3,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.1
+   },
+   {
+    "ang": 15,
+    "esq fora": 10.4,
+    "esq miolo": 10.4,
+    "dir fora": 10.4,
+    "dir miolo": 10.4,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.3
+   },
+   {
+    "ang": 20,
+    "esq fora": 10.5,
+    "esq miolo": 10.5,
+    "dir fora": 10.5,
+    "dir miolo": 10.5,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.5
+   },
+   {
+    "ang": 25,
+    "esq fora": 10.6,
+    "esq miolo": 10.7,
+    "dir fora": 10.6,
+    "dir miolo": 10.7,
+    "entre conjunta": 46.0,
+    "entre diferencial": 46.8
+   },
+   {
+    "ang": 30,
+    "esq fora": 10.6,
+    "esq miolo": 10.8,
+    "dir fora": 10.6,
+    "dir miolo": 10.8,
+    "entre conjunta": 46.0,
+    "entre diferencial": 47.3
+   }
+  ]
+ },
+ "gaveta_serve_todas": [],
+ "gaveta_sai_cruzando_mm3": 9.4,
+ "xt60": {
+  "desalinho_mm": 0.0,
+  "angulo_graus": 0.0,
+  "guiado_mm": 77.4
+ },
+ "furo_dos_fios_mm2": 28.3,
+ "impressas": [
+  {
+   "arquivo": "stl/fuselagem.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    61.9,
+    53.4,
+    186.3
+   ],
+   "como_imprimir": "em pé sobre a boca de trás do túnel (nariz para cima), sem suporte, com aba (brim) de 5 mm",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/capota.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    52.2,
+    53.1,
+    96.9
+   ],
+   "como_imprimir": "em pé sobre a borda de trás (ponta para cima), sem suporte, com aba (brim)",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/chassi_da_eletronica.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    66.2,
+    46.5,
+    46.8
+   ],
+   "como_imprimir": "de lado, sem suporte",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/gaveta.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    86.4,
+    50.0,
+    49.4
+   ],
+   "como_imprimir": "deitada, com o piso na mesa, sem suporte; uma por bateria",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/cauda_da_gaveta.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    54.2,
+    53.6,
+    48.9
+   ],
+   "como_imprimir": "de ponta para baixo (lingueta para cima), sem suporte, com aba (brim)",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/asa.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    70.5,
+    191.5,
+    39.3
+   ],
+   "como_imprimir": "deitada com a face de trás na mesa, aberta para cima, sem suporte",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/tampa_do_braco_esq.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    42.3,
+    60.3,
+    8.8
+   ],
+   "como_imprimir": "face de fora na mesa, sem suporte",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/tampa_do_braco_dir.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    42.3,
+    60.3,
+    8.8
+   ],
+   "como_imprimir": "face de fora na mesa, sem suporte",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/copo_do_motor.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    34.6,
+    45.6,
+    20.5
+   ],
+   "como_imprimir": "assento do motor na mesa (alma para cima), sem suporte",
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/acoplamento.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    14.0,
+    14.0,
+    6.5
+   ],
+   "como_imprimir": "em pé, sem suporte",
+   "cabe_na_mesa": true
+  }
+ ],
+ "falhas": [
+  "fixas_cruzando: [['corpo', 'gaveta', 9.3]]",
+  "gaveta_sai: a gaveta cruza 9.4 mm³ de peça fixa ao sair",
+  "impressao: cauda_da_gaveta tem 271 mm² pendurados (declarado: até 60)",
+  "impressao: asa tem 978 mm² pendurados (declarado: até 60)",
+  "impressao: copo_do_motor tem 79 mm² pendurados (declarado: até 60)"
+ ],
+ "tampa_sai_cruzando_mm3": 0.0,
+ "servo_sai_cruzando_mm3": 0.0,
+ "capota_sai_cruzando_mm3": 0.0,
+ "chassi_sai_cruzando_mm3": 0.0,
+ "impressao": {
+  "fuselagem": {
+   "pendurado_mm2": 0.0,
+   "na_mesa_mm2": 227.0,
+   "maior_ponte_mm": 2.9,
+   "limite_mm2": 60.0,
+   "como": "em pé sobre a boca de trás do túnel (nariz para cima), sem suporte, com aba (brim) de 5 mm"
+  },
+  "capota": {
+   "pendurado_mm2": 0.0,
+   "na_mesa_mm2": 163.0,
+   "maior_ponte_mm": 9.1,
+   "limite_mm2": 60.0,
+   "como": "em pé sobre a borda de trás (ponta para cima), sem suporte, com aba (brim)"
+  },
+  "chassi_da_eletronica": {
+   "pendurado_mm2": 24.0,
+   "na_mesa_mm2": 92.0,
+   "maior_ponte_mm": 2.4,
+   "limite_mm2": 60.0,
+   "como": "de lado, sem suporte"
+  },
+  "gaveta": {
+   "pendurado_mm2": 0.0,
+   "na_mesa_mm2": 3620.0,
+   "maior_ponte_mm": 2.5,
+   "limite_mm2": 60.0,
+   "como": "deitada, com o piso na mesa, sem suporte; uma por bateria"
+  },
+  "cauda_da_gaveta": {
+   "pendurado_mm2": 271.0,
+   "na_mesa_mm2": 462.0,
+   "maior_ponte_mm": 1.4,
+   "limite_mm2": 60.0,
+   "como": "de ponta para baixo (lingueta para cima), sem suporte, com aba (brim)"
+  },
+  "asa": {
+   "pendurado_mm2": 978.0,
+   "na_mesa_mm2": 6090.0,
+   "maior_ponte_mm": 6.4,
+   "limite_mm2": 60.0,
+   "como": "deitada com a face de trás na mesa, aberta para cima, sem suporte"
+  },
+  "tampa_do_braco_esq": {
+   "pendurado_mm2": 0.0,
+   "na_mesa_mm2": 1716.0,
+   "maior_ponte_mm": 1.0,
+   "limite_mm2": 60.0,
+   "como": "face de fora na mesa, sem suporte"
+  },
+  "tampa_do_braco_dir": {
+   "pendurado_mm2": 0.0,
+   "na_mesa_mm2": 1716.0,
+   "maior_ponte_mm": 1.0,
+   "limite_mm2": 60.0,
+   "como": "face de fora na mesa, sem suporte"
+  },
+  "copo_do_motor": {
+   "pendurado_mm2": 79.0,
+   "na_mesa_mm2": 11.0,
+   "maior_ponte_mm": 6.0,
+   "limite_mm2": 60.0,
+   "como": "assento do motor na mesa (alma para cima), sem suporte"
+  },
+  "acoplamento": {
+   "pendurado_mm2": 0.0,
+   "na_mesa_mm2": 83.0,
+   "maior_ponte_mm": 2.9,
+   "limite_mm2": 60.0,
+   "como": "em pé, sem suporte"
+  }
+ },
+ "versao": "CAD v4 (16/12/2026): asa-longarina monobloco de motor a motor, fuselagem em loft, chassi da eletrônica"
+}

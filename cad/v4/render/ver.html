@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#fff}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/assets/vendor/three/three.module.min.js","three/addons/":"/assets/vendor/three/addons/"}}</script>
+</head><body>
+<script type="module">
+// Visualizador das figuras da v4. Parâmetros: glb, dir (x,y,z no referencial do drone), w, h, fov, zoom, raiox (0/1),
+// chao (0/1), fundo (hex), rot (json com pontos a projetar), chave, alvo (x,y,z em mm) e margem.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1600), H = +(q.get('h') || 1200);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(W, H); r.setPixelRatio(1); r.outputColorSpace = THREE.SRGBColorSpace;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = +(q.get('exp') || 1.05);
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(r.domElement);
+const cena = new THREE.Scene(); cena.background = new THREE.Color('#' + (q.get('fundo') || 'ffffff'));
+const pm = new THREE.PMREMGenerator(r); cena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+cena.environmentIntensity = +(q.get('amb') || 0.55);
+const g = await new GLTFLoader().loadAsync(q.get('glb'));
+// o GLB vem em metros com Y para cima (glTF); trabalhamos em mm no referencial do drone (Z para cima)
+const raiz = new THREE.Group(); raiz.add(g.scene); raiz.rotation.x = Math.PI / 2; raiz.scale.setScalar(1000); cena.add(raiz);
+const raiox = q.get('raiox') === '1';
+g.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true;
+  const m = o.material; m.side = THREE.DoubleSide;
+  if (raiox && /impressa/.test(o.name + (o.parent ? o.parent.name : ''))) { m.transparent = true; m.opacity = 0.22; m.depthWrite = false; o.castShadow = false; }
+  if (m.transparent && m.opacity < 0.9) o.castShadow = false; } });
+raiz.updateMatrixWorld(true);
+const caixa = new THREE.Box3().setFromObject(raiz), c = caixa.getCenter(new THREE.Vector3()), tam = caixa.getSize(new THREE.Vector3());
+if (q.get('alvo')) c.set(...q.get('alvo').split(',').map(Number));
+const raio = 0.5 * tam.length() * +(q.get('margem') || 1.0);
+const fov = +(q.get('fov') || 24);
+const cam = new THREE.PerspectiveCamera(fov, W / H, 1, 20000); cam.up.set(0, 0, 1);
+const dir = new THREE.Vector3(...(q.get('dir') || '0.85,-0.75,0.55').split(',').map(Number)).normalize();
+const dist = raio / Math.tan(THREE.MathUtils.degToRad(fov / 2)) / +(q.get('zoom') || 1.0);
+cam.position.copy(c).addScaledVector(dir, dist); cam.lookAt(c);
+const sol = new THREE.DirectionalLight(0xffffff, +(q.get('sol') || 2.4));
+sol.position.copy(c).add(new THREE.Vector3(0.35, -0.45, 1.0).multiplyScalar(4 * raio)).addScaledVector(dir, 1.5 * raio);
+sol.target.position.copy(c); cena.add(sol.target);
+sol.castShadow = true; sol.shadow.mapSize.set(4096, 4096);
+const sc = sol.shadow.camera; sc.left = -1.6 * raio; sc.right = 1.6 * raio; sc.top = 1.6 * raio; sc.bottom = -1.6 * raio; sc.near = 1; sc.far = 12 * raio;
+sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.6; sol.shadow.radius = 6;
+cena.add(sol);
+const contra = new THREE.DirectionalLight(0xdde6ff, 0.7); contra.position.copy(c).addScaledVector(dir, -3 * raio).add(new THREE.Vector3(0, 0, 2 * raio)); cena.add(contra);
+if (q.get('chao') !== '0') {
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(40 * raio, 40 * raio), new THREE.ShadowMaterial({ opacity: 0.22 }));
+  chao.position.set(c.x, c.y, caixa.min.z - 0.2); chao.receiveShadow = true; cena.add(chao);
+}
+r.render(cena, cam);
+const proj = {};
+if (q.get('rot')) {
+  const info = await (await fetch(q.get('rot'))).json();
+  const pts = q.get('chave') ? (info[q.get('chave')] || {}) : info;
+  for (const [k, p] of Object.entries(pts)) { const v = new THREE.Vector3(...p).project(cam); proj[k] = [(v.x + 1) / 2, (1 - v.y) / 2]; }
+}
+window.proj = proj; window.pronto = true;
+</script></body></html>
