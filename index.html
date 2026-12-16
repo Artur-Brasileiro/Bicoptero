@@ -72,6 +72,9 @@
 <div class="box drone"><span class="label">A pergunta da pesquisa</span>
 <p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
 
+<div class="box ok"><span class="label">16/12, 17h: planejamento do drone fechado</span>
+<p>O drone está todo projetado e simulado: CAD da v4, lista de peças, voo no firmware real do ArduPilot (SITL) e a comparação PID × MPC. O que falta só se mede com as peças na mão: <b>o atraso do servo</b> (primeira tarefa), a rigidez dele, as fitas de carbono, o teste de batida e o primeiro pairado preso; depois, esquema de ligação, roteiro de montagem e programa da bancada. Resumo completo em <code>docs/handoff/fechamento-planejamento.md</code>. Próxima etapa: o plano de pesquisa do mestrado.</p></div>
+
 <div class="box drone"><span class="label">16/12: v4 aprovada, o drone do projeto</span>
 <p>O braço virou uma <b>asa inteiriça de motor a motor</b>, com o servo e os rolamentos dentro, sobre uma fuselagem com capota e gaveta da bateria por trás. ~773 g e ~27 min de pairado. A v4 já voou no firmware de verdade (ArduPilot em simulação) com o PID e com o MPC: veja <a href="#v4">a v4</a>, <a href="#mpc">o MPC contra o PID</a> e todas as cenas em <a href="#v4-3d">A v4 em 3D</a>. Nada foi comprado: as peças só serão compradas no mestrado.</p></div>
 

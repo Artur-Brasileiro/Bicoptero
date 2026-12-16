@@ -6,6 +6,8 @@ Caderno vivo de um projeto de **bicóptero** (duas hélices lado a lado, com ser
 
 O site explica os conceitos com analogias, registra cada decisão com o seu porquê e traz simulações interativas que rodam no navegador.
 
+**Estado (16/12/2026):** planejamento do drone fechado; versão final **v4** (`cad/v4/`). Resumo, números e o que falta medir em `docs/handoff/fechamento-planejamento.md`. A seção "A v4 em 3D" do site (`assets/v4/v4-3d.js`) mostra os voos do ArduPilot no simulador (PID × MPC) e cada parte do drone funcionando.
+
 ## Estrutura
 
 | Pasta / arquivo | O que tem |

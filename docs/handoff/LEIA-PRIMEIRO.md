@@ -1,5 +1,9 @@
 # Passagem de bastão — bicóptero v3.2 (15/12/2026, 23h)
 
+> **16/12/2026, 17h: PLANEJAMENTO DO DRONE FECHADO. A versão final é a v4 e o `main` está atualizado.** Comece por
+> `docs/handoff/fechamento-planejamento.md` (estado final, números, o que só se mede com as peças e onde está cada
+> coisa). O texto abaixo é histórico.
+
 > **Atualização de 16/12/2026, manhã: existe a v4, no ramo `cad-v4`** (saiu de `cad-v32`; o `main` continua sem
 > mudança). Asa-longarina inteiriça de motor a motor, fuselagem com capota e chassi da eletrônica que sai por cima,
 > gaveta da bateria por trás. Comece por `docs/handoff/diario-v4.md` (versões, números, decisões, regra de vibração,
