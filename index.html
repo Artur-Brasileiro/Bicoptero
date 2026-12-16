@@ -199,6 +199,17 @@
 <p><b>Como ler:</b> setas azuis = empuxo de cada rotor (o tamanho é a força); leque laranja em cada rotor = quanto o servo inclinou o motor, da vertical do corpo (tracejada) até o eixo do motor; seta laranja curva = a rajada empurrando o drone; linha colorida = o caminho dos últimos segundos. Os botões embaixo da barra de tempo pulam para cada parte do voo. A câmera começa de lado, que é onde se vê o nariz subir e descer e o motor inclinar para a frente e para trás.</p>
 <div class="box analogia"><span class="label">Por que o motor quase não inclina no voo</span><p>No voo de verdade o servo mexe pouco e rápido: ±0,2° no pairado e no máximo 9 a 11° numa rajada ou num degrau, por frações de segundo (o limite é ±25°). O servo só dá o "empurrão" que inclina o <b>corpo inteiro</b>; quem leva o drone para a frente é o corpo inclinado, como uma pessoa que se inclina para começar a andar. Por isso o desenho dos servos começa aumentado 3 vezes ("exagerar os servos"); os números do painel são sempre os reais.</p></div>
 <div class="viz3d" data-viz="voo"></div>
+<div class="box drone"><span class="label">Por que ele balança na turbulência e "sai andando"</span>
+<p>A turbulência do teste é a mesma nos três eixos (0,01 N·m de média, até 2 Hz; forte de propósito). Balanço médio (RMS) da arfagem e da rolagem nos voos com PID:</p>
+<div class="table-wrap"><table>
+<tr><th>Servo</th><th>Arfagem (servo)</th><th>Rolagem (motores)</th><th>Pairado sem perturbação</th></tr>
+<tr><td>5 ms</td><td>1,5°</td><td>0,7°</td><td>0,04°</td></tr>
+<tr><td>20 ms</td><td>2,4°</td><td>0,6°</td><td>0,09°</td></tr>
+<tr><td>40 ms</td><td>4,8°</td><td>0,8°</td><td>0,14°</td></tr>
+<tr><td>literatura</td><td>4,3°</td><td>0,8°</td><td>0,10°</td></tr>
+</table></div>
+<p>A rolagem, feita pelos motores como num quadricóptero, fica igual com qualquer servo. A arfagem é o ponto fraco do bicóptero de rotores lado a lado, por três motivos: (1) depende do servo, e o atraso dele triplica o balanço de 5 para 40 ms; (2) a alavanca é curta: o empuxo inclinado age a 50,6 mm do CG (no máximo 0,16 N·m com 25°), contra 125 mm dos motores na rolagem; (3) é o eixo mais leve de girar (Iyy 2,16 × 10⁻³ kg·m²), então o mesmo empurrão o acelera 1,7× mais que a rolagem. Não é defeito da carcaça nem dos motores: os motores variaram só ±3 % da rotação, o servo usou no máximo 8–11° dos 25°, e o SITL trata o corpo como rígido. É exatamente o problema que a pesquisa estuda.</p>
+<p>"Sair andando": o teste voa em ALT_HOLD, que segura a altura e a atitude, mas não a posição, e ninguém pilota. Os degraus de 10° aceleram o drone até ~2,8 m/s e ele segue em frente. Com um piloto, ou no modo Loiter com um sensor de posição, ele freia.</p></div>
 <div class="box analogia"><span class="label">Ver o mesmo voo no visualizador do ArduPilot</span>
 <p>O ArduPilot tem um visualizador de registros que também refaz o voo em 3D e desenha qualquer grandeza do registro. Para usar: baixe um dos registros abaixo, abra o <a href="https://plot.ardupilot.org/" target="_blank" rel="noopener">UAV Log Viewer</a> e arraste o arquivo para a página. O lugar no mapa é o da simulação. Os arquivos ficam no GitHub do projeto (pasta <code>sitl/registros_ardupilot</code>).</p>
 <ul>
