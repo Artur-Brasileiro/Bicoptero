@@ -1,25 +1,25 @@
 {
  "versao": "CAD v3.2 (15/12/2026): braços fixos, gaveta da bateria pela traseira, fuselagem, ponta com copo em balanço",
- "massa_total_g": 777.5,
- "massa_estimada_g": 557.2,
+ "massa_total_g": 778.7,
+ "massa_estimada_g": 558.5,
  "cg_mm": [
   -0.0,
   0.0,
   -3.2
  ],
  "I_cg_kgm2": {
-  "Ixx_rolagem": 0.0039274021810796825,
-  "Iyy_arfagem": 0.002121829863678576,
-  "Izz_guinada": 0.003927324437547252,
-  "Ixy": 7.238969242886924e-12,
-  "Ixz": -2.3344606111049428e-05,
-  "Iyz": -5.410051056060184e-12
+  "Ixx_rolagem": 0.003950518576570562,
+  "Iyy_arfagem": 0.0021237816814565712,
+  "Izz_guinada": 0.003948238708715695,
+  "Ixy": 8.474818373935712e-12,
+  "Ixz": -2.3344613995505726e-05,
+  "Iyz": -5.526642665245163e-12
  },
  "z_eixo_mm": 46.0,
  "z_helice_mm": 70.5,
  "z_chao_mm": -62.7,
  "H_eixo_mm": 49.2,
- "braco_empuxo_mm": 51.0,
+ "braco_empuxo_mm": 50.9,
  "H_helice_mm": 73.7,
  "y_motor_mm": 124.7,
  "comprimento_mm": 209.6,
@@ -28,18 +28,18 @@
  "envergadura_com_helices_mm": 452.6,
  "tubo_do_braco_mm": 27.9,
  "parte_que_gira": {
-  "massa_g": 66.8,
+  "massa_g": 67.4,
   "cg_mm": [
    0.0,
-   123.1,
-   56.2
+   123.2,
+   56.1
   ],
-  "cg_acima_do_eixo_mm": 10.2,
-  "Im_eixo_kgm2": 3.671067442351477e-05
+  "cg_acima_do_eixo_mm": 10.1,
+  "Im_eixo_kgm2": 3.668763833016817e-05
  },
  "bateria_x_mm": -21.32,
  "massa_por_grupo_g": {
-  "impressa": 190.4,
+  "impressa": 191.7,
   "eletronica": 61.1,
   "miudezas": 49.0,
   "servo": 40.0,
@@ -70,7 +70,7 @@
    "estimativa": true,
    "cg_mm": [
     73.1,
-    0.0,
+    -0.0,
     -3.7
    ]
   },
@@ -351,13 +351,13 @@
    "id": "copo_do_motor_esq",
    "nome": "copo do motor esq.",
    "grupo": "impressa",
-   "massa_g": 5.95,
+   "massa_g": 6.56,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     0.0,
-    122.2,
-    42.3
+    123.0,
+    41.9
    ]
   },
   {
@@ -429,13 +429,13 @@
    "id": "copo_do_motor_dir",
    "nome": "copo do motor dir.",
    "grupo": "impressa",
-   "massa_g": 5.95,
+   "massa_g": 6.56,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     0.0,
-    -122.2,
-    42.3
+    -123.0,
+    41.9
    ]
   },
   {
@@ -626,7 +626,7 @@
    "caixa_mm": [
     38.0,
     41.3,
-    15.2
+    16.2
    ],
    "cabe_na_mesa": true
   },
@@ -800,7 +800,10 @@
   "copo_borda_h": 2.0,
   "acopl_L": 7.0,
   "copo_prato": 3.5,
-  "copo_nervura_x": 9.5,
+  "copo_nervura": [
+   6.4,
+   4.0
+  ],
   "capsula_piso": 2.0,
   "quilha_x": 4.5,
   "quilha_z": [

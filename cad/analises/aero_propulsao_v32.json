@@ -1,44 +1,44 @@
 {
- "massa_g": 770.8,
+ "massa_g": 778.7,
  "areas": {
-  "frente_cm2": 127.6,
-  "lado_cm2": 119.1,
-  "cima_cm2": 160.5
+  "frente_cm2": 129.1,
+  "lado_cm2": 119.0,
+  "cima_cm2": 154.0
  },
  "sombra_baixo": {
-  "area_pct": 6.87,
-  "perda_pct": 4.44,
+  "area_pct": 5.41,
+  "perda_pct": 2.47,
   "cd": "baixo",
   "por_parte": {
-   "tubo do braço esq.": {
-    "area_pct": 1.77,
-    "forma": "cilindro",
-    "cd": 0.8,
-    "perda_pct": 1.42
-   },
    "braço esq.": {
-    "area_pct": 2.47,
+    "area_pct": 2.78,
     "forma": "arco",
     "cd": 0.5,
-    "perda_pct": 1.24
+    "perda_pct": 1.39
    },
    "corpo": {
-    "area_pct": 1.42,
+    "area_pct": 1.03,
     "forma": "arco",
     "cd": 0.5,
-    "perda_pct": 0.71
-   },
-   "berço esq.": {
-    "area_pct": 0.64,
-    "forma": "placa",
-    "cd": 1.0,
-    "perda_pct": 0.64
+    "perda_pct": 0.51
    },
    "servo esq.": {
-    "area_pct": 0.2,
+    "area_pct": 0.22,
     "forma": "placa",
     "cd": 1.0,
-    "perda_pct": 0.2
+    "perda_pct": 0.22
+   },
+   "carenagem esq.": {
+    "area_pct": 1.14,
+    "forma": "carenado",
+    "cd": 0.1,
+    "perda_pct": 0.11
+   },
+   "copo do motor esq.": {
+    "area_pct": 0.1,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.1
    },
    "tampa do servo esq.": {
     "area_pct": 0.09,
@@ -46,131 +46,107 @@
     "cd": 1.0,
     "perda_pct": 0.09
    },
-   "espaçador esq.": {
-    "area_pct": 0.09,
+   "tubo do braço esq.": {
+    "area_pct": 0.03,
+    "forma": "cilindro",
+    "cd": 0.8,
+    "perda_pct": 0.02
+   },
+   "eixo esq.": {
+    "area_pct": 0.02,
     "forma": "placa",
     "cd": 1.0,
-    "perda_pct": 0.09
-   },
-   "rolamento grande esq.": {
-    "area_pct": 0.05,
-    "forma": "placa",
-    "cd": 1.0,
-    "perda_pct": 0.05
-   },
-   "carenagem esq.": {
-    "area_pct": 0.14,
-    "forma": "carenado",
-    "cd": 0.1,
-    "perda_pct": 0.01
-   },
-   "gaveta": {
-    "area_pct": 0.0,
-    "forma": "placa",
-    "cd": 1.0,
-    "perda_pct": 0.0
+    "perda_pct": 0.02
    }
   }
  },
  "sombra_alto": {
-  "area_pct": 6.87,
-  "perda_pct": 6.64,
+  "area_pct": 5.41,
+  "perda_pct": 3.97,
   "cd": "alto",
   "por_parte": {
-   "tubo do braço esq.": {
-    "area_pct": 1.77,
-    "forma": "cilindro",
-    "cd": 1.2,
-    "perda_pct": 2.13
-   },
    "braço esq.": {
-    "area_pct": 2.47,
+    "area_pct": 2.78,
     "forma": "arco",
     "cd": 0.8,
-    "perda_pct": 1.98
+    "perda_pct": 2.23
    },
    "corpo": {
-    "area_pct": 1.42,
+    "area_pct": 1.03,
     "forma": "arco",
     "cd": 0.8,
-    "perda_pct": 1.14
+    "perda_pct": 0.82
    },
-   "berço esq.": {
-    "area_pct": 0.64,
-    "forma": "placa",
-    "cd": 1.28,
-    "perda_pct": 0.81
+   "carenagem esq.": {
+    "area_pct": 1.14,
+    "forma": "carenado",
+    "cd": 0.3,
+    "perda_pct": 0.34
    },
    "servo esq.": {
-    "area_pct": 0.2,
+    "area_pct": 0.22,
     "forma": "placa",
     "cd": 1.28,
-    "perda_pct": 0.26
+    "perda_pct": 0.28
    },
    "tampa do servo esq.": {
     "area_pct": 0.09,
     "forma": "placa",
     "cd": 1.28,
-    "perda_pct": 0.11
+    "perda_pct": 0.12
    },
-   "espaçador esq.": {
-    "area_pct": 0.09,
+   "copo do motor esq.": {
+    "area_pct": 0.1,
     "forma": "placa",
     "cd": 1.28,
-    "perda_pct": 0.11
+    "perda_pct": 0.12
    },
-   "rolamento grande esq.": {
-    "area_pct": 0.05,
+   "tubo do braço esq.": {
+    "area_pct": 0.03,
+    "forma": "cilindro",
+    "cd": 1.2,
+    "perda_pct": 0.03
+   },
+   "eixo esq.": {
+    "area_pct": 0.02,
     "forma": "placa",
     "cd": 1.28,
-    "perda_pct": 0.06
-   },
-   "carenagem esq.": {
-    "area_pct": 0.14,
-    "forma": "carenado",
-    "cd": 0.3,
-    "perda_pct": 0.04
-   },
-   "gaveta": {
-    "area_pct": 0.0,
-    "forma": "placa",
-    "cd": 1.28,
-    "perda_pct": 0.0
+    "perda_pct": 0.02
    }
   }
  },
  "arrasto_N": {
   "10 m/s": [
-   0.68,
-   0.87
+   0.69,
+   0.88
   ],
   "15 m/s": [
-   1.53,
-   1.96
+   1.55,
+   1.98
   ]
  },
  "vmax_m_s": [
   20.1,
-  22.8
+  22.7
  ],
  "pairado_sem_perda": {
-  "potencia_W": 122.7,
-  "pairado_min": 28.2,
-  "empuxo_peso_fim": 2.53,
-  "rpm_pairado": 8091
+  "potencia_W": 124.3,
+  "pairado_min": 27.8,
+  "empuxo_peso_fim": 2.5,
+  "rpm_pairado": 8132
  },
  "pairado_com_perda_baixa": {
-  "potencia_W": 130.4,
-  "pairado_min": 26.5,
-  "empuxo_peso_fim": 2.42,
-  "rpm_pairado": 8277
+  "potencia_W": 128.6,
+  "pairado_min": 26.9,
+  "empuxo_peso_fim": 2.44,
+  "rpm_pairado": 8234
  },
  "pairado_com_perda_alta": {
-  "potencia_W": 134.5,
-  "pairado_min": 25.7,
-  "empuxo_peso_fim": 2.36,
-  "rpm_pairado": 8374
+  "potencia_W": 131.3,
+  "pairado_min": 26.3,
+  "empuxo_peso_fim": 2.4,
+  "rpm_pairado": 8298
  },
- "empuxo_peso_fim": 2.36,
- "passa": false
+ "empuxo_peso_fim": 2.4,
+ "passa": true
 }

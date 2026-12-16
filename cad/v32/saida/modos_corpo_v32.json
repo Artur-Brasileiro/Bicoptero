@@ -1,0 +1,346 @@
+{
+ "malha": {
+  "elementos": 33312,
+  "pecas_soltas": 0,
+  "tamanho_mm": [
+   1.5,
+   5.0
+  ]
+ },
+ "massas_g": {
+  "corpo": 75.5,
+  "tampa": 20.7,
+  "gaveta": 32.5,
+  "bateria": 300.0,
+  "espuma": 2.0
+ },
+ "massa_de_cada_braco_g": 129.2,
+ "faixa_Hz": [
+  115.0,
+  610.0
+ ],
+ "casos": {
+  "espuma macia (0,5 MPa), PETG 1,5 GPa": [
+   {
+    "f_Hz": 23.7,
+    "quem_se_mexe_pct": {
+     "bateria": 64,
+     "soquetes (braços)": 21
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 114.0,
+    "quem_se_mexe_pct": {
+     "bateria": 52,
+     "soquetes (braços)": 40
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 129.7,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 79,
+     "corpo": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 145.6,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 58,
+     "bateria": 30
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 218.6,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 93
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 220.5,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 76,
+     "bateria": 20
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 224.7,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 89
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 250.0,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 53,
+     "bateria": 31,
+     "corpo": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 274.8,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 84,
+     "bateria": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 291.7,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 71,
+     "bateria": 22
+    },
+    "na_faixa": true
+   }
+  ],
+  "espuma macia (0,5 MPa), PETG 2,1 GPa": [
+   {
+    "f_Hz": 28.1,
+    "quem_se_mexe_pct": {
+     "bateria": 64,
+     "soquetes (braços)": 21
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 129.3,
+    "quem_se_mexe_pct": {
+     "bateria": 56,
+     "soquetes (braços)": 36
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 153.1,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 79,
+     "corpo": 9,
+     "bateria": 8
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 169.1,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 59,
+     "bateria": 29
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 256.9,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 89,
+     "bateria": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 257.2,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 67,
+     "bateria": 30
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 264.3,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 89
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 288.7,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 55,
+     "bateria": 28,
+     "corpo": 12
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 322.3,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 90
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 332.1,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 66,
+     "bateria": 25
+    },
+    "na_faixa": true
+   }
+  ],
+  "espuma firme (5 MPa), PETG 1,5 GPa": [
+   {
+    "f_Hz": 24.0,
+    "quem_se_mexe_pct": {
+     "bateria": 64,
+     "soquetes (braços)": 21
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 125.8,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 56,
+     "bateria": 37
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 130.5,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 80,
+     "corpo": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 159.2,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 50,
+     "bateria": 34,
+     "corpo": 11
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 220.0,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 96
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 225.3,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 89
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 227.9,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 91
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 263.6,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 86
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 302.0,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 92
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 303.4,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 53,
+     "bateria": 36
+    },
+    "na_faixa": true
+   }
+  ],
+  "espuma firme (5 MPa), PETG 2,1 GPa": [
+   {
+    "f_Hz": 28.3,
+    "quem_se_mexe_pct": {
+     "bateria": 64,
+     "soquetes (braços)": 21
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 148.1,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 55,
+     "bateria": 38
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 154.3,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 80,
+     "corpo": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 187.0,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 50,
+     "bateria": 34,
+     "corpo": 10
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 260.2,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 96
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 266.3,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 89
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 269.5,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 91
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 311.2,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 84,
+     "bateria": 9
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 355.0,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 53,
+     "bateria": 36
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 357.2,
+    "quem_se_mexe_pct": {
+     "soquetes (braços)": 92
+    },
+    "na_faixa": true
+   }
+  ]
+ },
+ "graus_de_liberdade": 174588,
+ "passa": false
+}

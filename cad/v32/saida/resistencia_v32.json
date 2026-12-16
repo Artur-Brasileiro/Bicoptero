@@ -16,33 +16,46 @@
   },
   {
    "peca": "tubo de carbono 20 x 18: flexão na raiz (empuxo máximo)",
-   "momento_Nmm": 1375,
+   "momento_Nmm": 1381,
    "tensao_MPa": 5.1,
    "limite_MPa": 500.0
   },
   {
    "peca": "soquete do corpo: pressão do tubo (empuxo máximo)",
-   "forca_N": 172,
-   "area_mm2": 120,
+   "forca_N": 207,
+   "area_mm2": 100,
+   "tensao_MPa": 2.1,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "rolamento MR128ZZ de fora (empuxo máximo em balanço)",
+   "carga_N": 56.9,
+   "limite_N": 276.0,
+   "nota": "o de dentro leva 41.9 N"
+  },
+  {
+   "peca": "eixo de alumínio 8 x 6: flexão no rolamento de fora",
+   "momento_Nmm": 377,
+   "tensao_MPa": 11.0,
+   "limite_MPa": 240.0
+  },
+  {
+   "peca": "cápsula: assento do rolamento de fora (pressão)",
+   "forca_N": 56.9,
+   "area_mm2": 42.0,
    "tensao_MPa": 1.4,
    "limite_MPa": 50.0
   },
   {
-   "peca": "quilha oca (metade do empuxo máximo no 683)",
-   "momento_Nmm": 414,
-   "tensao_MPa": 3.4,
-   "limite_MPa": 50.0
-  },
-  {
-   "peca": "perna de fora (rotor a 25°, metade do empuxo máximo)",
-   "momento_Nmm": 86,
-   "tensao_MPa": 3.2,
+   "peca": "copo do motor: flexão na raiz do cubo (empuxo máximo)",
+   "momento_Nmm": 260,
+   "tensao_MPa": 5.9,
    "limite_MPa": 50.0
   },
   {
    "peca": "patim: queda de 50 cm em pé",
-   "forca_N": 381,
-   "area_mm2": 230,
+   "forca_N": 382,
+   "area_mm2": 226,
    "tensao_MPa": 1.7,
    "limite_MPa": 50.0
   },
@@ -55,6 +68,6 @@
   }
  ],
  "trava_N": 96.0,
- "massa_g": 776.3,
+ "massa_g": 778.7,
  "nota": "ordem de grandeza; tensões de contato e de flexão simples; materiais de catálogo (ESTIMATIVAS)"
 }
