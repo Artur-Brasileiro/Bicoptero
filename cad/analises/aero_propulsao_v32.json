@@ -1,0 +1,176 @@
+{
+ "massa_g": 770.8,
+ "areas": {
+  "frente_cm2": 127.6,
+  "lado_cm2": 119.1,
+  "cima_cm2": 160.5
+ },
+ "sombra_baixo": {
+  "area_pct": 6.87,
+  "perda_pct": 4.44,
+  "cd": "baixo",
+  "por_parte": {
+   "tubo do braço esq.": {
+    "area_pct": 1.77,
+    "forma": "cilindro",
+    "cd": 0.8,
+    "perda_pct": 1.42
+   },
+   "braço esq.": {
+    "area_pct": 2.47,
+    "forma": "arco",
+    "cd": 0.5,
+    "perda_pct": 1.24
+   },
+   "corpo": {
+    "area_pct": 1.42,
+    "forma": "arco",
+    "cd": 0.5,
+    "perda_pct": 0.71
+   },
+   "berço esq.": {
+    "area_pct": 0.64,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.64
+   },
+   "servo esq.": {
+    "area_pct": 0.2,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.2
+   },
+   "tampa do servo esq.": {
+    "area_pct": 0.09,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.09
+   },
+   "espaçador esq.": {
+    "area_pct": 0.09,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.09
+   },
+   "rolamento grande esq.": {
+    "area_pct": 0.05,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.05
+   },
+   "carenagem esq.": {
+    "area_pct": 0.14,
+    "forma": "carenado",
+    "cd": 0.1,
+    "perda_pct": 0.01
+   },
+   "gaveta": {
+    "area_pct": 0.0,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.0
+   }
+  }
+ },
+ "sombra_alto": {
+  "area_pct": 6.87,
+  "perda_pct": 6.64,
+  "cd": "alto",
+  "por_parte": {
+   "tubo do braço esq.": {
+    "area_pct": 1.77,
+    "forma": "cilindro",
+    "cd": 1.2,
+    "perda_pct": 2.13
+   },
+   "braço esq.": {
+    "area_pct": 2.47,
+    "forma": "arco",
+    "cd": 0.8,
+    "perda_pct": 1.98
+   },
+   "corpo": {
+    "area_pct": 1.42,
+    "forma": "arco",
+    "cd": 0.8,
+    "perda_pct": 1.14
+   },
+   "berço esq.": {
+    "area_pct": 0.64,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.81
+   },
+   "servo esq.": {
+    "area_pct": 0.2,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.26
+   },
+   "tampa do servo esq.": {
+    "area_pct": 0.09,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.11
+   },
+   "espaçador esq.": {
+    "area_pct": 0.09,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.11
+   },
+   "rolamento grande esq.": {
+    "area_pct": 0.05,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.06
+   },
+   "carenagem esq.": {
+    "area_pct": 0.14,
+    "forma": "carenado",
+    "cd": 0.3,
+    "perda_pct": 0.04
+   },
+   "gaveta": {
+    "area_pct": 0.0,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.0
+   }
+  }
+ },
+ "arrasto_N": {
+  "10 m/s": [
+   0.68,
+   0.87
+  ],
+  "15 m/s": [
+   1.53,
+   1.96
+  ]
+ },
+ "vmax_m_s": [
+  20.1,
+  22.8
+ ],
+ "pairado_sem_perda": {
+  "potencia_W": 122.7,
+  "pairado_min": 28.2,
+  "empuxo_peso_fim": 2.53,
+  "rpm_pairado": 8091
+ },
+ "pairado_com_perda_baixa": {
+  "potencia_W": 130.4,
+  "pairado_min": 26.5,
+  "empuxo_peso_fim": 2.42,
+  "rpm_pairado": 8277
+ },
+ "pairado_com_perda_alta": {
+  "potencia_W": 134.5,
+  "pairado_min": 25.7,
+  "empuxo_peso_fim": 2.36,
+  "rpm_pairado": 8374
+ },
+ "empuxo_peso_fim": 2.36,
+ "passa": false
+}

@@ -31,7 +31,7 @@ P.update(
                                            # do servo) ficava a 8,4 mm da parte de fora da hélice (regra: 10 mm)
     # --- bateria: bolso da gaveta para todas as baterias prontas achadas (documento, seção 6), + 1 mm e espuma ---
     bolso=(81.0, 47.0, 47.0), bolso_r=10.5,   # x, y, z; quinas arredondadas como o bloco de 4 células (Ø21,5)
-    gaveta_t=1.6, gaveta_folga=0.3,        # parede da gaveta; folga de cada lado no túnel (trilho = parede do corpo)
+    gaveta_t=1.2, gaveta_folga=0.3,        # parede da gaveta (3 filetes, como o rabo); folga de cada lado no túnel
     rabo_L=26.0,                           # tampa da gaveta = ponta da cauda
     trava_L=18.0,                          # lingueta da trava (12 mm: 1,3% de deformação ao soltar; 18 mm: 0,6%)
     xt60=(16.0, 15.6, 8.2),                # conector XT60 encaixado (comprimento, largura, altura), ESTIMATIVA
@@ -49,6 +49,7 @@ P.update(
     eixo_D=8.0, eixo_d=6.0, rho_aluminio=2.70e-3,                # tubo de alumínio 8 x 6 (os fios do motor passam por dentro)
     rol_eixo_D=12.0, rol_eixo_d=8.0, rol_eixo_B=3.5, rol_eixo_vao=9.0,    # MR128ZZ, centros a 9 mm
     cubo_L=5.0, copo_borda_h=2.0, acopl_L=7.0,
+    copo_prato=3.5, copo_nervura=(6.4, 4.0), capsula_piso=2.0,  # prato do copo, nervura (largura, altura), piso da cápsula
     # --- cápsula (quilha) ---
     quilha_x=4.5, quilha_z=(-31.0, -21.2), canal=(4.8, 6.6),
     # --- impressão ---
@@ -103,7 +104,7 @@ def capsula_local(P):
     rbo, rbi, rbB = P["rol_eixo_D"] / 2, P["rol_eixo_d"] / 2, P["rol_eixo_B"]
     # ---------------- copo do motor (gira) ----------------
     zb1 = hm - hz                                             # fundo do motor
-    zb0 = zb1 - 3.0
+    zb0 = zb1 - P["copo_prato"]
     r_copo = rm + 2.3
     base = CZ(r_copo, zb0, zb1)
     for ang in (45, 135, 225, 315):
@@ -111,14 +112,19 @@ def capsula_local(P):
         r0, r1 = P["motor_furo_r"]
         for r in [r0 + i * (r1 - r0) / 8 for i in range(9)]:
             base = base.cut(CZ(1.7, zb0 - 1, zb1 + 1, r * math.cos(a), r * math.sin(a)))
-    base = base.cut(CZ(6.0, zb0 - 1, zb1 + 1))                # folga da ponta do eixo do motor
+    base = base.cut(CZ(6.0, zb0 + 1.0, zb1 + 1))              # folga da ponta do eixo do motor (bolso de 2,5 mm)
     borda = C(CZ(r_copo, zb1, zb1 + P["copo_borda_h"]), CZ(rm + 0.4, zb1 - 0.1, zb1 + P["copo_borda_h"] + 0.1))
     yh1 = -(rm + 0.6)                                         # cubo: começa ao lado do motor
     yh0 = yh1 - P["cubo_L"]
     r_cubo = ea + 2.6
     cubo = CY(r_cubo, yh0, yh1)
     alma = B(-r_cubo, r_cubo, yh0, -(rm - 4.0), -r_cubo, zb1)  # liga o cubo ao prato, por baixo do motor
-    copo = U(base, borda, cubo, alma)
+    # nervura central embaixo do prato, do cubo até a borda da frente (o prato sozinho dobrava: modo de 276 Hz). Fica
+    # em |x| <= 3,2 mm, entre as cabeças dos parafusos do motor (diagonais, |x| >= 3,95 mm), que continuam acessíveis
+    nw, nh = P["copo_nervura"]
+    y_n1 = math.sqrt(r_copo ** 2 - (nw / 2) ** 2) - 0.3
+    nerv = B(-nw / 2, nw / 2, yh0, y_n1, zb0 - nh, zb0 + 0.5)
+    copo = U(base, borda, cubo, alma, nerv)
     copo = C(copo, CY(ea, yh0 - 1.0, yh1 - 0.8),               # furo do eixo (eixo colado, entra até yh1 - 0,8)
              CY(ei, yh0 - 1.0, yh1 + 1.0),                    # passagem dos fios para dentro do eixo
              CZ(ei, -r_cubo - 1.0, zb1 + 1.0, 0.0, yh1 - 1.5))  # fios descem do motor até o eixo
@@ -158,8 +164,8 @@ def capsula_local(P):
     y_box0 = ycav0 - 2.0
     xo = xb + t
     zq0, zq1 = P["quilha_z"]
-    dzq = min(0.0, (zcav[0] - 1.2) - zq1)                    # as orelhas do servo descem abaixo de zq1: a quilha desce
-    zq0, zq1 = zq0 + dzq, zq1 + dzq                           # junto, e sobra um piso de 1,2 mm embaixo da cavidade
+    dzq = min(0.0, (zcav[0] - P["capsula_piso"]) - zq1)     # as orelhas do servo descem abaixo de zq1: a quilha desce
+    zq0, zq1 = zq0 + dzq, zq1 + dzq                           # junto, e sobra um piso de 2 mm embaixo da cavidade
     z_fundo = zq1
     z_teto = zcav[1] + t
     caps = (cq.Workplane("XY").box(2 * xo, yc1 - y_box0, z_teto - z_fundo, centered=(True, False, False))
@@ -196,8 +202,15 @@ def capsula_local(P):
     E = V(0.0, y_box0 + 6.0, zq0 - 4.0)                     # ponta de fora do tubo do braço
     queixo = C(cil(P["luva_r"], E - d * P["queixo_L"], E + d * 2.0), cil(P["tubo_D"] / 2 + 0.1, E - d * 30.0, E))
     queixo = C(queixo, B(-30, 30, y_box0 - 0.1, y_f, zcav[0], zcav[1]))     # não invade a cavidade do servo
-    capsula = U(caps, quilha, queixo)
-    capsula = C(capsula, cil(P["tubo_d"] / 2, E - d * 3.0, E + d * 6.0),       # fios saem do tubo para a quilha
+    # queixo maciço: a ponta de dentro da cápsula vira um bloco da largura dela, do eixo do tubo até o piso. Sem ele a
+    # luva só encostava na quilha oca e no piso fino: um "pescoço" mole (o motor pulava a ~40 Hz na simulação)
+    y_q0 = (E - d * P["queixo_L"]).y - 1.0
+    bloco = B(-xo, xo, y_q0, E.y + 14.0, E.z, z_fundo)
+    capsula = U(caps, quilha, queixo, bloco)
+    capsula = C(capsula, B(-xb, xb, y_box0 - 0.1, y_f + 0.1, zcav[0], zcav[1]),                # cavidade do servo
+                B(-cw / 2, cw / 2, yq0 + 2.0, yq1 - 2.0, (zq0 + zq1) / 2 - ch / 2, (zq0 + zq1) / 2 + ch / 2),  # canal
+                CZ(2.0, zq0 + 1.0, zcav[0] + 0.5, 0.0, ycav0 + 6.0),                          # fios do servo
+                cil(P["tubo_d"] / 2, E - d * 3.0, E + d * 6.0),       # fios saem do tubo para a quilha
                 cil(P["tubo_D"] / 2 + 0.1, E - d * 30.0, E))                       # o tubo entra inteiro
     # tampa da ponta de dentro da cápsula
     tampa = U(B(-xo, xo, y_box0 - 1.6, y_box0, z_fundo + 0.4, z_teto - xo),

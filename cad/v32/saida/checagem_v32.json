@@ -1,42 +1,42 @@
 {
  "sombra": {
   "alto": {
-   "area_pct": 5.43,
-   "perda_pct": 3.93,
+   "area_pct": 5.49,
+   "perda_pct": 4.08,
    "cd": "alto",
    "por_parte": {
     "braço esq.": {
-     "area_pct": 2.66,
+     "area_pct": 2.78,
      "forma": "arco",
      "cd": 0.8,
-     "perda_pct": 2.13
+     "perda_pct": 2.23
     },
     "corpo": {
-     "area_pct": 1.08,
+     "area_pct": 1.02,
      "forma": "arco",
      "cd": 0.8,
-     "perda_pct": 0.86
+     "perda_pct": 0.82
     },
     "carenagem esq.": {
-     "area_pct": 1.25,
+     "area_pct": 1.14,
      "forma": "carenado",
      "cd": 0.3,
-     "perda_pct": 0.37
+     "perda_pct": 0.34
     },
     "servo esq.": {
-     "area_pct": 0.21,
+     "area_pct": 0.22,
      "forma": "placa",
      "cd": 1.28,
-     "perda_pct": 0.26
+     "perda_pct": 0.28
+    },
+    "copo do motor esq.": {
+     "area_pct": 0.18,
+     "forma": "placa",
+     "cd": 1.28,
+     "perda_pct": 0.23
     },
     "tampa do servo esq.": {
      "area_pct": 0.09,
-     "forma": "placa",
-     "cd": 1.28,
-     "perda_pct": 0.12
-    },
-    "copo do motor esq.": {
-     "area_pct": 0.1,
      "forma": "placa",
      "cd": 1.28,
      "perda_pct": 0.12
@@ -56,39 +56,39 @@
    }
   },
   "baixo": {
-   "area_pct": 5.43,
-   "perda_pct": 2.43,
+   "area_pct": 5.49,
+   "perda_pct": 2.55,
    "cd": "baixo",
    "por_parte": {
     "braço esq.": {
-     "area_pct": 2.66,
+     "area_pct": 2.78,
      "forma": "arco",
      "cd": 0.5,
-     "perda_pct": 1.33
+     "perda_pct": 1.39
     },
     "corpo": {
-     "area_pct": 1.08,
+     "area_pct": 1.02,
      "forma": "arco",
      "cd": 0.5,
-     "perda_pct": 0.54
+     "perda_pct": 0.51
     },
     "servo esq.": {
-     "area_pct": 0.21,
+     "area_pct": 0.22,
      "forma": "placa",
      "cd": 1.0,
-     "perda_pct": 0.21
-    },
-    "carenagem esq.": {
-     "area_pct": 1.25,
-     "forma": "carenado",
-     "cd": 0.1,
-     "perda_pct": 0.12
+     "perda_pct": 0.22
     },
     "copo do motor esq.": {
-     "area_pct": 0.1,
+     "area_pct": 0.18,
      "forma": "placa",
      "cd": 1.0,
-     "perda_pct": 0.1
+     "perda_pct": 0.18
+    },
+    "carenagem esq.": {
+     "area_pct": 1.14,
+     "forma": "carenado",
+     "cd": 0.1,
+     "perda_pct": 0.11
     },
     "tampa do servo esq.": {
      "area_pct": 0.09,
@@ -319,33 +319,33 @@
  },
  "helices": {
   "ponta_mm": 10.3,
-  "miolo_mm": 10.2,
+  "miolo_mm": 10.3,
   "entre_mm": 46.0,
   "varredura": [
    {
     "ang": -30,
     "esq fora": 10.4,
-    "esq miolo": 10.2,
+    "esq miolo": 10.6,
     "dir fora": 10.4,
-    "dir miolo": 10.2,
+    "dir miolo": 10.6,
     "entre conjunta": 46.0,
     "entre diferencial": 47.3
    },
    {
     "ang": -25,
     "esq fora": 10.5,
-    "esq miolo": 10.2,
+    "esq miolo": 10.6,
     "dir fora": 10.5,
-    "dir miolo": 10.2,
+    "dir miolo": 10.6,
     "entre conjunta": 46.0,
     "entre diferencial": 46.8
    },
    {
     "ang": -20,
     "esq fora": 10.5,
-    "esq miolo": 10.4,
+    "esq miolo": 10.5,
     "dir fora": 10.5,
-    "dir miolo": 10.4,
+    "dir miolo": 10.5,
     "entre conjunta": 46.0,
     "entre diferencial": 46.5
    },
@@ -415,27 +415,27 @@
    {
     "ang": 20,
     "esq fora": 10.5,
-    "esq miolo": 10.4,
+    "esq miolo": 10.5,
     "dir fora": 10.5,
-    "dir miolo": 10.4,
+    "dir miolo": 10.5,
     "entre conjunta": 46.0,
     "entre diferencial": 46.5
    },
    {
     "ang": 25,
     "esq fora": 10.5,
-    "esq miolo": 10.2,
+    "esq miolo": 10.6,
     "dir fora": 10.5,
-    "dir miolo": 10.2,
+    "dir miolo": 10.6,
     "entre conjunta": 46.0,
     "entre diferencial": 46.8
    },
    {
     "ang": 30,
     "esq fora": 10.4,
-    "esq miolo": 10.2,
+    "esq miolo": 10.6,
     "dir fora": 10.4,
-    "dir miolo": 10.2,
+    "dir miolo": 10.6,
     "entre conjunta": 46.0,
     "entre diferencial": 47.3
    }
@@ -446,7 +446,7 @@
  "xt60": {
   "desalinho_mm": 0.0,
   "angulo_graus": 0.0,
-  "guiado_mm": 78.2
+  "guiado_mm": 77.4
  },
  "furo_dos_fios_mm2": 28.3,
  "impressas": [
@@ -454,9 +454,9 @@
    "arquivo": "stl/corpo.stl",
    "quantidade": 1,
    "caixa_mm": [
-    172.0,
-    91.4,
-    72.4
+    171.2,
+    90.6,
+    71.0
    ],
    "cabe_na_mesa": true
   },
@@ -465,7 +465,7 @@
    "quantidade": 1,
    "caixa_mm": [
     63.9,
-    54.2,
+    53.4,
     12.2
    ],
    "cabe_na_mesa": true
@@ -474,9 +474,9 @@
    "arquivo": "stl/gaveta.stl",
    "quantidade": 2,
    "caixa_mm": [
-    114.4,
-    56.0,
-    55.7
+    113.6,
+    55.1,
+    55.3
    ],
    "cabe_na_mesa": true
   },
@@ -486,7 +486,7 @@
    "caixa_mm": [
     23.2,
     61.2,
-    65.3
+    66.1
    ],
    "cabe_na_mesa": true
   },
@@ -495,8 +495,8 @@
    "quantidade": 2,
    "caixa_mm": [
     25.6,
-    39.7,
-    45.9
+    40.1,
+    46.1
    ],
    "cabe_na_mesa": true
   },
@@ -506,7 +506,7 @@
    "caixa_mm": [
     38.0,
     41.3,
-    13.2
+    15.2
    ],
    "cabe_na_mesa": true
   },
@@ -515,7 +515,7 @@
    "quantidade": 2,
    "caixa_mm": [
     15.8,
-    35.0,
+    35.8,
     3.1
    ],
    "cabe_na_mesa": true

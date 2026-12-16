@@ -43,4 +43,19 @@ for (const [k, o] of Object.entries(OPCOES)) {
                        tauM: pl.tauM, w0: pl.wHover, y: pl.y },
              empuxo_peso_fim: +(2 * mx.T / (M * G)).toFixed(2), largura_mm: Math.round(2 * o.y + o.D * 1000) };
 }
+// v3.2 (CAD v3.2: braços fixos, gaveta, quilha), direto do arquivo de massas, sem ajuste de largura
+const v32 = path.join(raiz, "cad/v32/saida/massas_v32.json");
+if (fs.existsSync(v32) && fs.existsSync(path.join(raiz, "cad/analises/aero_propulsao_v32.json"))) {
+  const { cad: c32, prop: p32 } = require(path.join(raiz, "cad/v32/v32_para_sim.js"));
+  const o = { D: 8 * IN, ...bipa(8 * IN), mp: 11.6 };
+  const mx = SIM.atVoltage(mot, { kT: o.kT, kQ: o.kQ }, 0.775 * 4 * 3.2);
+  const J = (o.mp / 1000) * o.D ** 2 / 12 + 0.4 * (mot.m / 1000) * 0.0167 ** 2;
+  const M = c32.massa_total_g / 1000;
+  const pl = SIM3.planta(c32, { prop: { kT: o.kT, kQ: o.kQ, KV: mot.KV, R: mot.R, J, Tmax: mx.T } });
+  out["v32"] = { nome: 'v3.2: 8" bipá F8041, braços fixos, 40 mm entre as hélices', cad: c32,
+                 prop: { kT: o.kT, kQ: o.kQ, KV: mot.KV, R: mot.R, J, Tmax: mx.T },
+                 planta: { M: pl.M, Ix: pl.I[0], Iz: pl.I[2], b: pl.b, kT: pl.kT, kQ: pl.kQ, J: pl.J, Tmax: pl.Tmax,
+                           tauM: pl.tauM, w0: pl.wHover, y: pl.y },
+                 empuxo_peso_fim: +(2 * mx.T / (M * G)).toFixed(2), largura_mm: Math.round(2 * c32.y_motor_mm + o.D * 1000) };
+}
 console.log(JSON.stringify(out, null, 1));
