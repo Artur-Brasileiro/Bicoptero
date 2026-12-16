@@ -26,15 +26,21 @@ typedef struct {
     const float *G0, *G1;    /* nxo: efeito do comando u[k−n] e do comando u[k−n−1] (atraso fracionário) */
     const float *L;          /* nxo×NY: ganho do Kalman (correção) */
     const float *Co;         /* NY×nxo: o que se mede */
+    /* O QP é resolvido na variável w = R·z (H = RᵀR), em que o custo vira ½|w|² + fᵀw: bem condicionado. */
     const float *Fxi;        /* nz×nxi: parte linear do custo, f = Fxi·ξ + Fr·ref */
     const float *Fr;         /* nz */
-    const float *Kinv;       /* nz×nz: (H + σI + ρC'C)⁻¹, pré-calculada */
-    const float *Cq;         /* m×nz: restrições (as nz primeiras linhas são a caixa de cada bloco) */
-    const float *Pa;         /* (m−nz)×nxi: parte da velocidade prevista do servo que vem do estado atual */
-    float umax, wmax;        /* curso (rad) e velocidade máxima do servo (rad/s) */
+    const float *Kinv;       /* nz×nz: ((1+σ)I + ρCᵀC)⁻¹, pré-calculada */
+    const float *W1;         /* nz: w que corresponde a "todos os blocos de comando = 1" (partida sem salto) */
+    const float *Cq;         /* m×nz: restrições em w; linhas 0…nz−1 = valor de cada bloco (a linha 0 é o comando) */
+    const float *Pa;         /* (m−nz)×nxi: parte da velocidade prevista do servo que vem do estado atual (escalada) */
+    float umax, wmax;        /* curso (rad) e limite das linhas de velocidade (já escalado para a unidade de ângulo) */
     float rho, sigma, alfa;  /* parâmetros do ADMM */
     int iters;               /* iterações fixas do ADMM (tempo de cálculo previsível) */
+    float gh;                /* G·H (N·m/rad): para começar a perturbação estimada sem salto */
 } mpc_dados;
+
+/* Índices dos estados do observador */
+enum { MPC_TH = 0, MPC_Q = 1, MPC_AL = 2, MPC_ALD = 3, MPC_D = 4, MPC_F = 5, MPC_FD = 6 };
 
 typedef struct {
     float xo[MPC_NXO_MAX];   /* estado estimado (antes da correção do passo atual) */

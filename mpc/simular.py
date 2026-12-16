@@ -62,9 +62,9 @@ _P = C.POINTER(C.c_float)
 class MpcDados(C.Structure):
     _fields_ = [("nxo", C.c_int), ("nb", C.c_int), ("nz", C.c_int), ("m", C.c_int), ("n_atraso", C.c_int),
                 ("Ao", _P), ("G0", _P), ("G1", _P), ("L", _P), ("Co", _P), ("Fxi", _P), ("Fr", _P),
-                ("Kinv", _P), ("Cq", _P), ("Pa", _P),
+                ("Kinv", _P), ("W1", _P), ("Cq", _P), ("Pa", _P),
                 ("umax", C.c_float), ("wmax", C.c_float), ("rho", C.c_float), ("sigma", C.c_float),
-                ("alfa", C.c_float), ("iters", C.c_int)]
+                ("alfa", C.c_float), ("iters", C.c_int), ("gh", C.c_float)]
 
 
 class MpcEstado(C.Structure):
