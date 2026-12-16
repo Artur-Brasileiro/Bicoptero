@@ -1,0 +1,58 @@
+[
+ {
+  "saida": "cad/v4/render/tmp/ver_v32.png",
+  "glb": "/cad/v32/saida/bicoptero_v32.glb",
+  "dir": "0.85,-0.75,0.55",
+  "w": 1200,
+  "h": 900
+ },
+ {
+  "saida": "cad/v4/render/tmp/ver_v42.png",
+  "glb": "/cad/v4/versoes/bicoptero_v4.2.glb",
+  "dir": "0.85,-0.75,0.55",
+  "w": 1200,
+  "h": 900
+ },
+ {
+  "saida": "cad/v4/render/tmp/ver_final.png",
+  "glb": "/cad/v4/saida/bicoptero_v4.glb",
+  "dir": "0.85,-0.75,0.55",
+  "w": 1200,
+  "h": 900
+ },
+ {
+  "saida": "cad/v4/render/tmp/ver_v45.png",
+  "glb": "/cad/v4/versoes/bicoptero_v4.5.glb",
+  "dir": "0.85,-0.75,0.55",
+  "w": 1200,
+  "h": 900
+ },
+ {
+  "saida": "cad/v4/render/tmp/frente_v4.png",
+  "glb": "/cad/v4/saida/bicoptero_v4.glb",
+  "dir": "1,0,0.12",
+  "w": 1600,
+  "h": 800
+ },
+ {
+  "saida": "cad/v4/render/tmp/frente_v45.png",
+  "glb": "/cad/v4/versoes/bicoptero_v4.5.glb",
+  "dir": "1,0,0.12",
+  "w": 1600,
+  "h": 800
+ },
+ {
+  "saida": "cad/v4/render/tmp/tras_manha.png",
+  "glb": "/cad/v4/versoes/bicoptero_v4_entregue_de_manha.glb",
+  "dir": "-0.8,-0.7,0.45",
+  "w": 1600,
+  "h": 1100
+ },
+ {
+  "saida": "cad/v4/render/tmp/tras_corrigida.png",
+  "glb": "/cad/v4/saida/bicoptero_v4.glb",
+  "dir": "-0.8,-0.7,0.45",
+  "w": 1600,
+  "h": 1100
+ }
+]

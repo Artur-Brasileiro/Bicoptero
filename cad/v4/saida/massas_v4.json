@@ -1,25 +1,25 @@
 {
  "versao": "CAD v4 (16/12/2026): asa-longarina monobloco de motor a motor, fuselagem em loft, chassi da eletrônica",
- "massa_total_g": 771.5,
- "massa_estimada_g": 562.4,
+ "massa_total_g": 773.3,
+ "massa_estimada_g": 564.2,
  "cg_mm": [
   -0.0,
-  0.1,
+  0.0,
   -3.0
  ],
  "I_cg_kgm2": {
-  "Ixx_rolagem": 0.0035869165476979424,
-  "Iyy_arfagem": 0.00215592356504971,
-  "Izz_guinada": 0.003617947345432227,
-  "Ixy": -1.534983470982603e-08,
-  "Ixz": -8.064382808694472e-06,
-  "Iyz": -8.742943204605836e-07
+  "Ixx_rolagem": 0.0035893861625526727,
+  "Iyy_arfagem": 0.0021573002201865535,
+  "Izz_guinada": 0.003619186205365763,
+  "Ixy": -5.177884783229115e-12,
+  "Ixz": -8.068719954008226e-06,
+  "Iyz": 2.0663918057834965e-12
  },
  "z_eixo_mm": 46.0,
  "z_helice_mm": 70.5,
  "z_chao_mm": -61.9,
  "H_eixo_mm": 49.0,
- "braco_empuxo_mm": 50.7,
+ "braco_empuxo_mm": 50.6,
  "H_helice_mm": 73.5,
  "y_motor_mm": 124.7,
  "comprimento_mm": 229.4,
@@ -39,7 +39,7 @@
  },
  "bateria_x_mm": -22.35,
  "massa_por_grupo_g": {
-  "impressa": 192.0,
+  "impressa": 193.8,
   "mecanismo": 20.3,
   "eletronica": 61.1,
   "miudezas": 49.0,
@@ -91,13 +91,13 @@
    "id": "asa",
    "nome": "asa",
    "grupo": "impressa",
-   "massa_g": 57.11,
+   "massa_g": 58.94,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     0.4,
-    0.8,
-    27.9
+    -0.0,
+    27.5
    ]
   },
   {
@@ -632,7 +632,7 @@
    "quantidade": 2,
    "caixa_mm": [
     54.3,
-    53.7,
+    52.0,
     50.7
    ],
    "como_imprimir": "de ponta para baixo (lingueta para cima), sem suporte, com aba (brim)",
@@ -881,6 +881,7 @@
   "asa_Rc": 50.0,
   "asa_Rv": 40.0,
   "raiz_y": 44.0,
+  "raiz_zref": -33.0,
   "raiz_r": 10.0,
   "raiz_ang": 58.0,
   "pedestal_x": 26.0,

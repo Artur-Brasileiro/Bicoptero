@@ -475,7 +475,7 @@
    "quantidade": 2,
    "caixa_mm": [
     54.3,
-    53.7,
+    52.0,
     50.7
    ],
    "como_imprimir": "de ponta para baixo (lingueta para cima), sem suporte, com aba (brim)",
@@ -580,7 +580,7 @@
   },
   "asa": {
    "pendurado_mm2": 10.0,
-   "na_mesa_mm2": 5324.0,
+   "na_mesa_mm2": 5601.0,
    "maior_ponte_mm": 7.2,
    "limite_mm2": 60.0,
    "como": "deitada com a face de trás na mesa, sem suporte (a face da frente fecha em ponte sobre as cavernas: ligar a detecção de pontes)"
@@ -612,6 +612,54 @@
    "maior_ponte_mm": 2.9,
    "limite_mm2": 60.0,
    "como": "em pé, sem suporte"
+  }
+ },
+ "integridade": {
+  "corpo": {
+   "valida": true,
+   "solidos": 1,
+   "assimetria_mm3": 0.0
+  },
+  "capota": {
+   "valida": true,
+   "solidos": 1,
+   "assimetria_mm3": 0.0
+  },
+  "chassi da eletrônica": {
+   "valida": true,
+   "solidos": 1,
+   "assimetria_mm3": 0.0
+  },
+  "asa": {
+   "valida": true,
+   "solidos": 1,
+   "assimetria_mm3": 0.0
+  },
+  "tampa do servo esq.": {
+   "valida": true,
+   "solidos": 1
+  },
+  "tampa do servo dir.": {
+   "valida": true,
+   "solidos": 1
+  },
+  "gaveta": {
+   "valida": true,
+   "solidos": 1,
+   "assimetria_mm3": 0.0
+  },
+  "cauda da gaveta": {
+   "valida": true,
+   "solidos": 1,
+   "assimetria_mm3": 0.0
+  },
+  "copo do motor esq.": {
+   "valida": true,
+   "solidos": 1
+  },
+  "acoplamento esq.": {
+   "valida": true,
+   "solidos": 1
   }
  },
  "versao": "CAD v4 (16/12/2026): asa-longarina monobloco de motor a motor, fuselagem em loft, chassi da eletrônica"

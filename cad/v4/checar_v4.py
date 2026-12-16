@@ -7,6 +7,7 @@ curso da parte que gira, folgas das hélices, gaveta, XT60, furo dos fios, mesa)
   tampa_sai           a tampa do servo sai pela frente sem cruzar nada
   chassi_sai          o chassi da eletrônica (com ESC e controladora) sai por cima com a capota fora
   capota_sai          a capota sai por cima
+  integridade         cada peça impressa é um sólido válido numa peça só, e a asa é igual ao próprio espelho
   impressao           em cada peça, na posição de imprimir: área voltada para baixo a menos de 45° da mesa que
                       precisaria de suporte (não contam pontes e abas curtas nem furos pequenos deitados: ver
                       pendurado()). Reprova acima de 60 mm² por peça: tudo imprime sem suporte.
@@ -27,6 +28,7 @@ PENDURADO_OK = {"fuselagem": 60.0, "capota": 60.0, "chassi_da_eletronica": 60.0,
                 "tampa_do_servo_esq": 60.0, "tampa_do_servo_dir": 60.0, "copo_do_motor": 60.0, "acoplamento": 60.0}
 PONTE_OK = 10.0     # mm: largura efetiva (2·área/perímetro) de um teto plano que a impressora vence como ponte ou aba curta
 FURO_OK = 7.5       # mm: raio de furo deitado que imprime sem suporte
+SIMETRICAS = ("asa",)   # peças que têm de ser iguais ao próprio espelho (as outras do plano de simetria só são medidas)
 
 
 def pendurado(s, rot):
@@ -112,6 +114,23 @@ def checar_v4(g, r, m4):
         if ap > PENDURADO_OK.get(arq, 0.0):
             falhas.append(f"impressao: {arq} tem {ap:.0f} mm² pendurados (declarado: até {PENDURADO_OK.get(arq, 0):.0f})")
     res["impressao"] = imp
+    # --- integridade: cada peça impressa é um sólido válido, numa peça só; as simétricas por projeto são iguais ao espelho ---
+    # (regra nova de 16/12: a asa da v4 entregue de manhã saiu sem 1433 mm³ de casca do lado direito, entre as duas
+    # cavernas da raiz, por um defeito da limpeza do OpenCascade, e nenhuma regra antiga olhava para isso)
+    integ = {}
+    for (n, gr, pc) in todas:
+        if gr != "impressa":
+            continue
+        item = dict(valida=bool(pc.isValid()), solidos=len(pc.Solids()))
+        if not item["valida"] or item["solidos"] != 1:
+            falhas.append(f"integridade: {n} inválida ou em {item['solidos']} pedaços")
+        if not n.startswith(("tampa do servo", "copo do motor", "acoplamento")):      # peças do plano de simetria
+            esp = pc.mirror("XZ")
+            item["assimetria_mm3"] = round(float(pc.cut(esp).Volume() + esp.cut(pc).Volume()), 1)
+            if n in SIMETRICAS and item["assimetria_mm3"] > 2.0:
+                falhas.append(f"integridade: {n} não é simétrica (esquerda e direita diferem em {item['assimetria_mm3']:.0f} mm³)")
+        integ[n] = item
+    res["integridade"] = integ
     res["falhas"] = falhas
     return res
 
@@ -125,7 +144,7 @@ if __name__ == "__main__":
     with open(os.path.join(out, "checagem_v4.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: v for k, v in res.items() if k in ("falhas", "versao", "tampa_sai_cruzando_mm3", "servo_sai_cruzando_mm3",
-                                                            "capota_sai_cruzando_mm3", "chassi_sai_cruzando_mm3", "impressao", "fixas_cruzando")}, ensure_ascii=False, indent=1))
+                                                            "capota_sai_cruzando_mm3", "chassi_sai_cruzando_mm3", "impressao", "integridade", "fixas_cruzando")}, ensure_ascii=False, indent=1))
     print("massa", r["massa_total_g"], "| Im", f"{r['parte_que_gira']['Im_eixo_kgm2']:.3e}", "| braço", r["braco_empuxo_mm"],
           "| sombra", res["sombra"]["alto"]["perda_pct"], "% (área", res["sombra"]["alto"]["area_pct"], "%)")
     print("folgas:", {k: v for k, v in res["helices"].items() if k != "varredura"}, "| curso:", res["capsula_curso"]["folga_min_mm"],

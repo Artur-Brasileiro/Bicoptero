@@ -1,11 +1,13 @@
-Peças impressas do bicóptero v4 (16/12/2026). Material: PETG. Nenhuma peça precisa de suporte.
+Peças impressas do bicóptero v4 (16/12/2026, asa CORRIGIDA de manhã). Material: PETG. Nenhuma peça precisa de suporte.
+ATENÇÃO: o asa.stl entregue de madrugada (commit a90e0de e o zip daquela hora) tinha um defeito: faltava uma faixa de
+6,5 mm da casca do lado direito, junto ao corpo. Use só o asa.stl desta pasta (as duas metades têm 23 208 mm³ cada).
 Orientação: os STL já saem na posição de impressão (conferida pelo verificador cad/v4/checar_v4.py).
 
 Peça                      Qtd  Massa (g)  Como imprimir
 fuselagem.stl              1    54,9      em pé sobre a boca de trás do túnel (nariz para cima), aba (brim) de 5 mm
 capota.stl                 1    14,3      em pé sobre a borda de trás (ponta para cima), com aba
 chassi_da_eletronica.stl   1     9,1      de lado
-asa.stl                    1    57,1      deitada com a face de trás na mesa; ligar a detecção de pontes
+asa.stl                    1    58,9      deitada com a face de trás na mesa; ligar a detecção de pontes
                                           (a face da frente fecha em ponte sobre as cavernas); 5 filetes de parede
 tampa_do_servo_esq.stl     1     2,3      face de fora na mesa
 tampa_do_servo_dir.stl     1     2,3      face de fora na mesa

@@ -6,6 +6,10 @@
 > o que depende do Artur), depois `docs/handoff/tabela-v32-v4.md` e `docs/handoff/lista-de-pecas-v4.md`. Projeto em
 > `docs/superpowers/specs/2026-12-16-v4-asa-monobloco-design.md`; como rodar tudo em
 > `docs/superpowers/plans/2026-12-16-cad-v4.md`. O texto abaixo descreve a v3.2 e continua valendo para ela.
+>
+> **Mais tarde, na mesma manhã:** a asa entregue de madrugada tinha um defeito (faltava uma faixa da casca do lado
+> direito) e foi corrigida; a v4.5 (fundo da asa mais baixo) foi terminada, medida e não adotada. Está tudo na
+> seção 10 do diário. **Não usar o `asa.stl` do commit `a90e0de`.**
 
 Estado do projeto no momento em que o Artur pediu para outro chat (Claude Fable 5.2) continuar. Ramo `cad-v32` do
 repositório `Artur-Brasileiro/Bicoptero`. O `main` não foi tocado.

@@ -1,9 +1,9 @@
 {
- "massa_g": 771.5,
+ "massa_g": 773.3,
  "areas": {
-  "frente_cm2": 138.3,
+  "frente_cm2": 140.0,
   "lado_cm2": 138.8,
-  "cima_cm2": 152.9
+  "cima_cm2": 153.0
  },
  "sombra_baixo": {
   "area_pct": 4.64,
@@ -93,44 +93,44 @@
  },
  "arrasto_N": {
   "10 m/s": [
-   0.74,
-   0.94
+   0.75,
+   0.96
   ],
   "15 m/s": [
-   1.66,
-   2.12
+   1.68,
+   2.15
   ]
  },
  "vmax_m_s": [
-  19.3,
-  21.9
+  19.2,
+  21.8
  ],
  "pairado_sem_perda": {
-  "potencia_W": 122.8,
+  "potencia_W": 123.2,
   "pairado_min": 28.1,
-  "empuxo_peso_fim": 2.53,
-  "rpm_pairado": 8094
+  "empuxo_peso_fim": 2.52,
+  "rpm_pairado": 8104
  },
  "pairado_com_perda_baixa": {
-  "potencia_W": 127.1,
-  "pairado_min": 27.2,
+  "potencia_W": 127.5,
+  "pairado_min": 27.1,
   "empuxo_peso_fim": 2.46,
-  "rpm_pairado": 8198
+  "rpm_pairado": 8208
  },
  "pairado_com_perda_alta": {
-  "potencia_W": 129.5,
-  "pairado_min": 26.7,
-  "empuxo_peso_fim": 2.43,
-  "rpm_pairado": 8257
+  "potencia_W": 129.9,
+  "pairado_min": 26.6,
+  "empuxo_peso_fim": 2.42,
+  "rpm_pairado": 8267
  },
- "empuxo_peso_fim": 2.43,
+ "empuxo_peso_fim": 2.42,
  "folga_dos_motores": {
   "pairado": {
-   "empuxo_por_motor_N": 3.94,
-   "corrente_por_motor_A": 9.62,
-   "tensao_no_motor_V": 6.1,
-   "potencia_por_motor_W": 58.7,
-   "rpm": 8257,
+   "empuxo_por_motor_N": 3.95,
+   "corrente_por_motor_A": 9.64,
+   "tensao_no_motor_V": 6.11,
+   "potencia_por_motor_W": 58.9,
+   "rpm": 8267,
    "corrente_da_bateria_A": 9
   },
   "baterias": {
@@ -139,12 +139,12 @@
     "empuxo_max_por_motor_N": 15.44,
     "corrente_max_por_motor_A": 34.2,
     "potencia_max_por_motor_W": 445,
-    "empuxo_peso": 3.92,
-    "empuxo_peso_vertical_a_25_graus": 3.55,
+    "empuxo_peso": 3.91,
+    "empuxo_peso_vertical_a_25_graus": 3.54,
     "massa_maxima_com_empuxo_peso_2_g": 1512,
     "corrente_da_bateria_no_maximo_A": 55.8,
     "empuxo_por_motor_com_50A_na_bateria_N": 14.37,
-    "empuxo_peso_com_50A_na_bateria": 3.65
+    "empuxo_peso_com_50A_na_bateria": 3.64
    },
    "meio 14,4 V": {
     "acelerador_no_pairado_pct": 55,
@@ -163,12 +163,12 @@
     "empuxo_max_por_motor_N": 9.56,
     "corrente_max_por_motor_A": 21.6,
     "potencia_max_por_motor_W": 215,
-    "empuxo_peso": 2.43,
+    "empuxo_peso": 2.42,
     "empuxo_peso_vertical_a_25_graus": 2.2,
     "massa_maxima_com_empuxo_peso_2_g": 937,
     "corrente_da_bateria_no_maximo_A": 35.3,
     "empuxo_por_motor_com_50A_na_bateria_N": 9.56,
-    "empuxo_peso_com_50A_na_bateria": 2.43
+    "empuxo_peso_com_50A_na_bateria": 2.42
    }
   },
   "limite_da_bateria": {

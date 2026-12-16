@@ -82,3 +82,16 @@ Nenhuma peça comprada mudou; saiu o tubo de carbono e entraram as fitas de carb
 2. Módulo real da fita de carbono comprada (regra: medir antes de colar; mínimo 100 GPa).
 3. Hélice de 3 pás: não há dados de empuxo e potência publicados; só bancada.
 4. Tudo o que é "colado" nos elementos finitos e parafusado na vida real (tampa do servo, asa no corpo).
+
+## Adendo da manhã de 16/12 (ver o diário, seção 10)
+
+- **Linha da raiz da asa:** é fixa em relação ao corpo (passa por y = `raiz_y` na altura `raiz_zref` abaixo do eixo,
+  a 58°, e morre na parede do corpo logo abaixo do ombro). O fundo da asa (`asa_zb`) pode subir ou descer sem mexer
+  nela. Antes as duas cotas tinham de mudar juntas e nada dizia isso.
+- **Fundo da asa:** fica em −33 mm (13 mm acima do teto do corpo). A variante com o fundo em −41 (v4.5) foi medida e
+  descartada: +0,4 % no frente-trás antissimétrico, −3 % no simétrico, +1,4 g, +6,8 cm² de área de frente.
+- **Geometria:** toda limpeza de sólido é feita numa cópia e só vale se o resultado for válido e tiver o mesmo volume.
+  O verificador confere que cada peça impressa é válida, é uma peça só e, no caso da asa, é igual ao próprio espelho.
+- **O que as contas mostraram sobre o frente-trás:** a flexibilidade está espalhada (asa sobre o corpo 34 %, resto da
+  asa 22 %, corpo 18 %, outras peças 26 % da energia de deformação no caso de material mole e servo mole). Tirar esse
+  modo da faixa de 1× com folga pede redesenhar a raiz da asa e o teto do corpo juntos; não é um ajuste de cota.

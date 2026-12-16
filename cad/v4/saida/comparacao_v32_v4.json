@@ -2,13 +2,13 @@
  {
   "item": "Massa total (g)",
   "v32": "778,7",
-  "v4": "771,5",
+  "v4": "773,3",
   "nota": "limite da regra: 783 g"
  },
  {
   "item": "Peças impressas (g)",
   "v32": "191,7",
-  "v4": "192,0",
+  "v4": "193,8",
   "nota": ""
  },
  {
@@ -56,7 +56,7 @@
  {
   "item": "Braço do empuxo (mm)",
   "v32": "50,9",
-  "v4": "50,7",
+  "v4": "50,6",
   "nota": ""
  },
  {
@@ -74,31 +74,31 @@
  {
   "item": "Tempo de pairado com a perda de sombra alta (min)",
   "v32": "26,3",
-  "v4": "26,7",
+  "v4": "26,6",
   "nota": ""
  },
  {
   "item": "Potência no pairado, sem perda (W)",
   "v32": "124,3",
-  "v4": "122,8",
+  "v4": "123,2",
   "nota": ""
  },
  {
   "item": "Rotação de pairado, com perda alta (rpm)",
   "v32": "8298",
-  "v4": "8257",
+  "v4": "8267",
   "nota": ""
  },
  {
   "item": "Empuxo/peso no fim da bateria, com perda alta",
   "v32": "2,40",
-  "v4": "2,43",
+  "v4": "2,42",
   "nota": "regra: >= 2,0"
  },
  {
   "item": "Empuxo/peso com a bateria cheia (16,8 V)",
   "v32": "não calculado",
-  "v4": "3,92",
+  "v4": "3,91",
   "nota": ""
  },
  {
@@ -128,13 +128,13 @@
  {
   "item": "Área vista de frente (cm²)",
   "v32": "129,1",
-  "v4": "138,3",
+  "v4": "140,0",
   "nota": ""
  },
  {
   "item": "Velocidade máxima teórica (m/s)",
   "v32": "20,1 a 22,7",
-  "v4": "19,3 a 21,9",
+  "v4": "19,2 a 21,8",
   "nota": ""
  },
  {
@@ -164,55 +164,55 @@
  {
   "item": "1º modo de frente-trás com o rotor (Hz): material mole a rígido",
   "v32": "71,4 a 85,8",
-  "v4": "136,0 a 158,4",
+  "v4": "135,9 a 158,3",
   "nota": "v3.2: braço preso no corpo (modelo antigo); v4: aeronave solta, servo mole e médio. Faixa de 1×: 117 a 158 Hz"
  },
  {
   "item": "1º modo de sobe-desce com o rotor (Hz): material mole a rígido",
   "v32": "50,8 a 61,2",
-  "v4": "172,2 a 194,5",
+  "v4": "171,9 a 194,2",
   "nota": "v3.2: braço preso no corpo (modelo antigo); v4: aeronave solta, servo mole e médio. Faixa de 1×: 117 a 158 Hz"
  },
  {
   "item": "Modo mais baixo do corpo, sem contar a controladora nos coxins (Hz)",
   "v32": "23,7",
-  "v4": "136,0",
+  "v4": "135,9",
   "nota": "v3.2: bateria sobre a espuma; v4: bateria presa na gaveta"
  },
  {
   "item": "Regra de vibração da v4, hélice de 2 pás",
   "v32": "não se aplica (reprovava na regra antiga)",
   "v4": "reprova",
-  "nota": "pairado a 8257 rpm"
+  "nota": "pairado a 8267 rpm"
  },
  {
   "item": "Vibração na controladora na faixa do pairado, hélice balanceada G6,3 (m/s²), 2 pás",
   "v32": "não calculado",
-  "v4": "0,92 a 3,07",
+  "v4": "0,92 a 3,08",
   "nota": "servo mole e médio; limite da regra: 3; ArduPilot aceita até 30"
  },
  {
   "item": "Idem, se o servo for duro (200 N·m/rad), 2 pás",
   "v32": "não calculado",
-  "v4": "9,00",
+  "v4": "9,01",
   "nota": "o modo de inclinação sobre o servo cai no 1×: medir o servo (regra V5)"
  },
  {
   "item": "Regra de vibração da v4, hélice de 3 pás",
   "v32": "não se aplica (reprovava na regra antiga)",
   "v4": "reprova",
-  "nota": "pairado a 8257 rpm"
+  "nota": "pairado a 8267 rpm"
  },
  {
   "item": "Vibração na controladora na faixa do pairado, hélice balanceada G6,3 (m/s²), 3 pás",
   "v32": "não calculado",
-  "v4": "1,03 a 3,42",
+  "v4": "1,02 a 3,44",
   "nota": "servo mole e médio; limite da regra: 3; ArduPilot aceita até 30"
  },
  {
   "item": "Idem, se o servo for duro (200 N·m/rad), 3 pás",
   "v32": "não calculado",
-  "v4": "10,05",
+  "v4": "10,06",
   "nota": "o modo de inclinação sobre o servo cai no 1×: medir o servo (regra V5)"
  },
  {
@@ -236,7 +236,7 @@
  {
   "item": "Gangorra (arfagem): erro do PID com servo de 40 ms (graus·s)",
   "v32": "14,71",
-  "v4": "13,46",
+  "v4": "13,45",
   "nota": "menor é melhor"
  },
  {
@@ -254,7 +254,7 @@
  {
   "item": "Maior torque no servo, rolagem de 30° (kgf·cm)",
   "v32": "2,15",
-  "v4": "1,70",
+  "v4": "1,84",
   "nota": "o servo trava em 3,7 a 7,4 V"
  }
 ]

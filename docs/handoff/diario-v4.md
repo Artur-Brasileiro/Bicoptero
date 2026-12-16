@@ -4,6 +4,11 @@ Quem escreveu: o chat (Claude), trabalhando sozinho enquanto o Artur dormia. Ram
 Nada foi comprado, nada foi publicado fora da conta do Artur, nenhuma mensagem foi enviada em nome dele, **nenhum
 merge no `main`**.
 
+> **Atualização da manhã de 16/12 (o Artur perguntou se a v4.5 tinha ficado pela metade): leia a seção 10 primeiro.**
+> Em resumo: (1) a asa entregue de madrugada tinha um **defeito**: faltava uma faixa de 6,5 mm da casca do lado
+> direito; está corrigida e os números deste diário já são os da v4 corrigida; (2) a **v4.5 foi terminada, medida e
+> não adotada**: baixar o fundo da asa não tira o modo de frente-trás da faixa de 1×.
+
 Como ler: cada versão tem o que mudou, por quê, os números e o que as contas reprovaram. Onde está escrito
 "estimativa", o número não veio de uma conta deste repositório nem de uma ficha de fabricante.
 
@@ -131,30 +136,59 @@ não via o servo nem o corpo.
   A carenagem subiu o antissimétrico 8 % (147,8 → 160,1 Hz), menos do que eu esperava: a energia continuou no pilar e
   no teto do corpo. Com o material mole, o frente-trás antissimétrico **continua dentro da faixa de 1×** (115 a 156 Hz).
 
-### v4.5 — fundo da asa mais baixo · tentativa, **não adotada**
+### v4.5 — fundo da asa mais baixo · terminada na manhã de 16/12, **medida e não adotada**
 
-- **Ideia:** o diagnóstico da v4.4 mostrou que a mola do frente-trás antissimétrico é a **altura** do pilar (13 mm
-  entre o teto do corpo e o fundo da asa), não a espessura dele. Baixar o fundo da asa de 13 para 5 mm acima do teto
-  (caixão de 53 mm de altura em vez de 45) quase elimina o pilar. Custo estimado: +3 g e +15 cm² de área de frente.
-- **O que aconteceu:** com o fundo a 5 mm o núcleo de geometria (OpenCascade) passou a falhar nas uniões e cortes da
-  asa (primeiro estourou a memória, 15,7 GB; depois devolveu a asa partida em pedaços). Limitei o tempo desta
-  tentativa e voltei para a v4.4.
-- **Fica como o próximo passo de projeto**, com o porquê medido (seção 4.4). Não tem número de frequência: a conta
-  não chegou a rodar numa geometria válida.
+- **Ideia (madrugada):** o diagnóstico da v4.4 mostrou energia de deformação concentrada no pilar (13 mm entre o teto
+  do corpo e o fundo da asa). Baixar o fundo da asa de 13 para 5 mm acima do teto (caixão de 53 mm de altura em vez
+  de 45) quase elimina o pilar.
+- **O que aconteceu de madrugada:** o núcleo de geometria (OpenCascade) falhou nas uniões e cortes da asa (primeiro
+  estourou a memória, 15,7 GB; depois devolveu a asa em pedaços). Limitei o tempo e voltei para a v4.4.
+- **O que aconteceu de manhã:** achei a causa da falha (seção 10): era a rotina de limpeza, não a geometria. Com a
+  limpeza segura a asa da v4.5 monta em 17 s, válida e numa peça só. A linha da raiz passou a ser fixa em relação ao
+  corpo (cota `raiz_zref`), para o fundo poder subir e descer sem empurrar a raiz para fora.
+- **Verificador:** passa, sem falha (`cad/v4/versoes/checagem_v4.5.json`). 774,7 g (+1,4 g sobre a v4 corrigida);
+  área de frente 146,8 cm² (+6,8 cm²); pairado 26,5 a 28,0 min; sombra igual (3,9 %).
+- **Elementos finitos (aeronave solta), v4 corrigida → v4.5** (`cad/v4/versoes/vibracao_v4.5.json`):
 
-### v4 final (a entregue) — v4.4 com acertos de impressão
+  | Modo | rígido, servo médio | rígido, servo mole | mole, servo médio | mole, servo mole |
+  |---|---|---|---|---|
+  | Frente-trás antissimétrico | 165,5 → 166,2 Hz | 158,3 → 159,0 Hz | 144,8 → 145,4 Hz | 135,9 → 136,5 Hz |
+  | Frente-trás simétrico | 188,0 → 182,2 Hz | 180,2 → 174,1 Hz | 166,3 → 161,1 Hz | 157,2 → 151,6 Hz |
+  | Sobe-desce simétrico | 195,5 → 201,3 Hz | 194,2 → 200,0 Hz | 172,8 → 178,5 Hz | 171,9 → 177,5 Hz |
+  | Sobe-desce antissimétrico | 268,4 → 271,6 Hz | 267,5 → 270,6 Hz | 235,9 → 239,0 Hz | 235,3 → 238,4 Hz |
+
+- **Resultado:** o modo que a v4.5 queria subir (frente-trás antissimétrico) subiu **0,6 a 0,7 Hz** (0,4 %); o
+  frente-trás simétrico **caiu 5 a 6 Hz**; o sobe-desce subiu 3 a 6 Hz (caixão mais alto). A regra de vibração
+  reprova nos três casos de material mole, como na v4. O quarto caso que a v4 corrigida reprova (material rígido,
+  servo mole, 158,3 Hz contra a borda de 158,5) a v4.5 passa por 0,4 Hz (159,0 contra 158,6): continua na borda.
+- **Por que a ideia estava errada:** a energia não estava "na altura do pilar". No frente-trás antissimétrico da v4.5
+  (material mole, servo mole, 136,5 Hz), a deformação continua a 5–14 mm do teto do corpo (40 % da energia da asa),
+  mesmo com o pilar reduzido a 5 mm: ela mora na zona onde a carga passa da asa para o corpo, qualquer que seja a
+  peça que esteja ali. No total a flexibilidade está **espalhada**: asa sobre o corpo (|y| < 24 mm) 34 %, resto da
+  asa 22 %, corpo 18 % (dois terços disso no teto e nos ombros), tampa, capota, gaveta e o resto 26 %. Quem se mexe é
+  o corpo (bateria, chassi, casca: 59 % da energia de movimento) contra a asa com os rotores (36 %). Não existe uma
+  "mola" só para trocar: para subir 17 % de frequência seria preciso endurecer tudo isso junto.
+- **Decisão:** não adotada. Custa 1,4 g e 6,8 cm² de área de frente, piora um modo e não resolve o que devia. Ficam
+  no repositório a geometria (rodar qualquer script com `V4_ZB=-41`) e os resultados (`cad/v4/versoes/*v4.5*`).
+
+### v4 final (a entregue) — v4.4 com acertos de impressão · asa corrigida na manhã de 16/12
+
+> Os números abaixo são os da **v4 corrigida** (asa inteira dos dois lados; seção 10). Na entrega da madrugada a
+> massa era 771,5 g, as peças impressas 192,0 g, o pairado 26,7 a 28,1 min e o empuxo/peso 2,43.
 
 - **O que mudou desde a v4.4:** tirei o calço da parede da frente do pilar (ficava pendurado na impressão: 576 mm²);
   o teto de dentro da carenagem passou a 45°; o alívio debaixo dos rolamentos virou um canal de 11 mm só para os fios
   (o nariz oco de parede fina guardava 35 % da energia de deformação da asa no frente-trás simétrico).
-- **Números:** 771,5 g; CG z −3,0 mm; braço do empuxo 50,7 mm; Im 2,850 × 10⁻⁵ (2 pás) e 3,734 × 10⁻⁵ (3 pás);
-  Ixx 3,59, Iyy 2,16, Izz 3,62 × 10⁻³ kg·m²; peças impressas 192,0 g; sombra 4,64 % da área, 2,52 a 3,90 % de perda.
-- **Verificador:** passa, sem falha (`cad/v4/saida/checagem_v4.json`). Nenhuma peça pede suporte.
-- **Aerodinâmica e propulsão:** 26,7 a 28,1 min de pairado; empuxo/peso no fim da bateria 2,43.
+- **Números:** 773,3 g; CG z −3,0 mm; braço do empuxo 50,6 mm; Im 2,850 × 10⁻⁵ (2 pás) e 3,734 × 10⁻⁵ (3 pás);
+  Ixx 3,59, Iyy 2,16, Izz 3,62 × 10⁻³ kg·m²; peças impressas 193,8 g; sombra 4,64 % da área, 2,52 a 3,90 % de perda.
+- **Verificador:** passa, sem falha (`cad/v4/saida/checagem_v4.json`), incluída a regra nova de integridade (cada peça
+  válida, numa peça só, e a asa igual ao próprio espelho). Nenhuma peça pede suporte.
+- **Aerodinâmica e propulsão:** 26,6 a 28,1 min de pairado; empuxo/peso no fim da bateria 2,42.
 - **Resistência:** os 19 casos passam; o mais justo é o bolso do braço do servo no acoplamento com o servo travado
   (15,9 MPa contra 16,7 de limite/3), igual ao da v3.2.
 - **Controle:** gangorra e rolagem + guinada estáveis com folga em todos os atrasos de servo (5 a 40 ms e o da
-  literatura), na v3.2 e na v4. O torque máximo no servo na rolagem de 30° caiu de 2,15 para 1,70 kgf·cm.
+  literatura), na v3.2 e na v4. O torque máximo no servo na rolagem de 30° caiu de 2,15 para 1,84 kgf·cm
+  (de madrugada, com 771,5 g, a mesma busca tinha dado 1,70: o ajuste conjunto é uma busca numérica ruidosa).
 - **Vibração:** seção 4.4.
 
 Tabela completa v3.2 × v4: `docs/handoff/tabela-v32-v4.md`.
@@ -173,8 +207,8 @@ quem empurra são os rotores:
 
 | Quem empurra | Ritmo | De onde vem |
 |---|---|---|
-| **1×** (uma vez por volta) | 137,6 Hz no pairado (8257 rpm) | hélice e sino do motor nunca ficam perfeitamente balanceados |
-| **N×** (N = número de pás) | 2 pás: 275 Hz; 3 pás: 3 × a rotação | cada pá perde um pouco de empuxo quando passa por cima da asa; e, com 2 pás, a hélice dá um tranco duas vezes por volta quando o rotor inclina |
+| **1×** (uma vez por volta) | 137,8 Hz no pairado (8267 rpm) | hélice e sino do motor nunca ficam perfeitamente balanceados |
+| **N×** (N = número de pás) | 2 pás: 276 Hz; 3 pás: 3 × a rotação | cada pá perde um pouco de empuxo quando passa por cima da asa; e, com 2 pás, a hélice dá um tranco duas vezes por volta quando o rotor inclina |
 
 A regra existe para que nenhum "balanço" importante tenha o ritmo de quem empurra.
 
@@ -205,48 +239,61 @@ Valores da versão final, nas hipóteses que valem para a regra (servo mole e m�
 
 | Peça ou conjunto | Modos (Hz) | Faixa que importa | Veredito |
 |---|---|---|---|
-| Asa + copo + rotor, frente-trás | 136,0 a 188,0 | 1× (117 a 158) | **reprova no material mole** (136,0; 144,9; 157,3); passa no rígido, mas o antissimétrico com servo mole fica na borda (158,4) |
-| Asa + copo + rotor, sobe-desce | 172,2 a 268,9 | entre 1× e 2×; o antissimétrico mole cai na borda de baixo do 2× (235,8 e 236,4) | passa: a passagem das pás balança o rotor 0,014 mm no máximo (limite 0,05) |
-| Inclinação sobre o servo (servo mole / médio) | 46,3 a 47,2 / 90,9 a 98,1 | abaixo do 1× | fora da regra V2 (V5); a 5600 a 5900 rpm o 1× passa por ela e a controladora chega a 11,6 a 13,9 m/s² (< 15) |
-| Inclinação com **servo duro** (200 N·m/rad, informação) | 129,7 a 135,9 | **dentro do 1×** | com servo duro, a mola passa a ser a torção da asa e esse modo cai no 1×: 9,0 m/s² na controladora com hélice balanceada, 57 com hélice sem balancear. Por isso medir o servo é o item 2 do que depende de você |
+| Asa + copo + rotor, frente-trás | 135,9 a 188,0 | 1× (117,1 a 158,5) | **reprova no material mole** (135,9; 144,8; 157,2) **e, por 0,2 Hz, no rígido com servo mole** (antissimétrico a 158,3, borda em 158,5) |
+| Asa + copo + rotor, sobe-desce | 171,9 a 268,4 | entre 1× e 2×; o antissimétrico mole cai na borda de baixo do 2× (235,3 e 235,9) | passa: a passagem das pás balança o rotor 0,014 mm no máximo (limite 0,05) |
+| Inclinação sobre o servo (servo mole / médio) | 46,3 a 47,2 / 90,9 a 98,0 | abaixo do 1× | fora da regra V2 (V5); a 5580 a 5880 rpm o 1× passa por ela e a controladora chega a 11,5 a 13,9 m/s² (< 15) |
+| Inclinação com **servo duro** (200 N·m/rad, informação) | 129,6 a 135,8 | **dentro do 1×** | com servo duro, a mola passa a ser a torção da asa e esse modo cai no 1×: 9,0 m/s² na controladora com hélice balanceada, 57 com hélice sem balancear. Por isso medir o servo é o item 2 do que depende de você |
 | Controladora nos coxins | 28,3 a 87,3 | 25 a 103 (V6) | passa (rigidez do coxim é estimativa) |
-| Chassi da eletrônica | 263,2 a 307,3 (os primeiros) | 2× (234 a 317) | aviso: dentro do 2×, mas a passagem das pás leva só 0,6 a 0,8 m/s² à controladora |
-| Bateria e gaveta | 496,5 em diante | acima de tudo | passa (na v3.2 a bateria sobre a espuma tinha modo de 23,7 Hz) |
+| Chassi da eletrônica | 262,8 a 306,9 (os primeiros) | 2× (234 a 317) | aviso: dentro do 2×, mas a passagem das pás leva só 0,6 a 0,8 m/s² à controladora |
+| Bateria e gaveta | 496,1 em diante | acima de tudo | passa (na v3.2 a bateria sobre a espuma tinha modo de 23,7 Hz) |
 | Pás (flexão) | f0 estimado de 100 a 180 Hz (não calculado: medir) | cruzam o 2× entre 3554 e 6397 rpm, abaixo do pairado | só na subida do acelerador; medir batendo na pá |
 | Tranco de 2× da hélice de 2 pás | momento oscilante de 0,24 / 0,71 / 2,37 kgf·cm a 1 / 3 / 10 rad/s de inclinação | carga no servo a 2× | o rotor balança 0,016 a 0,16°; a hélice de 3 pás não tem esse tranco |
 
 
 ### 4.4 Resultado na versão final
 
-| Caso (o que vale para a regra) | V2 (faixa de 1×) | Controladora no pairado, hélice balanceada (m/s²) | Passa? |
+| Caso (o que vale para a regra) | V2 (faixa de 1×: 117,1 a 158,5 Hz) | Controladora no pairado, hélice balanceada (m/s²) | Passa? |
 |---|---|---|---|
 | rígido, servo médio | nada no 1× | 0,92 (sim.) / 1,02 (antis.) | sim |
-| rígido, servo mole | nada no 1× (antis. a 158,4, na borda) | 1,31 / 1,16 | sim |
-| mole, servo médio | antis. 144,9 Hz | 0,99 / 1,08 | **não** (V2) |
-| mole, servo mole | sim. 157,3 e antis. 136,0 Hz | 3,07 / 1,03 | **não** (V2 e, por 0,07, V4) |
+| rígido, servo mole | antis. 158,3 Hz: **0,2 Hz dentro** da borda | 1,31 / 1,16 | **não, por 0,2 Hz** (V2) |
+| mole, servo médio | antis. 144,8 Hz | 0,99 / 1,07 | **não** (V2) |
+| mole, servo mole | sim. 157,2 e antis. 135,9 Hz | 3,08 / 1,03 | **não** (V2 e, por 0,08, V4) |
 
 Em palavras:
 
-- **Com o PETG bem impresso (rígido), a v4 passa na regra inteira**, com hélice de 2 ou de 3 pás. A vibração calculada
-  na controladora no pairado fica em ~1 m/s², 15 a 30 vezes abaixo do que o ArduPilot tolera.
-- **Com o PETG mole, o modo de frente-trás da asa cai na faixa de 1×.** Mesmo assim a vibração calculada na controladora
-  fica baixa (1 a 3 m/s²), porque os coxins filtram e o desbalanceamento é pequeno: a regra reprova pela posição da
-  frequência, não pelo tamanho da vibração.
+- **O frente-trás da asa não tem folga da faixa de 1×, nem com o PETG rígido.** Com servo médio ele fica 7 Hz acima
+  da faixa (165,5 Hz); com servo mole, na borda (158,3 contra 158,5). De madrugada esse mesmo caso passava por 0,2 Hz
+  (158,4 contra 158,2): a casca que faltava na asa pesa 1,8 g, a rotação de pairado subiu de 8257 para 8267 rpm e a
+  faixa andou 0,3 Hz. "Passa com PETG rígido" era verdade por um fio.
+- **Com o PETG mole, o frente-trás cai dentro da faixa** (135,9 a 157,2 Hz).
+- **Mesmo assim a vibração calculada na controladora é baixa** em todos os casos da regra: 1 a 3 m/s² com hélice
+  balanceada, contra os 30 m/s² que o ArduPilot ainda trata como aceitáveis. Os coxins filtram e o desbalanceamento é pequeno: a regra
+  reprova pela posição da frequência, não pelo tamanho da vibração.
 - **O maior risco não é a carcaça, é o servo:** se ele for "duro" (≥ 200 N·m/rad), o modo de inclinação acoplado cai em
   130 a 136 Hz, dentro do 1×, e a vibração na controladora sobe para 9 m/s² com hélice balanceada (57 sem balancear).
 - Hélice de 3 pás (rodada com a rotação da de 2 pás como referência, porque a de 3 pás não tem dados de empuxo):
-  mesmo veredito; tira o tranco de 2× e leva a faixa das pás para 351 a 475 Hz.
+  mesmo veredito no 1×; tira o tranco de 2× e leva a faixa das pás para 351 a 475 Hz; com material mole e servo
+  médio, a passagem do 1× pelo modo de inclinação chega a 15,5 m/s² (limite 15).
+- **A v4.5 (fundo da asa mais baixo) não resolve** (seção 3): foi terminada e medida na manhã de 16/12.
 
 O que eu faria, em ordem: (1) imprimir a asa com o PETG mais rígido que você tiver, paredes de 5 filetes e
-secando o filamento; (2) teste de batida na asa montada: se o frente-trás der acima de 160 Hz, voar; se der dentro da
-faixa, fazer a v4.5 (fundo da asa mais baixo) antes do voo solto; (3) medir o servo antes do primeiro pairado;
-(4) balancear as hélices; (5) filtro harmônico do ArduPilot seguindo a rotação pelo ESC.
+secando o filamento; (2) teste de batida na asa montada, para saber onde o frente-trás cai de verdade; (3) medir o
+servo antes do primeiro pairado; (4) balancear as hélices; (5) primeiro pairado preso, lendo a vibração na
+controladora, e filtro harmônico do ArduPilot seguindo a rotação pelo ESC. Se a vibração medida no pairado preso
+passar de 15 m/s², o conserto é redesenhar a raiz da asa e o teto do corpo juntos (ainda não projetado): nenhuma
+mudança pequena resolve, porque a flexibilidade está espalhada (seção 3, v4.5).
 
 ![Mapa de modos](imagens-v4/mapa_de_modos_v4.png)
 
 Mapa de modos: cada ponto é um modo (frequência na horizontal) em que o rotor participa; uma linha por hipótese de
 material e de servo da v4 e uma da v3.2 (braço preso no corpo, modelo antigo). Cheio = simétrico, vazado =
-antissimétrico. Só o frente-trás com PETG mole cai na faixa de 1× (136,0; 144,9; 157,3 Hz).
+antissimétrico. O frente-trás cai na faixa de 1× com PETG mole (135,9; 144,8; 157,2 Hz) e fica na borda com o rígido
+e servo mole (158,3 Hz).
+
+![v4 contra v4.5](imagens-v4/modos_v4_contra_v45.png)
+
+v4 corrigida contra v4.5 (fundo da asa 8 mm mais baixo): o frente-trás antissimétrico (vazado) não sai do lugar, o
+simétrico (cheio) desce e o sobe-desce sobe.
 
 ---
 
@@ -254,7 +301,7 @@ antissimétrico. Só o frente-trás com PETG mole cai na faixa de 1× (136,0; 14
 
 | # | Decisão | Porquê | O que custou |
 |---|---|---|---|
-| D1 | Asa única de motor a motor em vez de cápsula + tubo + copo | era a sua crítica nº 1; tira duas juntas do caminho do torque do servo; o 1º modo com o rotor subiu de 51–86 Hz (v3.2, braço preso) para 136–194 Hz (v4, aeronave solta) | o braço deixa de ser trocável sozinho: quebrou a asa, imprime a asa inteira (58 g) |
+| D1 | Asa única de motor a motor em vez de cápsula + tubo + copo | era a sua crítica nº 1; tira duas juntas do caminho do torque do servo; o 1º modo com o rotor subiu de 51–86 Hz (v3.2, braço preso) para 136–194 Hz (v4, aeronave solta) | o braço deixa de ser trocável sozinho: quebrou a asa, imprime a asa inteira (59 g) |
 | D2 | Asa em caixão **fechado**, com janela pequena para o servo | torção ~10× mais rígida que duas meias-canas (conta de livro: ~500 contra ~40 N·m/rad) | passar os fios por dentro de um tubo fechado dá mais trabalho na montagem |
 | D3 | Corda da asa de 17,4 mm (o mínimo que cabe o servo) | sombra nas hélices: 3,9 % de perda contra 3,97 % na v3.2, com a asa inteira debaixo dos discos | a asa é fina no sentido frente-trás: é daí que vem o modo de frente-trás |
 | D4 | Fitas de carbono coladas por fora, à vista | PETG é ~60 vezes mais mole que o carbono pultrudado (2,1 contra 135 GPa): sem a fita, a mesa da viga é só plástico; por fora dá para colar depois de imprimir e inspecionar a cola | 3,5 g e um teste de flexão antes de colar |
@@ -269,6 +316,8 @@ antissimétrico. Só o frente-trás com PETG mole cai na faixa de 1× (136,0; 14
 | D13 | Material "mole" das contas = PETG 1,5 GPa + fita 100 GPa, com a fita **medida antes de colar** | fita de 40 GPa (fibra de vidro ou resina demais) não entra: o teste de flexão de 5 minutos separa as duas | um teste a mais na bancada |
 | D14 | Controladora sobre coxins de borracha (modos de 28 a 87 Hz no modelo) | a Kakute H743-Wing não tem isolamento próprio do acelerômetro; os coxins filtram tudo o que vem acima de ~100 Hz | a rigidez real do coxim tem de ser conferida (regra V6) |
 | D15 | Nenhum componente comprado mudou | nenhuma troca mostrou ganho forte nas contas; os motores têm folga (seção 6) | — |
+| D16 (manhã de 16/12) | Limpeza de geometria só em cópia, aceita só se o sólido sair válido e com o mesmo volume; regra de integridade no verificador | a limpeza do OpenCascade no próprio sólido tirou 1433 mm³ de casca da asa entregue e partia a v4.5 em pedaços (seção 10) | +10 s por rodada do CAD |
+| D17 (manhã de 16/12) | v4.5 (fundo da asa 8 mm mais baixo) **não adotada** | medida: +0,4 % no modo que devia subir, −3 % no frente-trás simétrico, +1,4 g e +6,8 cm² de frente (seção 3) | fica o registro em `cad/v4/versoes/` |
 
 ---
 
@@ -280,9 +329,9 @@ antissimétrico. Só o frente-trás com PETG mole cai na faixa de 1× (136,0; 14
 | **Trocar ou ajustar o servo** | abrir a cápsula na ponta do braço | 3 parafusos M2,5 na tampa da frente da asa; o servo recua 3,3 mm (sai da estria) e sai pela frente. Não mexe no motor nem nos rolamentos |
 | **Acessar a controladora e o ESC** | tampa do corpo | 3 parafusos M2,5 na capota; o chassi da eletrônica sobe inteiro, com as placas e o XT60 presos nele (dá para montar e testar a eletrônica na bancada, fora do drone) |
 | **Trocar a hélice** | igual | igual (porca do motor) |
-| **Imprimir** | 191,7 g; algumas peças com suporte | 192,0 g; **10 peças diferentes, todas sem suporte** e dentro da mesa de 220 × 220 mm (o verificador confere peça por peça) |
+| **Imprimir** | 191,7 g; algumas peças com suporte | 193,8 g; **10 peças diferentes, todas sem suporte** e dentro da mesa de 220 × 220 mm (o verificador confere peça por peça) |
 | **Montar em casa** | tubo de carbono cortado e colado no braço | 3 fitas de carbono coladas em rasgos que já vêm impressos; nenhum corte de tubo de carbono |
-| **Consertar depois de uma queda** | trocar o braço daquele lado | a asa é uma peça só (58 g): quebrou um lado, imprime a asa inteira. É o preço do braço inteiriço |
+| **Consertar depois de uma queda** | trocar o braço daquele lado | a asa é uma peça só (59 g): quebrou um lado, imprime a asa inteira. É o preço do braço inteiriço |
 
 ### Folga dos motores (pedido das 00h27)
 
@@ -290,14 +339,14 @@ Regra do projeto: empuxo/peso ≥ 2,0 **no fim da bateria e já descontada a som
 
 | Bateria | Acelerador no pairado | Empuxo máx. por motor | Corrente máx. por motor | Corrente da bateria no máximo | Empuxo/peso | Empuxo/peso só na vertical, rotor a 25° | Massa máx. com empuxo/peso 2 |
 |---|---|---|---|---|---|---|---|
-| cheia, 16,8 V | 47 % | 15,44 N | 34,2 A | 55,8 A (passa dos 50 A: o ArduPilot corta em 50 A → 14,37 N, empuxo/peso 3,65) | 3,92 | 3,55 | 1512 g |
+| cheia, 16,8 V | 47 % | 15,44 N | 34,2 A | 55,8 A (passa dos 50 A: o ArduPilot corta em 50 A → 14,37 N, empuxo/peso 3,64) | 3,91 | 3,54 | 1512 g |
 | meio, 14,4 V | 55 % | 11,79 N | 26,4 A | 43,1 A | 2,99 | 2,71 | 1155 g |
-| fim, 12,8 V | 62 % | 9,56 N | 21,6 A | 35,3 A | 2,43 | 2,20 | 937 g |
+| fim, 12,8 V | 62 % | 9,56 N | 21,6 A | 35,3 A | 2,42 | 2,20 | 937 g |
 
-No pairado: 3,94 N e 9,6 A por motor (20 % do pico de 47,4 A da ficha da T-Motor), 8257 rpm. No pior caso o motor
+No pairado: 3,95 N e 9,6 A por motor (20 % do pico de 47,4 A da ficha da T-Motor), 8267 rpm. No pior caso o motor
 usa 72 % da corrente de pico e 41 % da potência máxima da ficha. Com a sombra alta já descontada.
 
-Em palavras: os motores têm folga grande: mesmo com a bateria no fim, o drone de 771,5 g tem 2,43 vezes o empuxo do peso; dá para chegar a 937 g sem cair abaixo de 2. Quem limita o máximo é a bateria (50 A), não o motor: com a bateria cheia, os dois motores no máximo pediriam 55,8 A, e o ArduPilot corta em 50 A (MOT_BAT_CURR_MAX), o que ainda deixa 3,65 vezes o peso.
+Em palavras: os motores têm folga grande: mesmo com a bateria no fim, o drone de 773,3 g tem 2,42 vezes o empuxo do peso; dá para chegar a 937 g sem cair abaixo de 2. Quem limita o máximo é a bateria (50 A), não o motor: com a bateria cheia, os dois motores no máximo pediriam 55,8 A, e o ArduPilot corta em 50 A (MOT_BAT_CURR_MAX), o que ainda deixa 3,64 vezes o peso.
 
 ---
 
@@ -323,7 +372,7 @@ Em palavras: os motores têm folga grande: mesmo com a bateria no fim, o drone d
 | GPS numa prateleira da antepara | ficava em cima dos fios do XT60; foi para o teto da capota |
 | Rolamentos "colados" nos elementos finitos | escondiam o servo: o modo de inclinação nem aparecia |
 | Molas de rolamento nó a nó | criavam modos falsos de 5 a 13 Hz |
-| Fundo da asa a 5 mm do teto (v4.5) | boa ideia, geometria instável esta noite: ver acima |
+| Fundo da asa a 5 mm do teto (v4.5) | terminada e medida na manhã de 16/12: o frente-trás antissimétrico sobe 0,4 %, o simétrico cai 3 %, custa 1,4 g e 6,8 cm² de frente (seção 3) |
 | Engrossar tudo para tirar o frente-trás da faixa no material mole | pela minha estimativa, ~13 g para ~8 % de frequência: estouraria os 783 g sem resolver |
 | Trocar para a hélice de 3 pás já | sem dados de empuxo e potência: não invento tempo de voo |
 
@@ -338,7 +387,11 @@ Em palavras: os motores têm folga grande: mesmo com a bateria no fim, o drone d
 | CAD v4.2 e v4.3 | **cabeças dos parafusos da asa no caminho da gaveta da bateria** | conta de distância que fiz ao mexer nos parafusos; o verificador não via porque parafuso não era sólido | parafusos em y = ±12,5 mm, dois canais na gaveta e cabeças como sólidos no verificador |
 | CAD v4.3 | hélice a 9,998 mm da bolha (regra: 10) | verificador | casca da bolha de 0,45 para 0,42 mm e folga da orelha de 0,2 para 0,15 mm → 10,1 mm |
 | CAD v4.4 | calço na parede da frente do pilar ficava pendurado na impressão (576 mm²) | verificador (regra de impressão) | calço só na parede de trás |
-| Ferramenta de geometria | o OpenCascade às vezes falha ao "limpar" uma união válida | erro "Courbes non jointives" | união e corte tolerantes em `bicoptero_v4.py`, com conferência de que cada peça é um sólido só |
+| Ferramenta de geometria | o OpenCascade às vezes falha ao "limpar" uma união válida | erro "Courbes non jointives" | de madrugada: união e corte "tolerantes" (se a limpeza desse erro, refazia sem limpar). **Não bastava**: ver as duas linhas de baixo |
+| **Asa entregue de madrugada** (achado na manhã de 16/12) | **faltava a casca da asa numa faixa de 6,5 mm do lado direito**, entre as duas cavernas da raiz (y de −28,2 a −21,7 mm): 1433 mm³, 1,8 g. A asa só ficava ligada ali pelos calços de dentro | ao terminar a v4.5: comparei a asa refeita com a entregue e a diferença apareceu só de um lado | limpeza segura (linha de baixo); STL, STEP, massas, imagens e contas refeitos; regra de integridade no verificador |
+| Minha rotina de limpeza (`limpar`, `U`, `C`) | o `clean()` do CadQuery roda a limpeza do OpenCascade **no próprio sólido**, cujas faces são compartilhadas com os sólidos que o geraram. Quando falha (e às vezes sem avisar) deixa essas faces estragadas; refazer "sem limpar" depois disso já parte de um sólido estragado | diagnóstico etapa por etapa (`cad/v4/diag/`): a mesma limpeza numa **cópia** dá certo, e o sólido original fica inválido depois da limpeza direta | a limpeza agora trabalha numa cópia funda e só vale se o resultado for válido e tiver o mesmo volume; a asa tem de sair válida ou o CAD para |
+| Asa do modelo de elementos finitos "parafusos" (hipótese pessimista, **não usada** em nenhum resultado) | faltava 1 dos 4 calços em volta dos parafusos (52 mm³, só de um lado) | o teste de simetria novo (`cad/v4/diag/teste_asa.py`) | unindo os calços um de cada vez, o OpenCascade dava o 4º como "todo dentro" da casca; agora os 4 entram numa união só |
+| Verificador | nenhuma regra conferia se a peça estava inteira e simétrica | o defeito da asa passou por todas as regras | regra **integridade**: cada peça impressa válida e numa peça só; a asa igual ao próprio espelho (0,0 mm³ de diferença hoje) |
 | v3.2 (herdado) | T5 do controle (rolagem + guinada) nunca tinha sido rodada para a v3.2 | arquivos de resultado não existiam | rodei para a v3.2 e para a v4, lado a lado |
 
 ---
@@ -370,11 +423,114 @@ Em palavras: os motores têm folga grande: mesmo com a bateria no fim, o drone d
 
 | Risco | Tamanho | O que fazer |
 |---|---|---|
-| Frente-trás antissimétrico dentro da faixa de 1× se o PETG ficar mole | é o risco principal de vibração: ver 4.4 | teste de batida; se confirmar, baixar o fundo da asa (v4.5) antes de voar solto |
+| Frente-trás da asa na faixa de 1× (dentro com PETG mole; na borda com o rígido) | é o risco principal de vibração: ver 4.4. A vibração calculada na controladora é baixa (1 a 3 m/s²) | teste de batida; pairado preso medindo a vibração; filtro harmônico. A v4.5 **não** resolve (medida). Se a vibração medida passar de 15 m/s²: redesenhar a raiz da asa e o teto do corpo (não projetado) |
 | Modo de inclinação do servo dentro da faixa de 1× | depende do servo real | medir (item 2); a hélice de 3 pás baixa esse modo ~13 % (Im maior) |
 | Tampa do servo e junção asa-corpo estão "coladas" nas contas e parafusadas na vida real | as frequências reais devem sair um pouco abaixo das calculadas | apertar bem; teste de batida |
 | Regiões maciças da asa imprimem com 30 % de preenchimento; as contas as tratam como maciças | pequeno (a asa é quase toda parede fina) | imprimir a asa com 5 filetes de parede |
 | Fios dos motores e dos servos por dentro da asa fechada | montagem mais trabalhosa | passar os fios antes de colar as fitas; conectores só do lado do corpo |
-| Queda: a asa é uma peça só | conserto = imprimir 58 g | ter uma asa de reserva impressa |
+| Queda: a asa é uma peça só | conserto = imprimir 59 g | ter uma asa de reserva impressa |
 | Suporte de 3 eixos no CG | o CG fica dentro do túnel da bateria | os pinos da gangorra (Ø 4 mm) já estão na raiz da asa, na altura do CG; o suporte de 3 eixos precisa de um garfo por fora |
-| A v4.5 (fundo da asa mais baixo) não fechou no CAD esta noite | ganho esperado alto, não calculado | próximo passo de projeto |
+| As contas de elementos finitos usam só a metade esquerda do drone | um defeito só do lado direito (como o da asa) não aparece nelas | a regra de integridade do verificador agora compara os dois lados |
+
+---
+
+## 10. Manhã de 16/12: a v4.5 terminada e o defeito da asa
+
+O Artur acordou, leu a entrega e perguntou: "A versão 4.5 ficou pela metade? Quer terminar ela?". Terminei. Saíram
+duas coisas: a v4.5 não funciona (medido) e a asa entregue de madrugada tinha um defeito (corrigido).
+
+### 10.1 Por que o CAD falhava na v4.5
+
+Reproduzi a falha num processo com teto de memória e medi a asa etapa por etapa (`cad/v4/diag/asa_zb.py`): com o
+fundo em −41 a asa ficava inválida na união com os ressaltos dos parafusos da tampa do servo, e daí em diante cada
+corte piorava (37 sólidos, volume negativo, 4 minutos em vez de 20 segundos).
+
+| Hipótese | Teste | Resultado |
+|---|---|---|
+| 1. A linha da raiz, pensada para morrer no ombro do corpo, ficava 4,3 mm para fora quando o fundo descia e virava uma lâmina ao longo da parede | mesma asa com a linha da raiz no lugar certo | **não era**: falha idêntica. (O acoplamento entre as duas cotas era um defeito de projeto de verdade e ficou corrigido: a linha da raiz agora é fixa em relação ao corpo) |
+| 2. As tampas dos cilindros dos ressaltos ficam no mesmo plano da face lateral da asa (faces coplanares) | cilindros 0,05 mm mais curtos | **não era**: com ou sem isso, cada união sozinha sai válida |
+| 3. A **limpeza** depois da união estraga o sólido | a mesma limpeza numa cópia funda do sólido, e depois direto nele | **era isso**: na cópia dá certo (960 → 615 faces, mesmo volume); direto no sólido dá erro e o sólido, que era válido, **fica inválido** |
+
+Analogia: a limpeza é como lixar as emendas de uma peça colada. O código lixava a peça de verdade em vez de uma
+cópia; quando a lixa escapava, arrancava um pedaço, e o código seguia colando coisas em cima da peça estragada.
+
+O mesmo teste na cota da v4 (−33) mostrou que lá a limpeza direta também estragava o sólido, só que **sem dar erro**.
+
+### 10.2 O defeito da asa entregue de madrugada
+
+Refiz a asa da v4 com a limpeza segura e comparei com a entregue (commit `a90e0de`):
+
+| | Asa entregue de madrugada | Asa corrigida |
+|---|---|---|
+| Volume | 45 186 mm³ | 46 619 mm³ |
+| Diferença entre o lado esquerdo e o direito | 1433 mm³ só de um lado | 0,0 mm³ |
+| Onde | faltava a casca em toda a volta da seção, de y = −28,2 a −21,7 mm (lado direito, junto ao corpo, entre as duas cavernas da raiz) | — |
+| No arquivo `asa.stl` | meia asa esquerda 23 208 mm³, direita 21 770 mm³ | 23 208 mm³ cada metade |
+
+![Corte da asa](imagens-v4/defeito_da_asa_v4.png)
+
+Corte da parede de trás da asa (0,1 mm de espessura, 8,1 mm atrás da linha dos rotores): em cima a asa entregue, com
+a faixa sem parede do lado direito; embaixo a corrigida.
+
+![O defeito em 3D](imagens-v4/defeito_da_asa_3d.png)
+
+**O que o defeito estragou:** o `asa.stl` (não imprimir o do zip da madrugada), o STEP, o modelo 3D, as imagens, a
+massa (771,5 g → 773,3 g), o CG lateral (0,1 → 0,0 mm) e a área de frente (138,3 → 140,0 cm²).
+
+**O que ele não estragou:**
+
+- as outras 9 peças: volumes iguais aos da madrugada (a capota e a fuselagem mudam 10 e 3 mm³ só pela triangulação);
+- as contas de vibração: usam a metade esquerda do drone, que estava inteira. Refeitas com a asa corrigida, as
+  frequências mudaram no máximo 0,5 Hz;
+- resistência (19 casos passam, o mais justo continua em 15,9 MPa contra 16,7) e gangorra (iguais).
+
+**O que mudou no veredito:** com 1,8 g a mais a rotação de pairado subiu de 8257 para 8267 rpm e a faixa de 1× andou
+0,3 Hz (117,1 a 158,5 Hz). O frente-trás antissimétrico com material rígido e servo mole, que passava por 0,2 Hz,
+agora reprova por 0,2 Hz (158,3 Hz). Nada mudou de verdade no drone: esse modo sempre esteve na borda.
+
+**Por que passou:** nenhuma regra do verificador conferia se uma peça estava inteira e simétrica. Na imagem de
+frente da madrugada a fresta aparece como um risco vertical junto à carenagem, e eu não a reconheci como defeito. O
+CG lateral de 0,1 mm (devia ser 0,0) era outra pista que eu não segui.
+
+### 10.3 O que mudou no código
+
+- `cad/v4/bicoptero_v4.py`: `limpar`, `U` e `C` limpam uma **cópia funda** e só aceitam o resultado se ele for válido
+  e tiver o mesmo volume; a asa tem de sair válida ou o CAD para com erro; linha da raiz fixa em relação ao corpo
+  (`raiz_zref`); `V4_ZB=-41` na linha de comando roda qualquer script com o fundo da asa em outra altura;
+  `V4_DIAG_ASA=1` imprime tempo, validade e volume de cada etapa da asa.
+- `cad/v4/checar_v4.py`: regra **integridade** (cada peça impressa válida e numa peça só; a asa igual ao espelho).
+- `cad/v4/diag/`: os scripts do diagnóstico (`asa_zb.py`, `asa_etapas*.py`, `gera_asa.py`, `simetria.py`,
+  `tabela_modos.py`) e o teste `teste_asa.py` (asa válida em −33 e −41, no desenho e nos modelos de elementos
+  finitos; em −33 o volume tem de ser o da asa corrigida; os dois lados iguais). Os 6 casos passam.
+- **O que isso não garante:** o OpenCascade pode errar outra união ou corte em silêncio. A defesa é conferir o
+  resultado (validade, uma peça só, simetria, volume), não confiar na operação.
+
+### 10.4 A v4.5, medida
+
+Números na seção 3. Em uma figura:
+
+![v4 contra v4.5](imagens-v4/modos_v4_contra_v45.png)
+
+![De frente](imagens-v4/v4_contra_v45_de_frente.png)
+
+A ideia de madrugada ("a mola é a altura do pilar") estava errada. Com o pilar reduzido de 13 para 5 mm o modo que
+devia subir ficou onde estava. A energia de deformação mostra por quê: a flexibilidade está espalhada pela asa, pelo
+teto do corpo e pelas peças presas nele, e o que balança é o corpo inteiro contra a asa com os rotores.
+
+### 10.5 O que eu faria agora
+
+1. Valer a **v4 corrigida** (este ramo). Imprimir a asa pelo `asa.stl` novo.
+2. Tratar a regra V2 (posição da frequência) como aviso, não como trava: a conta de resposta forçada (V4) dá 1 a 3
+   m/s² na controladora nos casos da regra. O teste de batida e o primeiro pairado preso dizem o número de verdade.
+3. Só redesenhar a raiz da asa e o teto do corpo se a vibração **medida** passar de 15 m/s². Não é uma mudança
+   pequena e não está projetada.
+
+### 10.6 Como repetir
+
+```
+python cad/v4/diag/teste_asa.py                                    # asa válida em -33 e -41 (1 min)
+V4_DIAG_ASA=1 python cad/v4/diag/asa_zb.py -41                     # a asa da v4.5 etapa por etapa
+V4_ZB=-41 python cad/v4/checar_v4.py /tmp/v45                      # verificador da v4.5 (9 min)
+V4_ZB=-41 V4_DIAG=1 python cad/v4/modos_v4.py aeronave /tmp/fe45 5.5   # modos da v4.5 (12 min)
+python cad/v4/diag/tabela_modos.py "v4=cad/v4/saida_fe/vibracao_v4.json" "v4.5=cad/v4/versoes/vibracao_v4.5.json"
+```

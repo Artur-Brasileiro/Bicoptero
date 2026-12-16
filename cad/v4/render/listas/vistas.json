@@ -1,0 +1,4 @@
+[{"saida": "docs/handoff/imagens-v4/v4_frente_34.png", "glb": "/cad/v4/saida/bicoptero_v4.glb", "dir": "0.85,-0.75,0.55", "w": 1600, "h": 1100},
+ {"saida": "docs/handoff/imagens-v4/v4_lado.png", "glb": "/cad/v4/saida/bicoptero_v4.glb", "dir": "0.05,-1,0.12", "w": 1600, "h": 900},
+ {"saida": "docs/handoff/imagens-v4/v4_tras_34.png", "glb": "/cad/v4/saida/bicoptero_v4.glb", "dir": "-0.8,0.7,0.45", "w": 1600, "h": 1100},
+ {"saida": "docs/handoff/imagens-v4/v4_frente.png", "glb": "/cad/v4/saida/bicoptero_v4.glb", "dir": "1,0,0.12", "w": 1600, "h": 800}]

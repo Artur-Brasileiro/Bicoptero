@@ -382,379 +382,379 @@
  "v4": {
   "5 ms": {
    "rolagem_degrau": {
-    "iae": 1.51,
-    "desvio_max": 11.36,
+    "iae": 2.18,
+    "desvio_max": 13.48,
     "estavel": true,
     "estavel_x16": true,
-    "outro_eixo_max": 2.44,
-    "servo_kgfcm": 0.54,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "rolagem_rajada": {
-    "iae": 2.6,
-    "desvio_max": 1.99,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 0.97,
-    "servo_kgfcm": 0.08,
-    "sat_servo_pct": 0
-   },
-   "guinada_degrau": {
-    "iae": 2,
-    "desvio_max": 10,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 4.07,
-    "servo_kgfcm": 0.35,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "guinada_rajada": {
-    "iae": 3.28,
-    "desvio_max": 2.78,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.4,
-    "servo_kgfcm": 0.07,
-    "sat_servo_pct": 0
-   },
-   "rolagem_30": {
-    "estavel": true,
-    "guinada_max": 7.11,
-    "arfagem_max": 4.7,
-    "servo_kgfcm": 1.7,
-    "sat_motor_pct": 0.1
-   },
-   "turbulencia": {
-    "rms_graus": [
-     1.2,
-     0.97,
-     1.26
-    ],
-    "diverge": false,
-    "servo_kgfcm": 0.28
-   },
-   "J_rolagem": 4.11,
-   "J_guinada": 5.28,
-   "J_linear": {
-    "rolagem": 4.12,
-    "guinada": 5.29
-   },
-   "estavel_com_margem": true
-  },
-  "10 ms": {
-   "rolagem_degrau": {
-    "iae": 1.65,
-    "desvio_max": 11.52,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 2.36,
-    "servo_kgfcm": 0.47,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "rolagem_rajada": {
-    "iae": 3.04,
-    "desvio_max": 2.35,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 0.97,
-    "servo_kgfcm": 0.08,
-    "sat_servo_pct": 0
-   },
-   "guinada_degrau": {
-    "iae": 2.07,
-    "desvio_max": 10,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 5.02,
-    "servo_kgfcm": 0.41,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "guinada_rajada": {
-    "iae": 3.04,
-    "desvio_max": 2.74,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.6,
-    "servo_kgfcm": 0.08,
-    "sat_servo_pct": 0
-   },
-   "rolagem_30": {
-    "estavel": true,
-    "guinada_max": 6.27,
-    "arfagem_max": 4.2,
-    "servo_kgfcm": 1.49,
-    "sat_motor_pct": 0.1
-   },
-   "turbulencia": {
-    "rms_graus": [
-     1.37,
-     1.29,
-     1.27
-    ],
-    "diverge": false,
-    "servo_kgfcm": 0.31
-   },
-   "J_rolagem": 4.69,
-   "J_guinada": 5.11,
-   "J_linear": {
-    "rolagem": 4.7,
-    "guinada": 5.11
-   },
-   "estavel_com_margem": true
-  },
-  "20 ms": {
-   "rolagem_degrau": {
-    "iae": 1.77,
-    "desvio_max": 11,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.34,
-    "servo_kgfcm": 0.3,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "rolagem_rajada": {
-    "iae": 5.28,
-    "desvio_max": 3.85,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.52,
-    "servo_kgfcm": 0.11,
-    "sat_servo_pct": 0
-   },
-   "guinada_degrau": {
-    "iae": 2.62,
-    "desvio_max": 10,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.43,
-    "servo_kgfcm": 0.19,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "guinada_rajada": {
-    "iae": 10.69,
-    "desvio_max": 6.88,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.72,
-    "servo_kgfcm": 0.07,
-    "sat_servo_pct": 0
-   },
-   "rolagem_30": {
-    "estavel": true,
-    "guinada_max": 4,
-    "arfagem_max": 1.83,
-    "servo_kgfcm": 0.92,
-    "sat_motor_pct": 0
-   },
-   "turbulencia": {
-    "rms_graus": [
-     1.61,
-     2.05,
-     2.13
-    ],
-    "diverge": false,
-    "servo_kgfcm": 0.3
-   },
-   "J_rolagem": 7.05,
-   "J_guinada": 13.31,
-   "J_linear": {
-    "rolagem": 7.05,
-    "guinada": 13.31
-   },
-   "estavel_com_margem": true
-  },
-  "30 ms": {
-   "rolagem_degrau": {
-    "iae": 1.91,
-    "desvio_max": 11.86,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 2.11,
-    "servo_kgfcm": 0.34,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "rolagem_rajada": {
-    "iae": 5.05,
-    "desvio_max": 3.82,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.18,
-    "servo_kgfcm": 0.09,
-    "sat_servo_pct": 0
-   },
-   "guinada_degrau": {
-    "iae": 2.62,
-    "desvio_max": 10,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 4.89,
-    "servo_kgfcm": 0.32,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "guinada_rajada": {
-    "iae": 3.97,
-    "desvio_max": 4.06,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 2.21,
-    "servo_kgfcm": 0.09,
-    "sat_servo_pct": 0
-   },
-   "rolagem_30": {
-    "estavel": true,
-    "guinada_max": 5.75,
-    "arfagem_max": 2.66,
-    "servo_kgfcm": 1.06,
-    "sat_motor_pct": 0
-   },
-   "turbulencia": {
-    "rms_graus": [
-     1.84,
-     3,
-     1.8
-    ],
-    "diverge": false,
-    "servo_kgfcm": 0.36
-   },
-   "J_rolagem": 6.96,
-   "J_guinada": 6.59,
-   "J_linear": {
-    "rolagem": 6.98,
-    "guinada": 6.56
-   },
-   "estavel_com_margem": true
-  },
-  "40 ms": {
-   "rolagem_degrau": {
-    "iae": 1.49,
-    "desvio_max": 11.03,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 2.34,
-    "servo_kgfcm": 0.43,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "rolagem_rajada": {
-    "iae": 3.9,
-    "desvio_max": 2.73,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.53,
-    "servo_kgfcm": 0.08,
-    "sat_servo_pct": 0
-   },
-   "guinada_degrau": {
-    "iae": 2.69,
-    "desvio_max": 10,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 2.21,
-    "servo_kgfcm": 0.16,
-    "sat_servo_pct": 0,
-    "estavel_x16_ambos": true
-   },
-   "guinada_rajada": {
-    "iae": 6.89,
-    "desvio_max": 5.84,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 1.66,
-    "servo_kgfcm": 0.06,
-    "sat_servo_pct": 0
-   },
-   "rolagem_30": {
-    "estavel": true,
-    "guinada_max": 7.33,
-    "arfagem_max": 3.94,
-    "servo_kgfcm": 1.33,
-    "sat_motor_pct": 0.2
-   },
-   "turbulencia": {
-    "rms_graus": [
-     1.38,
-     3.36,
-     2.33
-    ],
-    "diverge": false,
-    "servo_kgfcm": 0.26
-   },
-   "J_rolagem": 5.39,
-   "J_guinada": 9.58,
-   "J_linear": {
-    "rolagem": 5.4,
-    "guinada": 9.57
-   },
-   "estavel_com_margem": true
-  },
-  "literatura 30 ms + τ 33 ms": {
-   "rolagem_degrau": {
-    "iae": 1.29,
-    "desvio_max": 10.78,
-    "estavel": true,
-    "estavel_x16": true,
-    "outro_eixo_max": 2.47,
-    "servo_kgfcm": 0.44,
+    "outro_eixo_max": 1.54,
+    "servo_kgfcm": 0.45,
     "sat_servo_pct": 0,
     "estavel_x16_ambos": true
    },
    "rolagem_rajada": {
     "iae": 3.29,
-    "desvio_max": 2.26,
+    "desvio_max": 3.11,
     "estavel": true,
     "estavel_x16": true,
-    "outro_eixo_max": 1.44,
-    "servo_kgfcm": 0.07,
+    "outro_eixo_max": 0.98,
+    "servo_kgfcm": 0.1,
     "sat_servo_pct": 0
    },
    "guinada_degrau": {
-    "iae": 2.7,
+    "iae": 2.03,
     "desvio_max": 10,
     "estavel": true,
     "estavel_x16": true,
-    "outro_eixo_max": 1.55,
-    "servo_kgfcm": 0.13,
+    "outro_eixo_max": 2.14,
+    "servo_kgfcm": 0.34,
     "sat_servo_pct": 0,
     "estavel_x16_ambos": true
    },
    "guinada_rajada": {
-    "iae": 6.95,
-    "desvio_max": 5.91,
+    "iae": 5.46,
+    "desvio_max": 3.67,
     "estavel": true,
     "estavel_x16": true,
-    "outro_eixo_max": 1.28,
-    "servo_kgfcm": 0.05,
+    "outro_eixo_max": 1.59,
+    "servo_kgfcm": 0.08,
     "sat_servo_pct": 0
    },
    "rolagem_30": {
     "estavel": true,
-    "guinada_max": 7.57,
-    "arfagem_max": 2.58,
-    "servo_kgfcm": 1.3,
+    "guinada_max": 4.67,
+    "arfagem_max": 2.9,
+    "servo_kgfcm": 1.4,
+    "sat_motor_pct": 0
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.64,
+     0.97,
+     1.22
+    ],
+    "diverge": false,
+    "servo_kgfcm": 0.32
+   },
+   "J_rolagem": 5.47,
+   "J_guinada": 7.49,
+   "J_linear": {
+    "rolagem": 5.45,
+    "guinada": 7.49
+   },
+   "estavel_com_margem": true
+  },
+  "10 ms": {
+   "rolagem_degrau": {
+    "iae": 1.52,
+    "desvio_max": 12.93,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.52,
+    "servo_kgfcm": 0.58,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "rolagem_rajada": {
+    "iae": 2.54,
+    "desvio_max": 2.16,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.08,
+    "servo_kgfcm": 0.08,
+    "sat_servo_pct": 0
+   },
+   "guinada_degrau": {
+    "iae": 1.97,
+    "desvio_max": 10,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 3.33,
+    "servo_kgfcm": 0.41,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "guinada_rajada": {
+    "iae": 4.29,
+    "desvio_max": 3.42,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.38,
+    "servo_kgfcm": 0.07,
+    "sat_servo_pct": 0
+   },
+   "rolagem_30": {
+    "estavel": true,
+    "guinada_max": 7.39,
+    "arfagem_max": 5.38,
+    "servo_kgfcm": 1.84,
+    "sat_motor_pct": 0.1
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.23,
+     1.29,
+     1.4
+    ],
+    "diverge": false,
+    "servo_kgfcm": 0.29
+   },
+   "J_rolagem": 4.06,
+   "J_guinada": 6.26,
+   "J_linear": {
+    "rolagem": 4.06,
+    "guinada": 6.24
+   },
+   "estavel_com_margem": true
+  },
+  "20 ms": {
+   "rolagem_degrau": {
+    "iae": 1.73,
+    "desvio_max": 12.32,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.43,
+    "servo_kgfcm": 0.5,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "rolagem_rajada": {
+    "iae": 3.4,
+    "desvio_max": 2.67,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.21,
+    "servo_kgfcm": 0.09,
+    "sat_servo_pct": 0
+   },
+   "guinada_degrau": {
+    "iae": 2.2,
+    "desvio_max": 10,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 3.51,
+    "servo_kgfcm": 0.41,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "guinada_rajada": {
+    "iae": 4.79,
+    "desvio_max": 3.84,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.68,
+    "servo_kgfcm": 0.07,
+    "sat_servo_pct": 0
+   },
+   "rolagem_30": {
+    "estavel": true,
+    "guinada_max": 6.96,
+    "arfagem_max": 4.87,
+    "servo_kgfcm": 1.57,
+    "sat_motor_pct": 0.1
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.48,
+     2.05,
+     1.62
+    ],
+    "diverge": false,
+    "servo_kgfcm": 0.31
+   },
+   "J_rolagem": 5.13,
+   "J_guinada": 6.99,
+   "J_linear": {
+    "rolagem": 5.13,
+    "guinada": 6.98
+   },
+   "estavel_com_margem": true
+  },
+  "30 ms": {
+   "rolagem_degrau": {
+    "iae": 1.78,
+    "desvio_max": 11.87,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.42,
+    "servo_kgfcm": 0.43,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "rolagem_rajada": {
+    "iae": 4.57,
+    "desvio_max": 3.46,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.17,
+    "servo_kgfcm": 0.08,
+    "sat_servo_pct": 0
+   },
+   "guinada_degrau": {
+    "iae": 2.46,
+    "desvio_max": 10,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 4.17,
+    "servo_kgfcm": 0.29,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "guinada_rajada": {
+    "iae": 4.16,
+    "desvio_max": 4.06,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.01,
+    "servo_kgfcm": 0.08,
+    "sat_servo_pct": 0
+   },
+   "rolagem_30": {
+    "estavel": true,
+    "guinada_max": 6.77,
+    "arfagem_max": 3.78,
+    "servo_kgfcm": 1.35,
+    "sat_motor_pct": 0.2
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.69,
+     2.99,
+     1.76
+    ],
+    "diverge": false,
+    "servo_kgfcm": 0.32
+   },
+   "J_rolagem": 6.35,
+   "J_guinada": 6.62,
+   "J_linear": {
+    "rolagem": 6.36,
+    "guinada": 6.6
+   },
+   "estavel_com_margem": true
+  },
+  "40 ms": {
+   "rolagem_degrau": {
+    "iae": 1.75,
+    "desvio_max": 12.19,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.72,
+    "servo_kgfcm": 0.44,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "rolagem_rajada": {
+    "iae": 5.27,
+    "desvio_max": 3.95,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.23,
+    "servo_kgfcm": 0.09,
+    "sat_servo_pct": 0
+   },
+   "guinada_degrau": {
+    "iae": 2.86,
+    "desvio_max": 10,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 4.14,
+    "servo_kgfcm": 0.26,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "guinada_rajada": {
+    "iae": 4.45,
+    "desvio_max": 4.51,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.2,
+    "servo_kgfcm": 0.09,
+    "sat_servo_pct": 0
+   },
+   "rolagem_30": {
+    "estavel": true,
+    "guinada_max": 7.53,
+    "arfagem_max": 4.17,
+    "servo_kgfcm": 1.34,
     "sat_motor_pct": 0.3
    },
    "turbulencia": {
     "rms_graus": [
-     1.08,
-     2.77,
-     2.33
+     1.82,
+     3.35,
+     1.99
     ],
     "diverge": false,
-    "servo_kgfcm": 0.21
+    "servo_kgfcm": 0.33
    },
-   "J_rolagem": 4.58,
-   "J_guinada": 9.65,
+   "J_rolagem": 7.02,
+   "J_guinada": 7.31,
    "J_linear": {
-    "rolagem": 4.6,
-    "guinada": 9.65
+    "rolagem": 7.03,
+    "guinada": 7.28
+   },
+   "estavel_com_margem": true
+  },
+  "literatura 30 ms + τ 33 ms": {
+   "rolagem_degrau": {
+    "iae": 1.67,
+    "desvio_max": 12.05,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 2.88,
+    "servo_kgfcm": 0.46,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "rolagem_rajada": {
+    "iae": 4.42,
+    "desvio_max": 3.35,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.24,
+    "servo_kgfcm": 0.08,
+    "sat_servo_pct": 0
+   },
+   "guinada_degrau": {
+    "iae": 2.52,
+    "desvio_max": 10,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 3.81,
+    "servo_kgfcm": 0.25,
+    "sat_servo_pct": 0,
+    "estavel_x16_ambos": true
+   },
+   "guinada_rajada": {
+    "iae": 4.43,
+    "desvio_max": 4.34,
+    "estavel": true,
+    "estavel_x16": true,
+    "outro_eixo_max": 1.98,
+    "servo_kgfcm": 0.08,
+    "sat_servo_pct": 0
+   },
+   "rolagem_30": {
+    "estavel": true,
+    "guinada_max": 7.92,
+    "arfagem_max": 4.3,
+    "servo_kgfcm": 1.39,
+    "sat_motor_pct": 0.3
+   },
+   "turbulencia": {
+    "rms_graus": [
+     1.62,
+     2.76,
+     1.88
+    ],
+    "diverge": false,
+    "servo_kgfcm": 0.31
+   },
+   "J_rolagem": 6.09,
+   "J_guinada": 6.95,
+   "J_linear": {
+    "rolagem": 6.1,
+    "guinada": 6.93
    },
    "estavel_com_margem": true
   }

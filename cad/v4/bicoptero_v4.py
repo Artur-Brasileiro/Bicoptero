@@ -30,36 +30,72 @@ import bicoptero_v3 as b3
 import bicoptero_v32 as b32
 from bicoptero_v3 import B, CY, CZ, U, C, props_vol, area, distancia, interseccao_mm3, servo_solido, slug, somar
 
+from OCP.BRepBuilderAPI import BRepBuilderAPI_Copy
+from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+
 V = cq.Vector
-_U_v3, _C_v3 = U, C
 
 
 def limpar(s):
+    """Junta as faces e arestas que ficaram no mesmo plano depois de uma união ou corte (deixa o sólido com menos
+    faces: malha e STL melhores). SEGURA: trabalha numa cópia funda e só aceita o resultado se ele for válido e tiver o
+    mesmo volume; senão devolve o sólido como entrou.
+    Porquê (achado em 16/12, scripts em cad/v4/diag): o clean() do CadQuery roda o ShapeUpgrade_UnifySameDomain do
+    OpenCascade no PRÓPRIO sólido, cujas faces e arestas são compartilhadas com os sólidos que o geraram. Quando ele
+    falha ("Courbes non jointives"), e às vezes sem avisar, deixa essas faces estragadas; a união seguinte sai inválida
+    e as outras desandam (memória estourada, asa em pedaços: a v4.5 da madrugada). Numa cópia, a mesma limpeza dá certo."""
     try:
-        return s.clean()
+        c = BRepBuilderAPI_Copy(s.wrapped, True, False).Shape()
+        up = ShapeUpgrade_UnifySameDomain(c, True, True, True)
+        up.AllowInternalEdges(False)
+        up.Build()
+        r = cq.Shape.cast(up.Shape())
+        v0, v1 = s.Volume(), r.Volume()
+        if r.isValid() and abs(v1 - v0) <= 1e-6 * max(1.0, abs(v0)):
+            return r
     except Exception:
-        return s
+        pass
+    return s
 
 
 def C(s, *ss):
-    """corte com limpeza; se a limpeza do OpenCascade falhar num corte válido, corta sem limpar"""
-    try:
-        return _C_v3(s, *ss)
-    except Exception:
-        for o in ss:
-            s = s.cut(o)
-        return s
+    """corte, com limpeza segura no fim"""
+    for o in ss:
+        s = s.cut(o)
+    return limpar(s)
 
 
 def U(*ss):
-    """união com limpeza; se a limpeza do OpenCascade falhar numa união válida ("Courbes non jointives"), une sem limpar"""
+    """união, com limpeza segura no fim"""
+    s = ss[0]
+    for o in ss[1:]:
+        s = s.fuse(o)
+    return limpar(s)
+
+
+_DBG_T = [None]
+
+
+def _dbg(nome, s=None):
+    """diagnóstico da asa (V4_DIAG_ASA=1): depois de cada etapa, tempo, validade, nº de sólidos e volume. Serve para
+    achar em que união ou corte o OpenCascade se perde quando uma cota muda (foi assim que a v4.5 foi fechada)."""
+    if not os.environ.get("V4_DIAG_ASA"):
+        return
+    import time
+    t = time.time()
+    dt = 0.0 if _DBG_T[0] is None else t - _DBG_T[0]
+    _DBG_T[0] = t
+    if s is None:
+        print(f"[asa] {nome}  (+{dt:.1f} s)", flush=True)
+        return
     try:
-        return _U_v3(*ss)
-    except Exception:
-        s = ss[0]
-        for o in ss[1:]:
-            s = s.fuse(o)
-        return s
+        ns = len(s.Solids()); vol = s.Volume(); ok = s.isValid()
+        bb = s.BoundingBox()
+        print(f"[asa] {nome}: válido={ok} sólidos={ns} vol={vol:.1f} mm³ z=[{bb.zmin:.2f}, {bb.zmax:.2f}] y=[{bb.ymin:.2f}, {bb.ymax:.2f}]  (+{dt:.1f} s)", flush=True)
+    except Exception as e:
+        print(f"[asa] {nome}: ERRO ao medir: {e!r}  (+{dt:.1f} s)", flush=True)
+
+
 P = dict(b32.P)
 P.update(
     # --- propulsão ---
@@ -81,7 +117,11 @@ P.update(
     # fitas de carbono pultrudado achadas no Brasil (Mercado Livre, 16/12): 0,6 x 5 x 500 mm e 3 x 1 x 500 mm
     fita=(5.0, 1.2), fita_lado=(5.0, 1.0), rho_carbono=1.6e-3,   # 1,6 g/cm³ (ESTIMATIVA típica do pultrudado)
     asa_alfa=30.0, asa_ya=40.0, asa_Rc=50.0, asa_Rv=40.0,   # gaivota: rampa do topo, onde a rampa encontra o trecho reto, raios
-    raiz_y=44.0, raiz_r=10.0, raiz_ang=58.0,                # raiz: onde o fundo reto acaba, raio do arco, ângulo da linha da raiz
+    # raiz: a linha da raiz (58°) é FIXA em relação ao corpo: passa por y = raiz_y na altura raiz_zref (abaixo do eixo)
+    # e morre na parede do corpo, logo abaixo do ombro. Se o fundo da asa (asa_zb) sobe ou desce, o ponto onde o fundo
+    # reto acaba anda junto pela mesma linha (antes era raiz_y fixo: baixar o fundo empurrava a linha 5 mm para fora e
+    # ela descia 8 mm a mais pela lateral do corpo, em lâmina).
+    raiz_y=44.0, raiz_zref=-33.0, raiz_r=10.0, raiz_ang=58.0,
     pedestal_x=26.0,
     # --- corpo ---
     # casca de 1,2 mm (3 filetes; v3.2 e v4.1: 1,6): a carga dos rotores não passa mais pela casca (vai pela asa), o
@@ -96,6 +136,8 @@ P.update(
     preenchimento=0.30,
     x_bat=-21.0,
 )
+if os.environ.get("V4_ZB"):                                   # experiência: fundo da asa em outra altura (todos os scripts seguem)
+    P["asa_zb"] = float(os.environ["V4_ZB"])
 R_PROP = P["helice_D"] / 2
 
 
@@ -281,8 +323,9 @@ def silhueta(P, cc, W, R, extra=6.0):
     incl = (z_n - zb) / (Yn - y_t0)
     y_tb, z_tn = yR + cc["y_bloco"] + 1.0, zR + cc["rbo"] + 2.4      # o topo desce do começo do nariz até a face da ponta
     desc = (zt - z_tn) / (Yn - y_tb)
-    yb0, rr = P["raiz_y"], P["raiz_r"]
+    rr = P["raiz_r"]
     fi = math.radians(P["raiz_ang"])
+    yb0 = P["raiz_y"] - (P["raiz_zref"] - P["asa_zb"]) / math.tan(fi)      # onde a linha da raiz encontra o fundo reto
     d = (-math.cos(fi), -math.sin(fi))
     tl = rr * math.tan(fi / 2)
     cen = (yb0 + tl, zb - rr)
@@ -388,6 +431,7 @@ def asa(P, cc, W, R, detalhe=True):
     meio_f = pilha(w0, niveis_bordo(hx, r))
     viga = U(meio_f, meio_f.mirror("YZ"))
     viga = viga.intersect(B(-hx - 1, hx + 1, -Yn, Yn, -40, 200))
+    _dbg("viga (silhueta com bordo em facetas)", viga)
     # bolhas das orelhas: a orelha de cima do servo (12 mm de largura, até +10,3 mm do eixo) não cabe debaixo do bordo
     # arredondado; duas quinas baixas a cobrem com 0,42 mm de casca (um filete) (mais alto que isso entra nos 10 mm da hélice)
     zbo = zR + sv["zc"] + zo + 0.42
@@ -415,6 +459,7 @@ def asa(P, cc, W, R, detalhe=True):
     # curvas quase coincidentes, não)
     fg = {"desenho": 0.15, "colado": -0.4, "parafusos": 0.45}[contato]
     fora = C(U(viga, esp, bolha, bolha.mirror("XZ")), corpo_f(fg, -60, 60))
+    _dbg("fora (viga + carenagem + bolhas - corpo)", fora)
     # ---------------- cavidades ----------------
     hxi = hx - t
     d_in = 2.85
@@ -426,6 +471,7 @@ def asa(P, cc, W, R, detalhe=True):
     oco_t2 = U(oco_m2, oco_m2.mirror("YZ"))
     oco = oco_t.intersect(B(-hx, hx, -Yb, Yb, zbg + tp, 200))                       # acima do convés
     oco_q = C(oco_t2.intersect(B(-hx, hx, -80, 80, -40, zbg)), corpo_f(fg + 1.6, -60, 60))   # quilha, abaixo do convés
+    _dbg("oco (acima do convés)", oco); _dbg("oco_q (quilha)", oco_q)
     yb1a, yb1b, yb2a, yb2b = cc["yb"]
     furos = [CY(cc["rbo"], yR + yb1b, Yn + 0.1, 0, zR), CY(cc["rbo"], Yb - 0.1, yR + yb2a, 0, zR),
              CY(cc["ea"] + 1.0, yR + yb2a - 0.1, yR + yb1b + 0.1, 0, zR)]
@@ -435,11 +481,13 @@ def asa(P, cc, W, R, detalhe=True):
     # guardava 35 % da energia de deformação da asa no frente-trás simétrico
     alivio = oco_t.intersect(B(-5.5, 5.5, Yb - 0.1, yR + yb1b - 1.0, -40, zR - (cc["rbo"] + 2.4)))
     nariz_e = U(*furos, alivio)
+    _dbg("nariz_e", nariz_e)
     # espinha oca, aberta na frente e para dentro da torre
     zi_boca = z_p1 - 2.0                                       # teto de dentro: 2 mm abaixo do de fora na vertical (1,4 mm de parede)
     esp_o = cq.Solid.makeLoft([trap(hxi - 0.5, 18.4, -9.0, 9.4, zi_boca + (xp - hxi + 0.5)),
                                trap(xp + 1.0, 11.4, -9.0, 7.7, zi_boca - 1.0)], True)
     esp_o = C(esp_o, corpo_f(fg + 1.6, -60, 60), B(hxi - 1, hx, -40, 40, -40, zbg + tp))
+    _dbg("esp_o (oco da carenagem)", esp_o)
     # ---------------- rasgos das fitas, por fora ----------------
     fw, ft = P["fita"]                                         # fita de cima: 2 lâminas de 5 x 0,6 coladas no lugar
     fl_w, fl_t = P["fita_lado"]                                # fitas baixas: 3 x 1
@@ -457,6 +505,7 @@ def asa(P, cc, W, R, detalhe=True):
     fita_f = B(hx - fl_t - 0.05, hx - 0.05, -Ys + 0.3, Ys - 0.3, zs0 + 0.1, zs0 + 0.1 + fl_w)
     fita_r = B(-hx + 0.05, -hx + fl_t + 0.05, -Ys + 0.3, Ys - 0.3, zs0 + 0.1, zs0 + 0.1 + fl_w)
     casca = C(fora, oco, oco_q, nariz_e, nariz_e.mirror("XZ"), esp_o)
+    _dbg("casca 1 (fora - ocos)", casca)
     # ---------------- reforços por dentro (lado esquerdo; espelha) ----------------
     add = []
     for zc_ in (sv["z1"] - 3.0, sv["zc"], sv["z0"] + 3.0):   # réguas de aperto do servo (as da frente saem com a tampa)
@@ -492,15 +541,20 @@ def asa(P, cc, W, R, detalhe=True):
               B(-sW - 0.1, sW + 0.1, yR + sv["yo0"] - 0.15, yR + sv["yo1"] + 0.15, zR + sv["zc"] - zo, zR + sv["zc"] + zo),
               CY(cc["r_ac"] + 0.4, y_f - 0.1, Yb + 0.1, 0, zR), CY(3.2, y_f - 0.5, y_f + 4.2, 0, zR))
     reforco = C(reforco, livre)
+    _dbg("reforco", reforco); _dbg("meio_anel", meio_anel)
     casca = U(casca, reforco, reforco.mirror("XZ"), meio_anel)
+    _dbg("casca 2 (+ reforços)", casca)
     # ---------------- parafusos ----------------
     furos_corpo_xy = [(-4.3, 12.5), (-4.3, -12.5), (19.0, 12.5), (19.0, -12.5)]
     pos = [(ys0 - 3.6, zR + 2.0), (ys0 - 3.6, zR - 15.0), (y_f + 3.9, zR - 14.0)]      # 3 x M2,5 da tampa do servo
     if contato == "parafusos":                                # elementos finitos, hipótese pessimista: só encosta em volta dos parafusos
-        casca = U(casca, *[CZ(5.0, 0.0, fg + 1.0, x, y) for (x, y) in furos_corpo_xy])
+        # os 4 calços entram numa união só: unidos um de cada vez, o OpenCascade dava o 4º (19; -12,5) como "todo dentro"
+        # da casca depois de unir o 3º e o calço sumia de um lado (achado pelo teste de simetria, cad/v4/diag/teste_asa.py)
+        casca = U(casca, cq.Compound.makeCompound([CZ(5.0, 0.0, fg + 1.0, x, y) for (x, y) in furos_corpo_xy]))
     if detalhe:
         ress = U(*[cq.Solid.makeCylinder(3.0, 2 * hx, V(-hx, y, z), V(1, 0, 0)) for (y, z) in pos]).intersect(fora)
         casca = C(U(casca, ress, ress.mirror("XZ")), livre, livre.mirror("XZ"))
+        _dbg("  casca + ressaltos da tampa", casca)
         furos_p = []
         for (y, z) in pos:
             for sy in (1, -1):
@@ -509,17 +563,24 @@ def asa(P, cc, W, R, detalhe=True):
                 furos_p.append(cq.Solid.makeCylinder(1.8, 4.6, V(-4.5, sy * y, z), V(1, 0, 0)))             # inserto M2,5
         for (x, y) in furos_corpo_xy:                         # asa x corpo: 4 x M3 por dentro do túnel
             casca = casca.fuse(losango_z(7.6, 0.15, 7.0, x, y).cut(corpo_f(fg, -60, 60)))
+            _dbg(f"  casca + ressalto do inserto ({x}, {y})", casca)
             furos_p.append(CZ(2.0, -3.0, 5.8, x, y))
-        casca = C(limpar(casca), *furos_p)
+        casca = limpar(casca)
+        _dbg("  casca limpa", casca)
+        casca = C(casca, *furos_p)
+        _dbg("  casca - furos dos parafusos", casca)
         # (a passagem dos fios torre -> carenagem é a própria boca da carenagem, acima do convés e da fita da frente)
         for sy in (1, -1):                                    # pino da gangorra (Ø4 x 20), na raiz da asa, na altura do CG
             casca = casca.cut(CY(2.0, min(sy * 24.6, sy * 46.0), max(sy * 24.6, sy * 46.0), 0.0, P.get("pino_z_v4", -4.0)))
+            _dbg(f"  casca - furo do pino da gangorra ({sy})", casca)
     casca = C(casca, rasgo_t, rasgo_f, rasgo_r)
+    _dbg("casca 3 (parafusos e rasgos das fitas)", casca)
     # ---------------- a janela do servo (tampa) ----------------
     zona_e = B(sW + 0.05, hx + 0.1, y_jan0, Yb - 0.01, zR + sv["zc"] - zo - 0.1, zR + sv["zc"] + zo + 0.1)
     fgt = 0.1 if detalhe else 0.0
     tampa_e = casca.intersect(B(sW + 0.05, hx + 0.1, y_jan0 + fgt, Yb - 0.01 - fgt, zR + sv["zc"] - zo - 0.1 + fgt, zR + sv["zc"] + zo + 0.1 - fgt))
     asa_s = C(casca, zona_e, zona_e.mirror("XZ"))
+    _dbg("tampa_e (bruta)", tampa_e); _dbg("asa_s (bruta)", asa_s)
 
     def so_o_maior(sol, nome):                                # tira lascas soltas (< 5 mm³) que sobram dos cortes
         ps = sorted(sol.Solids(), key=lambda q: -q.Volume())
@@ -527,6 +588,7 @@ def asa(P, cc, W, R, detalhe=True):
         assert resto < 30.0, f"{nome}: {len(ps)} sólidos, {resto:.1f} mm³ fora do maior"
         return ps[0]
     asa_s, tampa_e = so_o_maior(asa_s, "asa"), so_o_maior(tampa_e, "tampa do servo")
+    assert asa_s.isValid() and tampa_e.isValid(), "asa ou tampa do servo inválida (rodar cad/v4/diag/asa_zb.py para achar a etapa)"
     cot = dict(Yn=Yn, Yb=Yb, zbg=zbg, ztg=zt, hx=hx, zv=sc["zv"], furos_corpo=furos_corpo_xy, z_p1=z_p1, xp=xp,
                L_fita_t=round(2 * Yft - 0.6, 1), L_fita_lado=round(2 * Ys - 0.6, 1), y_torre=y_torre, janela=(y_jan0, Yb, zR + sv["zc"] - zo - 0.1, zR + sv["zc"] + zo + 0.1),
                z_fita_lado=(zs0, zs1))
@@ -618,14 +680,14 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
         casca = casca.fuse(C(pt, interior(t)))
         # régua de apoio da gaveta no piso do túnel (enche a folga de baixo)
         casca = casca.fuse(B(x_g0 + 6.0, x_g1 - 6.0, sy * 13.0 - 2.0, sy * 13.0 + 2.0, zf - 0.05, zf + gf + (-0.05 if fino else ins)))
-    casca = casca.clean()
+    casca = limpar(casca)
     # ---------------- divisão: corpo (túnel + banheira) e capota (metade de cima + ponta, em bisel de 45°) ----------------
     zmin = -H - 30.0
     bisel = prisma(fio((x_b, -W, zl), [("L", (x_nariz + 40.0, -W, zl)), ("L", (x_nariz + 40.0, -W, zmin)),
                                          ("L", (x_b + (zl - zmin), -W, zmin)), ("L", (x_b, -W, zl))]), (0, 2 * W, 0))
     zona_capota = U(B(x_c, x_nariz + 5.0, -W, W, zl, 30.0), bisel)
     capota = casca.intersect(zona_capota)
-    corpo = casca.cut(zona_capota).clean()
+    corpo = limpar(casca.cut(zona_capota))
     xe = x_ant + 2.4 + 4.0 + P["esc"][0] / 2
     zt0 = zf + 5.0 + P["esc"][2] + 3.0                          # bandeja 3 mm acima do ESC
     x_pe = xe + P["fc"][0] / 2 + 1.0
@@ -648,7 +710,7 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
             corpo = corpo.fuse(res)
             corpo = corpo.cut(cq.Solid.makeCylinder(1.7, 4.3, V(xs, sy * (W / 2 - t - 0.1 - 4.2), zs), V(0, sy, 0)))      # inserto M2,5
             capota = capota.cut(cq.Solid.makeCylinder(1.4, t + 2.0, V(xs, sy * (W / 2 - t - 1.0), zs), V(0, sy, 0)))      # passagem
-        corpo = corpo.clean()
+        corpo = limpar(corpo)
         for (x, y) in furos_asa:                                # parafusos da asa no teto do túnel
             corpo = corpo.cut(CZ(1.7, -t - 1, 1.0, x, y))
     # capota: espinha dorsal (cobre os fios que vêm da asa), nervuras que abraçam o topo da antepara, furo do parafuso da frente
@@ -665,7 +727,7 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
             capota = capota.fuse(banda(t - 0.1, t + 3.0, B(x0, x1, -W, W, zl + 5.6, 5.0)))
         capota = capota.cut(B(x_c + 1.5, x_c + 13.0, -7.5, 7.5, -t - 3.6, 0.6))    # os fios descem da espinha para o nariz
         capota = capota.cut(CZ(1.4, -30.0, 30.0, x_pe + 1.0, 0.0))                 # parafuso da frente (M2,5, no mastro do chassi)
-        capota = capota.clean()
+        capota = limpar(capota)
     # ---------------- chassi da eletrônica: antepara + bandeja + pé + mastro + berço do capacitor (imprime de lado) ----------------
     zg0 = -H + t + gf
     z_x = zg0 + gt + bh - 8.0
@@ -691,7 +753,7 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
                  cq.Solid.makeLoft(secoes(t + 1.6, us_d, alto=200.0)))
         chassi = chassi.intersect(poco)
         chassi = chassi.cut(CZ(1.7, z_teto - 5.5, z_teto + 4.0, x_pe + 1.0, 0.0))        # inserto M2,5 do parafuso da frente
-    chassi = chassi.clean()
+    chassi = limpar(chassi)
     # ESC pendurado embaixo da bandeja (4 espaçadores), controladora em cima (4 amortecedores de silicone M2)
     esc = B(xe - P["esc"][0] / 2, xe + P["esc"][0] / 2, -P["esc"][1] / 2, P["esc"][1] / 2, zt0 - 3.0 - P["esc"][2], zt0 - 3.0)
     fc_z0 = zt0 + 2.0 + 4.0
@@ -735,7 +797,7 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
     moldura = U(B(x_g1, x_g1 + 3.0, -wx / 2 - 2, wx / 2 + 2, zq, z_x + hx_ / 2 + 2),
                 b3.prisma_yz([(-wx / 2 - 2, zq), (wx / 2 + 2, zq), (wx / 2 + 2, zq - 3.0), (-wx / 2 - 2, zq - 3.0)], x_g1, x_g1 + 3.0)
                 .intersect(cunha_x(x_g1 - 0.01, zq - 3.01, x_g1 + 3.01, zq + 0.01, -30, 30)))
-    gav = U(gav, moldura.cut(xt_gav)).clean()
+    gav = U(gav, moldura.cut(xt_gav))
     # cauda: carenagem de trás da gaveta, com a lingueta da trava, a testeira que centra na boca do túnel e 2 orelhas
     Lr = P["rabo_L"]
     esc_r = [(0.0, 1.0, 0.0), (0.33, 0.90, 0.8), (0.67, 0.70, 2.2), (1.0, 0.42, 4.0)]     # (posição, escala, subida do centro)
@@ -766,7 +828,7 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
     testeira = C(prisma(secao_corpo(x_g0 - 0.01, W - 2 * t - ft_, H - 2 * t - ft_, rt - t, max(rbx - t, 0.5), -H / 2), (4.0, 0, 0)),
                  prisma(secao_corpo(x_g0 - 0.5, W - 2 * t - ft_ - 2.4, H - 2 * t - ft_ - 2.4, rt - t - 1.2, 0.5, -H / 2), (5.0, 0, 0)))
     testeira = testeira.intersect(B(x_g0 - 1, x_g0 + 5, -W, W, zg0 + gt + 35.0, 5.0))
-    cauda = U(cauda, trava, testeira).clean()
+    cauda = U(cauda, trava, testeira)
     return dict(corpo=corpo, capota=capota, chassi=chassi, gaveta=gav, cauda=cauda, bolso=bolso, bateria=bat, xt_fixo=xt_fixo,
                 xt_gav=xt_gav, esc=esc, fc=fc, cap=cap, rx=rx, gps=gps, W=W, H=H, x_ant=x_ant, x_nariz=x_nariz, x_g0=x_g0,
                 x_g1=x_g1, x_meio=x_meio, z_x=z_x, zg0=zg0, zt0=zt0, xe=xe, zf=zf, x_c=x_c, x_b=x_b, zl=zl, x_pe=x_pe,

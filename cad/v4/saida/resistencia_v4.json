@@ -123,7 +123,7 @@
   },
   {
    "peca": "patim: queda de 50 cm em pé",
-   "forca_N": 378.41,
+   "forca_N": 379.3,
    "area_mm2": 510.3,
    "tensao_MPa": 0.7,
    "limite_MPa": 50.0,
@@ -154,7 +154,7 @@
   }
  ],
  "trava_N": 96.0,
- "massa_g": 771.5,
+ "massa_g": 773.3,
  "passa": true,
  "nota": "ordem de grandeza; tensões de contato e de flexão simples; materiais de catálogo (ESTIMATIVAS)"
 }

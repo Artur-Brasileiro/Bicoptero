@@ -111,8 +111,6 @@ def casos_material(modelo):
 def rodar(modelo, out, h=4.2, hmin=1.0, n_modos=14):
     import bicoptero_v4 as m4
     t0 = time.time()
-    if os.environ.get("V4_ZB"):                               # experiência: fundo da asa em outra altura (mm, relativo ao eixo)
-        m4.P["asa_zb"] = float(os.environ["V4_ZB"])
     g, linhas, M, cg, I = m4.ajustar(detalhe=False)
     P = m4.P
     corpos, massas, tam = solidos(g, P, linhas, modelo, m4)
