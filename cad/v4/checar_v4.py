@@ -3,8 +3,8 @@ Verificador automático do CAD v4. Uso: python checar_v4.py PASTA  (sai com cód
 Reaproveita todas as regras da v3.2 (cad/v32/checar_v32.py: sombra, Im, braço do empuxo, massa, CG, peças se cruzando,
 curso da parte que gira, folgas das hélices, gaveta, XT60, furo dos fios, mesa) e acrescenta as da v4:
   inercia_servo_3pas  Im <= 3,8e-5 kg·m² também com a hélice de 3 pás (plano B da vibração)
-  servo_sai           com a tampa do braço fora, servo + acoplamento + braço do servo saem pela frente (x) sem cruzar a asa
-  tampa_sai           a tampa do braço sai pela frente sem cruzar nada
+  servo_sai           com a tampa do servo fora, servo + acoplamento + braço do servo saem pela frente (x) sem cruzar a asa
+  tampa_sai           a tampa do servo sai pela frente sem cruzar nada
   chassi_sai          o chassi da eletrônica (com ESC e controladora) sai por cima com a capota fora
   capota_sai          a capota sai por cima
   impressao           em cada peça, na posição de imprimir: área voltada para baixo a menos de 45° da mesa que
@@ -24,7 +24,7 @@ import checar_v32 as c32
 V = cq.Vector
 # peça: área máxima (mm²) de superfície "pendurada" aceita sem suporte
 PENDURADO_OK = {"fuselagem": 60.0, "capota": 60.0, "chassi_da_eletronica": 60.0, "gaveta": 60.0, "cauda_da_gaveta": 60.0, "asa": 60.0,
-                "tampa_do_braco_esq": 60.0, "tampa_do_braco_dir": 60.0, "copo_do_motor": 60.0, "acoplamento": 60.0}
+                "tampa_do_servo_esq": 60.0, "tampa_do_servo_dir": 60.0, "copo_do_motor": 60.0, "acoplamento": 60.0}
 PONTE_OK = 10.0     # mm: largura efetiva (2·área/perímetro) de um teto plano que a impressora vence como ponte ou aba curta
 FURO_OK = 7.5       # mm: raio de furo deitado que imprime sem suporte
 
@@ -78,12 +78,12 @@ def checar_v4(g, r, m4):
     gir = {n: s for (n, _, s) in g["gira_e"]}
     asa = fix["asa"]
     # --- desmontagem pela frente: tampa, depois servo + acoplamento + braço do servo ---
-    tampa = fix["tampa do braço esq."]
-    resto = cq.Compound.makeCompound([s for (n, s) in fix.items() if n not in ("tampa do braço esq.",)] + list(gir.values()))
+    tampa = fix["tampa do servo esq."]
+    resto = cq.Compound.makeCompound([s for (n, s) in fix.items() if n not in ("tampa do servo esq.",)] + list(gir.values()))
     pior_t = max(b3.interseccao_mm3(tampa.translate(V(dx, 0, 0)), resto) for dx in (1, 3, 6, 10, 20))
     res["tampa_sai_cruzando_mm3"] = round(pior_t, 2)
     if pior_t > 1.0:
-        falhas.append(f"tampa_sai: a tampa do braço cruza {pior_t:.1f} mm³ ao sair pela frente")
+        falhas.append(f"tampa_sai: a tampa do servo cruza {pior_t:.1f} mm³ ao sair pela frente")
     movel = cq.Compound.makeCompound([fix["servo esq."], gir["acoplamento esq."], gir["braço do servo esq."]])
     pior_s = max(b3.interseccao_mm3(movel.translate(V(dx, 0, 0)), asa) for dx in (1, 3, 6, 9, 14, 20))
     res["servo_sai_cruzando_mm3"] = round(pior_s, 2)

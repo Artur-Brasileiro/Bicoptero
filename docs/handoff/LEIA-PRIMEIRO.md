@@ -1,5 +1,12 @@
 # Passagem de bastão — bicóptero v3.2 (15/12/2026, 23h)
 
+> **Atualização de 16/12/2026, manhã: existe a v4, no ramo `cad-v4`** (saiu de `cad-v32`; o `main` continua sem
+> mudança). Asa-longarina inteiriça de motor a motor, fuselagem com capota e chassi da eletrônica que sai por cima,
+> gaveta da bateria por trás. Comece por `docs/handoff/diario-v4.md` (versões, números, decisões, regra de vibração,
+> o que depende do Artur), depois `docs/handoff/tabela-v32-v4.md` e `docs/handoff/lista-de-pecas-v4.md`. Projeto em
+> `docs/superpowers/specs/2026-12-16-v4-asa-monobloco-design.md`; como rodar tudo em
+> `docs/superpowers/plans/2026-12-16-cad-v4.md`. O texto abaixo descreve a v3.2 e continua valendo para ela.
+
 Estado do projeto no momento em que o Artur pediu para outro chat (Claude Fable 5.2) continuar. Ramo `cad-v32` do
 repositório `Artur-Brasileiro/Bicoptero`. O `main` não foi tocado.
 

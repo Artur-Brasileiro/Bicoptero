@@ -1,0 +1,260 @@
+[
+ {
+  "item": "Massa total (g)",
+  "v32": "778,7",
+  "v4": "771,5",
+  "nota": "limite da regra: 783 g"
+ },
+ {
+  "item": "Peças impressas (g)",
+  "v32": "191,7",
+  "v4": "192,0",
+  "nota": ""
+ },
+ {
+  "item": "Peças impressas diferentes (sem contar espelhadas)",
+  "v32": "8",
+  "v4": "10",
+  "nota": ""
+ },
+ {
+  "item": "Centro de gravidade x; z (mm)",
+  "v32": "-0,0; -3,2",
+  "v4": "-0,0; -3,0",
+  "nota": "x = 0 é a linha dos rotores"
+ },
+ {
+  "item": "Inércia de rolagem Ixx (10⁻³ kg·m²)",
+  "v32": "3,95",
+  "v4": "3,59",
+  "nota": ""
+ },
+ {
+  "item": "Inércia de arfagem Iyy (10⁻³ kg·m²)",
+  "v32": "2,12",
+  "v4": "2,16",
+  "nota": ""
+ },
+ {
+  "item": "Inércia de guinada Izz (10⁻³ kg·m²)",
+  "v32": "3,95",
+  "v4": "3,62",
+  "nota": ""
+ },
+ {
+  "item": "Inércia da parte que gira, Im (10⁻⁵ kg·m²), hélice de 11,6 g",
+  "v32": "3,67",
+  "v4": "3,73",
+  "nota": "11,6 g é a massa da hélice de 3 pás; a v3.2 foi toda calculada com ela"
+ },
+ {
+  "item": "Im com a hélice de 2 pás, 7,79 g (10⁻⁵ kg·m²)",
+  "v32": "não calculado",
+  "v4": "2,85",
+  "nota": ""
+ },
+ {
+  "item": "Braço do empuxo (mm)",
+  "v32": "50,9",
+  "v4": "50,7",
+  "nota": ""
+ },
+ {
+  "item": "Massa da parte que gira, por lado (g)",
+  "v32": "67,4",
+  "v4": "65,9",
+  "nota": ""
+ },
+ {
+  "item": "Tempo de pairado sem perda de sombra (min)",
+  "v32": "27,8",
+  "v4": "28,1",
+  "nota": ""
+ },
+ {
+  "item": "Tempo de pairado com a perda de sombra alta (min)",
+  "v32": "26,3",
+  "v4": "26,7",
+  "nota": ""
+ },
+ {
+  "item": "Potência no pairado, sem perda (W)",
+  "v32": "124,3",
+  "v4": "122,8",
+  "nota": ""
+ },
+ {
+  "item": "Rotação de pairado, com perda alta (rpm)",
+  "v32": "8298",
+  "v4": "8257",
+  "nota": ""
+ },
+ {
+  "item": "Empuxo/peso no fim da bateria, com perda alta",
+  "v32": "2,40",
+  "v4": "2,43",
+  "nota": "regra: >= 2,0"
+ },
+ {
+  "item": "Empuxo/peso com a bateria cheia (16,8 V)",
+  "v32": "não calculado",
+  "v4": "3,92",
+  "nota": ""
+ },
+ {
+  "item": "Acelerador no pairado: bateria cheia / fim (%)",
+  "v32": "não calculado",
+  "v4": "47 / 62",
+  "nota": ""
+ },
+ {
+  "item": "Corrente por motor: pairado / máxima (A)",
+  "v32": "não calculado",
+  "v4": "9,6 / 34,2",
+  "nota": "pico de 60 s do motor: 47,4 A"
+ },
+ {
+  "item": "Sombra nas hélices: área (%)",
+  "v32": "5,41",
+  "v4": "4,64",
+  "nota": ""
+ },
+ {
+  "item": "Sombra: perda de empuxo estimada, Cd baixo a alto (%)",
+  "v32": "2,47 a 3,97",
+  "v4": "2,52 a 3,90",
+  "nota": "regra: <= 5 %"
+ },
+ {
+  "item": "Área vista de frente (cm²)",
+  "v32": "129,1",
+  "v4": "138,3",
+  "nota": ""
+ },
+ {
+  "item": "Velocidade máxima teórica (m/s)",
+  "v32": "20,1 a 22,7",
+  "v4": "19,3 a 21,9",
+  "nota": ""
+ },
+ {
+  "item": "Folga da hélice: ponta / miolo / entre as duas (mm)",
+  "v32": "10,3 / 10,3 / 46,0",
+  "v4": "10,1 / 10,2 / 46,0",
+  "nota": "regra: >= 10 / >= 4 / >= 10"
+ },
+ {
+  "item": "Folga mínima da parte que gira no curso de ±30° (mm)",
+  "v32": "0,40",
+  "v4": "0,40",
+  "nota": "regra: > 0,3"
+ },
+ {
+  "item": "Verificador automático",
+  "v32": "passa",
+  "v4": "passa",
+  "nota": "o da v4 tem 6 regras a mais (desmontagem e impressão)"
+ },
+ {
+  "item": "Peças que pedem suporte na impressão",
+  "v32": "não conferido",
+  "v4": "0",
+  "nota": ""
+ },
+ {
+  "item": "1º modo de frente-trás com o rotor (Hz): material mole a rígido",
+  "v32": "71,4 a 85,8",
+  "v4": "136,0 a 158,4",
+  "nota": "v3.2: braço preso no corpo (modelo antigo); v4: aeronave solta, servo mole e médio. Faixa de 1×: 117 a 158 Hz"
+ },
+ {
+  "item": "1º modo de sobe-desce com o rotor (Hz): material mole a rígido",
+  "v32": "50,8 a 61,2",
+  "v4": "172,2 a 194,5",
+  "nota": "v3.2: braço preso no corpo (modelo antigo); v4: aeronave solta, servo mole e médio. Faixa de 1×: 117 a 158 Hz"
+ },
+ {
+  "item": "Modo mais baixo do corpo, sem contar a controladora nos coxins (Hz)",
+  "v32": "23,7",
+  "v4": "136,0",
+  "nota": "v3.2: bateria sobre a espuma; v4: bateria presa na gaveta"
+ },
+ {
+  "item": "Regra de vibração da v4, hélice de 2 pás",
+  "v32": "não se aplica (reprovava na regra antiga)",
+  "v4": "reprova",
+  "nota": "pairado a 8257 rpm"
+ },
+ {
+  "item": "Vibração na controladora na faixa do pairado, hélice balanceada G6,3 (m/s²), 2 pás",
+  "v32": "não calculado",
+  "v4": "0,92 a 3,07",
+  "nota": "servo mole e médio; limite da regra: 3; ArduPilot aceita até 30"
+ },
+ {
+  "item": "Idem, se o servo for duro (200 N·m/rad), 2 pás",
+  "v32": "não calculado",
+  "v4": "9,00",
+  "nota": "o modo de inclinação sobre o servo cai no 1×: medir o servo (regra V5)"
+ },
+ {
+  "item": "Regra de vibração da v4, hélice de 3 pás",
+  "v32": "não se aplica (reprovava na regra antiga)",
+  "v4": "reprova",
+  "nota": "pairado a 8257 rpm"
+ },
+ {
+  "item": "Vibração na controladora na faixa do pairado, hélice balanceada G6,3 (m/s²), 3 pás",
+  "v32": "não calculado",
+  "v4": "1,03 a 3,42",
+  "nota": "servo mole e médio; limite da regra: 3; ArduPilot aceita até 30"
+ },
+ {
+  "item": "Idem, se o servo for duro (200 N·m/rad), 3 pás",
+  "v32": "não calculado",
+  "v4": "10,05",
+  "nota": "o modo de inclinação sobre o servo cai no 1×: medir o servo (regra V5)"
+ },
+ {
+  "item": "Resistência: menor folga sobre o critério (limite/3)",
+  "v32": "1,05x (berço: rasgo do braço do servo (servo travado, 8,4 V))",
+  "v4": "1,05x (acoplamento: bolso do braço do servo (servo travado, 8,4 V))",
+  "nota": ">= 1 passa"
+ },
+ {
+  "item": "Trava da gaveta segura (N)",
+  "v32": "96,0",
+  "v4": "96,0",
+  "nota": "regra: >= 15"
+ },
+ {
+  "item": "Gangorra (arfagem): erro do PID com servo de 20 ms (graus·s)",
+  "v32": "7,19",
+  "v4": "7,34",
+  "nota": "menor é melhor"
+ },
+ {
+  "item": "Gangorra (arfagem): erro do PID com servo de 40 ms (graus·s)",
+  "v32": "14,71",
+  "v4": "13,46",
+  "nota": "menor é melhor"
+ },
+ {
+  "item": "Contraesterço para 5° de comando (graus)",
+  "v32": "-0,077",
+  "v4": "-0,053",
+  "nota": ""
+ },
+ {
+  "item": "Rolagem + guinada estáveis com folga em todos os atrasos do servo",
+  "v32": "sim",
+  "v4": "sim",
+  "nota": ""
+ },
+ {
+  "item": "Maior torque no servo, rolagem de 30° (kgf·cm)",
+  "v32": "2,15",
+  "v4": "1,70",
+  "nota": "o servo trava em 3,7 a 7,4 V"
+ }
+]

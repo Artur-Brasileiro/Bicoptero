@@ -26,8 +26,8 @@ def secao_da_asa(m4, g, y):
     fix = {n: s for (n, _, s) in g["fixas"]}
     fatia = m4.B(-60, 60, y - 0.25, y + 0.25, -80, 120)
     partes = [fix["asa"].intersect(fatia)]
-    if fix["tampa do braço esq."].BoundingBox().ymin < y < fix["tampa do braço esq."].BoundingBox().ymax:
-        partes.append(fix["tampa do braço esq."].intersect(fatia))
+    if fix["tampa do servo esq."].BoundingBox().ymin < y < fix["tampa do servo esq."].BoundingBox().ymax:
+        partes.append(fix["tampa do servo esq."].intersect(fatia))
     A = Ix = Iz = 0.0
     cz_num = 0.0; cx_num = 0.0
     props = []
@@ -68,8 +68,8 @@ def rodar(out):
     F_s = T_trav / (2.0 / 3.0 * P["servo_L"] * 1e-3)
     A_s = 2.4 * (P["servo_H"] - 9.4)
     caso("réguas de aperto do servo (servo travado)", F_s / A_s, PETG, forca_N=F_s, area_mm2=A_s)
-    n_par = 5
-    caso("parafusos M2,5 da tampa do braço: o binário do servo abre a tampa", forca_N=F_s, por_parafuso_N=F_s / n_par,
+    n_par = 3
+    caso("parafusos M2,5 da tampa do servo: o binário do servo abre a tampa", forca_N=F_s, por_parafuso_N=F_s / n_par,
          limite_N=200.0, passa=bool(F_s / n_par <= 200.0 / 3), nota="inserto M2,5 a quente em PETG: > 200 N de arrancamento (ESTIMATIVA de catálogo)")
     # 3. asa: flexão com o empuxo máximo, na raiz (ao lado do corpo) e no começo do nariz fechado
     Tmax = 15.0
@@ -77,17 +77,20 @@ def rodar(out):
                       ("no começo do nariz dos rolamentos", ca["Yb"] + 1.0)):
         sc = secao_da_asa(m4, g, y)
         Mx = Tmax * (R.y - y)
-        fw, ft = P["fita"]
-        d_t, d_b = sc["z_topo"] - 1.8 - sc["z_centro"], sc["z_centro"] - (sc["z_fundo"] + 1.8)
-        tem_fita_t = y < ca["L_fita_t"] / 2; tem_fita_b = y < ca["L_fita_b"] / 2
-        EI = E_PETG * sc["Ix"] + E_FITA * fw * ft * ((d_t ** 2 if tem_fita_t else 0.0) + (d_b ** 2 if tem_fita_b else 0.0))
+        fw, ft = P["fita"]; lw, lt = P["fita_lado"]
+        zl0, zl1 = ca["z_fita_lado"]
+        d_t = sc["z_topo"] - 1.2 - sc["z_centro"]             # fita de cima (2 lâminas no rasgo do topo)
+        d_s = sc["z_centro"] - (zl0 + zl1) / 2                # fitas baixas da frente e de trás
+        tem_t = y < ca["L_fita_t"] / 2; tem_s = y < ca["L_fita_lado"] / 2
+        EI = E_PETG * sc["Ix"] + E_FITA * ((fw * ft * d_t ** 2 if tem_t else 0.0) + (2 * lw * lt * d_s ** 2 if tem_s else 0.0))
         c = max(sc["z_topo"] - sc["z_centro"], sc["z_centro"] - sc["z_fundo"])
         s_petg = Mx / EI * c * E_PETG
         caso(f"asa: flexão no sobe-desce {nome} (empuxo máximo)", s_petg, PETG, momento_Nmm=Mx, altura_mm=sc["altura"],
-             Ix_plastico_mm4=sc["Ix"], so_plastico_MPa=Mx * c / sc["Ix"])
-        if tem_fita_t or tem_fita_b:
-            caso(f"fita de carbono {nome} (empuxo máximo)", Mx / EI * max(d_t, d_b) * E_FITA, CARBONO,
-                 cisalhamento_na_cola_MPa=Tmax * E_FITA * fw * ft * max(d_t, d_b) / EI / fw)
+             Ix_plastico_mm4=sc["Ix"], Iz_plastico_mm4=sc["Iz"], so_plastico_MPa=Mx * c / sc["Ix"])
+        if tem_t or tem_s:
+            dm = max(d_t if tem_t else 0.0, d_s if tem_s else 0.0)
+            caso(f"fita de carbono {nome} (empuxo máximo)", Mx / EI * dm * E_FITA, CARBONO,
+                 cisalhamento_na_cola_MPa=Tmax * E_FITA * (fw * ft if tem_t else lw * lt) * dm / EI / (fw if tem_t else lw))
     # 4. parafusos asa x corpo (4 x M3): um rotor no máximo e o outro parado (momento de rolagem), mais o corpo pendurado
     Mr = Tmax * R.y
     ys = sorted({abs(y) for (_, y) in ca["furos_corpo"]})

@@ -31,6 +31,35 @@ import bicoptero_v32 as b32
 from bicoptero_v3 import B, CY, CZ, U, C, props_vol, area, distancia, interseccao_mm3, servo_solido, slug, somar
 
 V = cq.Vector
+_U_v3, _C_v3 = U, C
+
+
+def limpar(s):
+    try:
+        return s.clean()
+    except Exception:
+        return s
+
+
+def C(s, *ss):
+    """corte com limpeza; se a limpeza do OpenCascade falhar num corte válido, corta sem limpar"""
+    try:
+        return _C_v3(s, *ss)
+    except Exception:
+        for o in ss:
+            s = s.cut(o)
+        return s
+
+
+def U(*ss):
+    """união com limpeza; se a limpeza do OpenCascade falhar numa união válida ("Courbes non jointives"), une sem limpar"""
+    try:
+        return _U_v3(*ss)
+    except Exception:
+        s = ss[0]
+        for o in ss[1:]:
+            s = s.fuse(o)
+        return s
 P = dict(b32.P)
 P.update(
     # --- propulsão ---
@@ -47,9 +76,10 @@ P.update(
     cubo_L=11.0, rol_eixo_vao=18.0, acopl_L=6.5,
     copo_prato=3.5, copo_alma_z=-13.5,
     # --- asa (viga-caixão): meia largura, topo e fundo em relação ao eixo de inclinação, raio do bordo ---
-    asa_hx=8.7, asa_zt=12.3, asa_zb=-29.9, asa_r=8.0,
+    asa_hx=8.7, asa_zt=12.3, asa_zb=-33.0, asa_r=8.0,     # fundo 3,1 mm mais baixo que na v4.2: cabe a fita baixa sob a janela do servo
     asa_t=1.2, asa_teto=2.9, asa_piso=2.8,     # parede lateral (3 filetes), teto e piso (levam a fita de carbono)
-    fita=(6.0, 1.0), rho_carbono=1.6e-3,       # fita pultrudada 6 x 1 mm; 1,6 g/cm³ (ESTIMATIVA típica do pultrudado)
+    # fitas de carbono pultrudado achadas no Brasil (Mercado Livre, 16/12): 0,6 x 5 x 500 mm e 3 x 1 x 500 mm
+    fita=(5.0, 1.2), fita_lado=(5.0, 1.0), rho_carbono=1.6e-3,   # 1,6 g/cm³ (ESTIMATIVA típica do pultrudado)
     asa_alfa=30.0, asa_ya=40.0, asa_Rc=50.0, asa_Rv=40.0,   # gaivota: rampa do topo, onde a rampa encontra o trecho reto, raios
     raiz_y=44.0, raiz_r=10.0, raiz_ang=58.0,                # raiz: onde o fundo reto acaba, raio do arco, ângulo da linha da raiz
     pedestal_x=26.0,
@@ -61,7 +91,7 @@ P.update(
     bico_corte=0.955,                          # a ogiva acaba numa face plana (Ø ~18 mm) onde a parede chegaria a 45°: imprime sem suporte
     linha_capota=-26.0,                        # a capota é a metade de cima do nariz (linha no equador: o chassi sai por cima)
     capota_bisel=64.0,                         # a partir daqui (mm à frente da antepara) a divisão desce a 45°: a ponta fica na capota
-    rabo_L=30.0,
+    rabo_L=32.0,
     patim_h=10.0, patim_w=4.5, patim_y=18.0,
     preenchimento=0.30,
     x_bat=-21.0,
@@ -169,9 +199,24 @@ def ponta_local(P, detalhe=True):
     # alma central embaixo do prato (|x| <= 3,2, entre as cabeças dos parafusos do motor): funda junto do cubo, onde o
     # momento do motor em balanço é maior, e morrendo depois do centro do motor. Na v4.1 o copo guardava 46 % da
     # energia de deformação do modo de sobe-desce (a "dobradiça" era o pescoço de 5,7 mm entre o cubo e o prato).
+    # O copo imprime EM PÉ, como voa (as camadas ficam ao longo do braço: a flexão não tenta descolar camadas), com a
+    # quilha na mesa e o assento do motor por cima. Para o prato não precisar de suporte: quilha de altura inteira até
+    # depois do centro do motor e aletas a 45° (y = -13,2, 0 e +13,2, entre as cabeças dos parafusos do motor).
     zw = P["copo_alma_z"]
-    nerv = b3.prisma_yz([(yh0, zw), (-rm + 3.0, zw), (rm - 5.0, zb0 - 0.01), (rm - 5.0, zb0 + 0.5), (yh0, zb0 + 0.5)], -3.2, 3.2)
-    copo = U(base, cubo, alma, nerv)
+    xq = 2.5
+    nerv = b3.prisma_yz([(yh0, zw), (13.8, zw), (r_copo, zw + (r_copo - 13.8)), (r_copo, zb0 + 0.5), (yh0, zb0 + 0.5)], -xq, xq)
+    nerv = nerv.intersect(CZ(r_copo, zw - 1, zb1))
+    pecas = [base, cubo, alma, nerv]
+    for sx in (1, -1):
+        # enchimento a 45° embaixo do bloco do cubo
+        pecas.append(cq.Workplane("XZ", origin=(0, yh0, 0)).polyline([(sx * xq, -r_cubo), (sx * r_cubo, -r_cubo), (sx * xq, -r_cubo - (r_cubo - xq))])
+                     .close().extrude(-(-(rm - 4.0) - yh0)).val())
+        for yf_ in (-13.2, 0.0, 13.2):
+            x0 = r_cubo if yf_ < -12.0 else xq
+            a_ = min(math.sqrt(r_copo ** 2 - (abs(yf_) + 0.6) ** 2) - x0 - 0.3, zb0 - zw)
+            pecas.append(cq.Workplane("XZ", origin=(0, yf_ + 0.6, 0)).polyline([(sx * x0, zb0 + 0.3), (sx * x0, zb0 - a_), (sx * (x0 + a_), zb0), (sx * (x0 + a_), zb0 + 0.3)])
+                         .close().extrude(1.2).val())
+    copo = U(*pecas)
     copo = C(copo, CY(ea, yh0 - 1.0, yh1 - 0.8))
     if detalhe:                                               # passagem dos fios do motor para dentro do eixo
         copo = C(copo, CY(ei, yh0 - 1.0, yh1 + 1.0), CZ(ei - 0.4, -r_cubo - 2.0, zb1 + 1.0, 0.0, yh1 - 1.9))
@@ -220,9 +265,9 @@ def ponta_local(P, detalhe=True):
 # ----------------------------------------------------------------------------
 def silhueta(P, cc, W, R, extra=6.0):
     """Contorno (y, z) da asa vista de frente, para y >= 0, de (0, vale do topo) até (0, dentro do corpo): asa de
-    gaivota. Topo: vale no meio, rampa de asa_alfa graus, crista em arco e trecho reto sobre o servo e o nariz.
-    Fundo: nariz em chanfro, fundo reto da ponta, arco da raiz e a linha da raiz, que morre no ombro do corpo
-    (a parte que entra no corpo é cortada depois)."""
+    gaivota. Topo: vale no meio, rampa de asa_alfa graus, crista em arco, trecho reto sobre o servo e, sobre o nariz
+    dos rolamentos, uma descida até quase o diâmetro do cubo do copo (a asa "morre" no eixo do rotor).
+    Fundo: nariz em chanfro, fundo reto, arco da raiz e a linha da raiz, que morre no ombro do corpo."""
     zR, yR = R.z, R.y
     zt, zb = zR + P["asa_zt"], zR + P["asa_zb"]
     al = math.radians(P["asa_alfa"]); ya, Rc, Rv = P["asa_ya"], P["asa_Rc"], P["asa_Rv"]
@@ -234,6 +279,8 @@ def silhueta(P, cc, W, R, extra=6.0):
     Yn = yR + cc["yc1"]
     y_t0, z_n = yR + cc["y_bloco"] - 1.0, zR - (cc["rbo"] + 3.3)
     incl = (z_n - zb) / (Yn - y_t0)
+    y_tb, z_tn = yR + cc["y_bloco"] + 1.0, zR + cc["rbo"] + 2.4      # o topo desce do começo do nariz até a face da ponta
+    desc = (zt - z_tn) / (Yn - y_tb)
     yb0, rr = P["raiz_y"], P["raiz_r"]
     fi = math.radians(P["raiz_ang"])
     d = (-math.cos(fi), -math.sin(fi))
@@ -245,9 +292,22 @@ def silhueta(P, cc, W, R, extra=6.0):
     p0 = (0.0, Cv[1] - Rv)
     pts = [("A", (Rv * math.sin(al / 2), Cv[1] - Rv * math.cos(al / 2)), Tv), ("L", Tc1),
            ("A", (Cc[0] - Rc * math.sin(al / 2), Cc[1] + Rc * math.cos(al / 2)), (Cc[0], zt)),
-           ("L", (Yn + extra, zt)), ("L", (Yn + extra, z_n + incl * extra)), ("L", (y_t0, zb)), ("L", (yb0 + tl, zb)),
+           ("L", (y_tb, zt)), ("L", (Yn + extra, z_tn - desc * extra)), ("L", (Yn + extra, z_n + incl * extra)), ("L", (y_t0, zb)),
+           ("L", (yb0 + tl, zb)),
            ("A", (cen[0] - rr * math.sin(fi / 2), cen[1] + rr * math.cos(fi / 2)), T2), ("L", (y_in, z_in)), ("L", (0.0, z_in))]
-    return p0, pts, dict(zv=p0[1], Yn=Yn, y_t0=y_t0, z_n=z_n, zt=zt, zb=zb)
+
+    def topo(y):
+        y = abs(y)
+        if y <= Tv[0]:
+            return Cv[1] - math.sqrt(Rv * Rv - y * y)
+        if y <= Tc1[0]:
+            return Tv[1] + math.tan(al) * (y - Tv[0])
+        if y <= Cc[0]:
+            return Cc[1] + math.sqrt(Rc * Rc - (y - Cc[0]) ** 2)
+        if y <= y_tb:
+            return zt
+        return zt - desc * (y - y_tb)
+    return p0, pts, dict(zv=p0[1], Yn=Yn, y_t0=y_t0, z_n=z_n, zt=zt, zb=zb, topo=topo)
 
 
 def fio_yz(p0, pts, x0=0.0):
@@ -300,7 +360,15 @@ def x_frente_tunel(P):
 
 
 def asa(P, cc, W, R, detalhe=True):
-    """Devolve dict com: asa (trás + nariz + quilha + torre do meio + espinha), tampa_e, fitas, cotas."""
+    """Asa-longarina em caixão FECHADO, de motor a motor, numa peça só. Devolve dict com: asa, tampa_e (a janela do
+    servo, na face da frente), fitas, cotas.
+    Por que fechada (v4.3): o torque do servo só chega ao corpo pela torção da asa. Um caixão fechado de 17 x 42 mm
+    dá ~500 N·m/rad entre o servo e a raiz; as duas meias-canas da v4.2 (asa + tampa comprida), ~40 N·m/rad se a
+    emenda escorregar: da ordem da rigidez do próprio servo, ou seja, folga e mola a mais no eixo que a pesquisa
+    estuda. A janela do servo tem 42 mm: curta o bastante para o empenamento restringido segurar a torção.
+    Fitas de carbono em rasgos POR FORA (coladas depois de imprimir, ficam à vista): uma no topo (2 lâminas de
+    5 x 0,6, acompanha a gaivota) e duas baixas, na face da frente e na de trás (3 x 1, retas, de nariz a nariz), que
+    são as mesas do sobe-desce (com a de cima) e do frente-trás (uma com a outra)."""
     hx, r = P["asa_hx"], P["asa_r"]
     t, tt, tp = P["asa_t"], P["asa_teto"], P["asa_piso"]
     zR, yR = R.z, R.y
@@ -310,21 +378,43 @@ def asa(P, cc, W, R, detalhe=True):
     H = P["bolso"][2] + P["gaveta_t"] + 1.0 + P["gaveta_folga"] + 2 * P["corpo_parede"]
     rt, rbx = P["raio_topo"], P["raio_baixo"]
     corpo_f = lambda folga, x0, x1: prisma(secao_corpo(x0, W + 2 * folga, H + 2 * folga, rt + folga, rbx + folga, -H / 2), (x1 - x0, 0, 0))
+    sv = cc["servo"]
+    sW = P["servo_W"] / 2
+    y_f = yR + cc["y_f"]
+    ys0 = y_f - P["servo_H"]
+    zo = P["orelha_vao"] / 2 + 0.15
     # ---------------- sólido de fora: silhueta com o bordo em facetas, cortada no nariz e no corpo ----------------
     w0 = fio_yz(p0, pts)
     meio_f = pilha(w0, niveis_bordo(hx, r))
     viga = U(meio_f, meio_f.mirror("YZ"))
     viga = viga.intersect(B(-hx - 1, hx + 1, -Yn, Yn, -40, 200))
-    sv = cc["servo"]
+    # bolhas das orelhas: a orelha de cima do servo (12 mm de largura, até +10,3 mm do eixo) não cabe debaixo do bordo
+    # arredondado; duas quinas baixas a cobrem com 0,42 mm de casca (um filete) (mais alto que isso entra nos 10 mm da hélice)
+    zbo = zR + sv["zc"] + zo + 0.42
+    ye0, ye1 = yR + sv["yo0"] - 0.9, yR + sv["yo1"] + 0.9
+    bolha = prisma(fio((-6.6, ye0, zR + 5.0), [("L", (-6.6, ye0, zbo - 0.5)), ("L", (-6.1, ye0, zbo)), ("L", (6.1, ye0, zbo)),
+                                               ("L", (6.6, ye0, zbo - 0.5)), ("L", (6.6, ye0, zR + 5.0)), ("L", (-6.6, ye0, zR + 5.0))]),
+                   (0, ye1 - ye0, 0))
+    # faixa lateral das fitas baixas (frente e trás) e janela dos fios, logo acima da fita da frente
+    zs0 = zbg + 5.5; zs1 = zs0 + P["fita_lado"][0] + 0.2
+    Ys = sc["y_t0"] - 0.5
+    zw0, zw1 = zs1 + 1.8, zs1 + 8.3
     # espinha: bandeja na frente da torre do meio, assentada no teto do corpo; leva os fios para a capota
-    xp, z_p1, z_p0 = round(x_frente_tunel(P) - 0.3, 2), 8.0, zbg + tp + 8.0
-    esp = b3.prisma_yz([(-13.0, -1.0), (13.0, -1.0), (9.0, z_p0), (-9.0, z_p0)], hx - 2.0, xp)
-    esp = C(esp, cunha_x(hx, z_p0 + 0.01, xp + 0.01, z_p1, -40, 40))
+    # v4.4: a espinha virou CARENAGEM DA RAIZ, larga (40 mm no pé) e fechada. O pilone de 17 mm que liga a asa ao corpo
+    # era a mola dos dois modos de frente-trás (torção em z no antissimétrico, flexão em y no simétrico: 74 % e 29 % da
+    # energia de deformação da asa estavam ali); com a carenagem a caixa de torção do pilone passa de 17 x 72 para
+    # 39 x 40-72 mm. Fica sobre o corpo: não faz sombra nova nas hélices. Termina na seção da espinha da capota.
+    xp, z_p1, z_p0 = round(x_frente_tunel(P) - 0.3, 2), 8.0, zw1 + 1.6
+
+    def trap(x, yb_, zb_, yt_, zt_):
+        return fio((x, -yb_, zb_), [("L", (x, yb_, zb_)), ("L", (x, yt_, zt_)), ("L", (x, -yt_, zt_)), ("L", (x, -yb_, zb_))])
+    # teto a 45° (a asa imprime com x para cima: mais deitado que isso fica pendurado por dentro)
+    esp = cq.Solid.makeLoft([trap(hx - 2.0, 20.0, -9.0, 11.0, z_p1 + (xp - hx + 2.0)), trap(xp, 13.0, -3.0, 9.0, z_p1)], True)
     contato = "desenho" if detalhe else P.get("fe_contato", "colado")
     # nos elementos finitos "colado" a asa entra 0,4 mm na casca do corpo (volumes sobrepostos malham bem; superfícies
     # curvas quase coincidentes, não)
     fg = {"desenho": 0.15, "colado": -0.4, "parafusos": 0.45}[contato]
-    fora = C(U(viga, esp), corpo_f(fg, -60, 60))
+    fora = C(U(viga, esp, bolha, bolha.mirror("XZ")), corpo_f(fg, -60, 60))
     # ---------------- cavidades ----------------
     hxi = hx - t
     d_in = 2.85
@@ -332,39 +422,44 @@ def asa(P, cc, W, R, detalhe=True):
     w_in = max(w_in, key=lambda w: cq.Face.makeFromWires(w).Area())
     oco_m = pilha(w_in, [(0.0, 0.0), (hxi - 3.2, 0.0), (hxi, 3.2)])
     oco_t = U(oco_m, oco_m.mirror("YZ"))
+    oco_m2 = pilha(w_in, [(0.0, 0.0), (hxi - 4.6, 0.0), (hxi, 4.6)])      # quilha: teto mais em "V" (ponte curta na impressão)
+    oco_t2 = U(oco_m2, oco_m2.mirror("YZ"))
     oco = oco_t.intersect(B(-hx, hx, -Yb, Yb, zbg + tp, 200))                       # acima do convés
-    oco_q = C(oco_t.intersect(B(-hx, hx, -80, 80, -40, zbg)), corpo_f(fg + 1.6, -60, 60))   # quilha, abaixo do convés
+    oco_q = C(oco_t2.intersect(B(-hx, hx, -80, 80, -40, zbg)), corpo_f(fg + 1.6, -60, 60))   # quilha, abaixo do convés
     yb1a, yb1b, yb2a, yb2b = cc["yb"]
     furos = [CY(cc["rbo"], yR + yb1b, Yn + 0.1, 0, zR), CY(cc["rbo"], Yb - 0.1, yR + yb2a, 0, zR),
-             CY(cc["ea"] + 1.0, yR + yb2a - 0.1, yR + yb1b + 0.1, 0, zR),
-             ]
+             CY(cc["ea"] + 1.0, yR + yb2a - 0.1, yR + yb1b + 0.1, 0, zR)]
     if detalhe:
         furos.append(B(-cc["ei"], cc["ei"], yR + yb2a + 1.5, yR + yb1b - 1.5, zR - 12.0, zR - cc["ea"] + 0.2))
-    alivio = oco_t.intersect(B(-hx, hx, Yb - 0.1, yR + yb1b - 1.0, -40, zR - (cc["rbo"] + 2.4)))
+    # v4.4: o alívio debaixo dos rolamentos virou um canal de 11 mm (paredes de 3,2 mm, maciças; por ele descem os fios do motor): o nariz oco de parede fina
+    # guardava 35 % da energia de deformação da asa no frente-trás simétrico
+    alivio = oco_t.intersect(B(-5.5, 5.5, Yb - 0.1, yR + yb1b - 1.0, -40, zR - (cc["rbo"] + 2.4)))
     nariz_e = U(*furos, alivio)
     # espinha oca, aberta na frente e para dentro da torre
-    esp_o = b3.prisma_yz([(-11.4, fg + 1.6), (11.4, fg + 1.6), (7.7, z_p0 - 1.6), (-7.7, z_p0 - 1.6)], hxi - 0.5, xp + 1.0)
-    esp_o = C(esp_o, cunha_x(hx - 0.5, z_p0 - 1.6, xp + 1.5, z_p1 - 1.6, -40, 40), B(hxi - 1, hx, -40, 40, -5, zbg + tp))
-    # rasgos das fitas: a de cima acompanha a curva do topo (2 lâminas de 0,5 mm coladas no lugar); a de baixo é reta
-    fw, ft = P["fita"]
+    zi_boca = z_p1 - 2.0                                       # teto de dentro: 2 mm abaixo do de fora na vertical (1,4 mm de parede)
+    esp_o = cq.Solid.makeLoft([trap(hxi - 0.5, 18.4, -9.0, 9.4, zi_boca + (xp - hxi + 0.5)),
+                               trap(xp + 1.0, 11.4, -9.0, 7.7, zi_boca - 1.0)], True)
+    esp_o = C(esp_o, corpo_f(fg + 1.6, -60, 60), B(hxi - 1, hx, -40, 40, -40, zbg + tp))
+    # ---------------- rasgos das fitas, por fora ----------------
+    fw, ft = P["fita"]                                         # fita de cima: 2 lâminas de 5 x 0,6 coladas no lugar
+    fl_w, fl_t = P["fita_lado"]                                # fitas baixas: 3 x 1
     afund = r - math.sqrt(r * r - (fw / 2 + 0.1) ** 2)
-    Yft = yR + sv["yo0"] - 0.9 - 0.8
-    Yfb = sc["y_t0"] - 1.0
-    wa = max(w0.offset2D(-(afund + 0.6), "arc"), key=lambda w: cq.Face.makeFromWires(w).Area())
-    wb = max(w0.offset2D(-(afund + 0.6 + ft + 0.15), "arc"), key=lambda w: cq.Face.makeFromWires(w).Area())
-    faixa = B(-fw / 2 - 0.1, fw / 2 + 0.1, -Yft, Yft, zbg + tp + 6.0, 200)
-    rasgo_t = C(prisma(wa, (fw + 0.2, 0, 0)).translate(V(-fw / 2 - 0.1, 0, 0)), prisma(wb, (fw + 0.4, 0, 0)).translate(V(-fw / 2 - 0.2, 0, 0))).intersect(faixa)
-    zfb0 = zbg + afund + 0.6; zfb1 = zfb0 + (ft + 0.15)
-    rasgo_b = B(-fw / 2 - 0.1, fw / 2 + 0.1, -Yfb, Yfb, zfb0, zfb1)
-    fita_t = rasgo_t.intersect(B(-fw / 2, fw / 2, -Yft + 0.3, Yft - 0.3, -40, 200))
-    fita_b = B(-fw / 2, fw / 2, -Yfb + 0.3, Yfb - 0.3, zfb0 + 0.05, zfb0 + 0.05 + ft)
+    prof = afund + ft + 0.1                                    # fundo do rasgo: a fita fica rente nas bordas e 0,4 mm abaixo no meio
+    Yft = yR + sv["yo0"] - 0.9 - 1.0
+    w_f = max(w0.offset2D(-prof, "arc"), key=lambda w: cq.Face.makeFromWires(w).Area())
+    w_a = max(w0.offset2D(-afund, "arc"), key=lambda w: cq.Face.makeFromWires(w).Area())
+    zona_t = B(-fw / 2 - 0.1, fw / 2 + 0.1, -Yft, Yft, zbg + tp + 6.0, 200)
+    rasgo_t = C(prisma(w0, (fw + 0.2, 0, 0)).translate(V(-fw / 2 - 0.1, 0, 0)), prisma(w_f, (fw + 0.4, 0, 0)).translate(V(-fw / 2 - 0.2, 0, 0))).intersect(zona_t)
+    fita_t = C(prisma(w_a, (fw, 0, 0)).translate(V(-fw / 2, 0, 0)), prisma(w_f, (fw + 0.2, 0, 0)).translate(V(-fw / 2 - 0.1, 0, 0))).intersect(
+        B(-fw / 2, fw / 2, -Yft + 0.3, Yft - 0.3, zbg + tp + 6.0, 200))
+    rasgo_f = B(hx - fl_t - 0.1, hx + 0.2, -Ys, Ys, zs0, zs1)
+    rasgo_r = B(-hx - 0.2, -hx + fl_t + 0.1, -Ys, Ys, zs0, zs1)
+    fita_f = B(hx - fl_t - 0.05, hx - 0.05, -Ys + 0.3, Ys - 0.3, zs0 + 0.1, zs0 + 0.1 + fl_w)
+    fita_r = B(-hx + 0.05, -hx + fl_t + 0.05, -Ys + 0.3, Ys - 0.3, zs0 + 0.1, zs0 + 0.1 + fl_w)
     casca = C(fora, oco, oco_q, nariz_e, nariz_e.mirror("XZ"), esp_o)
     # ---------------- reforços por dentro (lado esquerdo; espelha) ----------------
-    y_f = yR + cc["y_f"]
-    ys0 = y_f - P["servo_H"]
-    sW = P["servo_W"] / 2
     add = []
-    for zc_ in (sv["z1"] - 3.0, sv["zc"], sv["z0"] + 3.0):   # réguas de aperto do servo
+    for zc_ in (sv["z1"] - 3.0, sv["zc"], sv["z0"] + 3.0):   # réguas de aperto do servo (as da frente saem com a tampa)
         add.append(B(-hx, hx, ys0 + 1.0, y_f - 8.4, zR + zc_ - 1.2, zR + zc_ + 1.2))
     zduto = zR + sv["zc"] - P["orelha_vao"] / 2 - 0.6
 
@@ -376,45 +471,67 @@ def asa(P, cc, W, R, detalhe=True):
         add.append(caverna(y0, y1, zduto, zR + sv["z0"] - 0.3))
     y_torre = 13.5
     add.append(caverna(y_torre - 1.2, y_torre, zbg + tp + 5.5))   # parede da torre do meio (os fios passam por baixo)
+    # cavernas em anel: apoiam a parede da frente, que é impressa por último, como ponte (a asa imprime deitada)
+    y_jan0 = ys0 - 6.7
+    for yc_ in (21.3, 28.6):
+        if yc_ < y_jan0 - 2.0:
+            zc1 = sc["topo"](yc_) - tt - 2.6
+            add.append(C(caverna(yc_ - 0.4, yc_ + 0.4), B(-(hxi - 2.6), hxi - 2.6, yc_ - 1, yc_ + 1, zbg + tp + 2.6, zc1)))
+    # calço por dentro dos rasgos das fitas baixas (a parede tem 1,2 mm e o rasgo, 1,1)
+    add.append(B(hxi - 1.2, hxi + 0.01, 0.0, Ys + 1.0, zs0 - 1.0, zs1 + 1.0))
+    add.append(B(-hxi - 0.01, -hxi + 1.2, 0.0, Ys + 1.0, zs0 - 1.0, zs1 + 1.0))
+    # parede de trás do pilone (abaixo do convés): 1,2 -> 1,8 mm (é a caixa de torção do frente-trás). Só a de trás:
+    # a asa imprime com a face de trás na mesa, e um calço na parede da frente ficaria pendurado (576 mm² no verificador).
+    # (nenhuma face do calço coincide com uma face da casca: faces coplanares deixam a união do OpenCascade instável)
+    add.append(B(-hxi - 0.3, -hxi + 0.6, -1.0, 46.0, -40.0, zbg + tp - 0.7))
+    # parede de trás do painel de fora (a da frente tem a janela do servo): 1,2 -> 1,6 mm
+    add.append(B(-hxi - 0.3, -hxi + 0.4, 40.0, Yb + 0.6, zbg + 1.0, 200.0))
     reforco = U(*add).intersect(fora)
-    # espaço do servo, do acoplamento e das orelhas: a de cima entra 3,1 mm no teto (o topo da asa passa 1,8 mm acima
-    # dela); os rasgos das orelhas são abertos para a frente, por onde o servo entra e sai
-    zo = P["orelha_vao"] / 2 + 0.2
+    meio_anel = C(caverna(-0.4, 0.4), B(-(hxi - 2.6), hxi - 2.6, -1, 1, zbg + tp + 2.6, sc["topo"](0.0) - tt - 2.6)).intersect(fora)
     livre = U(B(-sW - 0.02, sW + 0.02, ys0 - 0.3, y_f + 0.2, zR + sv["z0"] - 0.15, zR + sv["z1"] + 0.15),
               B(-sW - 0.1, sW + 0.1, yR + sv["yo0"] - 0.15, yR + sv["yo1"] + 0.15, zR + sv["zc"] - zo, zR + sv["zc"] + zo),
               CY(cc["r_ac"] + 0.4, y_f - 0.1, Yb + 0.1, 0, zR), CY(3.2, y_f - 0.5, y_f + 4.2, 0, zR))
     reforco = C(reforco, livre)
-    casca = U(casca, reforco, reforco.mirror("XZ"))
-    casca = C(casca, rasgo_t, rasgo_b)
+    casca = U(casca, reforco, reforco.mirror("XZ"), meio_anel)
     # ---------------- parafusos ----------------
-    furos_corpo_xy = [(-4.3, 9.5), (-4.3, -9.5), (19.0, 6.5), (19.0, -6.5)]
+    furos_corpo_xy = [(-4.3, 12.5), (-4.3, -12.5), (19.0, 12.5), (19.0, -12.5)]
+    pos = [(ys0 - 3.6, zR + 2.0), (ys0 - 3.6, zR - 15.0), (y_f + 3.9, zR - 14.0)]      # 3 x M2,5 da tampa do servo
     if contato == "parafusos":                                # elementos finitos, hipótese pessimista: só encosta em volta dos parafusos
         casca = U(casca, *[CZ(5.0, 0.0, fg + 1.0, x, y) for (x, y) in furos_corpo_xy])
     if detalhe:
-        pos = [(yR + cc["y_bloco"] - 4.2, zR - 14.0), (ys0 - 4.6, zR + 0.5), (ys0 - 4.6, zR - 19.0), (y_torre + 5.0, zR - 9.5),
-               (y_torre + 5.0, zR - 22.0)]
-        ress = U(*[cq.Solid.makeCylinder(3.2, 2 * hx, V(-hx, y, z), V(1, 0, 0)) for (y, z) in pos]).intersect(fora)
-        casca = C(U(casca, ress, ress.mirror("XZ")), rasgo_t, rasgo_b, livre, livre.mirror("XZ"))
+        ress = U(*[cq.Solid.makeCylinder(3.0, 2 * hx, V(-hx, y, z), V(1, 0, 0)) for (y, z) in pos]).intersect(fora)
+        casca = C(U(casca, ress, ress.mirror("XZ")), livre, livre.mirror("XZ"))
         furos_p = []
         for (y, z) in pos:
             for sy in (1, -1):
                 furos_p.append(cq.Solid.makeCylinder(1.35, 30, V(-0.1, sy * y, z), V(1, 0, 0)))             # passagem
-                furos_p.append(cq.Solid.makeCylinder(2.4, 3.2, V(hx - 3.0, sy * y, z), V(1, 0, 0)))         # cabeça
+                furos_p.append(cq.Solid.makeCylinder(2.5, 1.3, V(hx - 1.2, sy * y, z), V(1, 0, 0)))         # cabeça escareada
                 furos_p.append(cq.Solid.makeCylinder(1.8, 4.6, V(-4.5, sy * y, z), V(1, 0, 0)))             # inserto M2,5
         for (x, y) in furos_corpo_xy:                         # asa x corpo: 4 x M3 por dentro do túnel
             casca = casca.fuse(losango_z(7.6, 0.15, 7.0, x, y).cut(corpo_f(fg, -60, 60)))
             furos_p.append(CZ(2.0, -3.0, 5.8, x, y))
-        casca = C(casca.clean(), *furos_p)
-        casca = casca.cut(B(hxi - 0.2, hx + 0.2, -7.0, 7.0, zbg + tp + 0.3, zbg + tp + 6.5))   # janela dos fios: torre -> espinha
+        casca = C(limpar(casca), *furos_p)
+        # (a passagem dos fios torre -> carenagem é a própria boca da carenagem, acima do convés e da fita da frente)
         for sy in (1, -1):                                    # pino da gangorra (Ø4 x 20), na raiz da asa, na altura do CG
             casca = casca.cut(CY(2.0, min(sy * 24.6, sy * 46.0), max(sy * 24.6, sy * 46.0), 0.0, P.get("pino_z_v4", -4.0)))
-    # ---------------- divisão: asa (trás, nariz, quilha, torre, espinha) e tampas (frente) ----------------
-    zona_e = B(0.0, hx + 0.1, y_torre, Yb, zbg, 200.0)
-    tampa_e = casca.intersect(zona_e)
+    casca = C(casca, rasgo_t, rasgo_f, rasgo_r)
+    # ---------------- a janela do servo (tampa) ----------------
+    zona_e = B(sW + 0.05, hx + 0.1, y_jan0, Yb - 0.01, zR + sv["zc"] - zo - 0.1, zR + sv["zc"] + zo + 0.1)
+    fgt = 0.1 if detalhe else 0.0
+    tampa_e = casca.intersect(B(sW + 0.05, hx + 0.1, y_jan0 + fgt, Yb - 0.01 - fgt, zR + sv["zc"] - zo - 0.1 + fgt, zR + sv["zc"] + zo + 0.1 - fgt))
     asa_s = C(casca, zona_e, zona_e.mirror("XZ"))
+
+    def so_o_maior(sol, nome):                                # tira lascas soltas (< 5 mm³) que sobram dos cortes
+        ps = sorted(sol.Solids(), key=lambda q: -q.Volume())
+        resto = sum(q.Volume() for q in ps[1:])
+        assert resto < 30.0, f"{nome}: {len(ps)} sólidos, {resto:.1f} mm³ fora do maior"
+        return ps[0]
+    asa_s, tampa_e = so_o_maior(asa_s, "asa"), so_o_maior(tampa_e, "tampa do servo")
     cot = dict(Yn=Yn, Yb=Yb, zbg=zbg, ztg=zt, hx=hx, zv=sc["zv"], furos_corpo=furos_corpo_xy, z_p1=z_p1, xp=xp,
-               L_fita_t=round(2 * Yft, 1), L_fita_b=round(2 * Yfb - 0.6, 1), y_torre=y_torre)
-    return dict(asa=asa_s, tampa_e=tampa_e, fita_t=fita_t, fita_b=fita_b, cotas=cot, fora=fora)
+               L_fita_t=round(2 * Yft - 0.6, 1), L_fita_lado=round(2 * Ys - 0.6, 1), y_torre=y_torre, janela=(y_jan0, Yb, zR + sv["zc"] - zo - 0.1, zR + sv["zc"] + zo + 0.1),
+               z_fita_lado=(zs0, zs1))
+    fe = dict(fita_t=rasgo_t, fita_f=rasgo_f.intersect(fora), fita_r=rasgo_r.intersect(fora))
+    return dict(asa=asa_s, tampa_e=tampa_e, fita_t=fita_t, fita_f=fita_f, fita_r=fita_r, cotas=cot, fora=fora, fe=fe)
 
 
 # ----------------------------------------------------------------------------
@@ -603,7 +720,9 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
                                            (xc - 5.0, xc + 5.0, zg0 + 29.2, zg0 + 30.0)):
                     gav = gav.cut(B(cx0, cx1, yw0, yw1, cz0, cz1))
         # calço de cima na parede da frente: enche a folga do teto (a gaveta não sobe nem bate)
-        gav = gav.fuse(B(x_g1 - gt - 5.0, x_g1, sy * 12.0 - 2.5, sy * 12.0 + 2.5, zg0 + hg - 0.05, zg0 + hg + (1.0 + gf if not fino else 1.15)))
+        gav = gav.fuse(B(x_g1 - gt - 5.0, x_g1, sy * 4.5 - 2.5, sy * 4.5 + 2.5, zg0 + hg - 0.05, zg0 + hg + (1.0 + gf if not fino else 0.85)))
+        # canal por onde passam as cabeças dos parafusos da asa (M3 abaulado, 1,65 mm para dentro do teto) quando a gaveta corre
+        gav = gav.cut(B(x_g1 - gt - 6.0, x_g1 + 3.2, sy * 12.5 - 3.7, sy * 12.5 + 3.7, -t - 2.05, 2.0))
         if fino:
             gav = gav.cut(cq.Solid.makeCylinder(1.4, gt + 2.0, V(x_g0 - 1.0, sy * 17.0, z_par), V(1, 0, 0)))
     bat = (cq.Workplane("XY").box(76.0, 43.0, 43.0, centered=(True, True, False))
@@ -618,14 +737,20 @@ def corpo_e_gaveta(P, furos_asa=(), detalhe=True):
                 .intersect(cunha_x(x_g1 - 0.01, zq - 3.01, x_g1 + 3.01, zq + 0.01, -30, 30)))
     gav = U(gav, moldura.cut(xt_gav)).clean()
     # cauda: carenagem de trás da gaveta, com a lingueta da trava, a testeira que centra na boca do túnel e 2 orelhas
-    sec_r = [secao_corpo(x_g0, W - 0.4, H - 0.4, rt, rbx, -H / 2),
-             secao_corpo(x_g0 - P["rabo_L"] * 0.55, W * 0.80, H * 0.80, rt * 0.8, rbx, -H / 2 + 1.5),
-             secao_corpo(x_g0 - P["rabo_L"], W * 0.42, H * 0.42, 5.0, 4.0, -H / 2 + 4.0)]
-    rab = cq.Solid.makeLoft(sec_r)
+    Lr = P["rabo_L"]
+    esc_r = [(0.0, 1.0, 0.0), (0.33, 0.90, 0.8), (0.67, 0.70, 2.2), (1.0, 0.42, 4.0)]     # (posição, escala, subida do centro)
     tc = 0.8                                                    # casca da cauda: 2 filetes (é carenagem e puxador)
-    rab_d = cq.Solid.makeLoft([secao_corpo(x_g0 + 0.01, W - 0.4 - 2 * tc, H - 0.4 - 2 * tc, rt - tc, rbx - tc, -H / 2),
-                               secao_corpo(x_g0 - P["rabo_L"] * 0.55, W * 0.80 - 2 * tc, H * 0.80 - 2 * tc, rt * 0.8 - tc, rbx - tc, -H / 2 + 1.5),
-                               secao_corpo(x_g0 - P["rabo_L"] + 1.2, W * 0.42 - 2 * tc, H * 0.42 - 2 * tc, 5.0 - tc, 4.0 - tc, -H / 2 + 4.0)])
+
+    def secoes_r(dt, x_ini, x_fim):
+        ws = []
+        for i_, (u, e, c) in enumerate(esc_r):
+            x = x_g0 - Lr * u
+            x = x_ini if i_ == 0 else (x_fim if i_ == len(esc_r) - 1 else x)
+            w_, h_ = (W - 0.4) * e - 2 * dt, (H - 0.4) * e - 2 * dt
+            ws.append(secao_corpo(x, w_, h_, max(rt * e - dt, 0.6), max(rbx * e - dt, 0.6), -H / 2 + c))
+        return ws
+    rab = cq.Solid.makeLoft(secoes_r(0.0, x_g0, x_g0 - Lr), True)       # facetado: inclinação garantida < 45° (imprime de ponta para baixo)
+    rab_d = cq.Solid.makeLoft(secoes_r(tc, x_g0 + 0.01, x_g0 - Lr + 1.2), True)
     cauda = C(rab, rab_d)
     for sy in (1, -1):                                          # orelhas dos parafusos (por baixo em rampa de 45°)
         ya, yb_ = (14.0, 30.0) if sy > 0 else (-30.0, -14.0)
@@ -665,16 +790,19 @@ def geometria(P, detalhe=True):
     disco_e = disco_l.translate(R)
     fixas = ([("corpo", "impressa", cg_["corpo"]), ("capota", "impressa", cg_["capota"]),
               ("chassi da eletrônica", "impressa", cg_["chassi"]), ("asa", "impressa", A["asa"]),
-              ("tampa do braço esq.", "impressa", A["tampa_e"]), ("tampa do braço dir.", "impressa", esp(A["tampa_e"])),
-              ("fita de cima", "mecanismo", A["fita_t"]), ("fita de baixo", "mecanismo", A["fita_b"]),
+              ("tampa do servo esq.", "impressa", A["tampa_e"]), ("tampa do servo dir.", "impressa", esp(A["tampa_e"])),
+              ("fita de cima", "mecanismo", A["fita_t"]), ("fita da frente", "mecanismo", A["fita_f"]), ("fita de trás", "mecanismo", A["fita_r"]),
               ("controladora", "eletronica", cg_["fc"]), ("ESC", "eletronica", cg_["esc"]),
               ("capacitor", "eletronica", cg_["cap"]), ("receptor", "eletronica", cg_["rx"]),
-              ("GPS (reserva)", "eletronica", cg_["gps"]), ("XT60 fixo", "miudezas", cg_["xt_fixo"])]
+              ("GPS (reserva)", "eletronica", cg_["gps"]), ("XT60 fixo", "miudezas", cg_["xt_fixo"]),
+              ("cabeças dos parafusos da asa", "miudezas",
+               U(*[CZ(2.85, -t - 1.65, -t, x, y) for (x, y) in A["cotas"]["furos_corpo"]]))]
              + [(n + " esq.", grp(n), s) for (n, s) in fix_e]
              + [(n + " dir.", grp(n), esp(s)) for (n, s) in fix_e])
     gaveta = [("gaveta", "impressa", cg_["gaveta"]), ("cauda da gaveta", "impressa", cg_["cauda"]), ("bateria", "bateria", cg_["bateria"]),
               ("XT60 da bateria", "miudezas", cg_["xt_gav"])]
-    forma = {"corpo": "arco", "capota": "arco", "asa": "arco", "tampa do braço esq.": "arco", "tampa do braço dir.": "arco"}
+    forma = {"corpo": "arco", "capota": "arco", "asa": "arco", "tampa do servo esq.": "arco", "tampa do servo dir.": "arco",
+             "fita de cima": "arco"}
     eixo = (lambda c: ((c.x, c.y, c.z), (1.0, 0.0, 0.0)))
     cx = V(cg_["x_meio"], 0.0, cg_["z_x"])
     g.update(dict(
@@ -690,7 +818,7 @@ def geometria(P, detalhe=True):
         eixo_ponta_furo_mm2=min(cc["eixo_furo_mm2"], 2 * cc["ei"] * (P["rol_eixo_vao"] - P["rol_eixo_B"] - 3.0),
                                 (2 * (P["asa_hx"] - P["asa_t"])) * 4.5),
         forma=forma, encaixe={"braço do servo": ["servo"], "eixo": ["rolamentos do eixo"]},
-        corpo_info=cg_, asa_fora=A["fora"],
+        corpo_info=cg_, asa_fora=A["fora"], fitas_fe=A["fe"],
     ))
     return g
 
@@ -705,11 +833,13 @@ def grp(n):
 # ----------------------------------------------------------------------------
 MASSA_FIXA = dict(b32.MASSA_FIXA)
 MASSA_FIXA.update({
+    "cabeças dos parafusos da asa": (0.0, "já contadas em 'parafusos, insertos e pinos' (aqui só o volume, para o verificador)", True),
     "hélice": (P["helice_m"], "Gemfan F8041 de 2 pás: 7,79 g (GetFPV, RaceDayQuads)", False),
 })
 
-COR_ESPECIAL = {"gaveta": (0.80, 0.40, 0.10), "cauda": (0.80, 0.40, 0.10), "capota": (0.96, 0.62, 0.30), "tampa do braço": (0.98, 0.72, 0.40),
-                "fita": (0.10, 0.10, 0.11), "chassi": (0.55, 0.57, 0.60)}
+GRAFITE, LARANJA = (0.22, 0.24, 0.27), (0.96, 0.42, 0.06)
+COR_ESPECIAL = {"corpo": GRAFITE, "asa": GRAFITE, "tampa do servo": GRAFITE, "capota": (0.30, 0.32, 0.36), "acoplamento": GRAFITE,
+                "gaveta": LARANJA, "cauda": LARANJA, "copo do motor": LARANJA, "fita": (0.05, 0.05, 0.06), "chassi": (0.60, 0.62, 0.66)}
 
 
 def cor(nome, grupo):
@@ -725,7 +855,7 @@ def massa_da_peca(nome, grupo, s, vol):
         casca = min(vol, A * P["parede"])
         return P["rho_petg"] * (casca + (vol - casca) * P["preenchimento"]), "CAD (PETG, 4 filetes, 30 %)", True
     if nome.startswith("fita"):
-        return P["rho_carbono"] * vol, "fita de carbono pultrudado 6 x 1 mm (1,6 g/cm³, estimativa) x volume", True
+        return P["rho_carbono"] * vol, "fita de carbono pultrudado (1,6 g/cm³, estimativa) x volume", True
     if nome.startswith("eixo"):
         return P["rho_aluminio"] * vol, "alumínio 6061 (2,70 g/cm³) x volume do CAD", False
     for k in sorted(MASSA_FIXA, key=len, reverse=True):
@@ -791,10 +921,10 @@ STL = {  # arquivo: (peça, quantidade, rotação para imprimir (eixo, graus), c
     "chassi_da_eletronica": ("chassi da eletrônica", 1, ((1, 0, 0), 90), "de lado, sem suporte"),
     "gaveta": ("gaveta", 2, None, "deitada, com o piso na mesa, sem suporte; uma por bateria"),
     "cauda_da_gaveta": ("cauda da gaveta", 2, ((0, 1, 0), -90), "de ponta para baixo (lingueta para cima), sem suporte, com aba (brim)"),
-    "asa": ("asa", 1, ((0, 1, 0), -90), "deitada com a face de trás na mesa, aberta para cima, sem suporte"),
-    "tampa_do_braco_esq": ("tampa do braço esq.", 1, ((0, 1, 0), 90), "face de fora na mesa, sem suporte"),
-    "tampa_do_braco_dir": ("tampa do braço dir.", 1, ((0, 1, 0), 90), "face de fora na mesa, sem suporte"),
-    "copo_do_motor": ("copo do motor esq.", 2, ((1, 0, 0), 180), "assento do motor na mesa (alma para cima), sem suporte"),
+    "asa": ("asa", 1, ((0, 1, 0), -90), "deitada com a face de trás na mesa, sem suporte (a face da frente fecha em ponte sobre as cavernas: ligar a detecção de pontes)"),
+    "tampa_do_servo_esq": ("tampa do servo esq.", 1, ((0, 1, 0), 90), "face de fora na mesa, sem suporte"),
+    "tampa_do_servo_dir": ("tampa do servo dir.", 1, ((0, 1, 0), 90), "face de fora na mesa, sem suporte"),
+    "copo_do_motor": ("copo do motor esq.", 2, None, "em pé, como voa: quilha na mesa e assento do motor por cima, sem suporte, com aba (brim); passar o ferro (ironing) no assento"),
     "acoplamento": ("acoplamento esq.", 2, ((1, 0, 0), 90), "em pé, sem suporte"),
 }
 
@@ -830,7 +960,8 @@ def exportar(g, out, nome="bicoptero_v4"):
         cena.graph.update(frame_to=no, frame_from="bicoptero", matrix=T)
     for lado, lista in (("fixo", g["fixas"]), ("rotor_esq", g["gira_e"]), ("rotor_dir", g["gira_d"])):
         for (n, gr, s) in lista:
-            vs, ts = s.tessellate(0.08, 0.25)
+            fino_ = n.startswith(("corpo", "capota", "asa", "cauda"))
+            vs, ts = s.tessellate(0.04 if fino_ else 0.08, 0.10 if fino_ else 0.25)
             m = trimesh.Trimesh(vertices=np.array([(v.x, v.y, v.z) for v in vs]) / 1000.0 - piv[lado], faces=np.array(ts), process=True)
             c = [((v + 0.055) / 1.055) ** 2.4 for v in cor(n, gr)]
             alpha = 150 if n.startswith("hélice") else 255

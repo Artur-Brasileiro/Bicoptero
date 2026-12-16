@@ -1,0 +1,190 @@
+{
+ "massa_g": 771.5,
+ "areas": {
+  "frente_cm2": 138.3,
+  "lado_cm2": 138.8,
+  "cima_cm2": 152.9
+ },
+ "sombra_baixo": {
+  "area_pct": 4.64,
+  "perda_pct": 2.52,
+  "cd": "baixo",
+  "por_parte": {
+   "asa": {
+    "area_pct": 3.18,
+    "forma": "arco",
+    "cd": 0.5,
+    "perda_pct": 1.59
+   },
+   "copo do motor esq.": {
+    "area_pct": 0.37,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.37
+   },
+   "fita de cima": {
+    "area_pct": 0.53,
+    "forma": "arco",
+    "cd": 0.5,
+    "perda_pct": 0.27
+   },
+   "tampa do servo esq.": {
+    "area_pct": 0.36,
+    "forma": "arco",
+    "cd": 0.5,
+    "perda_pct": 0.18
+   },
+   "corpo": {
+    "area_pct": 0.17,
+    "forma": "arco",
+    "cd": 0.5,
+    "perda_pct": 0.09
+   },
+   "eixo esq.": {
+    "area_pct": 0.02,
+    "forma": "placa",
+    "cd": 1.0,
+    "perda_pct": 0.02
+   }
+  }
+ },
+ "sombra_alto": {
+  "area_pct": 4.64,
+  "perda_pct": 3.9,
+  "cd": "alto",
+  "por_parte": {
+   "asa": {
+    "area_pct": 3.18,
+    "forma": "arco",
+    "cd": 0.8,
+    "perda_pct": 2.54
+   },
+   "copo do motor esq.": {
+    "area_pct": 0.37,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.48
+   },
+   "fita de cima": {
+    "area_pct": 0.53,
+    "forma": "arco",
+    "cd": 0.8,
+    "perda_pct": 0.43
+   },
+   "tampa do servo esq.": {
+    "area_pct": 0.36,
+    "forma": "arco",
+    "cd": 0.8,
+    "perda_pct": 0.29
+   },
+   "corpo": {
+    "area_pct": 0.17,
+    "forma": "arco",
+    "cd": 0.8,
+    "perda_pct": 0.14
+   },
+   "eixo esq.": {
+    "area_pct": 0.02,
+    "forma": "placa",
+    "cd": 1.28,
+    "perda_pct": 0.02
+   }
+  }
+ },
+ "arrasto_N": {
+  "10 m/s": [
+   0.74,
+   0.94
+  ],
+  "15 m/s": [
+   1.66,
+   2.12
+  ]
+ },
+ "vmax_m_s": [
+  19.3,
+  21.9
+ ],
+ "pairado_sem_perda": {
+  "potencia_W": 122.8,
+  "pairado_min": 28.1,
+  "empuxo_peso_fim": 2.53,
+  "rpm_pairado": 8094
+ },
+ "pairado_com_perda_baixa": {
+  "potencia_W": 127.1,
+  "pairado_min": 27.2,
+  "empuxo_peso_fim": 2.46,
+  "rpm_pairado": 8198
+ },
+ "pairado_com_perda_alta": {
+  "potencia_W": 129.5,
+  "pairado_min": 26.7,
+  "empuxo_peso_fim": 2.43,
+  "rpm_pairado": 8257
+ },
+ "empuxo_peso_fim": 2.43,
+ "folga_dos_motores": {
+  "pairado": {
+   "empuxo_por_motor_N": 3.94,
+   "corrente_por_motor_A": 9.62,
+   "tensao_no_motor_V": 6.1,
+   "potencia_por_motor_W": 58.7,
+   "rpm": 8257,
+   "corrente_da_bateria_A": 9
+  },
+  "baterias": {
+   "cheia 16,8 V": {
+    "acelerador_no_pairado_pct": 47,
+    "empuxo_max_por_motor_N": 15.44,
+    "corrente_max_por_motor_A": 34.2,
+    "potencia_max_por_motor_W": 445,
+    "empuxo_peso": 3.92,
+    "empuxo_peso_vertical_a_25_graus": 3.55,
+    "massa_maxima_com_empuxo_peso_2_g": 1512,
+    "corrente_da_bateria_no_maximo_A": 55.8,
+    "empuxo_por_motor_com_50A_na_bateria_N": 14.37,
+    "empuxo_peso_com_50A_na_bateria": 3.65
+   },
+   "meio 14,4 V": {
+    "acelerador_no_pairado_pct": 55,
+    "empuxo_max_por_motor_N": 11.79,
+    "corrente_max_por_motor_A": 26.4,
+    "potencia_max_por_motor_W": 295,
+    "empuxo_peso": 2.99,
+    "empuxo_peso_vertical_a_25_graus": 2.71,
+    "massa_maxima_com_empuxo_peso_2_g": 1155,
+    "corrente_da_bateria_no_maximo_A": 43.1,
+    "empuxo_por_motor_com_50A_na_bateria_N": 11.79,
+    "empuxo_peso_com_50A_na_bateria": 2.99
+   },
+   "fim 12,8 V": {
+    "acelerador_no_pairado_pct": 62,
+    "empuxo_max_por_motor_N": 9.56,
+    "corrente_max_por_motor_A": 21.6,
+    "potencia_max_por_motor_W": 215,
+    "empuxo_peso": 2.43,
+    "empuxo_peso_vertical_a_25_graus": 2.2,
+    "massa_maxima_com_empuxo_peso_2_g": 937,
+    "corrente_da_bateria_no_maximo_A": 35.3,
+    "empuxo_por_motor_com_50A_na_bateria_N": 9.56,
+    "empuxo_peso_com_50A_na_bateria": 2.43
+   }
+  },
+  "limite_da_bateria": {
+   "corrente_continua_A": 50.0,
+   "nota": "pack Li-ion 4S1P de 21700 (45 a 50 A conforme a célula) e MOT_BAT_CURR_MAX = 50 A"
+  },
+  "limites_da_ficha_do_motor": {
+   "corrente_de_pico_60s_A": 47.4,
+   "potencia_maxima_60s_W": 1089.0,
+   "fonte": "T-Motor F90 KV1500 (store.tmotor.com; getfpv.com)"
+  },
+  "uso_do_motor": {
+   "corrente_no_pairado_pct_do_pico": 20.3,
+   "corrente_maxima_pct_do_pico": 72.2,
+   "potencia_maxima_pct_do_limite": 40.9
+  }
+ },
+ "passa": true
+}

@@ -1,0 +1,160 @@
+{
+ "casos": [
+  {
+   "peca": "acoplamento: bolso do braço do servo (servo travado, 8,4 V)",
+   "forca_N": 76.94,
+   "tensao_MPa": 15.9,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "acoplamento: bolso do braço do servo (maior carga em voo, 1,5 kgf·cm)",
+   "forca_N": 28.85,
+   "tensao_MPa": 6.0,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "réguas de aperto do servo (servo travado)",
+   "forca_N": 25.59,
+   "area_mm2": 43.44,
+   "tensao_MPa": 0.6,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "parafusos M2,5 da tampa do servo: o binário do servo abre a tampa",
+   "forca_N": 25.59,
+   "por_parafuso_N": 8.53,
+   "limite_N": 200.0,
+   "passa": true,
+   "nota": "inserto M2,5 a quente em PETG: > 200 N de arrancamento (ESTIMATIVA de catálogo)"
+  },
+  {
+   "peca": "asa: flexão no sobe-desce na raiz, ao lado do corpo (empuxo máximo)",
+   "momento_Nmm": 1461.75,
+   "altura_mm": 64.82,
+   "Ix_plastico_mm4": 106792.9,
+   "Iz_plastico_mm4": 11436.68,
+   "so_plastico_MPa": 0.51,
+   "tensao_MPa": 0.2,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "fita de carbono na raiz, ao lado do corpo (empuxo máximo)",
+   "cisalhamento_na_cola_MPa": 0.05,
+   "tensao_MPa": 3.8,
+   "limite_MPa": 400.0,
+   "passa": true
+  },
+  {
+   "peca": "asa: flexão no sobe-desce na baia do servo (empuxo máximo)",
+   "momento_Nmm": 1085.25,
+   "altura_mm": 44.84,
+   "Ix_plastico_mm4": 34560.3,
+   "Iz_plastico_mm4": 7987.4,
+   "so_plastico_MPa": 0.71,
+   "tensao_MPa": 0.2,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "fita de carbono na baia do servo (empuxo máximo)",
+   "cisalhamento_na_cola_MPa": 0.06,
+   "tensao_MPa": 3.6,
+   "limite_MPa": 400.0,
+   "passa": true
+  },
+  {
+   "peca": "asa: flexão no sobe-desce no começo do nariz dos rolamentos (empuxo máximo)",
+   "momento_Nmm": 748.5,
+   "altura_mm": 43.5,
+   "Ix_plastico_mm4": 54782.62,
+   "Iz_plastico_mm4": 12387.43,
+   "so_plastico_MPa": 0.33,
+   "tensao_MPa": 0.3,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "parafusos M3 asa x corpo (um rotor no máximo, o outro parado)",
+   "forca_N": 48.31,
+   "por_parafuso_N": 24.16,
+   "limite_N": 500.0,
+   "passa": true,
+   "nota": "inserto M3 a quente em PETG: > 500 N de arrancamento (ESTIMATIVA de catálogo)"
+  },
+  {
+   "peca": "rolamento MR128ZZ de fora (empuxo máximo em balanço)",
+   "carga_N": 40.96,
+   "limite_N": 276.0,
+   "passa": true,
+   "nota": "o de dentro leva 26.0 N; vão entre centros 18.0 mm"
+  },
+  {
+   "peca": "eixo de alumínio 8 x 6: flexão no rolamento de fora",
+   "momento_Nmm": 467.25,
+   "tensao_MPa": 13.6,
+   "limite_MPa": 240.0,
+   "passa": true
+  },
+  {
+   "peca": "nariz da asa: assento do rolamento de fora (pressão)",
+   "forca_N": 40.96,
+   "tensao_MPa": 1.0,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "copo: engaste do eixo no cubo (pressão de borda, distribuição linear)",
+   "momento_Nmm": 342.0,
+   "comprimento_engastado_mm": 10.2,
+   "tensao_MPa": 2.6,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "copo do motor: flexão na saída do cubo (empuxo máximo)",
+   "momento_Nmm": 259.5,
+   "tensao_MPa": 1.1,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "patim: queda de 50 cm em pé",
+   "forca_N": 378.41,
+   "area_mm2": 510.3,
+   "tensao_MPa": 0.7,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "lingueta da trava (18 mm): flexão ao levantar o dente",
+   "deformacao_pct": 0.59,
+   "forca_no_dedo_N": 3.54,
+   "tensao_MPa": 12.4,
+   "limite_MPa": 50.0,
+   "passa": true
+  },
+  {
+   "peca": "cauda da gaveta: 2 x M2,5 ao puxar a gaveta (XT60 + atrito)",
+   "forca_N": 45.0,
+   "por_parafuso_N": 22.5,
+   "limite_N": 200.0,
+   "passa": true
+  },
+  {
+   "peca": "antepara do chassi: flexão ao encaixar o XT60 (apoiada na capota e nas cavernas)",
+   "momento_Nmm": 237.0,
+   "nota": "sem a capota (só em bancada) a antepara trabalha em balanço: o dobro",
+   "tensao_MPa": 9.7,
+   "limite_MPa": 50.0,
+   "passa": true
+  }
+ ],
+ "trava_N": 96.0,
+ "massa_g": 771.5,
+ "passa": true,
+ "nota": "ordem de grandeza; tensões de contato e de flexão simples; materiais de catálogo (ESTIMATIVAS)"
+}

@@ -1,0 +1,106 @@
+{
+ "v4": {
+  "M_kg": 0.7715,
+  "H_m": 0.0507,
+  "Ib_kgm2": 0.002098932154687766,
+  "Im_kgm2": 0.000028495705180971844,
+  "recuo_graus": -0.05347906233590029,
+  "zero_rad_s": 82.05437583624989,
+  "melhor_IAE_grade_ampliada": {
+   "5 ms": {
+    "J": 3.79,
+    "desvio_rajada_graus": 2.4,
+    "Kang": 18,
+    "Kp": 0.1995,
+    "Kd": 0.002
+   },
+   "10 ms": {
+    "J": 4.86,
+    "desvio_rajada_graus": 3.1,
+    "Kang": 15,
+    "Kp": 0.1778,
+    "Kd": 0.002
+   },
+   "20 ms": {
+    "J": 7.34,
+    "desvio_rajada_graus": 5,
+    "Kang": 12,
+    "Kp": 0.1413,
+    "Kd": 0.002
+   },
+   "30 ms": {
+    "J": 9.83,
+    "desvio_rajada_graus": 6.9,
+    "Kang": 12,
+    "Kp": 0.1122,
+    "Kd": 0.002
+   },
+   "40 ms": {
+    "J": 13.46,
+    "desvio_rajada_graus": 8.7,
+    "Kang": 12,
+    "Kp": 0.0708,
+    "Kd": 0.005
+   },
+   "literatura 30 ms + τ 33 ms": {
+    "J": 10.17,
+    "desvio_rajada_graus": 6.8,
+    "Kang": 15,
+    "Kp": 0.0794,
+    "Kd": 0.005
+   }
+  }
+ },
+ "v3.2": {
+  "M_kg": 0.7787000000000001,
+  "H_m": 0.0509,
+  "Ib_kgm2": 0.002050406404796235,
+  "Im_kgm2": 0.00003668763833016817,
+  "recuo_graus": -0.07657461802302938,
+  "zero_rad_s": 72.79534461330431,
+  "melhor_IAE_grade_ampliada": {
+   "5 ms": {
+    "J": 4.09,
+    "desvio_rajada_graus": 2.6,
+    "Kang": 18,
+    "Kp": 0.1778,
+    "Kd": 0.002
+   },
+   "10 ms": {
+    "J": 4.82,
+    "desvio_rajada_graus": 3.1,
+    "Kang": 18,
+    "Kp": 0.1585,
+    "Kd": 0.002
+   },
+   "20 ms": {
+    "J": 7.19,
+    "desvio_rajada_graus": 4.9,
+    "Kang": 15,
+    "Kp": 0.1259,
+    "Kd": 0.002
+   },
+   "30 ms": {
+    "J": 10.06,
+    "desvio_rajada_graus": 7,
+    "Kang": 9,
+    "Kp": 0.1259,
+    "Kd": 0.002
+   },
+   "40 ms": {
+    "J": 14.71,
+    "desvio_rajada_graus": 9.5,
+    "Kang": 12,
+    "Kp": 0.0631,
+    "Kd": 0.005
+   },
+   "literatura 30 ms + τ 33 ms": {
+    "J": 11.93,
+    "desvio_rajada_graus": 7.8,
+    "Kang": 12,
+    "Kp": 0.0794,
+    "Kd": 0.005
+   }
+  }
+ }
+}

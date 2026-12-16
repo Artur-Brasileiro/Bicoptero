@@ -104,6 +104,7 @@ class Modelo:
         import skfem
         from skfem.helpers import ddot, sym_grad, trace, dot
         self.mesh, self.sub = mesh, sub
+        self.nu = nu
         e = skfem.ElementVector(skfem.ElementTetP2())
         self.ib = skfem.Basis(mesh, e, intorder=4)
         self.N = self.ib.N
@@ -135,6 +136,22 @@ class Modelo:
             if self.ib.edge_dofs.size:
                 self.comp[self.ib.edge_dofs[c]] = c
 
+    def energia_elementos(self, u, n):
+        """energia de deformação por elemento da peça n (para E = 1) e centro de cada elemento (mm): diagnóstico"""
+        import skfem
+        from skfem.helpers import ddot, sym_grad, trace
+        bs = skfem.Basis(self.mesh, skfem.ElementVector(skfem.ElementTetP2()), intorder=4, elements=self.sub[n])
+        nu = self.nu.get(n, 0.35)
+
+        @skfem.Functional
+        def en(w):
+            lam = nu / ((1 + nu) * (1 - 2 * nu)); mu = 1.0 / (2 * (1 + nu))
+            eu = sym_grad(w["u"])
+            return 2 * mu * ddot(eu, eu) + lam * trace(eu) ** 2
+        val = en.elemental(bs, u=bs.interpolate(u))
+        cent = self.mesh.p[:, self.mesh.t[:, self.sub[n]]].mean(axis=1).T * 1e3
+        return np.asarray(val), cent
+
     def dofs_de(self, n):
         return np.unique(self.ib.element_dofs[:, self.sub[n]])
 
@@ -154,36 +171,35 @@ class Modelo:
         return self.X[:, T[:, 0]].T.copy(), T
 
     def molas_rolamento(self, n_dentro, n_fora, eixo_p, r_in, r_out, faixas_y, K_r, K_a, tol=0.25):
-        """Rolamento de esferas: liga o anel de dentro (colado ao eixo) ao anel de fora (colado ao assento) só no
-        sentido radial e axial; o giro em torno do eixo y fica livre. eixo_p: ponto do eixo (mm); faixas_y: [(y0, y1)]
-        de cada rolamento; K_r, K_a: rigidez radial e axial de CADA rolamento (N/m). Soma em self.K_molas."""
+        """Rolamento de esferas: liga o deslocamento MÉDIO do anel de dentro (colado ao eixo) ao do anel de fora (colado
+        ao assento) com rigidez radial K_r (x e z) e axial K_a (y), em N/m, por rolamento. Os pesos da média são
+        ajustados para o centro ponderado dos nós cair no centro do rolamento nos dois anéis; assim um giro do eixo
+        dentro do rolamento e qualquer movimento de corpo rígido do conjunto não esticam a mola (a 1ª versão, com molas
+        nó a nó, segurava o giro do drone inteiro com ~7 N·m/rad: aparecia como um "modo" falso de 5 a 13 Hz).
+        Cada rolamento sozinho é uma rótula; o par, afastado no eixo, dá o binário. Soma em self.K_molas."""
         from scipy.sparse import coo_matrix
-        from scipy.spatial import cKDTree
         Xi, Ti = self.pontos_de(n_dentro); Xo, To = self.pontos_de(n_fora)
         ri = np.hypot(Xi[:, 0] - eixo_p[0], Xi[:, 2] - eixo_p[2]); ro = np.hypot(Xo[:, 0] - eixo_p[0], Xo[:, 2] - eixo_p[2])
         rows, cols, vals = [], [], []
         n_pares = []
+
+        def pesos(X, yc):
+            n = len(X)
+            Cm = np.vstack([np.ones(n), X[:, 0] - eixo_p[0], X[:, 1] - yc, X[:, 2] - eixo_p[2]])
+            w0 = np.full(n, 1.0 / n)
+            return w0 - Cm.T @ np.linalg.solve(Cm @ Cm.T, Cm @ w0 - np.array([1.0, 0.0, 0.0, 0.0]))
         for (y0, y1) in faixas_y:
             mi = (np.abs(ri - r_in) < tol) & (Xi[:, 1] > y0 - 0.05) & (Xi[:, 1] < y1 + 0.05)
             mo = (np.abs(ro - r_out) < tol) & (Xo[:, 1] > y0 - 0.05) & (Xo[:, 1] < y1 + 0.05)
-            A, TA = Xi[mi], Ti[mi]; Bp, TB = Xo[mo], To[mo]
-            proj = Bp.copy()                                  # projeta os pontos de fora no raio de dentro, para casar por ângulo e y
-            f = r_in / np.maximum(ro[mo], 1e-9)
-            proj[:, 0] = eixo_p[0] + (Bp[:, 0] - eixo_p[0]) * f; proj[:, 2] = eixo_p[2] + (Bp[:, 2] - eixo_p[2]) * f
-            _, j = cKDTree(proj).query(A)
-            N = len(A); n_pares.append(N)
-            kr, ka = 2.0 * K_r / N, K_a / N
-            for a in range(N):
-                nrm = np.array([A[a, 0] - eixo_p[0], 0.0, A[a, 2] - eixo_p[2]]); nrm /= np.linalg.norm(nrm)
-                for (vec, k) in ((nrm, kr), (np.array([0.0, 1.0, 0.0]), ka)):
-                    da, db = TA[a], TB[j[a]]
-                    for p_ in range(3):
-                        for q_ in range(3):
-                            v = k * vec[p_] * vec[q_]
-                            if v == 0.0:
-                                continue
-                            rows += [da[p_], db[p_], da[p_], db[p_]]; cols += [da[q_], db[q_], db[q_], da[q_]]; vals += [v, v, -v, -v]
-        Ks = coo_matrix((vals, (rows, cols)), shape=(self.N, self.N)).tocsr()
+            TA, TB = Ti[mi], To[mo]
+            yc = 0.5 * (y0 + y1)
+            wa, wb = pesos(Xi[mi], yc), pesos(Xo[mo], yc)
+            n_pares.append((int(mi.sum()), int(mo.sum())))
+            for c_, k in ((0, K_r), (1, K_a), (2, K_r)):
+                idx = np.concatenate([TA[:, c_], TB[:, c_]]); w = np.concatenate([wa, -wb])
+                Kb = k * np.outer(w, w)
+                rows.append(np.repeat(idx, len(idx))); cols.append(np.tile(idx, len(idx))); vals.append(Kb.ravel())
+        Ks = coo_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(self.N, self.N)).tocsr()
         self.K_molas = Ks if getattr(self, "K_molas", None) is None else self.K_molas + Ks
         return n_pares
 

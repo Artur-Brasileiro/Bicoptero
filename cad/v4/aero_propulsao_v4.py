@@ -37,7 +37,15 @@ for(const [nome,V] of [['cheia 16,8 V',16.8],['meio 14,4 V',14.4],['fim 12,8 V',
   out.baterias[nome]={acelerador_no_pairado_pct:+(100*h.Vm/(0.775*V)).toFixed(0),empuxo_max_por_motor_N:+mx.T.toFixed(2),
     corrente_max_por_motor_A:+mx.Im.toFixed(1),potencia_max_por_motor_W:+(0.775*V*mx.Im).toFixed(0),empuxo_peso:+tw.toFixed(2),
     empuxo_peso_vertical_a_25_graus:+(tw*Math.cos(25*Math.PI/180)).toFixed(2),
-    massa_maxima_com_empuxo_peso_2_g:Math.round(2*mx.T*(1-f)/(2*G)*1000)};}
+    massa_maxima_com_empuxo_peso_2_g:Math.round(2*mx.T*(1-f)/(2*G)*1000)};
+  // limite da bateria (e do MOT_BAT_CURR_MAX do ArduPilot): 50 A no total = 25 A por motor, medidos do lado da bateria
+  let lo=0.2,hi=mx.T;const ib=T=>SIM.atThrust(mot,prop,T).Pb/V;
+  if(ib(hi)>25){for(let i=0;i<40;i++){const md=(lo+hi)/2;if(ib(md)>25)hi=md;else lo=md;}}
+  const TL=Math.min(hi,mx.T);
+  out.baterias[nome].corrente_da_bateria_no_maximo_A=+(2*ib(mx.T)).toFixed(1);
+  out.baterias[nome].empuxo_por_motor_com_50A_na_bateria_N=+TL.toFixed(2);
+  out.baterias[nome].empuxo_peso_com_50A_na_bateria=+(2*TL*(1-f)/W).toFixed(2);}
+out.pairado.corrente_da_bateria_A=+((2*h.Pb+6.0)/14.4).toFixed(1);
 console.log(JSON.stringify(out));"""
 
 
@@ -47,6 +55,7 @@ def folga_dos_motores(massa_g, perda):
     out = subprocess.run(["node", "-e", JS_FOLGA, RAIZ, json.dumps([massa_g, perda])], capture_output=True, text=True, check=True)
     r = json.loads(out.stdout)
     LIM_A, LIM_W = 47.4, 1089.0
+    r["limite_da_bateria"] = {"corrente_continua_A": 50.0, "nota": "pack Li-ion 4S1P de 21700 (45 a 50 A conforme a célula) e MOT_BAT_CURR_MAX = 50 A"}
     r["limites_da_ficha_do_motor"] = {"corrente_de_pico_60s_A": LIM_A, "potencia_maxima_60s_W": LIM_W,
                                       "fonte": "T-Motor F90 KV1500 (store.tmotor.com; getfpv.com)"}
     pior = max(b["corrente_max_por_motor_A"] for b in r["baterias"].values())

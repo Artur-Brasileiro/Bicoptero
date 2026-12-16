@@ -1,46 +1,46 @@
 {
  "versao": "CAD v4 (16/12/2026): asa-longarina monobloco de motor a motor, fuselagem em loft, chassi da eletrônica",
- "massa_total_g": 764.9,
- "massa_estimada_g": 555.8,
+ "massa_total_g": 771.5,
+ "massa_estimada_g": 562.4,
  "cg_mm": [
   -0.0,
-  0.0,
-  -3.1
+  0.1,
+  -3.0
  ],
  "I_cg_kgm2": {
-  "Ixx_rolagem": 0.0035445676431347497,
-  "Iyy_arfagem": 0.00215564041288225,
-  "Izz_guinada": 0.0035728647722601116,
-  "Ixy": -5.131954830996377e-12,
-  "Ixz": -7.663907010742501e-06,
-  "Iyz": 2.059479735180503e-12
+  "Ixx_rolagem": 0.0035869165476979424,
+  "Iyy_arfagem": 0.00215592356504971,
+  "Izz_guinada": 0.003617947345432227,
+  "Ixy": -1.534983470982603e-08,
+  "Ixz": -8.064382808694472e-06,
+  "Iyz": -8.742943204605836e-07
  },
  "z_eixo_mm": 46.0,
  "z_helice_mm": 70.5,
  "z_chao_mm": -61.9,
- "H_eixo_mm": 49.1,
- "braco_empuxo_mm": 50.8,
- "H_helice_mm": 73.6,
+ "H_eixo_mm": 49.0,
+ "braco_empuxo_mm": 50.7,
+ "H_helice_mm": 73.5,
  "y_motor_mm": 124.7,
- "comprimento_mm": 230.0,
+ "comprimento_mm": 229.4,
  "largura_sem_helices_mm": 284.0,
  "altura_mm": 142.8,
  "envergadura_com_helices_mm": 452.6,
  "parte_que_gira": {
-  "massa_g": 64.9,
+  "massa_g": 65.9,
   "cg_mm": [
    0.0,
-   121.5,
-   56.0
+   121.8,
+   55.7
   ],
-  "cg_acima_do_eixo_mm": 10.0,
-  "Im_eixo_kgm2": 2.8404573854070905e-05,
-  "Im_eixo_kgm2_helice_3_pas": 3.725280514157091e-05
+  "cg_acima_do_eixo_mm": 9.7,
+  "Im_eixo_kgm2": 2.8495705180971844e-05,
+  "Im_eixo_kgm2_helice_3_pas": 3.734393646847185e-05
  },
- "bateria_x_mm": -22.34,
+ "bateria_x_mm": -22.35,
  "massa_por_grupo_g": {
-  "impressa": 186.3,
-  "mecanismo": 19.5,
+  "impressa": 192.0,
+  "mecanismo": 20.3,
   "eletronica": 61.1,
   "miudezas": 49.0,
   "servo": 40.0,
@@ -91,65 +91,78 @@
    "id": "asa",
    "nome": "asa",
    "grupo": "impressa",
-   "massa_g": 44.51,
+   "massa_g": 57.11,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -0.6,
-    0.0,
-    30.4
+    0.4,
+    0.8,
+    27.9
    ]
   },
   {
-   "id": "tampa_do_braco_esq",
-   "nome": "tampa do braço esq.",
+   "id": "tampa_do_servo_esq",
+   "nome": "tampa do servo esq.",
    "grupo": "impressa",
-   "massa_g": 6.79,
+   "massa_g": 2.32,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    5.6,
-    43.0,
-    34.6
+    7.8,
+    52.5,
+    39.2
    ]
   },
   {
-   "id": "tampa_do_braco_dir",
-   "nome": "tampa do braço dir.",
+   "id": "tampa_do_servo_dir",
+   "nome": "tampa do servo dir.",
    "grupo": "impressa",
-   "massa_g": 6.79,
+   "massa_g": 2.32,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    5.6,
-    -43.0,
-    34.6
+    7.8,
+    -52.5,
+    39.2
    ]
   },
   {
    "id": "fita_de_cima",
    "nome": "fita de cima",
    "grupo": "mecanismo",
-   "massa_g": 1.32,
-   "fonte": "fita de carbono pultrudado 6 x 1 mm (1,6 g/cm³, estimativa) x volume",
+   "massa_g": 1.24,
+   "fonte": "fita de carbono pultrudado (1,6 g/cm³, estimativa) x volume",
    "estimativa": true,
    "cg_mm": [
+    -0.0,
     0.0,
-    0.0,
-    48.7
+    49.4
    ]
   },
   {
-   "id": "fita_de_baixo",
-   "nome": "fita de baixo",
+   "id": "fita_da_frente",
+   "nome": "fita da frente",
    "grupo": "mecanismo",
-   "massa_g": 1.37,
-   "fonte": "fita de carbono pultrudado 6 x 1 mm (1,6 g/cm³, estimativa) x volume",
+   "massa_g": 1.15,
+   "fonte": "fita de carbono pultrudado (1,6 g/cm³, estimativa) x volume",
    "estimativa": true,
    "cg_mm": [
-    0.0,
+    8.2,
     -0.0,
-    17.9
+    21.1
+   ]
+  },
+  {
+   "id": "fita_de_tras",
+   "nome": "fita de trás",
+   "grupo": "mecanismo",
+   "massa_g": 1.15,
+   "fonte": "fita de carbono pultrudado (1,6 g/cm³, estimativa) x volume",
+   "estimativa": true,
+   "cg_mm": [
+    -8.2,
+    -0.0,
+    21.1
    ]
   },
   {
@@ -160,7 +173,7 @@
    "fonte": "Holybro (com placa USB)",
    "estimativa": false,
    "cg_mm": [
-    69.1,
+    69.0,
     -0.0,
     -23.4
    ]
@@ -173,7 +186,7 @@
    "fonte": "Holybro",
    "estimativa": false,
    "cg_mm": [
-    69.1,
+    69.0,
     0.0,
     -42.7
    ]
@@ -186,7 +199,7 @@
    "fonte": "estimativa",
    "estimativa": true,
    "cg_mm": [
-    100.1,
+    100.0,
     0.0,
     -30.7
    ]
@@ -199,7 +212,7 @@
    "fonte": "RaceDayQuads",
    "estimativa": false,
    "cg_mm": [
-    54.6,
+    54.5,
     -0.0,
     -14.1
    ]
@@ -212,7 +225,7 @@
    "fonte": "estimativa (GPS M10 pequeno, reserva)",
    "estimativa": true,
    "cg_mm": [
-    75.1,
+    75.0,
     0.0,
     -10.0
    ]
@@ -225,9 +238,22 @@
    "fonte": "estimativa (metade do XT60 com 2 cm de fio)",
    "estimativa": true,
    "cg_mm": [
-    35.4,
+    35.3,
     0.0,
     -10.2
+   ]
+  },
+  {
+   "id": "cabecas_dos_parafusos_da_asa",
+   "nome": "cabeças dos parafusos da asa",
+   "grupo": "miudezas",
+   "massa_g": 0.0,
+   "fonte": "já contadas em 'parafusos, insertos e pinos' (aqui só o volume, para o verificador)",
+   "estimativa": true,
+   "cg_mm": [
+    7.3,
+    -0.0,
+    -2.0
    ]
   },
   {
@@ -286,11 +312,11 @@
    "id": "gaveta",
    "nome": "gaveta",
    "grupo": "impressa",
-   "massa_g": 25.05,
+   "massa_g": 25.0,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -19.8,
+    -19.9,
     -0.0,
     -37.5
    ]
@@ -299,12 +325,12 @@
    "id": "cauda_da_gaveta",
    "nome": "cauda da gaveta",
    "grupo": "impressa",
-   "massa_g": 8.9,
+   "massa_g": 8.97,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
-    -76.0,
-    0.0,
+    -76.2,
+    -0.0,
     -23.9
    ]
   },
@@ -316,8 +342,8 @@
    "fonte": "4S1P 21700 pronta: 274–307 g nas 5 achadas (KiwiQuads P50B 307 g); 300 g",
    "estimativa": true,
    "cg_mm": [
-    -21.8,
-    -0.0,
+    -21.9,
+    0.0,
     -26.7
    ]
   },
@@ -329,7 +355,7 @@
    "fonte": "vem na bateria (já na massa dela)",
    "estimativa": false,
    "cg_mm": [
-    25.4,
+    25.3,
     0.0,
     -10.2
    ]
@@ -338,13 +364,13 @@
    "id": "copo_do_motor_esq",
    "nome": "copo do motor esq.",
    "grupo": "impressa",
-   "massa_g": 7.14,
+   "massa_g": 8.15,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     0.0,
-    115.8,
-    42.8
+    118.6,
+    42.2
    ]
   },
   {
@@ -416,13 +442,13 @@
    "id": "copo_do_motor_dir",
    "nome": "copo do motor dir.",
    "grupo": "impressa",
-   "massa_g": 7.14,
+   "massa_g": 8.15,
    "fonte": "CAD (PETG, 4 filetes, 30 %)",
    "estimativa": true,
    "cg_mm": [
     0.0,
-    -115.8,
-    42.8
+    -118.6,
+    42.2
    ]
   },
   {
@@ -498,7 +524,7 @@
    "fonte": "estimativa",
    "estimativa": true,
    "cg_mm": [
-    39.4,
+    39.3,
     0,
     -25.9
    ]
@@ -511,7 +537,7 @@
    "fonte": "estimativa",
    "estimativa": true,
    "cg_mm": [
-    69.4,
+    69.3,
     0,
     -20
    ]
@@ -596,7 +622,7 @@
    "caixa_mm": [
     86.4,
     50.0,
-    49.4
+    49.1
    ],
    "como_imprimir": "deitada, com o piso na mesa, sem suporte; uma por bateria",
    "cabe_na_mesa": true
@@ -605,9 +631,9 @@
    "arquivo": "stl/cauda_da_gaveta.stl",
    "quantidade": 2,
    "caixa_mm": [
-    54.2,
-    53.6,
-    48.9
+    54.3,
+    53.7,
+    50.7
    ],
    "como_imprimir": "de ponta para baixo (lingueta para cima), sem suporte, com aba (brim)",
    "cabe_na_mesa": true
@@ -616,31 +642,31 @@
    "arquivo": "stl/asa.stl",
    "quantidade": 1,
    "caixa_mm": [
-    70.5,
+    73.5,
     191.5,
-    39.3
+    40.2
    ],
-   "como_imprimir": "deitada com a face de trás na mesa, aberta para cima, sem suporte",
+   "como_imprimir": "deitada com a face de trás na mesa, sem suporte (a face da frente fecha em ponte sobre as cavernas: ligar a detecção de pontes)",
    "cabe_na_mesa": true
   },
   {
-   "arquivo": "stl/tampa_do_braco_esq.stl",
+   "arquivo": "stl/tampa_do_servo_esq.stl",
    "quantidade": 1,
    "caixa_mm": [
-    42.3,
-    60.3,
-    8.8
+    32.3,
+    41.7,
+    2.7
    ],
    "como_imprimir": "face de fora na mesa, sem suporte",
    "cabe_na_mesa": true
   },
   {
-   "arquivo": "stl/tampa_do_braco_dir.stl",
+   "arquivo": "stl/tampa_do_servo_dir.stl",
    "quantidade": 1,
    "caixa_mm": [
-    42.3,
-    60.3,
-    8.8
+    32.3,
+    41.7,
+    2.7
    ],
    "como_imprimir": "face de fora na mesa, sem suporte",
    "cabe_na_mesa": true
@@ -653,7 +679,7 @@
     45.6,
     20.5
    ],
-   "como_imprimir": "assento do motor na mesa (alma para cima), sem suporte",
+   "como_imprimir": "em pé, como voa: quilha na mesa e assento do motor por cima, sem suporte, com aba (brim); passar o ferro (ironing) no assento",
    "cabe_na_mesa": true
   },
   {
@@ -788,7 +814,7 @@
   "bolso_r": 10.5,
   "gaveta_t": 1.2,
   "gaveta_folga": 0.3,
-  "rabo_L": 30.0,
+  "rabo_L": 32.0,
   "trava_L": 18.0,
   "xt60": [
    16.0,
@@ -831,18 +857,22 @@
    4.8,
    6.6
   ],
-  "x_bat": -22.34,
+  "x_bat": -22.35,
   "helice_m_3pas": 11.6,
   "copo_alma_z": -13.5,
   "asa_hx": 8.7,
   "asa_zt": 12.3,
-  "asa_zb": -29.9,
+  "asa_zb": -33.0,
   "asa_r": 8.0,
   "asa_t": 1.2,
   "asa_teto": 2.9,
   "asa_piso": 2.8,
   "fita": [
-   6.0,
+   5.0,
+   1.2
+  ],
+  "fita_lado": [
+   5.0,
    1.0
   ],
   "rho_carbono": 0.0016,
@@ -860,6 +890,6 @@
   "linha_capota": -26.0,
   "capota_bisel": 64.0,
   "patim_y": 18.0,
-  "pino_z_v4": -3.1
+  "pino_z_v4": -3.0
  }
 }

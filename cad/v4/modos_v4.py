@@ -20,8 +20,13 @@ sys.path.insert(0, AQUI)
 import fe_v4
 
 NU = {"asa": 0.38, "tampa": 0.38, "copo": 0.38, "acopl": 0.38, "corpo": 0.38, "capota": 0.38, "gaveta": 0.38, "chassi": 0.38,
-      "fita_t": 0.30, "fita_b": 0.30, "rol_i": 0.30, "rol_o": 0.30, "eixo": 0.33, "rotor": 0.33, "helice": 0.33, "servo": 0.35,
+      "fita_t": 0.30, "fita_f": 0.30, "fita_r": 0.30, "rol_i": 0.30, "rol_o": 0.30, "eixo": 0.33, "rotor": 0.33, "helice": 0.33, "servo": 0.35,
       "estria": 0.35, "bateria": 0.30, "espuma": 0.30, "eletronica": 0.30, "coxins": 0.45}
+
+
+# coxins da controladora: módulo escolhido para o salto (sobe-desce) da placa ficar em ~60 Hz neste modelo (alvo de
+# projeto: todos os modos da placa sobre os coxins entre 25 e 90 Hz, abaixo de 1x a rotação; conferir no log)
+E_COXIM = 0.2e6
 
 
 def solidos(g, P, linhas, modelo, m4):
@@ -57,15 +62,14 @@ def solidos(g, P, linhas, modelo, m4):
     }
     asa_m = fix["asa"].intersect(meio)
     # as fitas enchem os rasgos (coladas): o sólido da fita é o próprio rasgo
-    bbt, bbb = fix["fita de cima"].BoundingBox(), fix["fita de baixo"].BoundingBox()
-    corpos["fita_t"] = B(-fw, fw, 0.0, bbt.ymax + 0.3, bbt.zmin - 0.05, bbt.zmin - 0.05 + P["fita"][1] + 0.15)
-    corpos["fita_b"] = B(-fw, fw, 0.0, bbb.ymax + 0.3, bbb.zmin - 0.05, bbb.zmin - 0.05 + P["fita"][1] + 0.15)
-    corpos["tampa"] = fix["tampa do braço esq."]
+    for k_, sol in g["fitas_fe"].items():
+        corpos[k_] = sol.intersect(meio)
+    corpos["tampa"] = fix["tampa do servo esq."]
     corpos["asa"] = asa_m
     massas = {"rol_i": 0.4 * m["rolamentos do eixo esq."], "rol_o": 0.6 * m["rolamentos do eixo esq."], "eixo": m["eixo esq."], "servo": m["servo esq."] - 0.0005,
               "estria": 0.0005, "acopl": m["acoplamento esq."] + m["braço do servo esq."], "copo": m["copo do motor esq."],
               "rotor": m["motor esq."] + 0.25 * m["hélice esq."], "helice": 0.75 * m["hélice esq."],
-              "fita_t": m["fita de cima"] / 2, "fita_b": m["fita de baixo"] / 2, "tampa": m["tampa do braço esq."],
+              "fita_t": m["fita de cima"] / 2, "fita_f": m["fita da frente"] / 2, "fita_r": m["fita de trás"] / 2, "tampa": m["tampa do servo esq."],
               "asa": m["asa"] / 2 + m["fios do motor esq."]}
     tam = {"helice": 9.0, "rotor": 6.0}
     if modelo == "aeronave":
@@ -95,8 +99,11 @@ def solidos(g, P, linhas, modelo, m4):
 
 def casos_material(modelo):
     cs = []
-    for (Ep, Ec, tagm) in ((2.1e9, 135e9, "rígido"), (1.5e9, 40e9, "mole")):
-        for (ks, tags) in ((20.0, "servo médio"),) if tagm == "mole" else ((200.0, "servo duro"), (20.0, "servo médio"), (3.0, "servo mole")):
+    # material: rígido = PETG 2,1 GPa + fita 135 GPa; mole = PETG 1,5 GPa (peça quente ou camadas fracas) + fita 100 GPa,
+    # que é o MÍNIMO aceito para a fita (medir antes de colar: ver o diário). V4_FITA_RUIM=1 troca o "mole" por fita de 40 GPa.
+    ec_mole = 40e9 if os.environ.get("V4_FITA_RUIM") else 100e9
+    for (Ep, Ec, tagm) in ((2.1e9, 135e9, "rígido"), (1.5e9, ec_mole, "mole")):
+        for (ks, tags) in ((20.0, "servo médio"), (3.0, "servo mole")) if tagm == "mole" else ((200.0, "servo duro"), (20.0, "servo médio"), (3.0, "servo mole")):
             cs.append((f"PETG {Ep / 1e9:.1f} GPa, fita {Ec / 1e9:.0f} GPa, {tags}", Ep, Ec, ks))
     return cs
 
@@ -104,6 +111,8 @@ def casos_material(modelo):
 def rodar(modelo, out, h=4.2, hmin=1.0, n_modos=14):
     import bicoptero_v4 as m4
     t0 = time.time()
+    if os.environ.get("V4_ZB"):                               # experiência: fundo da asa em outra altura (mm, relativo ao eixo)
+        m4.P["asa_zb"] = float(os.environ["V4_ZB"])
     g, linhas, M, cg, I = m4.ajustar(detalhe=False)
     P = m4.P
     corpos, massas, tam = solidos(g, P, linhas, modelo, m4)
@@ -131,12 +140,14 @@ def rodar(modelo, out, h=4.2, hmin=1.0, n_modos=14):
         if modelo == "asa":                                   # presa onde assenta no teto do corpo (z < 0,4 mm)
             presos |= (X[2] < 0.4) & np.isin(np.arange(mod.N), mod.dofs_de("asa"))
         for (nome, Ep, Ec, ks) in casos_material(modelo):
+            if os.environ.get("V4_CASOS") and not any(t in f"{sim}; {nome}" for t in os.environ["V4_CASOS"].split("|")):
+                continue
             # rigidez de giro do servo: cilindro Ø5 x 3,3 mm entre o servo e o acoplamento; k = G·J/L -> E
             J, L = math.pi * 5.0 ** 4 / 32 * 1e-12, 3.3e-3
             E_estria = ks * L / J * 2 * (1 + NU["estria"])
             E = {"asa": Ep, "tampa": Ep, "copo": Ep, "acopl": Ep, "corpo": Ep, "capota": Ep, "gaveta": Ep, "chassi": Ep,
-                 "fita_t": Ec, "fita_b": Ec, "rol_i": 200e9, "rol_o": 200e9, "eixo": 70e9, "rotor": 70e9, "helice": 200e9,
-                 "servo": 3e9, "estria": E_estria, "bateria": 10e9, "espuma": 2e6, "eletronica": 20e9, "coxins": 0.6e6}
+                 "fita_t": Ec, "fita_f": Ec, "fita_r": Ec, "rol_i": 200e9, "rol_o": 200e9, "eixo": 70e9, "rotor": 70e9, "helice": 200e9,
+                 "servo": 3e9, "estria": E_estria, "bateria": 10e9, "espuma": 2e6, "eletronica": 20e9, "coxins": E_COXIM}
             f, U_, md = mod.resolver({n: E[n] for n in sub}, massas, presos, n_modos=n_modos)
             for i, x in enumerate(md):
                 rb = mod.corpo_rigido(U_[:, i], "rotor", Rc)
@@ -151,6 +162,19 @@ def rodar(modelo, out, h=4.2, hmin=1.0, n_modos=14):
                 if x["f_Hz"] < 2.0:
                     continue
                 print("   ", x["f_Hz"], x["rotor_principal"], "| mexe", x["quem_se_mexe_pct"], "| deforma", x["onde_deforma_pct"], flush=True)
+            if os.environ.get("V4_DIAG"):                      # onde, dentro da asa e do corpo, está a energia de deformação
+                for i, x in enumerate(md):
+                    if not (100.0 < x["f_Hz"] < 300.0) or x["onde_deforma_pct"].get("asa", 0) < 25:
+                        continue
+                    for pc, eixo, cortes in (("asa", 1, (0, 13.5, 24, 34, 46, 60, 74, 96, 200)), ("asa", 2, (-40, -10, 5, 14, 24, 40, 60)),
+                                             ("asa", 0, (-40, -7.4, 7.4, 40)), ("corpo", 0, (-200, -60, -25, -9, 9, 25, 60, 200)),
+                                             ("corpo", 2, (-80, -30, -12, 0, 20))):
+                        if pc not in sub:
+                            continue
+                        val, cent = mod.energia_elementos(U_[:, i], pc)
+                        tot = val.sum() or 1.0
+                        z = [round(100 * float(val[(cent[:, eixo] >= a_) & (cent[:, eixo] < b_)].sum()) / tot) for a_, b_ in zip(cortes[:-1], cortes[1:])]
+                        print(f"      {x['f_Hz']} Hz {pc} por {'xyz'[eixo]} {cortes}: {z}", flush=True)
     with open(os.path.join(out, f"modos_{modelo}_v4.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, indent=1)
     return res
