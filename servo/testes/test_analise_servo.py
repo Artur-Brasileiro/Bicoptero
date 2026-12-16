@@ -14,6 +14,9 @@ SERVOS = {
     "lento": ServoFalso(atraso_s=0.040, tau_s=0.033, t60_s=0.090, folga_graus=0.50, zona_morta_us=3.0,
                         graus_por_us=0.095, centro_us=1515),
 }
+# Encoder do Artur: "4000 pulsos por volta". Se forem 4000 contagens por volta: 0,09°; se forem 4000 pulsos por
+# canal lidos em quadratura (×4): 16 000 contagens, 0,0225°. Os dois casos são testados.
+ENCODERS = {"enc 4000": 360 / 4000, "enc 16000": 360 / 16000}
 falhas = []
 
 
@@ -23,11 +26,12 @@ def confere(nome, ok, info):
         falhas.append(nome)
 
 
-for nome, sv in SERVOS.items():
+for (enc, res), (nome, sv) in [(e, s) for e in ENCODERS.items() for s in SERVOS.items()]:
     with tempfile.TemporaryDirectory() as d:
         arq = os.path.join(d, "medicao.csv")
-        gerar_csv(sv, arq, encoder_graus=0.088, ruido_graus=0.03, semente=7)
+        gerar_csv(sv, arq, encoder_graus=res, ruido_graus=0.03, semente=7)
         r = analisar(arq)
+    nome = f"{enc}, {nome}"
     confere(f"{nome}: escala", abs(r["graus_por_us"] - sv.graus_por_us) / sv.graus_por_us < 0.02,
             f"{r['graus_por_us']:.4f} °/µs (verdade {sv.graus_por_us})")
     confere(f"{nome}: centro", abs(r["centro_us"] - sv.centro_us) < 3, f"{r['centro_us']:.1f} µs (verdade {sv.centro_us})")

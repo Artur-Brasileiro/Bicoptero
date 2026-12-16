@@ -76,7 +76,13 @@ use os ganhos do caso '20 ms' (cad/v4/conferir_v4.json e cad/v4/ajuste_rg_v4.jso
 ## O que falta para a bancada
 
 - O programa do ESP32 que roda o roteiro e grava o CSV (o roteiro já está definido em `servo/medicao_falsa.py`).
-- O encoder óptico do Artur: pulsos por volta (a resolução entra direto na zona morta e na folga). O teste usou
-  0,088° (4096 contagens por volta) e 0,03° de ruído.
+- **Encoder do Artur: 4000 pulsos por volta** (informado em 16/12; modelo ainda não anotado). Falta conferir na
+  etiqueta se são 4000 contagens por volta (0,09° por contagem) ou 4000 pulsos por canal, que lidos em quadratura
+  (os dois canais A e B, contando as quatro bordas) dão 16 000 contagens (0,0225°). **O teste roda com os dois casos e
+  passa nos três servos inventados** (atraso a ≤ 0,7 ms, τ a ≤ 0,3 %, velocidade exata, folga a ≤ 0,05°, zona morta
+  exata). Mesmo o caso pior (0,09°) já basta; o de 16 000 só deixa a folga e a zona morta mais nítidas.
+- Montagem do encoder: no eixo de saída do servo, alinhado, com acoplamento rígido à torção (de fole, por exemplo),
+  senão a bancada mede a mola do acoplamento junto com o servo. O ESP32 lê os dois canais com o contador de pulsos
+  do próprio chip (PCNT), sem perder contagem.
 - A rigidez do servo (o que decide o modo de inclinação da vibração) pede um ensaio a mais, com torque: braço com peso
   conhecido e o servo segurando posição. Fica para o roteiro da bancada.
