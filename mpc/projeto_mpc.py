@@ -116,6 +116,7 @@ class MPC:
             G_i = Ax @ prevG; G_i[:, i] += Bx
             Px[i], Gu[i] = Ak, G_i; prevG = G_i
         Pth, Hth = Px[:, 0, :], Gu[:, 0, :] @ Mb
+        self.Pth, self.Hth = Pth, Hth                                # guardados para mostrar a previsão (página 3D)
         Pq, Hq = Px[:, 1, :], Gu[:, 1, :] @ Mb
         Dm = np.eye(N) - np.eye(N, k=-1)                            # Δu = Dm·u − e1·u[k−1]
         DM = Dm @ Mb

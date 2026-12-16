@@ -145,3 +145,30 @@ footer { margin-top: 60px; color: var(--muted); font-size: 0.85rem; border-top: 
 @media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }
 .cards .card { margin: 0; }
 tr.destaque td { background: var(--green-soft); }
+
+/* visualizações 3D da v4 (assets/v4/v4-3d.js) */
+.viz3d { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; margin: 14px 0 22px; }
+.v3-palco { position: relative; background: #eef1f5; touch-action: none; }
+.v3-palco canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.v3-palco canvas.v3-inset { position: absolute; right: 10px; bottom: 10px; width: 160px; height: 160px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: default; }
+.v3-sobre { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.v3-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 0.95rem; text-align: center; padding: 0 20px; }
+.v3-rotulo { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 0.78rem; font-weight: 600; color: #1d1f23; background: rgba(255,255,255,0.86); padding: 0 6px; border-radius: 4px; }
+.v3-rotulo.cg { color: #a61e4d; } .v3-rotulo.eixo { color: #1864ab; } .v3-rotulo.empuxo { color: #1c4fa0; }
+.v3-painel { position: absolute; top: 8px; max-width: 46%; font: 12px/1.45 var(--mono); color: #1d1f23; background: rgba(255,255,255,0.9); border-radius: 6px; padding: 6px 9px; }
+.v3-divisor { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px solid #fff; }
+.v3-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.v3-barra label { display: inline-flex; align-items: center; gap: 6px; }
+.v3-barra input[type=range] { width: 140px; accent-color: var(--blue); }
+.v3-barra select { font: inherit; font-size: 0.88rem; padding: 3px 4px; }
+.v3-barra .v3-tempo { flex: 1 1 280px; } .v3-barra .v3-tempo input { width: 100%; }
+.v3-valor { font-family: var(--mono); font-size: 0.85rem; white-space: nowrap; }
+.v3-barra .meta { font-size: 0.85rem; }
+.v3-chips { padding: 0 12px 8px; }
+.v3-chips button, .v3-vistas button { font: inherit; font-size: 0.8rem; padding: 2px 9px; border: 1px solid var(--line); background: var(--grey-soft); color: var(--ink); border-radius: 99px; margin: 2px; cursor: pointer; }
+.v3-chips button:hover, .v3-vistas button:hover { background: var(--blue-soft); color: var(--blue); }
+.v3-info { padding: 10px 16px 12px; border-top: 1px solid var(--line); min-height: 64px; }
+.v3-info h4 { margin: 0 0 2px; } .v3-info p { margin: 4px 0; }
+.v3-grafico { position: relative; padding: 6px 12px 10px; border-top: 1px solid var(--line); }
+.v3-stats { padding: 0 14px 12px; }
+@media (max-width: 600px) { .v3-palco { height: 340px !important; } .v3-painel { font-size: 10.5px; } .v3-palco canvas.v3-inset { width: 110px; height: 110px; } }

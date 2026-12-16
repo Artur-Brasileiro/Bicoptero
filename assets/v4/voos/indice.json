@@ -1,0 +1,58 @@
+{
+ "casos": {
+  "5": "servo de 5 ms",
+  "20": "servo de 20 ms",
+  "40": "servo de 40 ms",
+  "literatura": "servo da literatura (30 ms, τ 33 ms)"
+ },
+ "voos": [
+  {
+   "arquivo": "5_pid.json",
+   "servo": "5",
+   "controlador": "pid",
+   "n": 4092
+  },
+  {
+   "arquivo": "5_mpc.json",
+   "servo": "5",
+   "controlador": "mpc",
+   "n": 4105
+  },
+  {
+   "arquivo": "20_pid.json",
+   "servo": "20",
+   "controlador": "pid",
+   "n": 4103
+  },
+  {
+   "arquivo": "20_mpc.json",
+   "servo": "20",
+   "controlador": "mpc",
+   "n": 4104
+  },
+  {
+   "arquivo": "40_pid.json",
+   "servo": "40",
+   "controlador": "pid",
+   "n": 4104
+  },
+  {
+   "arquivo": "40_mpc.json",
+   "servo": "40",
+   "controlador": "mpc",
+   "n": 4106
+  },
+  {
+   "arquivo": "literatura_pid.json",
+   "servo": "literatura",
+   "controlador": "pid",
+   "n": 4102
+  },
+  {
+   "arquivo": "literatura_mpc.json",
+   "servo": "literatura",
+   "controlador": "mpc",
+   "n": 4106
+  }
+ ]
+}

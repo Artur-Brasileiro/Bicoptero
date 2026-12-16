@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bicóptero com rotores inclináveis — caderno do projeto</title>
+<title>Bicóptero — caderno do projeto</title>
 <meta name="claude:search" content="Caderno de estudo de um projeto de drone bicóptero com rotores inclináveis por servos. Explica com analogias conceitos de controle (PID, MPC, contraesterço, efeito giroscópio, centro de gravidade) e registra cada decisão com o porquê. Traz simulações interativas no navegador com gráficos: gangorra virtual, carga no servo e dimensionamento de motor, hélice e bateria.">
 <meta name="description" content="Caderno vivo do projeto de um bicóptero com rotores inclináveis: conceitos, decisões com o porquê, simulações interativas e referências.">
 <link rel="stylesheet" href="assets/style.css">
@@ -16,12 +16,24 @@
   <ol>
     <li><a href="#inicio">Início</a></li>
     <li><a href="#v4">v4: asa inteiriça (16/12)</a></li>
+    <li class="sub"><a href="#sitl">A v4 no ArduPilot (SITL)</a></li>
+    <li class="sub"><a href="#mpc">MPC × PID (16/12)</a></li>
+    <li><a href="#v4-3d">A v4 em 3D</a></li>
+    <li class="sub"><a href="#3d-voo">Voos PID × MPC</a></li>
+    <li class="sub"><a href="#3d-explorar">A v4 por dentro</a></li>
+    <li class="sub"><a href="#3d-eixos">Rolar, arfar, guinar</a></li>
+    <li class="sub"><a href="#3d-contraesterco">Contraesterço</a></li>
+    <li class="sub"><a href="#3d-giro">Giroscópio e reação</a></li>
+    <li class="sub"><a href="#3d-futuro">O que o MPC prevê</a></li>
+    <li class="sub"><a href="#3d-sombra">Sombra da hélice</a></li>
+    <li class="sub"><a href="#3d-manutencao">Manutenção</a></li>
+    <li class="sub"><a href="#3d-modos">Como a asa vibra</a></li>
     <li><a href="#conceitos">Conceitos para estudar</a></li>
     <li class="sub"><a href="#equilibrio">Por que o drone não para sozinho</a></li>
     <li class="sub"><a href="#movimentos">Os 4 movimentos</a></li>
     <li class="sub"><a href="#cascata">Controle em cascata</a></li>
     <li class="sub"><a href="#pid">PID</a></li>
-    <li class="sub"><a href="#mpc">MPC</a></li>
+    <li class="sub"><a href="#mpc-conceito">MPC</a></li>
     <li class="sub"><a href="#servo-limites">Os limites do servo</a></li>
     <li class="sub"><a href="#contraesterco">Contraesterço</a></li>
     <li class="sub"><a href="#giroscopio">Efeito giroscópio</a></li>
@@ -39,13 +51,9 @@
     <li class="sub"><a href="#sim-contra">Contraesterço</a></li>
     <li class="sub"><a href="#sim-servo">Carga no servo</a></li>
     <li class="sub"><a href="#sim-propulsao">Propulsão</a></li>
-    <li><a href="#pecas">Lista de peças</a></li>
-    <li><a href="#cad">CAD do drone</a></li>
-    <li class="sub"><a href="#cad-3d">Modelo 3D</a></li>
-    <li class="sub"><a href="#cad-v2">Da v1 para a v2</a></li>
-    <li class="sub"><a href="#cad-forma">Por que essa forma</a></li>
-    <li class="sub"><a href="#cad-numeros">Massa, CG e inércias</a></li>
-    <li class="sub"><a href="#cad-impressao">Peças para imprimir</a></li>
+    <li><a href="#pecas-v4">Lista de peças v4</a></li>
+    <li class="sub"><a href="#pecas">Lista v2 (histórico)</a></li>
+    <li class="sub"><a href="#cad">CAD v2.3 (histórico)</a></li>
     <li><a href="#construcao">Plano de construção</a></li>
     <li><a href="#referencias">Referências</a></li>
     <li><a href="#glossario">Glossário</a></li>
@@ -64,20 +72,21 @@
 <div class="box drone"><span class="label">A pergunta da pesquisa</span>
 <p>Vale trocar o PID pelo MPC quando o "volante" do drone (o servo) tem atraso, limite de velocidade e folga? O bicóptero é o caso em que isso mais aparece: sem o servo, ele não consegue nem arfar nem girar no lugar.</p></div>
 
-<div class="box drone"><span class="label">16/12, madrugada: v4 (proposta, aguarda aprovação)</span>
-<p>O braço virou uma <b>asa inteiriça de motor a motor</b>, com o servo e os rolamentos dentro, sobre uma fuselagem com capota e gaveta da bateria por trás. Mesmas peças compradas, mesmo braço do empuxo, ~773 g e ~27 min de pairado. <b>Manhã de 16/12:</b> a asa da primeira entrega (07h30) tinha um defeito (faltava uma faixa da casca de um lado), já corrigido; e a variante v4.5 foi medida e descartada. Ver <a href="#v4">a seção da v4</a>.</p></div>
+<div class="box drone"><span class="label">16/12: v4 aprovada, o drone do projeto</span>
+<p>O braço virou uma <b>asa inteiriça de motor a motor</b>, com o servo e os rolamentos dentro, sobre uma fuselagem com capota e gaveta da bateria por trás. ~773 g e ~27 min de pairado. A v4 já voou no firmware de verdade (ArduPilot em simulação) com o PID e com o MPC: veja <a href="#v4">a v4</a>, <a href="#mpc">o MPC contra o PID</a> e todas as cenas em <a href="#v4-3d">A v4 em 3D</a>. Nada foi comprado: as peças só serão compradas no mestrado.</p></div>
 
+<details><summary>Como o projeto chegou na v4 (15/12: a v3 em V)</summary>
 <div class="box drone"><span class="label">15/12, tarde: nova direção (v3 em V)</span>
 <p>O drone vai ganhar uma finalidade além da tese: <b>voar muito tempo para filmar, mapear e inspecionar</b>, no estilo do V-Coptr Falcon. Braços em V subindo, rotores acima do corpo, hélices maiores, bateria Li-ion dentro do corpo e braços que dobram. A pesquisa (PID × MPC com o servo) não muda. Os números desta página ainda são da v2.3 até o CAD v3 ficar pronto. <b>v3.1 (15/12, noite):</b> ponta fechada com o servo dentro, ~783 g e ~27,6 min de pairado (a v2.3 faz ~9,5 min no ar de Uberlândia). Detalhes em Decisões.</p></div>
+</details>
 
 <div class="grid3">
-  <div class="stat"><b>~582 g</b><span>peso total (CAD v2.3)</span></div>
-  <div class="stat"><b>6" · 4S</b><span>hélice e bateria (decidido)</span></div>
-  <div class="stat"><b>~10 min</b><span>de pairado (estimativa com o peso do CAD v2.3)</span></div>
-  <div class="stat"><b>KST DS215MG</b><span>servo escolhido (a confirmar)</span></div>
-  <div class="stat"><b>ArduPilot</b><span>firmware (PID de referência)</span></div>
-  <div class="stat"><b>±25°</b><span>inclinação dos rotores, só para equilibrar</span></div>
-  <div class="stat"><b>~R$ 5,4 mil</b><span>custo das peças, com preços reais de 14 e 15/12</span></div>
+  <div class="stat"><b>773,3 g</b><span>peso total (CAD v4; parte ainda estimada)</span></div>
+  <div class="stat"><b>8" · 4S Li-ion</b><span>hélice Gemfan F8041 e bateria 4S1P de 21700</span></div>
+  <div class="stat"><b>~27 min</b><span>de pairado (26,6–28,1 min no ar de Uberlândia, estimativa)</span></div>
+  <div class="stat"><b>T-Motor F90</b><span>motores de 1500 KV</span></div>
+  <div class="stat"><b>KST DS215MG</b><span>servos: inclinam os rotores ±25°, só para equilibrar</span></div>
+  <div class="stat"><b>ArduPilot + MPC</b><span>firmware: o PID de referência e o MPC da pesquisa</span></div>
 </div>
 
 <h3>Duas regras do projeto</h3>
@@ -128,6 +137,39 @@
 <p><b>A v4.5</b> (fundo da asa 8 mm mais baixo) era a ideia para tirar o frente-trás da faixa. Foi terminada e medida: o modo que devia subir subiu 0,4 %, o frente-trás simétrico caiu 5 a 6 Hz, e ela custa 1,4 g e 6,8 cm² de área de frente. <b>Não foi adotada.</b> As contas mostram por quê: a flexibilidade está espalhada pela asa, pelo teto do corpo e pelas peças presas nele; não existe uma "mola" só para trocar.</p>
 <figure><img src="cad/v4/modos_v4_contra_v45.png" alt="Modos da v4 e da v4.5 lado a lado em quatro hipóteses: o frente-trás antissimétrico não sai do lugar, o simétrico desce e o sobe-desce sobe" style="width:100%;height:auto"><figcaption>v4 contra v4.5, duas linhas por hipótese de material e servo. Baixar o fundo da asa não tira o frente-trás da faixa de 1×.</figcaption></figure>
 <figure><img src="cad/v4/v4_contra_v45_de_frente.png" alt="A v4 e a v4.5 vistas de frente: na v4.5 o fundo da asa fica mais perto do teto do corpo" style="width:100%;height:auto"><figcaption>De frente: a v4 (fundo da asa 13 mm acima do corpo) e a v4.5 descartada (5 mm).</figcaption></figure>
+<h3 id="sitl">A v4 voando no firmware real do ArduPilot (SITL, 16/12)</h3>
+<p>Até aqui o controle rodava num ArduPilot simplificado, feito por nós. Agora o <b>ArduCopter 4.7.3 de verdade</b> (a mesma versão que vai na Kakute) foi compilado para o simulador do próprio ArduPilot e voou a física da v4: decola a 5 m, paira, leva rajadas de 0,02 N·m nos três eixos, degraus de manche e 20 s de turbulência, e pousa. Analogia: antes treinamos num joguinho parecido com o avião; agora foi no simulador do próprio fabricante.</p>
+<ul>
+<li><b>Estável com qualquer servo da faixa</b> (5 a 40 ms e o da literatura), usando os ganhos do nosso ajuste. Servo no máximo 0,36 kgf·cm (trava em 3,7), nunca no batente.</li>
+<li><b>A tendência da pesquisa se confirmou no firmware real:</b> na rajada de arfagem o desvio vai de 2,95° (servo de 5 ms) a 10,4° (40 ms), 13–25 % pior que no nosso modelo.</li>
+<li><b>Ganhos de fábrica do ArduCopter não servem</b> (são de quadricóptero): com servo de 20 ms o drone passou de 45° na turbulência; com 40 ms balançou sem parar.</li>
+<li><b>Filtro de guinada:</b> o padrão de 2,5 Hz (<code>ATC_RAT_YAW_FLTE</code>) dobrou o desvio de guinada e deixou a rolagem balançando. Começar com 0.</li>
+<li><b>Parâmetros de partida prontos</b> (<code>sitl/params_v4_partida.parm</code>): os ganhos do caso de 40 ms voaram estáveis com servo de 5, 20 e 40 ms. Depois de medir o servo, trocar pelos do caso medido.</li>
+</ul>
+<figure><img src="sitl/sitl_contra_modelo_v4.png" alt="Três gráficos: maior desvio na rajada de arfagem, rolagem e guinada contra o atraso do servo, no ArduPilot real e no nosso modelo" style="width:100%;height:auto"><figcaption>Maior desvio numa rajada de 0,02 N·m por 1,5 s: ArduPilot real no SITL (azul) contra o nosso modelo (cinza). Detalhes em <code>docs/handoff/sitl-v4.md</code>.</figcaption></figure>
+<h3 id="bateria-calor">A bateria esquenta demais na gaveta fechada? (16/12)</h3>
+<p>A bateria perde um pouco de energia como calor dentro dela (como um fio que esquenta quando passa muita corrente). No pairado ela dá ~8,7 A e gera ~4 W de calor; a gaveta fechada segura esse calor como um cobertor. Resultado de um pairado inteiro (~27 min):</p>
+<ul>
+<li><b>Bateria nova:</b> sobe de 12 a 21 °C. Num lugar fechado a 25 °C termina perto de 40 °C: folgado (a ficha da célula Molicel P50B permite até 60 °C de ambiente).</li>
+<li><b>Dia de 35 °C:</b> 52 °C com bateria nova; <b>61 °C com bateria gasta</b> ou voando de novo a mesma bateria ainda quente.</li>
+<li><b>Decisão:</b> a gaveta fica como está. Regras de uso: não deixar no sol, não voar de novo uma bateria quente, encurtar o voo em dia acima de ~35 °C, e medir com termômetro infravermelho nos primeiros voos longos.</li>
+</ul>
+<figure><img src="cad/v4/bateria_termica_v4.png" alt="Temperatura das células ao longo de 27 minutos de pairado num dia de 35 graus, em três cenários de troca de calor, com e sem bateria gasta" style="width:60%;min-width:300px;height:auto"><figcaption>Dia de 35 °C: linhas cheias com bateria nova, tracejadas com bateria gasta. Detalhes em <code>docs/handoff/bateria-aquecimento-v4.md</code>.</figcaption></figure>
+<h3 id="servo-programa">O programa que vai medir o servo, já testado (16/12)</h3>
+<p>A primeira tarefa quando o servo chegar é medir como ele responde: o fabricante não publica o atraso. O programa <code>servo/analise_servo.py</code> lê a medição da bancada (ESP32 + encoder, ~90 s de ensaios) e devolve o atraso, a constante de tempo, a velocidade, a folga, a zona morta, a calibração para o ArduPilot e qual conjunto de ganhos usar.</p>
+<p>Ele foi testado como se calibra uma balança com pesos conhecidos: inventei três servos (atraso de 6, 18 e 40 ms), gerei a medição falsa de cada um e o programa achou os números de volta (atraso a menos de 1 ms, velocidade e constante de tempo a menos de 2 %). O teste ainda achou um erro do próprio programa, já corrigido. Detalhes em <code>docs/handoff/servo-analise.md</code>.</p>
+<p><b>Encoder da bancada:</b> o do Artur tem 4000 pulsos por volta. Lendo só as contagens, cada passo vale 0,09°; se forem 4000 pulsos por canal lidos nos dois canais (quadratura), são 16 000 contagens e 0,0225° por passo. O teste roda com os dois e acerta os três servos inventados, então o encoder serve. Ele vai no eixo de saída do servo com um acoplamento duro de torcer (de fole), para a bancada não medir a mola do acoplamento junto.</p>
+<h3 id="mpc">O MPC contra o PID, em simulação (16/12)</h3>
+<p><b>A ideia em uma imagem:</b> o PID é um motorista que olha só para o erro de agora. O MPC é um motorista que, a cada 2,5 ms, imagina os próximos décimos de segundo sabendo que o volante (o servo) demora a responder, tem velocidade máxima e não passa de ±25°. Ele escolhe a melhor sequência de comandos, usa só o primeiro e repete tudo no passo seguinte. Como foi ele que mandou os comandos que o servo ainda não cumpriu, ele sabe o que vai acontecer nos próximos 20 a 40 ms.</p>
+<ul>
+<li><b>Só na arfagem</b> (o eixo da pesquisa); rolagem e guinada continuam no PID.</li>
+<li><b>Comparação justa:</b> os dois ajustados do mesmo jeito e obrigados a passar nas mesmas provas: continuar estável com o servo 1,6× mais forte, com ruído de sensor sem fazer o servo tremer e com o atraso do servo 10 ms diferente do suposto (o servo ainda não foi medido).</li>
+<li><b>Na gangorra:</b> o MPC erra 16 a 28 % menos, desvia 11 a 19 % menos na rajada e balança 14 a 19 % menos na turbulência, com qualquer servo de 5 a 40 ms. No degrau de 10°, o PID passa 31 a 52 % do alvo; o MPC, 2 a 6 %, sem nunca encostar o servo no batente.</li>
+<li><b>A lição:</b> ajustado só para o menor erro, o MPC parecia 2× melhor, mas tremia o servo com ruído e caía com erro de atraso. Com as mesmas provas para os dois (e o “I” do PID livre, que melhorou o PID ~30 %), a vantagem honesta ficou em ~25 %.</li>
+<li><b>Dentro do firmware de verdade (SITL):</b> o MPC foi compilado no ArduCopter como controlador personalizado e voou com troca PID → MPC no ar, sem salto. Com servos de 5 a 20 ms e o da literatura ele ganhou; com 30 e 40 ms o PID foi melhor no voo 3D. Ajustar o MPC no ambiente completo, depois de medir o servo, é tarefa do mestrado.</li>
+<li><b>Tempo de cálculo (estimativa):</b> poucos microssegundos por passo quase sempre e até ~0,5 ms no pior caso na controladora, menos de 20 % do tempo disponível. O firmware já mede o tempo real quando estiver na placa.</li>
+</ul>
+<figure><img src="mpc/resultados/mpc_x_pid_gangorra_v4.png" alt="Quatro gráficos comparando PID e MPC na gangorra: erro e desvio na rajada contra o atraso do servo, controladores projetados para 20 ms voando com outros servos, e a arfagem durante uma rajada" style="width:100%;height:auto"><figcaption>PID (cinza) × MPC (azul) na gangorra da v4. a e b: erro e desvio na rajada para cada servo; c: os dois projetados para 20 ms e voando com outro servo (× = instável); d: a rajada com o servo de 20 ms. Detalhes em <code>docs/handoff/mpc-arfagem.md</code>.</figcaption></figure>
 
 <h3>O que ainda depende de medir</h3>
 <ul>
@@ -137,6 +179,64 @@
 <li>Primeiro pairado preso lendo a vibração na controladora; depois, filtro harmônico seguindo a rotação pelo ESC. Só vale redesenhar a raiz da asa se a vibração medida passar de 15 m/s².</li>
 <li>Bateria Li-ion 4S1P de 21700: não achei pronta no Brasil em 16/12.</li>
 </ul>
+</section>
+
+<!-- ============================== V4 EM 3D ============================== -->
+<section id="v4-3d">
+<h2>A v4 em 3D: cada parte funcionando</h2>
+<p class="lead">Nove cenas com o modelo do CAD da v4 (o mesmo das contas de massa, CG e vibração). Elas rodam no seu navegador: arraste para girar, role para aproximar. Nas que andam no tempo, dá para pausar, mudar a velocidade e clicar no gráfico para pular para um instante.</p>
+<div class="box ok"><span class="label">O que é dado e o que é desenho</span>
+<ul>
+<li><b>Dado de simulação:</b> os voos (ArduPilot 4.7.3 em SITL com a física da v4), o contraesterço (a gangorra de <code>assets/sim.js</code>), o giroscópio (o modelo de 3 eixos <code>assets/sim3d.js</code>) e a previsão do MPC (a gangorra em C usada na comparação).</li>
+<li><b>Conta feita na hora:</b> a sombra embaixo da hélice, a partir das peças do CAD.</li>
+<li><b>Elementos finitos:</b> os modos de vibração da asa (<code>cad/v4/modos_para_pagina.py</code>, o mesmo modelo de <code>modos_v4.py</code>).</li>
+<li><b>Desenho para explicar:</b> a cena dos três movimentos e a da manutenção (mostram a direção das coisas, não números).</li>
+<li>As hélices aparecem em câmera lenta: a 8000 rpm elas virariam um borrão na tela.</li>
+</ul></div>
+
+<h3 id="3d-voo">1. Os voos no ArduPilot, lado a lado: PID × MPC</h3>
+<p>Os dois voos da v4 no firmware de verdade (ArduCopter 4.7.3 rodando no computador, com a física da v4), um com o PID e outro com o MPC na arfagem. O roteiro é o mesmo: decolagem, pairado, rajadas de 0,02 N·m em cada eixo, degraus de 10°, turbulência e pouso. Os números são os do registro, 50 vezes por segundo.</p>
+<p><b>Como ler:</b> setas azuis = empuxo de cada rotor (o tamanho é a força); seta laranja curva = a rajada empurrando o drone; linha colorida = o caminho dos últimos segundos. Os botões embaixo da barra de tempo pulam para cada parte do voo. "Exagerar ângulos" aumenta só o desenho, os números do painel são os reais.</p>
+<div class="viz3d" data-viz="voo"></div>
+<div class="box analogia"><span class="label">Ver o mesmo voo no visualizador do ArduPilot</span>
+<p>O ArduPilot tem um visualizador de registros que também refaz o voo em 3D e desenha qualquer grandeza do registro. Para usar: baixe um dos registros abaixo, abra o <a href="https://plot.ardupilot.org/" target="_blank" rel="noopener">UAV Log Viewer</a> e arraste o arquivo para a página. O lugar no mapa é o da simulação.</p>
+<ul>
+<li><a href="sitl/registros_ardupilot/v4_servo20ms_pid.BIN" download>v4, servo de 20 ms, PID</a> (registro .BIN, ~6 MB)</li>
+<li><a href="sitl/registros_ardupilot/v4_servo20ms_mpc.BIN" download>v4, servo de 20 ms, MPC</a> (registro .BIN, ~7 MB)</li>
+</ul></div>
+
+<h3 id="3d-explorar">2. A v4 por dentro: cada peça e o porquê</h3>
+<p>Clique numa peça para ver o nome, a massa (com a fonte, e marcada quando é estimativa) e por que ela está ali. "Vista explodida" separa as peças; "ver por dentro" deixa as cascas transparentes. O ponto rosa é o CG e a linha azul é o eixo de inclinação: a distância entre os dois é o braço que faz o empuxo inclinado virar o drone.</p>
+<div class="viz3d" data-viz="explorar"></div>
+
+<h3 id="3d-eixos">3. Os três movimentos: rolar, arfar e guinar</h3>
+<p>Com só dois rotores, o bicóptero precisa de truques diferentes para cada eixo. A seta curva mostra o giro que cada comando provoca; as setas azuis, o empuxo.</p>
+<div class="viz3d" data-viz="eixos"></div>
+
+<h3 id="3d-contraesterco">4. Contraesterço em câmera lenta</h3>
+<p>O drone preso na gangorra, sem controlador. O servo recebe uma ordem de inclinar o rotor 10° para trás. Para o rotor começar a inclinar, o servo empurra o corpo para o lado oposto (seta vermelha, a reação), e durante uns 60 ms o nariz <b>desce</b>, ao contrário do que foi pedido. Só depois o empuxo inclinado (seta azul) ganha e o nariz sobe. É o "volante que primeiro vira para o lado errado" da seção <a href="#contraesterco">Contraesterço</a>. O movimento é pequeno: a lupa aumenta o desenho, e o painel mostra o valor real.</p>
+<div class="viz3d" data-viz="contraesterco"></div>
+
+<h3 id="3d-giro">5. Efeito giroscópio e torque de reação</h3>
+<p>A mesma manobra duas vezes: um degrau de 30° de rolagem com o servo de 20 ms, no modelo de 3 eixos. À esquerda, com o giroscópio das hélices e o torque de reação dos motores; à direita, sem eles. Para rolar, um motor acelera e o outro desacelera. O que acelera empurra o corpo para trás (como uma furadeira torce a mão), e os dois motores deixam de se anular. E cada hélice é um pião (seta verde): inclinar um pião faz ele empurrar para o lado. Resultado: com os efeitos, o nariz gira até ~7° e mexe ~5° na arfagem; sem eles, a rolagem sai limpa. O controle de guinada corrige isso, mas é por isso que os três eixos não são independentes.</p>
+<div class="viz3d" data-viz="giro"></div>
+
+<h3 id="3d-futuro">6. O que o MPC prevê</h3>
+<p>A gangorra com o servo de 20 ms levando uma rajada de 0,02 N·m (de 0,2 a 1,7 s), com o PID à esquerda e o MPC à direita, ajustados pela comparação justa. Os "fantasmas" laranja são o que o MPC calcula, a cada 2,5 ms, que o drone vai fazer daqui a 25, 50, 100 e 150 ms; no gráfico, são os pontos à frente da linha. É isso que o PID não tem: ele só olha o erro de agora. Nesta rajada o PID chega a 3,97° e o MPC a 3,21°.</p>
+<div class="viz3d" data-viz="futuro"></div>
+
+<h3 id="3d-sombra">7. A sombra embaixo da hélice</h3>
+<p>Tudo o que fica logo embaixo da hélice atrapalha o vento que ela joga para baixo. A cena olha do motor para baixo e conta, na hora, quanto da coroa da hélice (a parte que empurra o ar) tem peça embaixo. Mexa na inclinação: com o rotor inclinado, a "sombra" muda de lugar.</p>
+<div class="viz3d" data-viz="sombra"></div>
+
+<h3 id="3d-manutencao">8. Abrir para manutenção</h3>
+<p>Cada parte que precisa ser mexida sai sem desmontar as outras: a bateria por trás, a eletrônica por cima e o servo pela frente.</p>
+<div class="viz3d" data-viz="manutencao"></div>
+
+<h3 id="3d-modos">9. Como a asa vibra</h3>
+<p>Cada peça tem seus ritmos próprios de balançar (os modos), como um balanço de parque. A regra de vibração da v4 diz que nenhum modo em que o rotor participa pode ficar na faixa de ±15 % da rotação de pairado (117 a 158 Hz), porque é aí que o motor empurra. Esta cena mostra as formas calculadas por elementos finitos para a meia asa com o rotor, presa no teto do corpo, espelhada para os dois lados. O movimento está exagerado (milímetros na tela para micrômetros de verdade) e em câmera lenta.</p>
+<p class="meta">A hélice entra como um disco rígido com a massa e a inércia dela (o disco azul). Caso de material do meio: PETG 2,1 GPa, fita de carbono 135 GPa e servo "médio". A rigidez do servo e dos rolamentos são estimativas: medir o servo é a primeira tarefa depois da compra. O caso real (a aeronave inteira solta no ar) está na seção da v4.</p>
+<div class="viz3d" data-viz="modos"></div>
 </section>
 
 <!-- ============================== CONCEITOS ============================== -->
@@ -215,7 +315,7 @@
 <div class="box analogia"><span class="label">Analogia: o chuveiro</span><p>Você gira o registro conforme a água está fria (P). Se ficar um pouco fria por muito tempo, vai girando mais (I). Se percebe que esquentou rápido, já volta um pouco antes de queimar (D). O problema: a água demora a chegar ao chuveiro. Quem gira forte demais fica no "quente–frio–quente". Esse é o dilema do PID com atraso.</p></div>
 <div class="box drone"><span class="label">No nosso drone</span><p>O PID do ArduPilot não sabe que o servo demora. Ganho baixo deixa o drone "mole" (desvia muito na rajada); ganho alto faz oscilar. Veja na <a href="#sim-gangorra">gangorra virtual</a>.</p></div>
 
-<h3 id="mpc">5. O que é MPC (controle preditivo)</h3>
+<h3 id="mpc-conceito">5. O que é MPC (controle preditivo)</h3>
 <p><b>Em uma frase:</b> o MPC usa um modelo do sistema para prever os próximos instantes, testa várias sequências de comandos e aplica o primeiro passo da melhor, respeitando limites (ângulo máximo, velocidade máxima do servo). Depois repete tudo no ciclo seguinte.</p>
 <div class="box analogia"><span class="label">Analogia: o motorista que olha a estrada</span><p>O PID dirige olhando só o capô: reage ao que já aconteceu. O MPC olha a estrada à frente e sabe que o carro demora a responder; começa a virar antes da curva e não pisa além do que o carro aguenta.</p></div>
 <div class="box drone"><span class="label">No nosso drone</span><p>A ideia da pesquisa é um MPC que tem o servo dentro do modelo (atraso, limite de velocidade, folga). O ArduPilot permite plugar um controlador próprio na controladora (o "controlador personalizado") e trocar PID ↔ MPC por uma chave do rádio, com o drone pairando: mesma máquina, mesmo voo.</p></div>
@@ -522,9 +622,285 @@
 <div class="box hip"><span class="label">Hipóteses</span><p>Controladora 12 g, ESC 15 g, receptor 2 g, BEC 10 g, fios 20 g; estrutura 90 / 105 / 120 g para 5" / 6" / 7"; hélices 4,5 / 5,5 / 7,5 g; aviônica 5 W; 80% da bateria usável; ESC 95%. Os dados de 5" são os mais fracos (só 2 linhas publicadas). Na 1ª versão do cálculo, a massa das hélices entrou como ~0 g por erro de unidade; os números aqui já estão corrigidos.</p></div>
 </section>
 
-<!-- ============================== PEÇAS ============================== -->
+<!-- ============================== PEÇAS v4 ============================== -->
+<section id="pecas-v4">
+<h2>Lista de peças v4 (16/12)</h2>
+<p class="meta">A mesma lista do repositório (<code>docs/handoff/lista-de-pecas-v4.md</code>). Nada foi comprado: as peças só serão compradas no mestrado. Na cena <a href="#3d-explorar">A v4 por dentro</a>, cada peça mostra a massa e o porquê.</p>
+<p>Regra desta lista: <strong>só entra preço que foi visto num anúncio ou numa loja</strong>. Onde não há preço em reais conferido,
+está escrito "em reais: não conferido". Nada foi comprado.</p>
+<p>Preços vistos em 16/12/2026, de manhã, no Chrome do Artur (Mercado Livre) e no navegador do app no pc-artur
+(AliExpress). AliExpress: o preço é do anúncio, e o imposto é o "impostos estimados" que a própria página mostra.</p>
+<h3>1. O que a v4 muda na compra (mecânica)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Para quê</th>
+<th>Qtd. que o drone usa</th>
+<th>Preço visto</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rolamento MR128ZZ 8 × 12 × 3,5 mm</td>
+<td>2 por lado, seguram o eixo de inclinação</td>
+<td>4 (kit de 10)</td>
+<td>R$ 40,14 o kit</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/rolamento-pl-mr128zz-8x12x35-mm-escudo-duplo-10-pcs-/p/MLB2074910890">Mercado Livre</a></td>
+</tr>
+<tr>
+<td>Tubo de alumínio 8 × 6 mm, 2" (~51 mm)</td>
+<td>eixo de inclinação, cortado em 33,5 mm (oco: os fios do motor passam por dentro)</td>
+<td>2 (kit de 10)</td>
+<td>R$ 33,47 o kit</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/tubo-de-aluminio-tubo-de-10-pecas-tubo-reto-sem-costura-8x6-mm-2-polegadas/up/MLBU5428436923">Mercado Livre</a></td>
+</tr>
+<tr>
+<td>Barra chata de carbono 0,6 × 5 × 500 mm</td>
+<td>fita de cima da asa: 2 lâminas de 113 mm coladas uma na outra (a de 0,6 dobra na curva; a de 1 mm não)</td>
+<td>226 mm (1 barra; sobram 4 de reserva)</td>
+<td>R$ 73,60 o pacote com 5, frete grátis</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/5-uns-barra-chata-fibra-de-carbono-06x5x500mm/up/MLBU3849200772">Mercado Livre</a></td>
+</tr>
+<tr>
+<td>Barra chata de carbono 1 × 5 × 500 mm</td>
+<td>fitas baixas da frente e de trás (2 de 144 mm)</td>
+<td>288 mm (1 barra)</td>
+<td>R$ 70 o pacote com 5, frete grátis</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/5-uns-barra-chata-fibra-de-carbono-1x5x500mm/up/MLBU3838885861">Mercado Livre</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Os dois anúncios de fita não dizem o módulo nem se a fibra é pultrudada ("alta resistência, baixo peso"): por isso o
+teste de flexão abaixo é obrigatório.</p>
+<p>Saem da lista da v3.2: o tubo de carbono 20 × 18 (R$ 140) e os rolamentos 6703ZZ e 683ZZ.</p>
+<p><strong>Antes de colar a fita, medir</strong> (regra do diário): apoiar a barra de 5 × 1 em dois apoios a 200 mm, pendurar 100 g
+no meio e medir quanto desce. Carbono pultrudado de verdade (≥ 100 GPa) desce <strong>menos de 4 mm</strong>; se descer mais de
+4 mm, a barra não serve para a fita (é fibra de vidro pintada ou resina demais).
+Conta: flecha = F·L³ / (48·E·I), com I = 5 × 1³ / 12 = 0,417 mm⁴ → 3,9 mm para E = 100 GPa; 2,9 mm para 135 GPa.</p>
+<h3>2. Miúdos da v4 (sem preço conferido)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Qtd.</th>
+<th>Preço visto</th>
+<th>Onde</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filamento PETG preto 1 kg</td>
+<td>~170 g (corpo, capota, asa, tampas, acoplamentos, chassi)</td>
+<td>R$ 60,40</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/filamento-masterprint-petg-3d-cor-preto-175mm-1kg-original/p/MLB24229494">Mercado Livre (Masterprint)</a></td>
+<td>o CAD usa grafite; preto serve</td>
+</tr>
+<tr>
+<td>Filamento PETG laranja 1 kg</td>
+<td>~42 g (gaveta, cauda, copos)</td>
+<td>R$ 67,85</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/filamento-impressora-3d-petg-175mm-1kg-masterprint-laranja/p/MLB53440040">Mercado Livre (Masterprint)</a></td>
+<td>só a cor; dá para fazer tudo de uma cor</td>
+</tr>
+<tr>
+<td>Insertos de latão M3</td>
+<td>4</td>
+<td>R$ 33,90 (50 un.)</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/kit-50-unidades-inserto-metalico-de-rosca-m3-impressoes-3d/up/MLBU3088942843">Mercado Livre</a></td>
+<td>asa no corpo; conferir o Ø do inserto com o furo do STL</td>
+</tr>
+<tr>
+<td>Insertos de latão M2,5</td>
+<td>6 (tampas do servo) + 2 (capota) + 2 (cauda) + 1 (mastro do chassi)</td>
+<td>R$ 31,99 (50 un.)</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/inserto-metalico-de-rosca-m25-impressoes-3d-kit-50-unidades/up/MLBU3989912768">Mercado Livre</a></td>
+<td>idem</td>
+</tr>
+<tr>
+<td>Parafuso Allen cabeça abaulada M3 × 8 inox</td>
+<td>4</td>
+<td>R$ 20,60 (20 un.)</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/kit-20-x-parafuso-allen-m3-x-8-inox-cabeca-abaulada/p/MLB2079618772">Mercado Livre</a></td>
+<td>cabeça até 1,65 mm de altura e 5,7 mm de Ø: é o que passa no canal da gaveta. Medir antes de montar</td>
+</tr>
+<tr>
+<td>Parafuso Allen M2,5 × 8 inox</td>
+<td>11</td>
+<td>R$ 39,99 (10 un.)</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/parafuso-allen-cabeca-cilindrica-m25-x-8mm-inox-10-pecas/up/MLBU3055660330">Mercado Livre</a></td>
+<td>tampas, capota, cauda (comprar 2 pacotes)</td>
+</tr>
+<tr>
+<td>Epóxi de cura lenta (24 h)</td>
+<td>1</td>
+<td>R$ 234,27 (234 g)</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/adesivo-cola-epoxi-araldite-profissional-industrial-24h-234g/up/MLBU3433949000">Mercado Livre (Araldite Profissional 24 h)</a></td>
+<td>colar as fitas. Bisnaga menor: <a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/tekbond-araldite-cola-epoxi-hobby-16g/p/MLB30994167">Araldite Hobby 16 g, R$ 25,99</a>: conferir no anúncio se é de cura lenta</td>
+</tr>
+<tr>
+<td>Conector XT60E-M de painel</td>
+<td>1</td>
+<td>R$ 16,37</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/conector-xt60e-macho-xt60e-m-amass-para-montagem-em-frame/p/MLB2116635338">Mercado Livre (Amass)</a></td>
+<td>conferir as medidas com a moldura do chassi (16 × 8,6 mm)</td>
+</tr>
+<tr>
+<td>Amortecedor de borracha M2/M3 (8 un.)</td>
+<td>4</td>
+<td>R$ 14,50</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/8x-amortecedor-borracha-anti-vibracao-montagem-m2-m3-drone/up/MLBU1479737557">Mercado Livre</a></td>
+<td>a rigidez decide os modos da controladora (regra V6)</td>
+</tr>
+<tr>
+<td>Parafusos M3 do motor</td>
+<td>8</td>
+<td>—</td>
+<td>vêm com o motor</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3. Propulsão e eletrônica (iguais às da v3.2)</h3>
+<p>Preços em reais vindos da lista v2 (14/12, anúncios vistos no navegador do Artur, com imposto e frete):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Qtd.</th>
+<th>Preço (14/12)</th>
+<th>Onde foi visto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controladora Holybro Kakute H743-Wing</td>
+<td>1</td>
+<td>R$ 1.223 (R$ 728,78 + R$ 450,57 de imposto + R$ 43,17 de frete)</td>
+<td>AliExpress (no Mercado Livre: R$ 1.493)</td>
+</tr>
+<tr>
+<td>ESC Holybro Tekko32 F4 4 em 1 Mini 50 A</td>
+<td>1</td>
+<td>R$ 519 (R$ 385,99 + R$ 132,60)</td>
+<td>AliExpress</td>
+</tr>
+<tr>
+<td>Servo KST DS215MG V8.0</td>
+<td>2</td>
+<td>R$ 486 (R$ 242,92 cada)</td>
+<td>print do Artur</td>
+</tr>
+<tr>
+<td>Receptor RadioMaster RP2 V2 ELRS</td>
+<td>1</td>
+<td>R$ 155</td>
+<td>AliExpress</td>
+</tr>
+<tr>
+<td>Rádio RadioMaster Pocket ELRS</td>
+<td>1</td>
+<td>R$ 566</td>
+<td>AliExpress</td>
+</tr>
+<tr>
+<td>Carregador ToolkitRC M7AC</td>
+<td>1</td>
+<td>R$ 564</td>
+<td>Mercado Livre</td>
+</tr>
+<tr>
+<td>Bolsa de segurança para bateria</td>
+<td>1</td>
+<td>R$ 74</td>
+<td>Mercado Livre</td>
+</tr>
+</tbody>
+</table></div>
+<p>Motor e hélices (AliExpress, em reais, 16/12):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Qtd.</th>
+<th>Preço visto</th>
+<th>Imposto estimado</th>
+<th>Loja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Motor T-Motor F90 2806.5 <strong>1500KV</strong></td>
+<td>2 (+1 de reserva)</td>
+<td>R$ 167,59 cada</td>
+<td>+ R$ 41,91 cada</td>
+<td><a target="_blank" rel="noopener" href="https://pt.aliexpress.com/item/1005009261406118.html">AliExpress (Drone Flight Model Store)</a>, opção "1PCS 1500KV". Outro anúncio: <a target="_blank" rel="noopener" href="https://pt.aliexpress.com/item/1005002265808450.html">R$ 211,46 + R$ 52,91 (Dragon model)</a>. Ficha: <a target="_blank" rel="noopener" href="https://store.tmotor.com/goods.php?id=1064">T-Motor</a></td>
+</tr>
+<tr>
+<td>Hélice Gemfan F8041 dobrável, <strong>2 pás</strong></td>
+<td>2 pares (vem 2 pares: 1 de reserva)</td>
+<td>R$ 37,59</td>
+<td>+ R$ 9,45</td>
+<td><a target="_blank" rel="noopener" href="https://pt.aliexpress.com/item/1005009835338494.html">AliExpress (BlackHawk FPV Store)</a>, opção "2Pairs 8041F-2"</td>
+</tr>
+<tr>
+<td>Hélice Gemfan F8041 dobrável, <strong>3 pás</strong> — plano B da vibração</td>
+<td>2 pares</td>
+<td>R$ 44,49</td>
+<td>+ R$ 11,14</td>
+<td>mesmo anúncio, opção "2Pairs 8041F-3"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nenhum dos dois anúncios de motor é da loja oficial da T-Motor; o de R$ 167,59 é o mais barato visto.</p>
+<p><strong>Bateria Li-ion 4S1P de 21700 (~300 g, XT60): não achei pronta no Brasil.</strong> Busquei no Mercado Livre ("bateria
+4s1p 21700", "bateria li-ion 4s 21700 drone xt60", "bateria li-ion 4s1p 21700 xt60 fpv") e no AliExpress: só apareceram
+packs de 6S, packs de aspirador de pó (18650) e células soltas. As referências de fora continuam:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>Preço na loja</th>
+<th>Onde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auline S70 4500 mAh 4S</td>
+<td>US$ 66,99</td>
+<td><a target="_blank" rel="noopener" href="https://www.getfpv.com/batteries/lithium-ion-batteries/auline-21700-s70-4500mah-14-8v-70a-4s-li-ion-battery-xt60.html">GetFPV</a></td>
+</tr>
+<tr>
+<td>Racepow RS50 5000 mAh 4S1P, 292 g, 43 × 73 × 43 mm</td>
+<td>€ 44,49</td>
+<td><a target="_blank" rel="noopener" href="https://www.rotorama.com/product/racepow-inr21700-rs50-5000mah-4s1p">Rotorama</a></td>
+</tr>
+<tr>
+<td>Pack 6S1P 21700 4000 mAh (não serve: 6S)</td>
+<td>R$ 719</td>
+<td><a target="_blank" rel="noopener" href="https://www.mercadolivre.com.br/bateria-li-ion-6s1p-21700-40pl-4000mah-222v-xt60-drone-fpv/p/MLB2136384676">Mercado Livre</a> — o mesmo vendedor talvez monte um 4S sob encomenda: perguntar</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bateria de lítio quase não vem por correio internacional (já visto na lista v2). Decisão sua: importar por um
+redirecionador, pedir a uma loja brasileira de packs que monte um 4S1P de 21700, ou voar com LiPo 4S enquanto isso
+(muda a massa e o tempo de voo: refazer <code>aero_propulsao_v4.py</code>).</p>
+<h3>4. O que conferir no anúncio antes de comprar</h3>
+<ol>
+<li>Bateria: cabe na gaveta se tiver até <strong>76 × 43 × 43 mm</strong> e o XT60 sair pela face de 43 × 43.</li>
+<li>Fita: "pultrudada" ou "unidirecional" no anúncio; depois, o teste de flexão acima.</li>
+<li>Hélice: furo de 5 mm (a F8041 tem) e as duas mãos (horária e anti-horária).</li>
+<li>Rolamento: MR128<strong>ZZ</strong> (blindado dos dois lados), 8 × 12 × 3,5.</li>
+</ol>
+</section>
+
+<!-- ============================== PEÇAS v2 (histórico) ============================== -->
 <section id="pecas">
-<h2>Lista de peças v2</h2>
+<h2>Lista de peças v2 (histórico)</h2>
+<p class="meta">A lista da v2 (14 e 15/12), guardada como registro. A eletrônica e o servo continuam os mesmos na v4; motor, hélice, bateria e mecânica mudaram (veja a lista v4 acima).</p>
+<details><summary>Abrir a lista v2</summary>
 <p class="lead">Cada peça tem o porquê, a opção A (recomendada), uma alternativa e o preço conferido na fonte. <b>Nada é comprado antes das simulações.</b></p>
 <div class="grid3" id="pc-resumo"></div>
 <div class="box hip"><span class="label">De onde vêm os preços</span>
@@ -589,11 +965,14 @@
 <li><b>Opcionais que ajudam a pesquisa:</b> um <b>encoder magnético no eixo de inclinação</b> (ex.: MT6701) para medir o ângulo real do servo durante o voo, já que o servo não informa onde está, e um balanceador de hélice (menos vibração).</li>
 </ol>
 <p class="meta">Ferramentas que você já deve ter: ferro de solda com potência para soldar XT60, multímetro, cabo USB-C para a controladora e o ESP32 com o encoder óptico para medir o servo.</p>
+</details>
 </section>
 
 <!-- ============================== CAD ============================== -->
 <section id="cad">
-<h2>CAD do drone (v2.3)</h2>
+<h2>CAD v2.3 (histórico)</h2>
+<p class="meta">O CAD da v2.3 (15/12), guardado como registro de como o projeto chegou na v4. O modelo atual é o da <a href="#v4">v4</a> e o das cenas da <a href="#v4-3d">v4 em 3D</a>.</p>
+<details><summary>Abrir o CAD v2.3</summary>
 <p class="lead">O drone inteiro, peça por peça: as compradas com as medidas do fabricante e as impressas desenhadas para elas. Daqui saem o peso, o centro de gravidade (CG) e as inércias que as simulações usam, e os arquivos para imprimir. A v2 (15/12) foi redesenhada a partir de testes de desempenho feitos na v1.</p>
 <div class="box analogia"><span class="label">Desenho feito por código</span><p>O CAD é um programa em Python (CadQuery). Cada medida é um número no começo do arquivo. Quando o servo chegar e você medir as orelhas dele com o paquímetro, basta trocar o número e rodar de novo: peças, peso, CG, inércias e este modelo 3D se refazem sozinhos. É como uma receita: mudou a farinha, o bolo inteiro se ajusta.</p></div>
 <div class="box hip"><span class="label">Checagem de 15/12 (v2.3): o que estava errado e o que mudou</span>
@@ -695,6 +1074,7 @@
 <li><b>Frequência do braço e da gaiola, de verdade:</b> com o drone montado, ligar o registro de vibração do ArduPilot (FFT) num voo preso. Os picos mostram se o braço e os pilares ficam acima de 358 Hz, como na conta.</li>
 </ul>
 <p class="meta">Nada disso muda a forma do drone; muda só o encaixe das peças impressas, e o programa refaz tudo em segundos.</p></div>
+</details>
 </section>
 
 <!-- ============================== CONSTRUÇÃO ============================== -->
@@ -832,5 +1212,6 @@
 <script src="assets/app3d.js"></script>
 <script src="assets/cad-dados.js"></script>
 <script type="module" src="assets/cad3d.js"></script>
+<script type="module" src="assets/v4/v4-3d.js"></script>
 </body>
 </html>
