@@ -1,0 +1,18 @@
+Peças impressas do bicóptero v4 (16/12/2026). Material: PETG. Nenhuma peça precisa de suporte.
+Orientação: os STL já saem na posição de impressão (conferida pelo verificador cad/v4/checar_v4.py).
+
+Peça                      Qtd  Massa (g)  Como imprimir
+fuselagem.stl              1    54,9      em pé sobre a boca de trás do túnel (nariz para cima), aba (brim) de 5 mm
+capota.stl                 1    14,3      em pé sobre a borda de trás (ponta para cima), com aba
+chassi_da_eletronica.stl   1     9,1      de lado
+asa.stl                    1    57,1      deitada com a face de trás na mesa; ligar a detecção de pontes
+                                          (a face da frente fecha em ponte sobre as cavernas); 5 filetes de parede
+tampa_do_servo_esq.stl     1     2,3      face de fora na mesa
+tampa_do_servo_dir.stl     1     2,3      face de fora na mesa
+gaveta.stl                 1+    25,0     deitada, piso na mesa (uma por bateria)
+cauda_da_gaveta.stl        1     9,0      de ponta para baixo (lingueta para cima), com aba
+copo_do_motor.stl          2     8,2      em pé, quilha na mesa, com aba; passar o ferro (ironing) no assento do motor
+acoplamento.stl            2     0,8      em pé
+
+Antes de colar as fitas de carbono: teste de flexão (docs/handoff/lista-de-pecas-v4.md).
+Insertos de latão: conferir o diâmetro do inserto comprado com o furo do STL.
