@@ -145,8 +145,9 @@ def checar(g, massas, impressas, P):
         bb = bolso.BoundingBox()
         nao = []
         for (a, b, c) in BATERIAS:
-            caixa = cq.Solid.makeBox(a + 1, b + 1, c + 1, V(bb.center.x - (c + 1) / 2, bb.center.y - (a + 1) / 2,
-                                                            bb.center.z - (b + 1) / 2))
+            # bloco de 2 x 2 células 21700 (Ø21,5): quinas longitudinais com o raio da célula (10 mm, com folga)
+            caixa = (cq.Workplane("XY").box(c + 1, a + 1, b + 1).translate((bb.center.x, bb.center.y, bb.center.z))
+                     .edges("|X").fillet(10.0).val())
             fora = b3.props_vol(caixa.cut(bolso))[0]
             if fora > 1.0:
                 nao.append([a, b, c, round(fora, 1)])
@@ -154,7 +155,8 @@ def checar(g, massas, impressas, P):
         if nao:
             falhas.append(f"gaveta_serve_todas: não cabem {nao}")
         movel = composto([(n, s) for (n, _, s) in g["gaveta"]])
-        fixas_sem_xt = composto([(n, s) for (n, s) in fixas if not n.startswith("XT60 fixo")])
+        da_gaveta = {n for (n, _, _) in g["gaveta"]}
+        fixas_sem_xt = composto([(n, s) for (n, s) in fixas if not n.startswith("XT60 fixo") and n not in da_gaveta])
         pior = 0.0
         for dx in range(0, 101, 2):
             pior = max(pior, b3.interseccao_mm3(movel.translate(V(-dx, 0, 0)), fixas_sem_xt))

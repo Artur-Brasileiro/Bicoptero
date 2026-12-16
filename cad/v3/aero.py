@@ -2,8 +2,8 @@
 
 - areas(g): áreas vistas de frente, de lado e de cima (projeções da malha rasterizadas a 0,25 mm), sem as pás.
 - sombra(g, P, cd): quanto da coroa do disco da hélice esquerda (de 0,2R a R) tem peça embaixo, e a perda de empuxo
-  estimada ponderando cada ponto pelo coeficiente de arrasto (Cd) da peça mais alta ali (é nela que o vento da
-  hélice bate primeiro). O lado direito é o espelho.
+  estimada ponderando cada ponto pelo coeficiente de arrasto (Cd) da peça mais alta ali (z-buffer: é nela que o
+  vento da hélice bate primeiro). O lado direito é o espelho.
 
 Cd por forma, no vento que desce (faixas de referência, ESTIMATIVAS; ordem de grandeza de Hoerner, "Fluid-Dynamic
 Drag"): placa (superfície plana de frente para o vento) 1,0-1,28; cilindro 0,8-1,2; arco (topo arredondado) 0,5-0,8;
@@ -57,18 +57,33 @@ def sombra(g, P, cd="alto"):
     rr = np.hypot(X - R.x, Y - R.y)
     coroa = (rr >= 0.2 * Rp) & (rr <= Rp)
     pecas = _pecas(g)
-    tris, dono = [], []
+    # z-buffer: em cada ponto da grade fica a peça mais alta (é nela que o vento da hélice bate primeiro)
+    zbuf = np.full((h, w), -1e9); rotulo = np.full((h, w), -1, dtype=np.int64)
     for i, (n, t) in enumerate(pecas):
-        if len(t):
-            tris.append(t); dono.append(np.full(len(t), i))
-    tris = np.concatenate(tris); dono = np.concatenate(dono)
-    ordem = np.argsort(tris[:, :, 2].max(axis=1))                 # pintor: do mais baixo para o mais alto
-    im = Image.new("I", (w, h), -1); d = ImageDraw.Draw(im)
-    for t, i in zip(tris[ordem], dono[ordem]):
-        if t[:, 2].min() > g["z_helice"]:
-            continue                                                # acima do disco (porca, ponta do eixo)
-        d.polygon([((p[0] - a0) * ESC, (b1 - p[1]) * ESC) for p in t], fill=int(i))
-    rotulo = np.array(im, dtype=np.int64)
+        if not len(t):
+            continue
+        for tri in t:
+            if tri[:, 2].min() > g["z_helice"]:
+                continue                                            # acima do disco (porca, ponta do eixo)
+            u = (tri[:, 0] - a0) * ESC; v = (b1 - tri[:, 1]) * ESC   # coluna, linha (fracionárias)
+            c0, c1 = int(max(np.floor(u.min()), 0)), int(min(np.ceil(u.max()), w - 1))
+            r0, r1 = int(max(np.floor(v.min()), 0)), int(min(np.ceil(v.max()), h - 1))
+            if c1 < c0 or r1 < r0:
+                continue
+            cc_, rr_ = np.meshgrid(np.arange(c0, c1 + 1), np.arange(r0, r1 + 1))
+            den = (v[1] - v[2]) * (u[0] - u[2]) + (u[2] - u[1]) * (v[0] - v[2])
+            if abs(den) < 1e-12:
+                continue
+            l0 = ((v[1] - v[2]) * (cc_ - u[2]) + (u[2] - u[1]) * (rr_ - v[2])) / den
+            l1 = ((v[2] - v[0]) * (cc_ - u[2]) + (u[0] - u[2]) * (rr_ - v[2])) / den
+            l2 = 1.0 - l0 - l1
+            dentro = (l0 >= -1e-9) & (l1 >= -1e-9) & (l2 >= -1e-9)
+            if not dentro.any():
+                continue
+            z = l0 * tri[0, 2] + l1 * tri[1, 2] + l2 * tri[2, 2]
+            zb = zbuf[r0:r1 + 1, c0:c1 + 1]; rb = rotulo[r0:r1 + 1, c0:c1 + 1]
+            m = dentro & (z > zb)
+            zb[m] = z[m]; rb[m] = i
     A = coroa.sum()
     por_parte, perda, area = {}, 0.0, 0.0
     for i, (n, _) in enumerate(pecas):

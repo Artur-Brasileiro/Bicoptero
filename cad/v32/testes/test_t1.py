@@ -21,6 +21,23 @@ def test_sombra_v31():
     return g
 
 
+def test_zbuffer_peca_mais_alta(aero_mod=None):
+    """uma barra longa inclinada (baixa perto da placa, alta na outra ponta: o triângulo de cima dela tem z máximo
+    maior que a placa) e uma placa pequena acima da parte baixa da barra. Embaixo da placa quem leva o vento é a
+    placa, não a barra (um pintor que ordena triângulos pelo z máximo erra isso)."""
+    import cadquery as cq
+    aero = aero_mod or __import__("aero")
+    V = cq.Vector
+    barra = cq.Solid.makeBox(4.0, 160.0, 2.0, V(-2.0, 40.0, 0.0)).rotate(V(0, 40, 0), V(1, 40, 0), 25.0)
+    placa = cq.Solid.makeBox(20.0, 20.0, 1.0, V(-10.0, 50.0, 30.0))
+    g = dict(fixas=[("placa", "x", placa), ("barra", "x", barra)], gira_e=[], gira_d=[], R_e=V(0, 120.0, 40.0),
+             z_helice=100.0, forma={"placa": "carenado"})
+    s = aero.sombra(g, {"helice_D": 203.3}, "alto")
+    coroa = 3.14159 * (101.65 ** 2 - 20.33 ** 2)
+    assert s["por_parte"]["placa"]["area_pct"] > 0.9 * 100.0 * 400.0 / coroa, s       # a placa inteira aparece
+    assert s["por_parte"]["barra"]["area_pct"] < 100.0 * (418.0 - 0.6 * 80.0) / coroa, s  # a barra some embaixo dela
+
+
 def test_areas_v31(g):
     import aero
     a = aero.areas(g)
@@ -48,6 +65,7 @@ def test_checar_v31_reprova():
 
 if __name__ == "__main__":
     test_regra_furo(); print("ok test_regra_furo")
+    test_zbuffer_peca_mais_alta(); print("ok test_zbuffer_peca_mais_alta")
     g = test_sombra_v31(); print("ok test_sombra_v31")
     test_areas_v31(g); print("ok test_areas_v31")
     test_checar_v31_reprova(); print("ok test_checar_v31_reprova")

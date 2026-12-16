@@ -1,0 +1,802 @@
+{
+ "versao": "CAD v3.2 (15/12/2026): braços fixos, gaveta da bateria pela traseira, fuselagem, ponta com quilha",
+ "massa_total_g": 776.1,
+ "massa_estimada_g": 559.0,
+ "cg_mm": [
+  0.0,
+  0.0,
+  -4.9
+ ],
+ "I_cg_kgm2": {
+  "Ixx_rolagem": 0.004094758606271026,
+  "Iyy_arfagem": 0.002121698310680399,
+  "Izz_guinada": 0.004137465885454467,
+  "Ixy": 9.692696160453207e-12,
+  "Ixz": -2.3607688789546967e-05,
+  "Iyz": -5.689116989742616e-12
+ },
+ "z_eixo_mm": 46.0,
+ "z_helice_mm": 70.5,
+ "z_chao_mm": -63.1,
+ "H_eixo_mm": 50.9,
+ "braco_empuxo_mm": 52.7,
+ "H_helice_mm": 75.4,
+ "y_motor_mm": 124.7,
+ "comprimento_mm": 210.2,
+ "largura_sem_helices_mm": 312.5,
+ "altura_mm": 141.7,
+ "envergadura_com_helices_mm": 452.6,
+ "tubo_do_braco_mm": 46.5,
+ "parte_que_gira": {
+  "massa_g": 66.6,
+  "cg_mm": [
+   -0.0,
+   123.6,
+   56.4
+  ],
+  "cg_acima_do_eixo_mm": 10.4,
+  "Im_eixo_kgm2": 3.6775104924617984e-05
+ },
+ "bateria_x_mm": -21.18,
+ "massa_por_grupo_g": {
+  "impressa": 191.2,
+  "eletronica": 61.1,
+  "miudezas": 49.0,
+  "servo": 40.0,
+  "mecanismo": 18.2,
+  "bateria": 300.0,
+  "propulsao": 116.6
+ },
+ "pecas": [
+  {
+   "id": "corpo",
+   "nome": "corpo",
+   "grupo": "impressa",
+   "massa_g": 76.96,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    17.3,
+    -0.0,
+    -31.3
+   ]
+  },
+  {
+   "id": "tampa_do_bico",
+   "nome": "tampa do bico",
+   "grupo": "impressa",
+   "massa_g": 8.24,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    73.7,
+    -0.0,
+    -3.7
+   ]
+  },
+  {
+   "id": "controladora",
+   "nome": "controladora",
+   "grupo": "eletronica",
+   "massa_g": 28.0,
+   "fonte": "Holybro (com placa USB)",
+   "estimativa": false,
+   "cg_mm": [
+    69.8,
+    -0.0,
+    -24.2
+   ]
+  },
+  {
+   "id": "esc",
+   "nome": "ESC",
+   "grupo": "eletronica",
+   "massa_g": 15.6,
+   "fonte": "Holybro",
+   "estimativa": false,
+   "cg_mm": [
+    69.8,
+    -0.0,
+    -43.5
+   ]
+  },
+  {
+   "id": "capacitor",
+   "nome": "capacitor",
+   "grupo": "eletronica",
+   "massa_g": 5.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    99.1,
+    0.0,
+    -26.6
+   ]
+  },
+  {
+   "id": "receptor",
+   "nome": "receptor",
+   "grupo": "eletronica",
+   "massa_g": 0.55,
+   "fonte": "RaceDayQuads",
+   "estimativa": false,
+   "cg_mm": [
+    69.8,
+    -0.0,
+    -14.9
+   ]
+  },
+  {
+   "id": "gps_reserva",
+   "nome": "GPS (reserva)",
+   "grupo": "eletronica",
+   "massa_g": 12.0,
+   "fonte": "estimativa (GPS M10 pequeno, reserva)",
+   "estimativa": true,
+   "cg_mm": [
+    69.8,
+    0.0,
+    4.0
+   ]
+  },
+  {
+   "id": "xt60_fixo",
+   "nome": "XT60 fixo",
+   "grupo": "miudezas",
+   "massa_g": 3.0,
+   "fonte": "estimativa (metade do XT60 com 2 cm de fio)",
+   "estimativa": true,
+   "cg_mm": [
+    36.9,
+    0.0,
+    -10.6
+   ]
+  },
+  {
+   "id": "braco_esq",
+   "nome": "braço esq.",
+   "grupo": "impressa",
+   "massa_g": 15.68,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    97.0,
+    25.5
+   ]
+  },
+  {
+   "id": "servo_esq",
+   "nome": "servo esq.",
+   "grupo": "servo",
+   "massa_g": 20.0,
+   "fonte": "ficha KST",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    83.5,
+    40.4
+   ]
+  },
+  {
+   "id": "rolamento_esq",
+   "nome": "rolamento esq.",
+   "grupo": "mecanismo",
+   "massa_g": 0.5,
+   "fonte": "estimativa (683ZZ)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    154.7,
+    46.0
+   ]
+  },
+  {
+   "id": "rolamento_grande_esq",
+   "nome": "rolamento grande esq.",
+   "grupo": "mecanismo",
+   "massa_g": 4.0,
+   "fonte": "6703ZZ: 4 g (Kugellager-Express; Enduro 6703 na bike24)",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    101.1,
+    46.0
+   ]
+  },
+  {
+   "id": "tampa_do_servo_esq",
+   "nome": "tampa do servo esq.",
+   "grupo": "impressa",
+   "massa_g": 1.82,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    67.1,
+    40.1
+   ]
+  },
+  {
+   "id": "tubo_do_braco_esq",
+   "nome": "tubo do braço esq.",
+   "grupo": "mecanismo",
+   "massa_g": 4.18,
+   "fonte": "anúncio (45 g por 50 cm) x comprimento",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    53.1,
+    -2.6
+   ]
+  },
+  {
+   "id": "carenagem_esq",
+   "nome": "carenagem esq.",
+   "grupo": "impressa",
+   "massa_g": 7.79,
+   "fonte": "CAD (PETG, 2 filetes, 10 %: carenagem não leva carga)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    63.8,
+    -8.9
+   ]
+  },
+  {
+   "id": "braco_dir",
+   "nome": "braço dir.",
+   "grupo": "impressa",
+   "massa_g": 15.68,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -97.0,
+    25.5
+   ]
+  },
+  {
+   "id": "servo_dir",
+   "nome": "servo dir.",
+   "grupo": "servo",
+   "massa_g": 20.0,
+   "fonte": "ficha KST",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -83.5,
+    40.4
+   ]
+  },
+  {
+   "id": "rolamento_dir",
+   "nome": "rolamento dir.",
+   "grupo": "mecanismo",
+   "massa_g": 0.5,
+   "fonte": "estimativa (683ZZ)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -154.7,
+    46.0
+   ]
+  },
+  {
+   "id": "rolamento_grande_dir",
+   "nome": "rolamento grande dir.",
+   "grupo": "mecanismo",
+   "massa_g": 4.0,
+   "fonte": "6703ZZ: 4 g (Kugellager-Express; Enduro 6703 na bike24)",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    -101.1,
+    46.0
+   ]
+  },
+  {
+   "id": "tampa_do_servo_dir",
+   "nome": "tampa do servo dir.",
+   "grupo": "impressa",
+   "massa_g": 1.82,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -67.1,
+    40.1
+   ]
+  },
+  {
+   "id": "tubo_do_braco_dir",
+   "nome": "tubo do braço dir.",
+   "grupo": "mecanismo",
+   "massa_g": 4.18,
+   "fonte": "anúncio (45 g por 50 cm) x comprimento",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -53.1,
+    -2.6
+   ]
+  },
+  {
+   "id": "carenagem_dir",
+   "nome": "carenagem dir.",
+   "grupo": "impressa",
+   "massa_g": 7.79,
+   "fonte": "CAD (PETG, 2 filetes, 10 %: carenagem não leva carga)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -63.8,
+    -8.9
+   ]
+  },
+  {
+   "id": "gaveta",
+   "nome": "gaveta",
+   "grupo": "impressa",
+   "massa_g": 39.71,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -29.6,
+    0.0,
+    -35.5
+   ]
+  },
+  {
+   "id": "bateria",
+   "nome": "bateria",
+   "grupo": "bateria",
+   "massa_g": 300.0,
+   "fonte": "4S1P 21700 pronta: 274–307 g nas 5 achadas (KiwiQuads P50B 307 g); 300 g",
+   "estimativa": true,
+   "cg_mm": [
+    -20.7,
+    0.0,
+    -27.1
+   ]
+  },
+  {
+   "id": "xt60_da_bateria",
+   "nome": "XT60 da bateria",
+   "grupo": "miudezas",
+   "massa_g": 0.0,
+   "fonte": "vem na bateria (já na massa dela)",
+   "estimativa": false,
+   "cg_mm": [
+    26.9,
+    0.0,
+    -10.6
+   ]
+  },
+  {
+   "id": "berco_esq",
+   "nome": "berço esq.",
+   "grupo": "impressa",
+   "massa_g": 7.79,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    117.0,
+    44.4
+   ]
+  },
+  {
+   "id": "motor_esq",
+   "nome": "motor esq.",
+   "grupo": "propulsao",
+   "massa_g": 46.7,
+   "fonte": "T-Motor (F90 1500KV)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    124.7,
+    55.0
+   ]
+  },
+  {
+   "id": "helice_esq",
+   "nome": "hélice esq.",
+   "grupo": "propulsao",
+   "massa_g": 11.6,
+   "fonte": "GetFPV (Gemfan F8041; outra ficha: 7,79 g)",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    124.7,
+    70.5
+   ]
+  },
+  {
+   "id": "braco_do_servo_esq",
+   "nome": "braço do servo esq.",
+   "grupo": "mecanismo",
+   "massa_g": 0.4,
+   "fonte": "RJX (0,5 g inteiro; cortado)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    99.5,
+    45.4
+   ]
+  },
+  {
+   "id": "espacador_esq",
+   "nome": "espaçador esq.",
+   "grupo": "impressa",
+   "massa_g": 0.07,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    149.7,
+    46.0
+   ]
+  },
+  {
+   "id": "berco_dir",
+   "nome": "berço dir.",
+   "grupo": "impressa",
+   "massa_g": 7.79,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    -0.0,
+    -117.0,
+    44.4
+   ]
+  },
+  {
+   "id": "motor_dir",
+   "nome": "motor dir.",
+   "grupo": "propulsao",
+   "massa_g": 46.7,
+   "fonte": "T-Motor (F90 1500KV)",
+   "estimativa": false,
+   "cg_mm": [
+    -0.0,
+    -124.7,
+    55.0
+   ]
+  },
+  {
+   "id": "helice_dir",
+   "nome": "hélice dir.",
+   "grupo": "propulsao",
+   "massa_g": 11.6,
+   "fonte": "GetFPV (Gemfan F8041; outra ficha: 7,79 g)",
+   "estimativa": false,
+   "cg_mm": [
+    0.0,
+    -124.7,
+    70.5
+   ]
+  },
+  {
+   "id": "braco_do_servo_dir",
+   "nome": "braço do servo dir.",
+   "grupo": "mecanismo",
+   "massa_g": 0.4,
+   "fonte": "RJX (0,5 g inteiro; cortado)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -99.5,
+    45.4
+   ]
+  },
+  {
+   "id": "espacador_dir",
+   "nome": "espaçador dir.",
+   "grupo": "impressa",
+   "massa_g": 0.07,
+   "fonte": "CAD (PETG, 4 filetes, 30 %)",
+   "estimativa": true,
+   "cg_mm": [
+    0.0,
+    -149.7,
+    46.0
+   ]
+  },
+  {
+   "id": "xt60_e_fios_de_potencia",
+   "nome": "XT60 e fios de potência",
+   "grupo": "miudezas",
+   "massa_g": 12.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    40.9,
+    0,
+    -26.6
+   ]
+  },
+  {
+   "id": "cabos_de_sinal",
+   "nome": "cabos de sinal",
+   "grupo": "miudezas",
+   "massa_g": 6.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    70.9,
+    0,
+    -20
+   ]
+  },
+  {
+   "id": "parafusos,_insertos_e_pinos",
+   "nome": "parafusos, insertos e pinos",
+   "grupo": "miudezas",
+   "massa_g": 22.0,
+   "fonte": "estimativa",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    0,
+    -15
+   ]
+  },
+  {
+   "id": "fios_do_motor_esq",
+   "nome": "fios do motor esq.",
+   "grupo": "miudezas",
+   "massa_g": 3.0,
+   "fonte": "estimativa (extensão dos fios)",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    84.7,
+    21.0
+   ]
+  },
+  {
+   "id": "fios_do_motor_dir",
+   "nome": "fios do motor dir.",
+   "grupo": "miudezas",
+   "massa_g": 3.0,
+   "fonte": "estimativa (extensão dos fios)",
+   "estimativa": true,
+   "cg_mm": [
+    0,
+    -84.7,
+    21.0
+   ]
+  }
+ ],
+ "impressas": [
+  {
+   "arquivo": "stl/corpo.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    172.0,
+    94.9,
+    63.9
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/tampa_do_bico.stl",
+   "quantidade": 1,
+   "caixa_mm": [
+    63.9,
+    54.2,
+    12.2
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/gaveta.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    114.4,
+    56.0,
+    55.7
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/braco_capsula.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    23.2,
+    102.7,
+    67.3
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/carenagem.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    25.6,
+    54.5,
+    54.4
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/berco_do_motor.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    38.0,
+    46.9,
+    28.0
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/tampa_do_servo.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    15.8,
+    35.0,
+    3.1
+   ],
+   "cabe_na_mesa": true
+  },
+  {
+   "arquivo": "stl/espacador.stl",
+   "quantidade": 2,
+   "caixa_mm": [
+    4.5,
+    4.5,
+    7.1
+   ],
+   "cabe_na_mesa": true
+  }
+ ],
+ "parametros": {
+  "motor_D": 33.4,
+  "motor_corpo_h": 22.0,
+  "motor_total_h": 34.7,
+  "motor_m": 46.7,
+  "motor_furo_r": [
+   9.5,
+   13.4
+  ],
+  "helice_D": 203.3,
+  "helice_m": 11.6,
+  "helice_cubo_h": 7.25,
+  "helice_cubo_D": 26.0,
+  "folga_discos": 46.0,
+  "helice_acima_eixo": 24.5,
+  "servo_L": 23.0,
+  "servo_W": 12.0,
+  "servo_H": 27.5,
+  "servo_m": 20.0,
+  "servo_eixo_do_topo": 5.8,
+  "servo_estria_h": 3.5,
+  "orelha_vao": 32.0,
+  "orelha_furos": 28.0,
+  "orelha_furos_x": 7.0,
+  "orelha_desce": 6.4,
+  "orelha_t": 1.2,
+  "braco_servo_m": 0.4,
+  "rol_d": 3.0,
+  "rol_D": 7.0,
+  "rol_B": 3.0,
+  "rol_m": 0.5,
+  "rolg_d": 17.0,
+  "rolg_D": 23.0,
+  "rolg_B": 4.0,
+  "rolg_m": 4.0,
+  "ressalto_furo_r": 6.9,
+  "braco_servo_r": 6.2,
+  "folga_montagem": 6.1,
+  "casca_t": 1.6,
+  "calha_r": 21.5,
+  "viga_topo_z": -24.6,
+  "viga_h": 6.0,
+  "tubo_fim": [
+   0.0,
+   -20.0,
+   -37.0
+  ],
+  "viga_x": 6.3,
+  "bat": [
+   78.0,
+   45.0,
+   45.0
+  ],
+  "bat_m": 300.0,
+  "fc": [
+   45.0,
+   30.0,
+   14.6
+  ],
+  "fc_m": 28.0,
+  "fc_furos": 25.0,
+  "apoio_h": 5.0,
+  "esc": [
+   46.6,
+   38.0,
+   6.0
+  ],
+  "esc_m": 15.6,
+  "esc_furos": 20.0,
+  "rx": [
+   13.0,
+   11.0,
+   3.0
+  ],
+  "rx_m": 0.55,
+  "capacitor_m": 5.0,
+  "gps_m": 12.0,
+  "gps": [
+   20.0,
+   20.0,
+   8.0
+  ],
+  "fios_potencia_m": 12.0,
+  "fios_motor_m": 3.0,
+  "fios_sinal_m": 6.0,
+  "parafusos_m": 22.0,
+  "rho_petg": 0.00127,
+  "parede": 1.6,
+  "preenchimento": 0.3,
+  "corpo_L": 190.0,
+  "corpo_W": 58.0,
+  "corpo_H": 51.0,
+  "corpo_parede": 1.6,
+  "corpo_raio": 12.0,
+  "tampa_t": 1.2,
+  "escotilha_t": 1.6,
+  "patim_h": 10.0,
+  "patim_w": 5.0,
+  "dobra_y": 43.0,
+  "dobra_z": [
+   -22.0,
+   0.0
+  ],
+  "trava_dx": 11.0,
+  "braco_ang": 30.0,
+  "luva_r": 11.6,
+  "tubo_D": 20.0,
+  "tubo_d": 18.0,
+  "tubo_g_por_mm": 0.09,
+  "bateria_dx": 0.0,
+  "pino_z": -30.0,
+  "z_R": 46.0,
+  "bolso": [
+   81.0,
+   47.0,
+   47.0
+  ],
+  "bolso_r": 10.5,
+  "gaveta_t": 1.6,
+  "gaveta_folga": 0.3,
+  "rabo_L": 26.0,
+  "xt60": [
+   16.0,
+   15.6,
+   8.2
+  ],
+  "xt60_engate": 6.0,
+  "xt60_zona": 20.0,
+  "raio_topo": 12.0,
+  "raio_baixo": 6.0,
+  "raio_bico": 22.0,
+  "bico_L": 66.0,
+  "tampa_bico_h": 12.0,
+  "soquete_L": 10.0,
+  "queixo_L": 16.0,
+  "carenagem_parede": 0.8,
+  "carenagem_preenchimento": 0.1,
+  "quilha_x": 4.5,
+  "quilha_z": [
+   -31.0,
+   -21.2
+  ],
+  "canal": [
+   4.8,
+   6.6
+  ],
+  "x_bat": -21.18
+ }
+}
