@@ -15,3 +15,4 @@ sitl/saida/*/terrain/
 sitl/saida/*/eeprom.bin
 sitl/saida/*/*.out
 servo/exemplo/*.csv
+mpc/nucleo/build/
