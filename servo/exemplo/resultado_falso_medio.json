@@ -1,0 +1,119 @@
+{
+ "graus_por_us": 0.09921738898211342,
+ "centro_us": 1520.0864659379572,
+ "servo_ardupilot_25_graus": {
+  "TRIM": 1520,
+  "MIN": 1268,
+  "MAX": 1772,
+  "REVERSED": 0
+ },
+ "atraso_s": 0.017304760168336153,
+ "atraso_total_medio_s": 0.018804760168336154,
+ "atraso_por_degrau_ms": [
+  18.38,
+  17.56,
+  17.6,
+  19.7,
+  18.94,
+  19.49,
+  20.11,
+  17.83,
+  18.32,
+  18.98,
+  18.35,
+  20.02,
+  19.54,
+  18.44
+ ],
+ "tau_s": 0.02507788155888252,
+ "t60_s": 0.06476272714574711,
+ "vel_max_graus_s": 926.4588235293319,
+ "velocidade_limite_alcancada": true,
+ "zona_morta_us": 2.0,
+ "folga_graus": 0.3295652220357732,
+ "laco_triangulo_graus": -0.528,
+ "bode": {
+  "pontos": [
+   {
+    "f_hz": 0.5,
+    "amplitude_saida_graus": 4.889,
+    "ganho": 0.986,
+    "fase_graus": -11.0,
+    "fase_modelo_graus": -7.6,
+    "erro_fase_graus": 3.4
+   },
+   {
+    "f_hz": 1.0,
+    "amplitude_saida_graus": 4.891,
+    "ganho": 0.986,
+    "fase_graus": -18.6,
+    "fase_modelo_graus": -15.2,
+    "erro_fase_graus": 3.4
+   },
+   {
+    "f_hz": 2.0,
+    "amplitude_saida_graus": 4.84,
+    "ganho": 0.976,
+    "fase_graus": -33.7,
+    "fase_modelo_graus": -30.2,
+    "erro_fase_graus": 3.5
+   },
+   {
+    "f_hz": 3.0,
+    "amplitude_saida_graus": 4.71,
+    "ganho": 0.949,
+    "fase_graus": -47.9,
+    "fase_modelo_graus": -45.1,
+    "erro_fase_graus": 2.8
+   },
+   {
+    "f_hz": 5.0,
+    "amplitude_saida_graus": 4.332,
+    "ganho": 0.873,
+    "fase_graus": -77.0,
+    "fase_modelo_graus": -74.1,
+    "erro_fase_graus": 2.9
+   },
+   {
+    "f_hz": 7.0,
+    "amplitude_saida_graus": 3.893,
+    "ganho": 0.785,
+    "fase_graus": -104.9,
+    "fase_modelo_graus": -101.7,
+    "erro_fase_graus": 3.2
+   },
+   {
+    "f_hz": 10.0,
+    "amplitude_saida_graus": 3.192,
+    "ganho": 0.643,
+    "fase_graus": -144.1,
+    "fase_modelo_graus": -140.2,
+    "erro_fase_graus": 3.9
+   },
+   {
+    "f_hz": 14.0,
+    "amplitude_saida_graus": 2.382,
+    "ganho": 0.48,
+    "fase_graus": 168.6,
+    "fase_modelo_graus": 173.8,
+    "erro_fase_graus": 5.1
+   },
+   {
+    "f_hz": 20.0,
+    "amplitude_saida_graus": 1.523,
+    "ganho": 0.307,
+    "fase_graus": 105.3,
+    "fase_modelo_graus": 113.2,
+    "erro_fase_graus": 7.9
+   }
+  ],
+  "erro_fase_max_graus": 3.9,
+  "f_max_hz": 10.0
+ },
+ "caso_de_ganhos": "20 ms",
+ "para_as_simulacoes": {
+  "atraso_s": 0.0173,
+  "tau_s": 0.0251,
+  "t60_s": 0.0648
+ }
+}
