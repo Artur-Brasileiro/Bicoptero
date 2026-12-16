@@ -1,0 +1,299 @@
+{
+ "versao": "v3.1 (15/12/2026)",
+ "ar_kg_m3": 1.067,
+ "peso": {
+  "total_g": 783.1,
+  "estimado_g": 566.6,
+  "por_peca": [
+   {
+    "nome": "bateria",
+    "massa_g": 300.0,
+    "grupo": "bateria",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "4 x Molicel P50B (~70 g, lojas) + 20 g de níquel, fios e capa (estimativa)"
+   },
+   {
+    "nome": "motor",
+    "massa_g": 93.4,
+    "grupo": "propulsao",
+    "estimativa": false,
+    "qtd": 2,
+    "fonte": "T-Motor (F90 1500KV)"
+   },
+   {
+    "nome": "corpo",
+    "massa_g": 78.2,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   },
+   {
+    "nome": "braço",
+    "massa_g": 73.0,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   },
+   {
+    "nome": "servo",
+    "massa_g": 40.0,
+    "grupo": "servo",
+    "estimativa": false,
+    "qtd": 2,
+    "fonte": "ficha KST"
+   },
+   {
+    "nome": "controladora",
+    "massa_g": 28.0,
+    "grupo": "eletronica",
+    "estimativa": false,
+    "qtd": 1,
+    "fonte": "Holybro (com placa USB)"
+   },
+   {
+    "nome": "hélice",
+    "massa_g": 23.2,
+    "grupo": "propulsao",
+    "estimativa": false,
+    "qtd": 2,
+    "fonte": "GetFPV (Gemfan F8041; outra ficha: 7,79 g)"
+   },
+   {
+    "nome": "parafusos, insertos e pinos",
+    "massa_g": 22.0,
+    "grupo": "miudezas",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "estimativa"
+   },
+   {
+    "nome": "berço",
+    "massa_g": 18.5,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   },
+   {
+    "nome": "tampa",
+    "massa_g": 18.4,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   },
+   {
+    "nome": "ESC",
+    "massa_g": 15.6,
+    "grupo": "eletronica",
+    "estimativa": false,
+    "qtd": 1,
+    "fonte": "Holybro"
+   },
+   {
+    "nome": "GPS (reserva)",
+    "massa_g": 12.0,
+    "grupo": "eletronica",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "estimativa (GPS M10 pequeno, reserva)"
+   },
+   {
+    "nome": "XT60 e fios de potência",
+    "massa_g": 12.0,
+    "grupo": "miudezas",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "estimativa"
+   },
+   {
+    "nome": "escotilha",
+    "massa_g": 10.2,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   },
+   {
+    "nome": "rolamento grande",
+    "massa_g": 8.0,
+    "grupo": "mecanismo",
+    "estimativa": false,
+    "qtd": 2,
+    "fonte": "6703ZZ: 4 g (Kugellager-Express; Enduro 6703 na bike24)"
+   },
+   {
+    "nome": "tubo do braço",
+    "massa_g": 7.8,
+    "grupo": "mecanismo",
+    "estimativa": false,
+    "qtd": 2,
+    "fonte": "anúncio (45 g por 50 cm) x comprimento"
+   },
+   {
+    "nome": "cabos de sinal",
+    "massa_g": 6.0,
+    "grupo": "miudezas",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "estimativa"
+   },
+   {
+    "nome": "fios do motor",
+    "massa_g": 6.0,
+    "grupo": "miudezas",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "estimativa (extensão dos fios)"
+   },
+   {
+    "nome": "capacitor",
+    "massa_g": 5.0,
+    "grupo": "eletronica",
+    "estimativa": true,
+    "qtd": 1,
+    "fonte": "estimativa"
+   },
+   {
+    "nome": "tampa do servo",
+    "massa_g": 3.3,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   },
+   {
+    "nome": "rolamento",
+    "massa_g": 1.0,
+    "grupo": "mecanismo",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "estimativa (683ZZ)"
+   },
+   {
+    "nome": "braço do servo",
+    "massa_g": 0.8,
+    "grupo": "mecanismo",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "RJX (0,5 g inteiro; cortado)"
+   },
+   {
+    "nome": "receptor",
+    "massa_g": 0.6,
+    "grupo": "eletronica",
+    "estimativa": false,
+    "qtd": 1,
+    "fonte": "RaceDayQuads"
+   },
+   {
+    "nome": "espaçador",
+    "massa_g": 0.1,
+    "grupo": "impressa",
+    "estimativa": true,
+    "qtd": 2,
+    "fonte": "CAD (PETG, 4 filetes, 30 %)"
+   }
+  ],
+  "por_grupo_g": {
+   "impressa": 201.8,
+   "bateria": 300.0,
+   "eletronica": 61.1,
+   "mecanismo": 17.6,
+   "servo": 40.0,
+   "propulsao": 116.6,
+   "miudezas": 46.0
+  },
+  "v23_por_grupo_g": {
+   "impressa": 133.6,
+   "mecanismo": 59.5,
+   "servo": 40.0,
+   "bateria": 174.0,
+   "eletronica": 49.1,
+   "miudezas": 34.0,
+   "propulsao": 91.4
+  },
+  "v23_total_g": 581.7
+ },
+ "equilibrio": {
+  "cg_mm": [
+   -0.0,
+   0.0,
+   -2.9
+  ],
+  "altura_do_cg_acima_do_chao_mm": 58.1,
+  "apoio_no_chao_mm": {
+   "x": [
+    -67.5,
+    67.5
+   ],
+   "y": [
+    -26.0,
+    26.0
+   ]
+  },
+  "tomba_com": {
+   "lado_graus": 24.1,
+   "frente_graus": 49.3,
+   "tras_graus": 49.3
+  },
+  "cg_sem_gps_mm": [
+   0.8,
+   0.0,
+   -3.0
+  ],
+  "servo_graus_por_mm_de_cg_fora": 1.16,
+  "bateria_desliza_mm": 2.0,
+  "cg_corrigido_pela_bateria_mm": 0.77,
+  "pino_gangorra_z_mm": -4.5,
+  "cg_acima_do_pino_mm": 1.6,
+  "gangorra_rigidez_negativa_Nm_rad": 0.0125,
+  "gangorra_divergencia_rad_s": 2.54,
+  "helice_acima_do_chao_mm": 130.1
+ },
+ "aerodinamica": {
+  "area_frente_cm2": 148.2,
+  "area_lado_cm2": 125.0,
+  "CdA_m2": [
+   0.0148,
+   0.019
+  ],
+  "arrasto_N": {
+   "10 m/s": [
+    0.79,
+    1.01
+   ],
+   "15 m/s": [
+    1.78,
+    2.28
+   ]
+  },
+  "forca_com_rotores_a_25_graus_N": 3.58,
+  "velocidade_maxima_m_s": [
+   18.8,
+   21.3
+  ],
+  "sombra_na_helice_pct": 13.3,
+  "sombra_por_parte_pct": {
+   "corpo": 6.2,
+   "braço e caixa do servo": 7.8,
+   "rotor (berço, motor)": 1.7
+  },
+  "distancia_abaixo_da_helice_mm": {
+   "tampa do corpo": 69.1
+  },
+  "pairado_sem_perda": {
+   "potencia_W": 125.3,
+   "pairado_min": 27.6,
+   "empuxo_peso_fim": 2.49
+  },
+  "pairado_perda_igual_a_sombra": {
+   "potencia_W": 152,
+   "pairado_min": 22.7,
+   "empuxo_peso_fim": 2.16
+  }
+ }
+}
