@@ -1,36 +1,30 @@
 {
  "sombra": {
   "alto": {
-   "area_pct": 6.53,
-   "perda_pct": 4.55,
+   "area_pct": 5.43,
+   "perda_pct": 3.93,
    "cd": "alto",
    "por_parte": {
     "braço esq.": {
-     "area_pct": 1.89,
+     "area_pct": 2.66,
      "forma": "arco",
      "cd": 0.8,
-     "perda_pct": 1.51
+     "perda_pct": 2.13
     },
     "corpo": {
-     "area_pct": 1.2,
+     "area_pct": 1.08,
      "forma": "arco",
      "cd": 0.8,
-     "perda_pct": 0.96
-    },
-    "berço esq.": {
-     "area_pct": 0.61,
-     "forma": "placa",
-     "cd": 1.28,
-     "perda_pct": 0.78
+     "perda_pct": 0.86
     },
     "carenagem esq.": {
-     "area_pct": 2.37,
+     "area_pct": 1.25,
      "forma": "carenado",
      "cd": 0.3,
-     "perda_pct": 0.71
+     "perda_pct": 0.37
     },
     "servo esq.": {
-     "area_pct": 0.2,
+     "area_pct": 0.21,
      "forma": "placa",
      "cd": 1.28,
      "perda_pct": 0.26
@@ -41,60 +35,60 @@
      "cd": 1.28,
      "perda_pct": 0.12
     },
-    "espaçador esq.": {
-     "area_pct": 0.09,
+    "copo do motor esq.": {
+     "area_pct": 0.1,
      "forma": "placa",
      "cd": 1.28,
-     "perda_pct": 0.11
-    },
-    "rolamento grande esq.": {
-     "area_pct": 0.05,
-     "forma": "placa",
-     "cd": 1.28,
-     "perda_pct": 0.06
+     "perda_pct": 0.12
     },
     "tubo do braço esq.": {
-     "area_pct": 0.04,
+     "area_pct": 0.03,
      "forma": "cilindro",
      "cd": 1.2,
-     "perda_pct": 0.04
+     "perda_pct": 0.03
+    },
+    "eixo esq.": {
+     "area_pct": 0.02,
+     "forma": "placa",
+     "cd": 1.28,
+     "perda_pct": 0.02
     }
    }
   },
   "baixo": {
-   "area_pct": 6.53,
-   "perda_pct": 2.84,
+   "area_pct": 5.43,
+   "perda_pct": 2.43,
    "cd": "baixo",
    "por_parte": {
     "braço esq.": {
-     "area_pct": 1.89,
+     "area_pct": 2.66,
      "forma": "arco",
      "cd": 0.5,
-     "perda_pct": 0.94
-    },
-    "berço esq.": {
-     "area_pct": 0.61,
-     "forma": "placa",
-     "cd": 1.0,
-     "perda_pct": 0.61
+     "perda_pct": 1.33
     },
     "corpo": {
-     "area_pct": 1.2,
+     "area_pct": 1.08,
      "forma": "arco",
      "cd": 0.5,
-     "perda_pct": 0.6
-    },
-    "carenagem esq.": {
-     "area_pct": 2.37,
-     "forma": "carenado",
-     "cd": 0.1,
-     "perda_pct": 0.24
+     "perda_pct": 0.54
     },
     "servo esq.": {
-     "area_pct": 0.2,
+     "area_pct": 0.21,
      "forma": "placa",
      "cd": 1.0,
-     "perda_pct": 0.2
+     "perda_pct": 0.21
+    },
+    "carenagem esq.": {
+     "area_pct": 1.25,
+     "forma": "carenado",
+     "cd": 0.1,
+     "perda_pct": 0.12
+    },
+    "copo do motor esq.": {
+     "area_pct": 0.1,
+     "forma": "placa",
+     "cd": 1.0,
+     "perda_pct": 0.1
     },
     "tampa do servo esq.": {
      "area_pct": 0.09,
@@ -102,205 +96,224 @@
      "cd": 1.0,
      "perda_pct": 0.09
     },
-    "espaçador esq.": {
-     "area_pct": 0.09,
-     "forma": "placa",
-     "cd": 1.0,
-     "perda_pct": 0.09
-    },
-    "rolamento grande esq.": {
-     "area_pct": 0.05,
-     "forma": "placa",
-     "cd": 1.0,
-     "perda_pct": 0.05
-    },
     "tubo do braço esq.": {
-     "area_pct": 0.04,
+     "area_pct": 0.03,
      "forma": "cilindro",
      "cd": 0.8,
-     "perda_pct": 0.03
+     "perda_pct": 0.02
+    },
+    "eixo esq.": {
+     "area_pct": 0.02,
+     "forma": "placa",
+     "cd": 1.0,
+     "perda_pct": 0.02
     }
    }
   }
  },
  "fixas_cruzando": [],
  "capsula_curso": {
-  "folga_min_mm": 0.55,
+  "folga_min_mm": 0.4,
   "varredura": [
    {
     "ang": -30.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 0.95
    },
    {
     "ang": -27.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.08
    },
    {
     "ang": -25.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -22.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -20.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -17.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -15.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -12.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -10.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -7.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -5.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": -2.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 0.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 2.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 5.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 7.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 10.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 12.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 15.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 17.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 20.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 22.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 25.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.2
    },
    {
     "ang": 27.5,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 1.08
    },
    {
     "ang": 30.0,
-    "berço esq.": 0.6,
-    "motor esq.": 4.9,
-    "braço do servo esq.": 0.7,
-    "espaçador esq.": 0.55
+    "copo do motor esq.": 0.6,
+    "motor esq.": 6.2,
+    "eixo esq.": 0.4,
+    "acoplamento esq.": 0.4,
+    "braço do servo esq.": 0.95
    }
   ]
  },
@@ -311,36 +324,36 @@
   "varredura": [
    {
     "ang": -30,
-    "esq fora": 10.8,
+    "esq fora": 10.4,
     "esq miolo": 10.2,
-    "dir fora": 10.8,
+    "dir fora": 10.4,
     "dir miolo": 10.2,
     "entre conjunta": 46.0,
     "entre diferencial": 47.3
    },
    {
     "ang": -25,
-    "esq fora": 10.7,
+    "esq fora": 10.5,
     "esq miolo": 10.2,
-    "dir fora": 10.7,
+    "dir fora": 10.5,
     "dir miolo": 10.2,
     "entre conjunta": 46.0,
     "entre diferencial": 46.8
    },
    {
     "ang": -20,
-    "esq fora": 10.6,
+    "esq fora": 10.5,
     "esq miolo": 10.4,
-    "dir fora": 10.6,
+    "dir fora": 10.5,
     "dir miolo": 10.4,
     "entre conjunta": 46.0,
     "entre diferencial": 46.5
    },
    {
     "ang": -15,
-    "esq fora": 10.5,
+    "esq fora": 10.4,
     "esq miolo": 10.4,
-    "dir fora": 10.5,
+    "dir fora": 10.4,
     "dir miolo": 10.4,
     "entre conjunta": 46.0,
     "entre diferencial": 46.3
@@ -356,9 +369,9 @@
    },
    {
     "ang": -5,
-    "esq fora": 10.4,
+    "esq fora": 10.3,
     "esq miolo": 10.3,
-    "dir fora": 10.4,
+    "dir fora": 10.3,
     "dir miolo": 10.3,
     "entre conjunta": 46.0,
     "entre diferencial": 46.0
@@ -374,9 +387,9 @@
    },
    {
     "ang": 5,
-    "esq fora": 10.4,
+    "esq fora": 10.3,
     "esq miolo": 10.3,
-    "dir fora": 10.4,
+    "dir fora": 10.3,
     "dir miolo": 10.3,
     "entre conjunta": 46.0,
     "entre diferencial": 46.0
@@ -392,36 +405,36 @@
    },
    {
     "ang": 15,
-    "esq fora": 10.5,
+    "esq fora": 10.4,
     "esq miolo": 10.4,
-    "dir fora": 10.5,
+    "dir fora": 10.4,
     "dir miolo": 10.4,
     "entre conjunta": 46.0,
     "entre diferencial": 46.3
    },
    {
     "ang": 20,
-    "esq fora": 10.6,
+    "esq fora": 10.5,
     "esq miolo": 10.4,
-    "dir fora": 10.6,
+    "dir fora": 10.5,
     "dir miolo": 10.4,
     "entre conjunta": 46.0,
     "entre diferencial": 46.5
    },
    {
     "ang": 25,
-    "esq fora": 10.7,
+    "esq fora": 10.5,
     "esq miolo": 10.2,
-    "dir fora": 10.7,
+    "dir fora": 10.5,
     "dir miolo": 10.2,
     "entre conjunta": 46.0,
     "entre diferencial": 46.8
    },
    {
     "ang": 30,
-    "esq fora": 10.8,
+    "esq fora": 10.4,
     "esq miolo": 10.2,
-    "dir fora": 10.8,
+    "dir fora": 10.4,
     "dir miolo": 10.2,
     "entre conjunta": 46.0,
     "entre diferencial": 47.3
@@ -435,15 +448,15 @@
   "angulo_graus": 0.0,
   "guiado_mm": 78.2
  },
- "furo_dos_fios_mm2": 31.7,
+ "furo_dos_fios_mm2": 28.3,
  "impressas": [
   {
    "arquivo": "stl/corpo.stl",
    "quantidade": 1,
    "caixa_mm": [
     172.0,
-    94.9,
-    63.9
+    91.4,
+    72.4
    ],
    "cabe_na_mesa": true
   },
@@ -472,8 +485,8 @@
    "quantidade": 2,
    "caixa_mm": [
     23.2,
-    102.7,
-    67.3
+    61.2,
+    65.3
    ],
    "cabe_na_mesa": true
   },
@@ -482,18 +495,18 @@
    "quantidade": 2,
    "caixa_mm": [
     25.6,
-    54.5,
-    54.4
+    39.7,
+    45.9
    ],
    "cabe_na_mesa": true
   },
   {
-   "arquivo": "stl/berco_do_motor.stl",
+   "arquivo": "stl/copo_do_motor.stl",
    "quantidade": 2,
    "caixa_mm": [
     38.0,
-    46.9,
-    28.0
+    41.3,
+    13.2
    ],
    "cabe_na_mesa": true
   },
@@ -508,16 +521,16 @@
    "cabe_na_mesa": true
   },
   {
-   "arquivo": "stl/espacador.stl",
+   "arquivo": "stl/acoplamento.stl",
    "quantidade": 2,
    "caixa_mm": [
-    4.5,
-    4.5,
-    7.1
+    14.0,
+    14.0,
+    7.0
    ],
    "cabe_na_mesa": true
   }
  ],
  "falhas": [],
- "versao": "CAD v3.2 (15/12/2026): braços fixos, gaveta da bateria pela traseira, fuselagem, ponta com quilha"
+ "versao": "CAD v3.2 (15/12/2026): braços fixos, gaveta da bateria pela traseira, fuselagem, ponta com copo em balanço"
 }

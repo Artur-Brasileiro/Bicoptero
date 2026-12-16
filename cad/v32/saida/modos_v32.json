@@ -1,0 +1,400 @@
+{
+ "faixa_Hz": [
+  115.0,
+  610.0
+ ],
+ "casos": {
+  "soquete rígido, PETG 2.1 GPa, carbono 90 GPa": [
+   {
+    "f_Hz": 39.1,
+    "rotor_principal": "sobe-desce (z)",
+    "quem_se_mexe_pct": {
+     "rotor": 67.3,
+     "pas": 17.6,
+     "copo": 5.0,
+     "braco": 4.3,
+     "servo": 2.6,
+     "rolamentos": 2.4
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 53.6,
+    "rotor_principal": "frente-trás (x)",
+    "quem_se_mexe_pct": {
+     "rotor": 66.6,
+     "pas": 19.7,
+     "copo": 5.3,
+     "braco": 3.9,
+     "rolamentos": 2.4
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 139.2,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "quem_se_mexe_pct": {
+     "pas": 66.6,
+     "rotor": 17.3,
+     "servo": 6.6,
+     "braco": 5.0,
+     "copo": 3.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 195.5,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 60.6,
+     "rotor": 17.2,
+     "braco": 8.2,
+     "servo": 5.1,
+     "rolamentos": 4.6,
+     "copo": 2.6
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 300.6,
+    "rotor_principal": "gira em torno do motor",
+    "quem_se_mexe_pct": {
+     "pas": 71.7,
+     "servo": 7.2,
+     "braco": 7.2,
+     "rotor": 7.1,
+     "rolamentos": 3.9
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "quem_se_mexe_pct": {
+     "pas": 100.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 438.0,
+    "rotor_principal": "sobe-desce (z)",
+    "quem_se_mexe_pct": {
+     "pas": 94.2,
+     "rotor": 3.6
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 529.1,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 52.6,
+     "rotor": 30.3,
+     "braco": 6.7,
+     "servo": 3.7,
+     "rolamentos": 3.5
+    },
+    "na_faixa": true
+   }
+  ],
+  "soquete rígido, PETG 1.5 GPa, carbono 40 GPa": [
+   {
+    "f_Hz": 32.6,
+    "rotor_principal": "sobe-desce (z)",
+    "quem_se_mexe_pct": {
+     "rotor": 67.3,
+     "pas": 17.4,
+     "copo": 5.0,
+     "braco": 4.3,
+     "servo": 2.6,
+     "rolamentos": 2.5
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 44.9,
+    "rotor_principal": "frente-trás (x)",
+    "quem_se_mexe_pct": {
+     "rotor": 66.6,
+     "pas": 19.5,
+     "copo": 5.3,
+     "braco": 4.0,
+     "rolamentos": 2.4
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 116.9,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "quem_se_mexe_pct": {
+     "pas": 64.6,
+     "rotor": 18.1,
+     "servo": 7.1,
+     "braco": 5.4,
+     "copo": 3.2
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 169.4,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 57.2,
+     "rotor": 18.8,
+     "braco": 8.9,
+     "servo": 5.6,
+     "rolamentos": 5.0,
+     "copo": 2.8
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 271.6,
+    "rotor_principal": "gira em torno do motor",
+    "quem_se_mexe_pct": {
+     "pas": 66.7,
+     "braco": 8.7,
+     "servo": 8.5,
+     "rotor": 8.1,
+     "rolamentos": 4.5,
+     "copo": 2.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "quem_se_mexe_pct": {
+     "pas": 100.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 435.4,
+    "rotor_principal": "ao longo do braço (y)",
+    "quem_se_mexe_pct": {
+     "pas": 92.4,
+     "rotor": 4.4
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 510.1,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 53.2,
+     "rotor": 33.3,
+     "braco": 5.7,
+     "rolamentos": 2.8,
+     "servo": 2.6
+    },
+    "na_faixa": true
+   }
+  ],
+  "soquete de PETG, PETG 2.1 GPa, carbono 90 GPa": [
+   {
+    "f_Hz": 37.6,
+    "rotor_principal": "sobe-desce (z)",
+    "quem_se_mexe_pct": {
+     "rotor": 67.1,
+     "pas": 17.2,
+     "copo": 5.0,
+     "braco": 4.5,
+     "servo": 2.8,
+     "rolamentos": 2.5
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 51.9,
+    "rotor_principal": "frente-trás (x)",
+    "quem_se_mexe_pct": {
+     "rotor": 66.5,
+     "pas": 19.3,
+     "copo": 5.2,
+     "braco": 4.1,
+     "rolamentos": 2.4
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 133.4,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "quem_se_mexe_pct": {
+     "pas": 65.5,
+     "rotor": 17.2,
+     "servo": 7.3,
+     "braco": 5.2,
+     "copo": 3.1
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 192.3,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 59.9,
+     "rotor": 16.8,
+     "braco": 8.6,
+     "servo": 5.8,
+     "rolamentos": 4.7,
+     "copo": 2.6
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 292.9,
+    "rotor_principal": "gira em torno do motor",
+    "quem_se_mexe_pct": {
+     "pas": 69.5,
+     "servo": 8.5,
+     "braco": 8.0,
+     "rotor": 7.0,
+     "rolamentos": 4.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "ao longo do braço (y)",
+    "quem_se_mexe_pct": {
+     "pas": 100.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 436.4,
+    "rotor_principal": "ao longo do braço (y)",
+    "quem_se_mexe_pct": {
+     "pas": 93.5,
+     "rotor": 3.5
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 528.1,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 53.0,
+     "rotor": 28.6,
+     "braco": 7.0,
+     "servo": 4.8,
+     "rolamentos": 3.5
+    },
+    "na_faixa": true
+   }
+  ],
+  "soquete de PETG, PETG 1.5 GPa, carbono 40 GPa": [
+   {
+    "f_Hz": 31.4,
+    "rotor_principal": "sobe-desce (z)",
+    "quem_se_mexe_pct": {
+     "rotor": 67.1,
+     "pas": 17.1,
+     "copo": 5.0,
+     "braco": 4.5,
+     "servo": 2.8,
+     "rolamentos": 2.6
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 43.4,
+    "rotor_principal": "frente-trás (x)",
+    "quem_se_mexe_pct": {
+     "rotor": 66.5,
+     "pas": 19.1,
+     "copo": 5.3,
+     "braco": 4.2,
+     "rolamentos": 2.5
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 111.5,
+    "rotor_principal": "gira em torno do braço (inclina o rotor como o servo)",
+    "quem_se_mexe_pct": {
+     "pas": 63.6,
+     "rotor": 17.9,
+     "servo": 7.8,
+     "braco": 5.6,
+     "copo": 3.2
+    },
+    "na_faixa": false
+   },
+   {
+    "f_Hz": 166.3,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 56.5,
+     "rotor": 18.2,
+     "braco": 9.3,
+     "servo": 6.3,
+     "rolamentos": 5.0,
+     "copo": 2.8
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 262.9,
+    "rotor_principal": "gira em torno do motor",
+    "quem_se_mexe_pct": {
+     "pas": 64.3,
+     "servo": 9.9,
+     "braco": 9.6,
+     "rotor": 8.0,
+     "rolamentos": 4.6,
+     "copo": 2.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 426.2,
+    "rotor_principal": "ao longo do braço (y)",
+    "quem_se_mexe_pct": {
+     "pas": 100.0
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 431.0,
+    "rotor_principal": "ao longo do braço (y)",
+    "quem_se_mexe_pct": {
+     "pas": 87.8,
+     "rotor": 5.8,
+     "servo": 2.5,
+     "braco": 2.1
+    },
+    "na_faixa": true
+   },
+   {
+    "f_Hz": 508.1,
+    "rotor_principal": "tomba para o lado",
+    "quem_se_mexe_pct": {
+     "pas": 49.7,
+     "rotor": 37.3,
+     "braco": 5.8,
+     "rolamentos": 2.7,
+     "servo": 2.2
+    },
+    "na_faixa": true
+   }
+  ]
+ },
+ "malhas": [
+  {
+   "soquete": false,
+   "elementos": 32149,
+   "pecas_soltas": 0,
+   "graus_de_liberdade": 176460
+  },
+  {
+   "soquete": true,
+   "elementos": 35785,
+   "pecas_soltas": 0,
+   "graus_de_liberdade": 197253
+  }
+ ],
+ "passa": false,
+ "helice": "pás como barras em cruz"
+}

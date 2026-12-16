@@ -1,0 +1,60 @@
+{
+ "casos": [
+  {
+   "peca": "berço: rasgo do braço do servo (servo travado, 8,4 V)",
+   "forca_N": 76.9,
+   "area_mm2": 4.84,
+   "tensao_MPa": 15.9,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "berço: rasgo do braço do servo (maior carga em voo, 1,5 kgf·cm)",
+   "forca_N": 28.9,
+   "area_mm2": 4.84,
+   "tensao_MPa": 6.0,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "tubo de carbono 20 x 18: flexão na raiz (empuxo máximo)",
+   "momento_Nmm": 1375,
+   "tensao_MPa": 5.1,
+   "limite_MPa": 500.0
+  },
+  {
+   "peca": "soquete do corpo: pressão do tubo (empuxo máximo)",
+   "forca_N": 172,
+   "area_mm2": 120,
+   "tensao_MPa": 1.4,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "quilha oca (metade do empuxo máximo no 683)",
+   "momento_Nmm": 414,
+   "tensao_MPa": 3.4,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "perna de fora (rotor a 25°, metade do empuxo máximo)",
+   "momento_Nmm": 86,
+   "tensao_MPa": 3.2,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "patim: queda de 50 cm em pé",
+   "forca_N": 381,
+   "area_mm2": 230,
+   "tensao_MPa": 1.7,
+   "limite_MPa": 50.0
+  },
+  {
+   "peca": "lingueta da trava (18 mm): flexão ao levantar o dente",
+   "deformacao_pct": 0.59,
+   "forca_no_dedo_N": 3.5,
+   "tensao_MPa": 12.4,
+   "limite_MPa": 50.0
+  }
+ ],
+ "trava_N": 96.0,
+ "massa_g": 776.3,
+ "nota": "ordem de grandeza; tensões de contato e de flexão simples; materiais de catálogo (ESTIMATIVAS)"
+}
