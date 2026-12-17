@@ -52,14 +52,16 @@
 <p>Esse problema aparece em muitos lugares: nas articulações de robôs com pernas, na direção de carros autônomos e nas aeronaves com rotores ou asas que inclinam. O bicóptero é o jeito mais barato e simples de estudá-lo de perto.</p>
 </div></details>
 
-<details class="sub" id="ideia-bicoptero"><summary><span class="st">Por que um bicóptero</span><span class="sd">o caso mínimo em que o servo é indispensável</span></summary><div class="sub-body">
+<details class="sub" id="ideia-bicoptero"><summary><span class="st">Por que um bicóptero</span><span class="sd">o servo no caminho de dois dos três eixos</span></summary><div class="sub-body">
 <p>Um drone precisa controlar quatro movimentos: subir e descer, rolar (inclinar de lado), arfar (nariz para cima e para baixo) e guinar (girar no lugar). O quadricóptero faz tudo isso só mudando a rotação dos quatro motores, que respondem rápido. O bicóptero tem só <b>dois motores</b> lado a lado:</p>
 <ul>
 <li><b>Subir e rolar:</b> pelos motores (mais força nos dois, ou mais força de um lado).</li>
 <li><b>Arfar:</b> os dois servos inclinam os rotores juntos, para a frente ou para trás.</li>
 <li><b>Guinar:</b> os servos inclinam os rotores em sentidos opostos.</li>
 </ul>
-<p>Ou seja: <b>sem os servos, o bicóptero não consegue nem arfar nem guinar</b>. O servo, mais lento que o motor, fica no caminho direto de dois dos três eixos. Por isso ele é o "caso mínimo" do problema do atuador lento: a máquina mais simples em que o servo não pode ser ignorado. É como os biólogos usam a mosca-da-fruta: um organismo simples, escolhido porque mostra o fenômeno de forma limpa.</p>
+<p>Ou seja: <b>sem os servos, o bicóptero não consegue nem arfar nem guinar</b>. O servo, mais lento que o motor, fica no caminho direto de dois dos três eixos. Atuador lento existe em todo lugar (válvulas, aquecedores, motores de passo). O que o bicóptero tem de diferente é que ele <b>não se sustenta sozinho</b>: precisa de correção o tempo todo para não tombar, e o atraso do servo, de dezenas de milissegundos, é do tamanho do tempo em que essa correção precisa acontecer.</p>
+<div class="box analogia"><span class="label">Analogia: a torneira e a vassoura</span><p>Encher a banheira com uma torneira que demora a responder é chato, mas nada cai: o sistema é <b>estável</b>, e o atraso só deixa a resposta pior. Equilibrar uma vassoura em pé na mão com os reflexos atrasados é outra história: se a correção chega tarde, a vassoura cai. O sistema é <b>instável</b>. O bicóptero é a vassoura.</p></div>
+<p><b>Cuidado com um argumento que parece bom e não é:</b> dizer que o bicóptero é "o caso mais simples em que o servo é indispensável". Um tricóptero também depende de um servo (na guinada). O argumento que se sustenta é o da vassoura: atuador lento + sistema instável e rápido.</p>
 <p>E o bicóptero não é só um caso de estudo: para o mesmo tamanho ele comporta hélices maiores que um quadricóptero, o que o deixa compacto e eficiente (é o que mostrou o bicóptero Gemini, da Univ. de Hong Kong). A nossa v4 foi desenhada para voar ~27 min. Veja também <a href="#movimentos">os 4 movimentos</a> e <a href="#bi-vs-quadri">bicóptero × quadricóptero</a>.</p>
 </div></details>
 
@@ -77,11 +79,24 @@
 
 <details class="sub" id="ideia-literatura"><summary><span class="st">O que já existe e o que ainda falta</span><span class="sd">os trabalhos mais próximos, em linguagem simples</span></summary><div class="sub-body">
 <ul>
-<li><b>Li et al. (2020), Hong Kong:</b> mostraram que, no bicóptero, o servo cria o "contraesterço" (o drone começa a ir para o lado errado) e mediram um servo com 30 ms de atraso. Num teste com uma garrafa de 324 g presa num lado, o PID bem ajustado caiu; um controlador baseado em modelo (H∞) segurou.</li>
+<li><b>Li et al. (2020), Hong Kong:</b> mostraram que, no bicóptero, o servo cria o "contraesterço" (o drone começa a ir para o lado errado) e mediram um servo com 30 ms de atraso e 33 ms de constante de tempo. Num teste com uma garrafa de 324 g presa num lado, o PID bem ajustado caiu; um controlador baseado em modelo (H∞) segurou. <b>Por que importa:</b> é a prova de que, no bicóptero, conhecer o servo pode separar o voo da queda. Mas foi com H∞, não com MPC, sem comparar com o PID de um autopiloto comum e sem variar o atraso. É exatamente o que falta.</li>
 <li><b>Li, Sugihara e Zhao (2024), Tóquio:</b> puseram o modelo do servo dentro de um MPC e voaram de verdade, mas num <b>quadricóptero</b> com rotores inclináveis. Lá os quatro motores já controlam a atitude; o servo é um extra. No bicóptero, o servo é obrigatório.</li>
-<li><b>Alves (2022) e Marques et al. (2024), UFU (Mecatrônica):</b> fizeram MPC num bicóptero preso a um braço de bancada, tratando a inclinação do rotor como instantânea (sem o modelo do servo) e sem comparar com o PID de um autopiloto.</li>
+<li><b>Alves (2022) e Marques et al. (2024), UFU (Mecatrônica):</b> fizeram MPC num bicóptero preso a um braço de bancada, tratando a inclinação do rotor como instantânea (sem o modelo do servo) e sem comparar com o PID de um autopiloto. Veja <a href="#ideia-bancada-ufu">como montaram</a>.</li>
 </ul>
-<p><b>O que falta, e é o que este projeto faz:</b> no bicóptero, (1) um MPC que inclui o servo, (2) comparado com o PID padrão que as pessoas realmente voam, pelas mesmas regras, (3) medindo como o atraso do servo muda o resultado, (4) rodando dentro do firmware de voo, (5) do teste preso até o voo livre.</p>
+<p><b>O que falta, e é o que este projeto faz:</b> no bicóptero, (1) um MPC que inclui o servo, (2) comparado com o PID padrão que as pessoas realmente voam, pelas mesmas regras, (3) medindo como o atraso do servo muda o resultado, (4) rodando dentro do firmware de voo, e não num computador à parte, (5) do teste preso até o voo livre.</p>
+</div></details>
+
+<details class="sub" id="ideia-bancada-ufu"><summary><span class="st">Como a bancada da UFU foi montada</span><span class="sd">o trabalho mais próximo, por dentro</span></summary><div class="sub-body">
+<p>O TCC de Alves (2022), da Engenharia Mecatrônica da UFU, é aberto: <a href="https://repositorio.ufu.br/handle/123456789/34333">repositório da UFU</a>. Os resultados na bancada foram publicados depois por Marques et al. (2024). Lido em 16/12, o TCC descreve:</p>
+<ul>
+<li><b>A bancada:</b> o bicóptero preso na ponta de um braço articulado, com 3 giros livres: o braço para os lados, o braço para cima e para baixo, e o corpo do bicóptero girando.</li>
+<li><b>Onde o controle roda:</b> numa BeagleBone Green (um computador Linux pequeno, processador ARM de 1 GHz), em C/C++, a <b>50 Hz</b> (um passo a cada 20 ms). O nosso roda dentro do ArduPilot, na controladora de voo, a 400 Hz.</li>
+<li><b>Quem controla o quê:</b> o MPC cuida da posição do braço (para onde o bicóptero vai); a atitude fica num LQR com ação integral.</li>
+<li><b>Como resolve:</b> o QP com o qpOASES, em ~2,3 ms por passo. Também testaram o <b>MPC explícito</b>: as respostas são calculadas antes, no computador, e a placa só consulta uma tabela (109 e 186 regiões). Não ficou mais rápido na média, mas o tempo ficou mais regular.</li>
+<li><b>O servo:</b> a inclinação do rotor entra como se fosse instantânea, limitada a ±30°. O atraso (15 ms) só aparece num teste de simulação.</li>
+<li><b>O que o texto não traz:</b> modelos de motor, servo e sensores. O autor cita atrito e vibração não modelados.</li>
+</ul>
+<p><b>O que isso muda para nós:</b> mostra que MPC em bicóptero funciona em bancada. A nossa diferença está no que eles deixaram de fora: o servo no modelo, o PID do ArduPilot como adversário, o atraso como fator e o controlador dentro do firmware, até o voo livre.</p>
 </div></details>
 
 <details class="sub" id="ideia-feito"><summary><span class="st">O que já está feito e o que fica para o mestrado</span><span class="sd">a maquete pronta não é o prédio</span></summary><div class="sub-body">
@@ -295,10 +310,24 @@
 <p>O servo escolhido é de qualidade (digital, motor coreless, engrenagem metálica, 333 Hz, usado em helicópteros de controle remoto). E o atraso injetado no firmware permite testar uma faixa de atrasos com o mesmo servo: a pergunta vira "para cada atraso, quem ganha", e não "esse servo é bom ou ruim".</p></div></details>
 
 <details class="sub"><summary><span class="st">Por que o MPC só na arfagem, se o assunto é controle de atitude?</span></summary><div class="sub-body">
-<p>A arfagem é o eixo mais afetado pelo servo (balança 2 a 6 vezes mais que a rolagem no simulador), é o eixo do contraesterço e é o que a gangorra isola. Rolagem e guinada ficam no PID para que só uma coisa mude na comparação. A guinada, que também usa os servos, é a extensão natural.</p></div></details>
+<p>Dá para fazer (o ArduPilot deixa escolher os eixos com <code>CC_AXIS_MASK</code>), mas não compensa no mestrado:</p>
+<ul>
+<li><b>A rolagem não passa pelo servo:</b> vem da diferença de rotação dos motores, que são rápidos. Não há servo para modelar ali.</li>
+<li><b>A arfagem é o eixo mais afetado:</b> balança 2 a 6 vezes mais que a rolagem no simulador, tem o contraesterço e é o que a gangorra isola.</li>
+<li><b>A guinada usa o servo, mas é menos crítica:</b> não derruba o drone tão rápido. É a extensão natural, se sobrar tempo.</li>
+<li><b>Experimento limpo:</b> mudando um eixo só, se o resultado mudar, foi o MPC. Mexendo nos três, não dá para saber de onde veio a diferença.</li>
+<li><b>Cálculo:</b> um MPC de 3 eixos é muito mais pesado e pode não caber nos 2,5 ms de cada ciclo.</li>
+</ul></div></details>
+
+<details class="sub"><summary><span class="st">Atuador lento existe em todo lugar. O que o bicóptero tem de especial?</span></summary><div class="sub-body">
+<p>A maioria dos sistemas com atuador lento (válvulas, aquecedores) é <b>estável</b>: o atraso deixa a resposta pior, mas nada cai. O bicóptero é <b>instável</b>: precisa de correção o tempo todo, e o atraso do servo (dezenas de ms) é do tamanho do tempo em que essa correção precisa acontecer. É a <a href="#ideia-bicoptero">vassoura equilibrada na mão</a>, não a torneira da banheira.</p>
+<p><b>Não diga</b> que o bicóptero é "o caso mais simples em que o servo é indispensável": o tricóptero também depende de um servo (na guinada), e a banca pode lembrar disso.</p></div></details>
+
+<details class="sub"><summary><span class="st">Existe prova de que o servo atrapalha o PID?</span></summary><div class="sub-body">
+<p>Sim: Li et al. (2020). Num bicóptero com uma garrafa de 324 g presa num lado, o PID bem ajustado não acompanhou o alvo e a aeronave caiu; um controlador H∞ projetado com o modelo do servo segurou. O que eles não fizeram: MPC, comparação com o PID de um autopiloto comum e variação do atraso. Veja <a href="#ideia-literatura">o que já existe</a>.</p></div></details>
 
 <details class="sub"><summary><span class="st">Isso já não foi feito?</span></summary><div class="sub-body">
-<p>Partes, sim. Um MPC com o servo no modelo já voou num quadricóptero de rotores inclináveis (Li, Sugihara e Zhao, 2024), onde o servo é um extra. MPC em bicóptero já foi feito em bancada, sem o modelo do servo e sem comparar com o PID de um autopiloto (Alves, 2022; Marques et al., 2024). Falta juntar no bicóptero: servo no modelo, comparação justa com o PID padrão, efeito do atraso e voo livre. Veja <a href="#ideia-literatura">o que já existe</a>.</p></div></details>
+<p>Partes, sim. Um MPC com o servo no modelo já voou num quadricóptero de rotores inclináveis (Li, Sugihara e Zhao, 2024), onde o servo é um extra. MPC em bicóptero já foi feito em bancada, com o controle num computador à parte (a 50 Hz), sem o modelo do servo e sem comparar com o PID de um autopiloto (Alves, 2022; Marques et al., 2024). Falta juntar no bicóptero: servo no modelo, comparação justa com o PID padrão, efeito do atraso e voo livre. Veja <a href="#ideia-literatura">o que já existe</a>.</p></div></details>
 
 <details class="sub"><summary><span class="st">Se já está quase tudo simulado, o que sobra?</span></summary><div class="sub-body">
 <p>A parte que decide: medir o servo real, construir e voar, fazer o MPC funcionar no voo em 3 eixos (onde hoje ele perde com servo lento), rodar em tempo real na placa e fazer a campanha de ensaios com estatística. As simulações não responderam a pergunta; elas mostraram que a pergunta existe.</p></div></details>
@@ -536,6 +565,26 @@
 <li><b>Taxa de comando:</b> um servo analógico recebe ordem a cada 20 ms (50 Hz); o digital escolhido aceita a cada 3 ms (333 Hz).</li>
 </ul>
 <p>Para simular antes de medir, foram usados valores de servos parecidos publicados em artigos (por exemplo, 30 ms de atraso e 33 ms de constante de tempo, medidos por Li et al., 2020) e uma faixa de 5 a 40 ms de atraso.</p>
+<p><b>Lendo um modelo de servo (com os números de Li et al., 2020).</b> O modelo tem duas partes:</p>
+<ol>
+<li><b>Atraso puro de 30 ms:</b> a ordem chega e, por 30 ms, nada acontece.</li>
+<li><b>Primeira ordem com constante de tempo de 33 ms:</b> quando começa, o servo anda rápido e vai freando perto do alvo. A constante de tempo é quanto ele leva para fazer 63% do caminho; com 3 constantes, chega a 95%.</li>
+</ol>
+<figure><svg viewBox="0 0 760 240" role="img" aria-label="Resposta do servo a uma ordem: parado por 30 ms, depois sobe rápido e freia perto do alvo">
+<defs><marker id="msv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d1f23"/></marker></defs>
+<g font-size="12" fill="#1d1f23">
+<line x1="70" y1="200" x2="720" y2="200" stroke="#5d6470"/><line x1="70" y1="200" x2="70" y2="30" stroke="#5d6470"/>
+<line x1="70.0" y1="200" x2="70.0" y2="205" stroke="#5d6470"/><text x="70.0" y="219" text-anchor="middle" fill="#5d6470">0 ms</text><line x1="232.5" y1="200" x2="232.5" y2="205" stroke="#5d6470"/><text x="232.5" y="219" text-anchor="middle" fill="#5d6470">50 ms</text><line x1="395.0" y1="200" x2="395.0" y2="205" stroke="#5d6470"/><text x="395.0" y="219" text-anchor="middle" fill="#5d6470">100 ms</text><line x1="557.5" y1="200" x2="557.5" y2="205" stroke="#5d6470"/><text x="557.5" y="219" text-anchor="middle" fill="#5d6470">150 ms</text><line x1="720.0" y1="200" x2="720.0" y2="205" stroke="#5d6470"/><text x="720.0" y="219" text-anchor="middle" fill="#5d6470">200 ms</text><text x="720" y="236" text-anchor="end" fill="#5d6470">tempo desde a ordem</text><text x="62" y="40" text-anchor="end" fill="#5d6470">ângulo</text>
+<line x1="70" y1="60.9" x2="720" y2="60.9" stroke="#0b3d91" stroke-dasharray="6 4"/><text x="720" y="54.9" text-anchor="end" fill="#0b3d91">ângulo pedido</text>
+<line x1="72" y1="186" x2="165.5" y2="186" stroke="#1d1f23" marker-start="url(#msv)" marker-end="url(#msv)"/><text x="118.8" y="178" text-anchor="middle">parado</text>
+<polyline points="70.0,200.0 71.6,200.0 73.2,200.0 74.9,200.0 76.5,200.0 78.1,200.0 79.8,200.0 81.4,200.0 83.0,200.0 84.6,200.0 86.2,200.0 87.9,200.0 89.5,200.0 91.1,200.0 92.8,200.0 94.4,200.0 96.0,200.0 97.6,200.0 99.2,200.0 100.9,200.0 102.5,200.0 104.1,200.0 105.8,200.0 107.4,200.0 109.0,200.0 110.6,200.0 112.2,200.0 113.9,200.0 115.5,200.0 117.1,200.0 118.8,200.0 120.4,200.0 122.0,200.0 123.6,200.0 125.2,200.0 126.9,200.0 128.5,200.0 130.1,200.0 131.8,200.0 133.4,200.0 135.0,200.0 136.6,200.0 138.2,200.0 139.9,200.0 141.5,200.0 143.1,200.0 144.8,200.0 146.4,200.0 148.0,200.0 149.6,200.0 151.2,200.0 152.9,200.0 154.5,200.0 156.1,200.0 157.8,200.0 159.4,200.0 161.0,200.0 162.6,200.0 164.2,200.0 165.9,200.0 167.5,200.0 169.1,197.9 170.8,195.8 172.4,193.8 174.0,191.8 175.6,189.8 177.2,187.9 178.9,186.0 180.5,184.1 182.1,182.3 183.8,180.4 185.4,178.6 187.0,176.9 188.6,175.1 190.2,173.4 191.9,171.7 193.5,170.0 195.1,168.4 196.8,166.8 198.4,165.2 200.0,163.6 201.6,162.1 203.3,160.6 204.9,159.1 206.5,157.6 208.1,156.1 209.8,154.7 211.4,153.3 213.0,151.9 214.6,150.5 216.2,149.2 217.9,147.9 219.5,146.5 221.1,145.3 222.8,144.0 224.4,142.7 226.0,141.5 227.6,140.3 229.2,139.1 230.9,137.9 232.5,136.8 234.1,135.6 235.8,134.5 237.4,133.4 239.0,132.3 240.6,131.2 242.2,130.2 243.9,129.1 245.5,128.1 247.1,127.1 248.8,126.1 250.4,125.1 252.0,124.1 253.6,123.2 255.2,122.3 256.9,121.3 258.5,120.4 260.1,119.5 261.8,118.6 263.4,117.8 265.0,116.9 266.6,116.1 268.2,115.3 269.9,114.4 271.5,113.6 273.1,112.8 274.8,112.1 276.4,111.3 278.0,110.5 279.6,109.8 281.2,109.0 282.9,108.3 284.5,107.6 286.1,106.9 287.8,106.2 289.4,105.5 291.0,104.9 292.6,104.2 294.2,103.5 295.9,102.9 297.5,102.3 299.1,101.6 300.8,101.0 302.4,100.4 304.0,99.8 305.6,99.2 307.2,98.7 308.9,98.1 310.5,97.5 312.1,97.0 313.8,96.4 315.4,95.9 317.0,95.4 318.6,94.9 320.2,94.4 321.9,93.9 323.5,93.4 325.1,92.9 326.8,92.4 328.4,91.9 330.0,91.4 331.6,91.0 333.2,90.5 334.9,90.1 336.5,89.6 338.1,89.2 339.8,88.8 341.4,88.4 343.0,88.0 344.6,87.5 346.2,87.1 347.9,86.8 349.5,86.4 351.1,86.0 352.8,85.6 354.4,85.2 356.0,84.9 357.6,84.5 359.2,84.1 360.9,83.8 362.5,83.5 364.1,83.1 365.8,82.8 367.4,82.4 369.0,82.1 370.6,81.8 372.3,81.5 373.9,81.2 375.5,80.9 377.1,80.6 378.8,80.3 380.4,80.0 382.0,79.7 383.6,79.4 385.3,79.1 386.9,78.9 388.5,78.6 390.1,78.3 391.8,78.1 393.4,77.8 395.0,77.5 396.6,77.3 398.3,77.1 399.9,76.8 401.5,76.6 403.1,76.3 404.8,76.1 406.4,75.9 408.0,75.6 409.6,75.4 411.2,75.2 412.9,75.0 414.5,74.8 416.1,74.6 417.8,74.4 419.4,74.2 421.0,74.0 422.6,73.8 424.2,73.6 425.9,73.4 427.5,73.2 429.1,73.0 430.8,72.8 432.4,72.6 434.0,72.5 435.6,72.3 437.2,72.1 438.9,71.9 440.5,71.8 442.1,71.6 443.8,71.5 445.4,71.3 447.0,71.1 448.6,71.0 450.3,70.8 451.9,70.7 453.5,70.5 455.1,70.4 456.8,70.2 458.4,70.1 460.0,70.0 461.6,69.8 463.2,69.7 464.9,69.6 466.5,69.4 468.1,69.3 469.8,69.2 471.4,69.1 473.0,68.9 474.6,68.8 476.2,68.7 477.9,68.6 479.5,68.5 481.1,68.3 482.7,68.2 484.4,68.1 486.0,68.0 487.6,67.9 489.2,67.8 490.9,67.7 492.5,67.6 494.1,67.5 495.8,67.4 497.4,67.3 499.0,67.2 500.6,67.1 502.2,67.0 503.9,66.9 505.5,66.8 507.1,66.7 508.8,66.6 510.4,66.6 512.0,66.5 513.6,66.4 515.2,66.3 516.9,66.2 518.5,66.1 520.1,66.1 521.8,66.0 523.4,65.9 525.0,65.8 526.6,65.8 528.2,65.7 529.9,65.6 531.5,65.5 533.1,65.5 534.8,65.4 536.4,65.3 538.0,65.3 539.6,65.2 541.2,65.1 542.9,65.1 544.5,65.0 546.1,64.9 547.8,64.9 549.4,64.8 551.0,64.8 552.6,64.7 554.2,64.6 555.9,64.6 557.5,64.5 559.1,64.5 560.8,64.4 562.4,64.4 564.0,64.3 565.6,64.3 567.2,64.2 568.9,64.2 570.5,64.1 572.1,64.1 573.8,64.0 575.4,64.0 577.0,63.9 578.6,63.9 580.2,63.8 581.9,63.8 583.5,63.7 585.1,63.7 586.8,63.7 588.4,63.6 590.0,63.6 591.6,63.5 593.2,63.5 594.9,63.5 596.5,63.4 598.1,63.4 599.8,63.3 601.4,63.3 603.0,63.3 604.6,63.2 606.2,63.2 607.9,63.2 609.5,63.1 611.1,63.1 612.7,63.1 614.4,63.0 616.0,63.0 617.6,63.0 619.2,62.9 620.9,62.9 622.5,62.9 624.1,62.8 625.8,62.8 627.4,62.8 629.0,62.8 630.6,62.7 632.2,62.7 633.9,62.7 635.5,62.6 637.1,62.6 638.7,62.6 640.4,62.6 642.0,62.5 643.6,62.5 645.2,62.5 646.9,62.5 648.5,62.4 650.1,62.4 651.8,62.4 653.4,62.4 655.0,62.3 656.6,62.3 658.3,62.3 659.9,62.3 661.5,62.3 663.1,62.2 664.8,62.2 666.4,62.2 668.0,62.2 669.6,62.2 671.2,62.1 672.9,62.1 674.5,62.1 676.1,62.1 677.8,62.1 679.4,62.0 681.0,62.0 682.6,62.0 684.3,62.0 685.9,62.0 687.5,62.0 689.1,61.9 690.8,61.9 692.4,61.9 694.0,61.9 695.6,61.9 697.2,61.9 698.9,61.9 700.5,61.8 702.1,61.8 703.8,61.8 705.4,61.8 707.0,61.8 708.6,61.8 710.2,61.8 711.9,61.7 713.5,61.7 715.1,61.7 716.7,61.7 718.4,61.7 720.0,61.7" fill="none" stroke="#b35806" stroke-width="2.4"/>
+<line x1="274.8" y1="200" x2="274.8" y2="112.1" stroke="#5d6470" stroke-dasharray="3 3"/><circle cx="274.8" cy="112.1" r="4" fill="#b35806"/>
+<text x="284.8" y="128.1">63% em 63 ms (atraso + 1 constante de tempo)</text>
+<line x1="489.2" y1="200" x2="489.2" y2="67.8" stroke="#5d6470" stroke-dasharray="3 3"/><circle cx="489.2" cy="67.8" r="4" fill="#b35806"/>
+<text x="499.2" y="85.8">95% em ~130 ms (atraso + 3 constantes)</text>
+</g></svg><figcaption>O servo medido por Li et al. (2020): atraso puro de 30 ms e primeira ordem com constante de tempo de 33 ms. Curva calculada com esses dois números.</figcaption></figure>
+<div class="box analogia"><span class="label">Analogia: a caixa d'água com boia</span><p>Quando a caixa está vazia, a boia fica toda aberta e a água entra com força. Conforme enche, a boia vai fechando e a água entra cada vez mais devagar. Isso é uma resposta de primeira ordem. O atraso puro é o cano comprido: a água leva um tempo para chegar.</p></div>
+<p>Nas simulações do projeto, o servo foi representado com um pouco mais de detalhe (resposta de 2ª ordem, que pode passar um pouco do alvo), mas a ideia é a mesma. O número que mais pesa é o atraso puro.</p>
 </div></details>
 
 <details class="sub" id="discreto"><summary><span class="st">O computador pensa em passos</span><span class="sd">400 vezes por segundo</span></summary><div class="sub-body">
@@ -629,6 +678,16 @@
 <details class="sub" id="mpc-atraso"><summary><span class="st">Por que o MPC lida melhor com o atraso</span><span class="sd">ele sabe o que já está "a caminho"</span></summary><div class="sub-body">
 <p>O PID vê o erro de agora e reage, sem saber que a correção que ele mandou há 20 ms ainda nem chegou. Então ele manda de novo, e de novo, e quando tudo chega junto, passou do ponto.</p>
 <p>O MPC guarda no estado as ordens que já foram mandadas e ainda não chegaram (uma fila). Ele sabe que a ajuda está a caminho e não "empurra de novo". É a diferença entre apertar o botão do elevador dez vezes e esperar porque você sabe que ele já foi chamado.</p>
+</div></details>
+
+<details class="sub" id="mpc-linear"><summary><span class="st">MPC linear e MPC não linear</span><span class="sd">mapa de ruas retas ou mapa com as curvas</span></summary><div class="sub-body">
+<p>São dois jeitos de pôr o modelo dentro do MPC:</p>
+<ul>
+<li><b>Linear:</b> usa um modelo simplificado, que vale perto de um ponto de operação (aqui, o pairado, com ângulos pequenos, onde sen θ ≈ θ). A conta de cada passo vira um QP: rápida, previsível e sempre com solução. Cabe num microcontrolador.</li>
+<li><b>Não linear (NMPC):</b> usa o modelo completo, com senos, cossenos e ângulos grandes. Mais fiel em manobras fortes, mas bem mais pesado: a otimização pode demorar e não tem garantia de achar a melhor resposta a tempo.</li>
+</ul>
+<div class="box analogia"><span class="label">Analogia: os dois mapas</span><p>Um mapa da cidade desenhado com ruas retas é fácil de usar e serve para ir à padaria. Para atravessar a cidade por estradas cheias de curvas, você precisa do mapa completo, que dá mais trabalho para ler.</p></div>
+<p><b>O nosso é linear:</b> só arfagem, perto do pairado, recalculado a cada 2,5 ms. Kamel, Burri e Siegwart (2017) compararam os dois em drones; o NMPC de Li, Sugihara e Zhao (2024) rodou embarcado a 100 Hz; o nosso precisa rodar a 400 Hz.</p>
 </div></details>
 
 <details class="sub" id="mpc-nosso"><summary><span class="st">O nosso MPC de arfagem</span><span class="sd">o que ele sabe e como roda</span></summary><div class="sub-body">
@@ -1859,6 +1918,13 @@ redirecionador, pedir a uma loja brasileira de packs que monte um 4S1P de 21700,
 <dt>MIL / SIL / HIL</dt><dd>Degraus de simulação: modelo no laço, software no laço, hardware no laço.</dd>
 <dt>RMS</dt><dd>Média &quot;quadrática&quot; de um sinal que vai e volta; aqui, o balanço médio na turbulência.</dd>
 <dt>Encoder</dt><dd>Sensor que mede o ângulo de um eixo; usado na bancada para medir o servo.</dd>
+<dt>Atraso puro</dt><dd>Tempo em que o atuador já recebeu a ordem e ainda não se mexeu. No servo de Li et al. (2020), 30 ms.</dd>
+<dt>Modelo de primeira ordem</dt><dd>Resposta que anda rápido no começo e freia perto do alvo, como caixa d&#x27;água com boia. Um número só a descreve: a constante de tempo.</dd>
+<dt>Constante de tempo</dt><dd>Num modelo de primeira ordem, o tempo para fazer 63% do caminho; com 3 constantes, 95%.</dd>
+<dt>Estável / instável</dt><dd>Estável: volta sozinho ao repouso depois de um empurrão (a torneira). Instável: se afasta cada vez mais se ninguém corrigir (a vassoura em pé, o drone).</dd>
+<dt>MPC linear / não linear</dt><dd>Linear: modelo simplificado, válido perto do pairado; conta leve (QP). Não linear: modelo completo; mais fiel e bem mais pesado.</dd>
+<dt>MPC explícito</dt><dd>MPC com as respostas calculadas antes, no computador; a placa só consulta uma tabela de regiões.</dd>
+<dt>Bancada</dt><dd>Teste com o drone preso a um suporte que libera só alguns giros. Seguro, mas não é voo livre.</dd>
 </dl>
 </div>
 </details>
@@ -1933,6 +1999,7 @@ redirecionador, pedir a uma loja brasileira de packs que monte um 4S1P de 21700,
 <div class="ev"><b>16/12</b> — v4 aprovada (asa inteiriça de motor a motor, 773,3 g, ~27 min). No mesmo dia: o firmware real do ArduPilot voou a v4 no simulador (SITL) com servos de 5 a 40 ms; o MPC de arfagem foi compilado no firmware e comparado com o PID pelas mesmas regras (gangorra: ~25 % melhor; voo 3D: melhor até 20 ms, pior com 30–40 ms). Planejamento do drone fechado às 17h09; a compra fica para o mestrado.</div>
 <div class="ev"><b>16/12 (noite)</b> — Página revista para a v4: a gangorra, os 3 eixos e o contraesterço passaram a usar os números do CAD v4 (os números da 1ª simulação, com 0,5 kg, foram para um "histórico"); carga no servo e propulsão ficaram marcadas como dimensionamento de 6", com os números da v4 ao lado; conceitos, critérios, carga, tiltrotor, plano de construção e riscos atualizados.</div>
 <div class="ev"><b>16/12 (noite)</b> — Caderno reorganizado em seções que abrem e fecham. Partes novas: a ideia em 5 minutos, como vamos testar e por quê, o ArduPilot, perguntas difíceis, o bloco de controle (do zero ao MPC: malha fechada, PID em cascata, modelos e identificação, estimadores, LQR e MPC, comparação justa, MIL/SIL/SITL/HIL) e o cronograma.</div>
+<div class="ev"><b>16/12 (noite, depois)</b> — Leitura da Introdução do plano. Entraram no caderno: por que o bicóptero é diferente de outros casos de atuador lento (a vassoura, não a torneira), como ler o modelo do servo (com figura), MPC linear e não linear, como a bancada da UFU foi montada e duas perguntas difíceis novas. O argumento do "caso mínimo" foi abandonado.</div>
 </div>
 </div>
 </details>
