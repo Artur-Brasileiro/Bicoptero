@@ -93,7 +93,7 @@
 <li><b>Onde o controle roda:</b> numa BeagleBone Green (um computador Linux pequeno, processador ARM de 1 GHz), em C/C++, a <b>50 Hz</b> (um passo a cada 20 ms). O nosso roda dentro do ArduPilot, na controladora de voo, a 400 Hz.</li>
 <li><b>Quem controla o quê:</b> o MPC cuida da posição do braço (para onde o bicóptero vai); a atitude fica num LQR com ação integral.</li>
 <li><b>Como resolve:</b> o QP com o qpOASES, em ~2,3 ms por passo. Também testaram o <b>MPC explícito</b>: as respostas são calculadas antes, no computador, e a placa só consulta uma tabela (109 e 186 regiões). Não ficou mais rápido na média, mas o tempo ficou mais regular.</li>
-<li><b>O servo:</b> a inclinação do rotor entra como se fosse instantânea, limitada a ±30°. O atraso (15 ms) só aparece num teste de simulação.</li>
+<li><b>O servo:</b> o TCC não diz qual peça inclina o rotor; o mecanismo vem de um trabalho anterior do mesmo grupo (2021). No modelo, o ângulo de inclinação é a própria entrada de controle, limitado a 30° (0,5236 rad): o controlador escolhe o ângulo e o modelo supõe que o rotor já está nele, sem atraso nem tempo de giro. Um atraso de 15 ms aparece só num teste de simulação, aplicado à ação do controlador, não ao servo.</li>
 <li><b>O que o texto não traz:</b> modelos de motor, servo e sensores. O autor cita atrito e vibração não modelados.</li>
 </ul>
 <p><b>O que isso muda para nós:</b> mostra que MPC em bicóptero funciona em bancada. A nossa diferença está no que eles deixaram de fora: o servo no modelo, o PID do ArduPilot como adversário, o atraso como fator e o controlador dentro do firmware, até o voo livre.</p>
