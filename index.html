@@ -813,7 +813,15 @@
 <details class="sub" id="contraesterco"><summary><span class="st">Contraesterço (fase não mínima)</span></summary><div class="sub-body">
 <p><b>Em uma frase:</b> quando o servo empurra o rotor para a frente, a reação empurra o corpo para trás; o drone começa a ir para o lado errado antes de ir para o certo.</p>
 <div class="box analogia"><span class="label">Analogia: a bicicleta</span><p>Para virar à direita, o ciclista primeiro esterça um pouco para a esquerda, sem perceber. Em controle, sistemas que "começam ao contrário" são chamados de <b>fase não mínima</b>, e eles limitam o quão rápido qualquer controlador pode ser.</p></div>
-<p>A força do efeito depende de três coisas: o peso do drone, a altura <b>H</b> entre o centro de gravidade e o eixo dos rotores, e a inércia da parte que o servo gira. Quanto maior H e mais leve a parte que gira, menor o recuo.</p>
+<p>A força do efeito depende de três coisas: o peso do drone, a altura <b>H</b> entre o centro de gravidade e o <b>eixo de inclinação</b> dos rotores, e a inércia da parte que o servo gira. Quanto mais pesado o drone, maior H e mais leve a parte que gira, menor o recuo. O tamanho do recuo em graus também depende da inércia do corpo: um corpo mais "pesado de girar" recua menos.</p>
+<p><b>Cuidado com o H:</b> é a distância até o <b>eixo de inclinação</b>, não até a hélice. Quando o rotor inclina, a hélice anda para o lado e o empuxo deita; os dois efeitos se cancelam para tudo o que fica acima do eixo, e sobra só a distância do CG até o eixo. Nas versões antigas deste caderno eu usei por engano a distância até a hélice (67,5 mm na v1); o erro foi corrigido em 15/12.</p>
+<div class="table-wrap"><table>
+<tr><th>Versão</th><th>Peso</th><th>H (CG → eixo)</th><th>Parte que gira (por lado)</th><th>Recuo para 5° de comando</th><th>Zero</th></tr>
+<tr><td>v1</td><td>551 g</td><td>~35 mm (estimado)</td><td>3,31 × 10⁻⁵ kg·m²</td><td>−0,123°</td><td>8,5 Hz</td></tr>
+<tr><td>v3.2</td><td>779 g</td><td>50,9 mm</td><td>3,67 × 10⁻⁵ kg·m²</td><td>−0,077°</td><td>11,6 Hz</td></tr>
+<tr><td><b>v4</b></td><td>773 g</td><td>50,6 mm</td><td>2,85 × 10⁻⁵ kg·m²</td><td><b>−0,053°</b></td><td>13,1 Hz</td></tr>
+</table></div>
+<p>Calculado em 18/12 com o mesmo modelo da gangorra (servo de 20 ms, sem atraso, comando de 5°) e os números de cada CAD. A v4 tem o menor recuo das três: mais pesada, H maior e hélice de 2 pás, mais leve. Quanto mais alto o zero, menor o efeito.</p>
 <div class="box drone"><span class="label">No nosso drone</span><p>Pela simulação, o recuo é real mas pequeno: menos de 0,1° para um comando de 5° (na v4, −0,05°, com o zero em 82 rad/s, ~13 Hz), e dura algumas dezenas de milissegundos. Por isso, neste tamanho de drone, o atraso do servo é o efeito principal e o contraesterço é secundário. Ele cresce quando a parte que o servo gira é pesada em relação a "peso do drone × H". Teste no <a href="#sim-contra">simulador</a>.</p></div>
 </div></details>
 
